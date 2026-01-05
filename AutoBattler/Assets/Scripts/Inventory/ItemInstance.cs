@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-public class ItemInstance : MonoBehaviour, IInventoryItem, IDragHandler, IBeginDragHandler, IEndDragHandler, IDropHandler
+public class ItemInstance : MonoBehaviour, IInventoryItem, IDragHandler, IBeginDragHandler, IEndDragHandler
 {
     public static ItemInstance selected;
     private CanvasGroup canvasGroup;
@@ -8,6 +8,8 @@ public class ItemInstance : MonoBehaviour, IInventoryItem, IDragHandler, IBeginD
     private Canvas canvas;
     public InventoryFrame parentItem;
     public InventoryFrame oldParentItem;
+    public ItemTypes itemType;
+
     private void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
@@ -20,7 +22,6 @@ public class ItemInstance : MonoBehaviour, IInventoryItem, IDragHandler, IBeginD
     }
     public void OnBeginDrag(PointerEventData eventData)
     {
-        GlobalDebugger.Log("OnBeginDrag ItemInstance");
         canvasGroup.blocksRaycasts = false;
         selected = this;
         oldParentItem = parentItem;
@@ -28,7 +29,6 @@ public class ItemInstance : MonoBehaviour, IInventoryItem, IDragHandler, IBeginD
 
     public void OnDrag(PointerEventData eventData)
     {
-        GlobalDebugger.Log("OnDrag ItemInstance");
         Vector2 localPoint;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             rectTransform.parent as RectTransform,
@@ -41,17 +41,21 @@ public class ItemInstance : MonoBehaviour, IInventoryItem, IDragHandler, IBeginD
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        GlobalDebugger.Log("OnEndDrag ItemInstance");
         canvasGroup.blocksRaycasts = true;
-        selected = null;
         if(parentItem == oldParentItem)
         {
             oldParentItem.OnItemDropFail();
         }
+        selected = null;
     }
+}
 
-    public void OnDrop(PointerEventData eventData)
-    {
-        GlobalDebugger.Log("OnDrop ItemInstance");
-    }
+public enum ItemTypes
+{
+    Any,
+    Helmet,
+    Armor,
+    Boots,
+    Primary,
+    Secondary,
 }

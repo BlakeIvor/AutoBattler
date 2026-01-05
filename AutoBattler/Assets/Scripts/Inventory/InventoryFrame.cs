@@ -4,6 +4,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 {
     public GameObject highlight;
     private ItemInstance storedItem;
+    public ItemTypes acceptedItemType;
     public void OnPointerEnter(PointerEventData pointerEventData)
     {
         //Output to console the GameObject's name and the following message
@@ -13,31 +14,58 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public void OnPointerExit(PointerEventData pointerEventData)
     {
-        //Output to console the GameObject's name and the following message
-        GlobalDebugger.Log("Cursor Exiting " + name + " GameObject");
         highlight.SetActive(true);
     }
 
     public void OnDrop(PointerEventData eventData)
     {
-        GlobalDebugger.Log("OnDrop InventoryFrame");
-        if(ItemInstance.selected != null)
+        if(checkItemValid())
         {
             ItemInstance selectedItem = ItemInstance.selected;
-            selectedItem.transform.SetParent(this.transform);
-            selectedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-            storedItem = selectedItem;
+            SetStoredItem(selectedItem);
             selectedItem.parentItem = this;
+        }
+        else
+        {
+            OnItemDropFail();
         }
     }
 
     public void OnItemDropFail()
     {
-        GlobalDebugger.Log("OnItemDropFail InventoryFrame");
+        GlobalDebugger.Log("OnItemDropFail");
         if (storedItem != null)
         {
-            storedItem.transform.SetParent(this.transform);
-            storedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+            SetStoredItem(storedItem);
         }
+        ItemInstance.selected = null;
+    }
+
+    public void SetStoredItem(ItemInstance item)
+    {
+        storedItem = item;
+        item.transform.SetParent(this.transform);
+        item.parentItem = this;
+        item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+    }
+
+    private bool checkItemValid()
+    {
+        if(storedItem != null)
+        {
+            GlobalDebugger.Log("Slot already occupied.");
+            return false;
+        }
+        if (!ItemInstance.selected) {
+            GlobalDebugger.Log("No item selected.");
+            return false; 
+        }
+        if (acceptedItemType == ItemTypes.Any) return true;
+        if(ItemInstance.selected.itemType == acceptedItemType)
+        {
+            return true;
+        }
+        GlobalDebugger.Log("Invalid item " + ItemInstance.selected.itemType.ToString() + ". Required: " + acceptedItemType.ToString());
+        return false;
     }
 }
