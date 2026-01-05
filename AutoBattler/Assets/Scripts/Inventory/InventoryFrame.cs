@@ -9,12 +9,12 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         //Output to console the GameObject's name and the following message
         GlobalDebugger.Log("Cursor Entering " + name + " GameObject");
-        highlight.SetActive(false);
+        highlight.SetActive(true);
     }
 
     public void OnPointerExit(PointerEventData pointerEventData)
     {
-        highlight.SetActive(true);
+        highlight.SetActive(false);
     }
 
     public void OnDrop(PointerEventData eventData)
