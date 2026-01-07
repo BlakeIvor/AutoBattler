@@ -6,6 +6,12 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private ItemInstance storedItem;
     public ItemTypes acceptedItemType;
     
+    // Public getter for storedItem
+    public ItemInstance GetStoredItem()
+    {
+        return storedItem;
+    }
+    
     public void OnPointerEnter(PointerEventData pointerEventData)
     {
         //Output to console the GameObject's name and the following message

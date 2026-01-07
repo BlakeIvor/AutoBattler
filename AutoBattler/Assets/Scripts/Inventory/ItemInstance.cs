@@ -9,6 +9,10 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
     public InventoryFrame parentItem;
     public InventoryFrame oldParentItem;
     public ItemTypes itemType;
+    
+    [Header("Item Identity")]
+    [Tooltip("Unique identifier for this item type (not affected by Unity's GameObject name changes)")]
+    public string itemID;
 
     private void Awake()
     {
@@ -19,7 +23,14 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
         {
             canvasGroup = gameObject.AddComponent<CanvasGroup>();
         }
+        
+        // If itemID is not set, use the prefab name (without "(Clone)")
+        if (string.IsNullOrEmpty(itemID))
+        {
+            itemID = gameObject.name.Replace("(Clone)", "").Trim();
+        }
     }
+    
     public void OnBeginDrag(PointerEventData eventData)
     {
         canvasGroup.blocksRaycasts = false;
