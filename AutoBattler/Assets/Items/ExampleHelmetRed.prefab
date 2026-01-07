@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6907986035259064748}
   - component: {fileID: -8693126945420301697}
   m_Layer: 5
-  m_Name: ExampleBoots
+  m_Name: ExampleHelmetRed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61,14 +61,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.23063955, g: 0.13725491, b: 0.8784314, a: 1}
+  m_Color: {r: 0.8792453, g: 0.13769306, b: 0.13769306, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 1421568965197938974, guid: db6025c639bb0984da2ac3650588f75d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -92,7 +92,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemInstance
   parentItem: {fileID: 0}
   oldParentItem: {fileID: 0}
-  itemType: 3
+  itemType: 1
 --- !u!223 &6907986035259064748
 Canvas:
   m_ObjectHideFlags: 0

@@ -9,6 +9,10 @@ public class InventoryHolder : MonoBehaviour
     private void Awake()
     {
         GenerateInventoryFrames(slotCount);
+    }
+
+    private void Start()
+    {
         if (AutoPopulateOnAwake)
         {
             GenerateRandomItemsInSlots();

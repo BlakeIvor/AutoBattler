@@ -165,4 +165,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryFrame
   highlight: {fileID: 1714498828582988349}
-  acceptedItemType: 5
+  acceptedItemType: 0

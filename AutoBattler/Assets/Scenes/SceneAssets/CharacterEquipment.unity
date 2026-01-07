@@ -1678,6 +1678,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 536251877}
     m_Modifications:
+    - target: {fileID: 430784000570915532, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4283655936935934776, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5669451502614839610, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_UseSpriteMesh
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5795543046695226168, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1758,9 +1770,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7360868188575437947, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7370763216810572676, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7370763216810572676, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8927162380022868907, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
       propertyPath: armorImage
@@ -1774,6 +1794,30 @@ PrefabInstance:
       propertyPath: helmetImage
       value: 
       objectReference: {fileID: 2080103989}
+    - target: {fileID: 9069754771308326467, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 32.5773
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069754771308326467, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 32.7549
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069754771308326467, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069754771308326467, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069754771308326467, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069754771308326467, guid: fb3022c3a24dc8b4395ad1e35a1cf8ea, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 31.4573
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
