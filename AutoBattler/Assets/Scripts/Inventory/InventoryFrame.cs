@@ -47,6 +47,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         item.transform.SetParent(this.transform);
         item.parentItem = this;
         item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+        TryEquip(item);
     }
 
     private bool checkItemValid()
@@ -67,5 +68,17 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         }
         GlobalDebugger.Log("Invalid item " + ItemInstance.selected.itemType.ToString() + ". Required: " + acceptedItemType.ToString());
         return false;
+    }
+
+
+    private void TryEquip(ItemInstance item)
+    {
+        GlobalDebugger.Log("Trying to equip " + item.itemType.ToString());
+        if(acceptedItemType != ItemTypes.Any) EquipItem(item);
+    }
+
+    private void EquipItem(ItemInstance item)
+    {
+        PlayerEquipped.EquipItem(item);
     }
 }

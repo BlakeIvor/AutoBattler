@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-public class ItemInstance : MonoBehaviour, IInventoryItem, IDragHandler, IBeginDragHandler, IEndDragHandler
+public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler
 {
     public static ItemInstance selected;
     private CanvasGroup canvasGroup;
