@@ -1,0 +1,139 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+/// <summary>
+/// Runtime instance of an item in the UI.
+/// Now references ItemData (ScriptableObject) instead of being the data itself.
+/// This is spawned and configured dynamically based on ItemData.
+/// </summary>
+public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler
+{
+    public static ItemInstance selected;
+    
+    [Header("Item Reference")]
+    [Tooltip("ID that links to ItemData in the database")]
+    public string itemID;
+    
+    [Header("UI Components")]
+    public Image iconImage;
+    
+    // Drag & drop
+    private CanvasGroup canvasGroup;
+    private RectTransform rectTransform;
+    public InventoryFrame parentItem;
+    public InventoryFrame oldParentItem;
+    
+    // Cached item data
+    private ItemData itemData;
+    
+    // For backwards compatibility with old system
+    public ItemTypes itemType
+    {
+        get
+        {
+            if (itemData == null)
+                LoadItemData();
+            return itemData != null ? itemData.itemType : ItemTypes.Any;
+        }
+    }
+
+    private void Awake()
+    {
+        canvasGroup = GetComponent<CanvasGroup>();
+        rectTransform = GetComponent<RectTransform>();
+        
+        if (canvasGroup == null)
+        {
+            canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        }
+        
+        // Auto-initialize from itemID if not set via Initialize()
+        if (!string.IsNullOrEmpty(itemID) && itemData == null)
+        {
+            LoadItemData();
+        }
+    }
+    
+    /// <summary>
+    /// Initialize this instance with an item ID from the database
+    /// </summary>
+    public void Initialize(string id)
+    {
+        itemID = id;
+        LoadItemData();
+    }
+    
+    /// <summary>
+    /// Load the ItemData from the database
+    /// </summary>
+    private void LoadItemData()
+    {
+        if (GameManager.Instance == null || GameManager.Instance.itemDatabase == null)
+        {
+            Debug.LogError("[ItemInstance] GameManager or ItemDatabase not available!");
+            return;
+        }
+        
+        itemData = GameManager.Instance.itemDatabase.GetItem(itemID);
+        
+        if (itemData != null)
+        {
+            // Update UI
+            if (iconImage != null)
+            {
+                iconImage.sprite = itemData.icon;
+            }
+        }
+        else
+        {
+            Debug.LogWarning($"[ItemInstance] Could not load item data for ID: {itemID}");
+        }
+    }
+    
+    public string GetDisplayName()
+    {
+        if (itemData == null)
+            LoadItemData();
+        
+        return itemData != null ? itemData.displayName : "Unknown Item";
+    }
+    
+    public Sprite GetIcon()
+    {
+        if (itemData == null)
+            LoadItemData();
+        
+        return itemData != null ? itemData.icon : null;
+    }
+    
+    // Drag & Drop implementation
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        canvasGroup.blocksRaycasts = false;
+        selected = this;
+        oldParentItem = parentItem;
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        Vector2 localPoint;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            rectTransform.parent as RectTransform,
+            eventData.position,
+            eventData.pressEventCamera,
+            out localPoint
+        );
+        rectTransform.anchoredPosition = localPoint;
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        canvasGroup.blocksRaycasts = true;
+        if(parentItem == oldParentItem)
+        {
+            oldParentItem.OnItemDropFail();
+        }
+        selected = null;
+    }
+}
