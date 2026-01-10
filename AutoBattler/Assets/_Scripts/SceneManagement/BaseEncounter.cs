@@ -2,12 +2,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 
 /// <summary>
-/// Main scene manager for combat encounters.
-/// Handles initialization, turn flow, and combat logic.
-/// Follows GameManager pattern from CharacterEquipmentScene.
+/// Main scene manager for REAL-TIME combat encounters.
+/// Handles initialization, auto-targeting, and real-time combat logic.
 /// </summary>
 public class BaseEncounter : MonoBehaviour
 {
@@ -23,23 +23,23 @@ public class BaseEncounter : MonoBehaviour
     public TextMeshProUGUI primaryCooldownText;
     public TextMeshProUGUI secondaryCooldownText;
     
-    [Header("UI - Turn Info")]
-    public TextMeshProUGUI turnInfoText;
+    [Header("UI - Combat Info")]
+    public TextMeshProUGUI combatStatusText;
     public TextMeshProUGUI combatLogText;
     
     [Header("Settings")]
     public bool autoInitialize = true;
-    public float enemyTurnDelay = 1.5f;
     
     // Systems
-    private TurnManager turnManager;
-    private CooldownManager cooldownManager;
+    private CooldownManager playerCooldownManager;
+    private Dictionary<CombatActor, CooldownManager> enemyCooldownManagers = new Dictionary<CombatActor, CooldownManager>();
     private CombatActor selectedTarget;
     
     // State
     private bool isInitialized = false;
-    private bool waitingForTarget = false;
-    private bool usePrimaryForNextAttack = true;
+    private bool combatActive = false;
+    private bool isVictory = false;
+    private bool isDefeat = false;
     
     private void Start()
     {
@@ -88,11 +88,18 @@ public class BaseEncounter : MonoBehaviour
             return;
         }
         
-        GlobalDebugger.Log("[BaseEncounter] === INITIALIZING COMBAT ===");
+        GlobalDebugger.Log("[BaseEncounter] === INITIALIZING REAL-TIME COMBAT ===");
         
-        // Initialize systems
-        turnManager = gameObject.AddComponent<TurnManager>();
-        cooldownManager = new CooldownManager();
+        // Initialize cooldown managers
+        playerCooldownManager = new CooldownManager();
+        
+        foreach (var enemy in enemies)
+        {
+            if (enemy != null)
+            {
+                enemyCooldownManagers[enemy] = new CooldownManager();
+            }
+        }
         
         // Setup player from PlayerEquipped data
         SetupPlayer();
@@ -188,7 +195,7 @@ public class BaseEncounter : MonoBehaviour
             GlobalDebugger.Log("[BaseEncounter] PlayerAccount not available");
         }
         
-        // Fallback: Try to get from PlayerEquipped if it exists (e.g., when coming from equipment scene)
+        // Fallback: Try to get from PlayerEquipped if it exists
         if (PlayerEquipped.Instance != null)
         {
             GlobalDebugger.Log("[BaseEncounter] PlayerEquipped Instance found, loading from it as well");
@@ -221,11 +228,10 @@ public class BaseEncounter : MonoBehaviour
         }
         else
         {
-            GlobalDebugger.Log("[BaseEncounter] PlayerEquipped Instance not available (this is normal for combat scene)");
+            GlobalDebugger.Log("[BaseEncounter] PlayerEquipped Instance not available");
         }
         
-        // Log final equipment state
-        GlobalDebugger.Log($"[BaseEncounter] Player equipment loaded - Helmet: {player.helmetID}, Primary: {player.primaryID}, Secondary: {player.secondaryID}, Armor: {player.armorID}, Boots: {player.bootsID}");
+        GlobalDebugger.Log($"[BaseEncounter] Player equipment loaded");
     }
     
     private void SetupUI()
@@ -260,73 +266,158 @@ public class BaseEncounter : MonoBehaviour
             }
         }
         
-        UpdateTurnInfoUI();
+        UpdateCombatStatusUI();
     }
     
     private void StartCombat()
     {
-        GlobalDebugger.Log("[BaseEncounter] === COMBAT START ===");
+        GlobalDebugger.Log("[BaseEncounter] === REAL-TIME COMBAT START ===");
         AddToCombatLog("Combat begins!");
         
-        turnManager.StartPlayerTurn(player);
-        UpdateTurnInfoUI();
+        AutoSelectFirstEnemy();
+        
+        combatActive = true;
+        UpdateCombatStatusUI();
+    }
+    
+    private void AutoSelectFirstEnemy()
+    {
+        CombatActor firstAlive = enemies.FirstOrDefault(e => e != null && e.IsAlive);
+        if (firstAlive != null)
+        {
+            SetSelectedTarget(firstAlive);
+            GlobalDebugger.Log($"[BaseEncounter] Auto-selected first enemy: {firstAlive.actorName}");
+        }
+    }
+    
+    private void SetSelectedTarget(CombatActor newTarget)
+    {
+        if (selectedTarget != null)
+        {
+            selectedTarget.SetSelected(false);
+        }
+        
+        selectedTarget = newTarget;
+        if (selectedTarget != null)
+        {
+            selectedTarget.SetSelected(true);
+            AddToCombatLog($"Targeting: {selectedTarget.actorName}");
+        }
     }
     
     private void Update()
     {
-        if (!isInitialized) return;
+        if (!isInitialized || !combatActive) return;
         
-        cooldownManager.Update(Time.deltaTime);
+        playerCooldownManager.Update(Time.deltaTime);
+        
+        foreach (var enemy in enemies)
+        {
+            if (enemy == null || !enemy.IsAlive) continue;
+            
+            if (enemyCooldownManagers.TryGetValue(enemy, out var cooldownManager))
+            {
+                cooldownManager.Update(Time.deltaTime);
+                ProcessEnemyAI(enemy, cooldownManager);
+            }
+        }
+        
         UpdateCooldownUI();
-        
         UpdateButtonStates();
+        
+        if (selectedTarget != null && !selectedTarget.IsAlive)
+        {
+            AutoSelectFirstEnemy();
+        }
+    }
+    
+    private void ProcessEnemyAI(CombatActor enemy, CooldownManager cooldownManager)
+    {
+        if (!player.IsAlive || isVictory || isDefeat) return;
+        
+        bool useSecondary = cooldownManager.IsSecondaryReady;
+        bool usePrimary = !useSecondary && cooldownManager.IsPrimaryReady;
+        
+        if (useSecondary || usePrimary)
+        {
+            ExecuteEnemyAttack(enemy, cooldownManager, useSecondary);
+        }
+    }
+    
+    private void ExecuteEnemyAttack(CombatActor enemy, CooldownManager cooldownManager, bool useSecondary)
+    {
+        var action = new CombatAction(enemy, player, !useSecondary);
+        action.Execute();
+        
+        if (useSecondary)
+        {
+            cooldownManager.SetSecondaryCooldown(action.cooldown);
+            AddToCombatLog($"{enemy.actorName} attacks with Secondary for {action.damage} damage!");
+        }
+        else
+        {
+            cooldownManager.SetPrimaryCooldown(action.cooldown);
+            AddToCombatLog($"{enemy.actorName} attacks with Primary for {action.damage} damage!");
+        }
+        
+        if (!player.IsAlive)
+        {
+            OnDefeat();
+        }
     }
     
     private void OnPrimaryAttackClicked()
     {
-        if (!turnManager.CanPlayerAct())
+        if (!combatActive || isVictory || isDefeat)
         {
-            GlobalDebugger.Log("[BaseEncounter] Not player's turn!");
+            GlobalDebugger.Log("[BaseEncounter] Combat not active!");
             return;
         }
         
-        if (!cooldownManager.IsPrimaryReady)
+        if (!playerCooldownManager.IsPrimaryReady)
         {
             GlobalDebugger.Log("[BaseEncounter] Primary weapon on cooldown!");
             return;
         }
         
-        GlobalDebugger.Log("[BaseEncounter] Primary attack selected, choose target");
-        usePrimaryForNextAttack = true;
-        waitingForTarget = true;
-        AddToCombatLog("Click an enemy to attack...");
+        if (selectedTarget == null || !selectedTarget.IsAlive)
+        {
+            GlobalDebugger.Log("[BaseEncounter] No valid target!");
+            AutoSelectFirstEnemy();
+            return;
+        }
+        
+        ExecutePlayerAttack(true);
     }
     
     private void OnSecondaryAttackClicked()
     {
-        if (!turnManager.CanPlayerAct())
+        if (!combatActive || isVictory || isDefeat)
         {
-            GlobalDebugger.Log("[BaseEncounter] Not player's turn!");
+            GlobalDebugger.Log("[BaseEncounter] Combat not active!");
             return;
         }
         
-        if (!cooldownManager.IsSecondaryReady)
+        if (!playerCooldownManager.IsSecondaryReady)
         {
             GlobalDebugger.Log("[BaseEncounter] Secondary weapon on cooldown!");
             return;
         }
         
-        GlobalDebugger.Log("[BaseEncounter] Secondary attack selected, choose target");
-        usePrimaryForNextAttack = false;
-        waitingForTarget = true;
-        AddToCombatLog("Click an enemy to attack...");
+        if (selectedTarget == null || !selectedTarget.IsAlive)
+        {
+            GlobalDebugger.Log("[BaseEncounter] No valid target!");
+            AutoSelectFirstEnemy();
+            return;
+        }
+        
+        ExecutePlayerAttack(false);
     }
     
     public void OnEnemyClicked(CombatActor enemy)
     {
-        if (!waitingForTarget)
+        if (!combatActive || isVictory || isDefeat)
         {
-            GlobalDebugger.Log($"[BaseEncounter] Not waiting for target, ignoring click on {enemy.actorName}");
             return;
         }
         
@@ -337,21 +428,11 @@ public class BaseEncounter : MonoBehaviour
             return;
         }
         
-        GlobalDebugger.Log($"[BaseEncounter] Target selected: {enemy.actorName}");
-        
-        if (selectedTarget != null)
-        {
-            selectedTarget.SetSelected(false);
-        }
-        
-        selectedTarget = enemy;
-        selectedTarget.SetSelected(true);
-        
-        waitingForTarget = false;
-        ExecutePlayerAttack();
+        GlobalDebugger.Log($"[BaseEncounter] Player manually selected target: {enemy.actorName}");
+        SetSelectedTarget(enemy);
     }
     
-    private void ExecutePlayerAttack()
+    private void ExecutePlayerAttack(bool usePrimary)
     {
         if (selectedTarget == null)
         {
@@ -359,73 +440,42 @@ public class BaseEncounter : MonoBehaviour
             return;
         }
         
-        turnManager.SetProcessing();
-        
-        var action = new CombatAction(player, selectedTarget, usePrimaryForNextAttack);
+        var action = new CombatAction(player, selectedTarget, usePrimary);
         action.Execute();
         
-        if (usePrimaryForNextAttack)
+        if (usePrimary)
         {
-            cooldownManager.SetPrimaryCooldown(action.cooldown);
+            playerCooldownManager.SetPrimaryCooldown(action.cooldown);
         }
         else
         {
-            cooldownManager.SetSecondaryCooldown(action.cooldown);
+            playerCooldownManager.SetSecondaryCooldown(action.cooldown);
         }
         
-        string weaponType = usePrimaryForNextAttack ? "Primary" : "Secondary";
+        string weaponType = usePrimary ? "Primary" : "Secondary";
         AddToCombatLog($"Player attacks {selectedTarget.actorName} with {weaponType} for {action.damage} damage!");
         
-        selectedTarget.SetSelected(false);
-        selectedTarget = null;
-        
-        if (turnManager.CheckVictory(enemies))
+        if (CheckVictory())
         {
             OnVictory();
-            return;
         }
-        
-        StartCoroutine(EnemyTurnSequence());
     }
     
-    private IEnumerator EnemyTurnSequence()
+    private bool CheckVictory()
     {
-        yield return new WaitForSeconds(0.5f);
-        
-        turnManager.StartEnemyTurn(enemies);
-        UpdateTurnInfoUI();
-        
-        foreach (var enemy in enemies)
-        {
-            if (!enemy.IsAlive) continue;
-            
-            yield return new WaitForSeconds(enemyTurnDelay);
-            
-            GlobalDebugger.Log($"[BaseEncounter] {enemy.actorName} attacking!");
-            
-            var action = new CombatAction(enemy, player, true);
-            action.Execute();
-            
-            AddToCombatLog($"{enemy.actorName} attacks for {action.damage} damage!");
-            
-            if (turnManager.CheckDefeat(player))
-            {
-                OnDefeat();
-                yield break;
-            }
-        }
-        
-        yield return new WaitForSeconds(0.5f);
-        turnManager.StartPlayerTurn(player);
-        UpdateTurnInfoUI();
-        AddToCombatLog("Your turn!");
+        return enemies.All(e => e == null || !e.IsAlive);
     }
     
     private void OnVictory()
     {
+        if (isVictory) return;
+        
+        isVictory = true;
+        combatActive = false;
+        
         GlobalDebugger.Log("[BaseEncounter] === VICTORY ===");
         AddToCombatLog("VICTORY! All enemies defeated!");
-        UpdateTurnInfoUI();
+        UpdateCombatStatusUI();
         
         if (primaryAttackButton != null)
             primaryAttackButton.interactable = false;
@@ -435,9 +485,14 @@ public class BaseEncounter : MonoBehaviour
     
     private void OnDefeat()
     {
+        if (isDefeat) return;
+        
+        isDefeat = true;
+        combatActive = false;
+        
         GlobalDebugger.Log("[BaseEncounter] === DEFEAT ===");
         AddToCombatLog("DEFEAT! You have been defeated!");
-        UpdateTurnInfoUI();
+        UpdateCombatStatusUI();
         
         if (primaryAttackButton != null)
             primaryAttackButton.interactable = false;
@@ -445,28 +500,29 @@ public class BaseEncounter : MonoBehaviour
             secondaryAttackButton.interactable = false;
     }
     
-    private void UpdateTurnInfoUI()
+    private void UpdateCombatStatusUI()
     {
-        if (turnInfoText == null) return;
+        if (combatStatusText == null) return;
         
-        switch (turnManager.CurrentState)
+        if (isVictory)
         {
-            case TurnManager.TurnState.PlayerTurn:
-                turnInfoText.text = "YOUR TURN";
-                turnInfoText.color = Color.green;
-                break;
-            case TurnManager.TurnState.EnemyTurn:
-                turnInfoText.text = "ENEMY TURN";
-                turnInfoText.color = Color.red;
-                break;
-            case TurnManager.TurnState.Victory:
-                turnInfoText.text = "VICTORY!";
-                turnInfoText.color = Color.yellow;
-                break;
-            case TurnManager.TurnState.Defeat:
-                turnInfoText.text = "DEFEAT";
-                turnInfoText.color = Color.gray;
-                break;
+            combatStatusText.text = "VICTORY!";
+            combatStatusText.color = Color.yellow;
+        }
+        else if (isDefeat)
+        {
+            combatStatusText.text = "DEFEAT";
+            combatStatusText.color = Color.gray;
+        }
+        else if (combatActive)
+        {
+            combatStatusText.text = "COMBAT ACTIVE";
+            combatStatusText.color = Color.green;
+        }
+        else
+        {
+            combatStatusText.text = "INITIALIZING...";
+            combatStatusText.color = Color.white;
         }
     }
     
@@ -474,41 +530,45 @@ public class BaseEncounter : MonoBehaviour
     {
         if (primaryCooldownText != null)
         {
-            if (cooldownManager.IsPrimaryReady)
+            if (playerCooldownManager.IsPrimaryReady)
             {
                 primaryCooldownText.text = "READY";
+                primaryCooldownText.color = Color.green;
             }
             else
             {
-                primaryCooldownText.text = $"{cooldownManager.PrimaryCooldown:F1}s";
+                primaryCooldownText.text = $"{playerCooldownManager.PrimaryCooldown:F1}s";
+                primaryCooldownText.color = Color.yellow;
             }
         }
         
         if (secondaryCooldownText != null)
         {
-            if (cooldownManager.IsSecondaryReady)
+            if (playerCooldownManager.IsSecondaryReady)
             {
                 secondaryCooldownText.text = "READY";
+                secondaryCooldownText.color = Color.green;
             }
             else
             {
-                secondaryCooldownText.text = $"{cooldownManager.SecondaryCooldown:F1}s";
+                secondaryCooldownText.text = $"{playerCooldownManager.SecondaryCooldown:F1}s";
+                secondaryCooldownText.color = Color.yellow;
             }
         }
     }
     
     private void UpdateButtonStates()
     {
-        bool canAct = turnManager.CanPlayerAct() && !waitingForTarget;
+        bool canAttack = combatActive && !isVictory && !isDefeat && player.IsAlive;
         
         if (primaryAttackButton != null)
         {
-            primaryAttackButton.interactable = canAct && cooldownManager.IsPrimaryReady;
+            primaryAttackButton.interactable = canAttack && playerCooldownManager.IsPrimaryReady;
         }
         
         if (secondaryAttackButton != null)
         {
-            secondaryAttackButton.interactable = canAct && cooldownManager.IsSecondaryReady;
+            secondaryAttackButton.interactable = canAttack && playerCooldownManager.IsSecondaryReady;
         }
     }
     

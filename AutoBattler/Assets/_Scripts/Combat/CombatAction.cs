@@ -62,7 +62,7 @@ public class CombatAction
 }
 
 /// <summary>
-/// Manages cooldowns for combat abilities
+/// Manages cooldowns for an actor's abilities
 /// </summary>
 public class CooldownManager
 {
@@ -76,15 +76,26 @@ public class CooldownManager
     public bool IsSecondaryReady => secondaryCooldown <= 0f;
     
     /// <summary>
+    /// Check if any weapon is ready
+    /// </summary>
+    public bool IsAnyWeaponReady => IsPrimaryReady || IsSecondaryReady;
+    
+    /// <summary>
     /// Update cooldowns based on delta time
     /// </summary>
     public void Update(float deltaTime)
     {
         if (primaryCooldown > 0)
+        {
             primaryCooldown -= deltaTime;
+            if (primaryCooldown < 0) primaryCooldown = 0;
+        }
         
         if (secondaryCooldown > 0)
+        {
             secondaryCooldown -= deltaTime;
+            if (secondaryCooldown < 0) secondaryCooldown = 0;
+        }
     }
     
     /// <summary>
