@@ -27,6 +27,17 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
     // Cached item data
     private ItemData itemData;
     
+    // Public accessor for item data
+    public ItemData ItemData
+    {
+        get
+        {
+            if (itemData == null)
+                LoadItemData();
+            return itemData;
+        }
+    }
+    
     // For backwards compatibility with old system
     public ItemTypes itemType
     {

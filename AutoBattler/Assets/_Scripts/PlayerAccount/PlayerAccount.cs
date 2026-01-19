@@ -112,11 +112,27 @@ public class PlayerAccount : MonoBehaviour
         {
             PlayerEquipped.LoadEquippedItems(playerData.equippedItems);
             GlobalDebugger.Log($"Loaded {playerData.equippedItems.Length} equipped items.");
+            
+            // Update CharacterVisual components
+            UpdateCharacterVisuals();
         }
         else
         {
             GlobalDebugger.Log("Could not load equipped items.");
         }
+    }
+    
+    /// <summary>
+    /// Update all CharacterVisual components in the scene
+    /// </summary>
+    private void UpdateCharacterVisuals()
+    {
+        var characterVisuals = FindObjectsOfType<CharacterVisual>();
+        foreach (var visual in characterVisuals)
+        {
+            visual.UpdateAllVisuals();
+        }
+        GlobalDebugger.Log($"Updated {characterVisuals.Length} CharacterVisual components.");
     }
 }
 

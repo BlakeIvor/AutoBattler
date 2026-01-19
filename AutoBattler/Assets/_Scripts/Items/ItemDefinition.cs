@@ -2,7 +2,6 @@ using UnityEngine;
 
 /// <summary>
 /// ScriptableObject that defines an item's properties. This is the data template.
-/// Items are now data assets instead of prefabs.
 /// </summary>
 [CreateAssetMenu(fileName = "NewItem", menuName = "Inventory/Item Data")]
 public class ItemData : ScriptableObject
@@ -25,6 +24,26 @@ public class ItemData : ScriptableObject
     
     [Tooltip("Cooldown in seconds for weapon attacks")]
     public float cooldown = 1.0f;
+
+    [Header("Character Visual Sprites")]
+    [Tooltip("For armor/equipment items: sprites for each body part")]
+    public BodyPartSprite[] bodyPartSprites;
+    
+    /// <summary>
+    /// Get sprite for a specific body part
+    /// </summary>
+    public Sprite GetBodyPartSprite(BodyPartType bodyPart)
+    {
+        if (bodyPartSprites == null) return null;
+        
+        foreach (var partSprite in bodyPartSprites)
+        {
+            if (partSprite.bodyPart == bodyPart)
+                return partSprite.sprite;
+        }
+        
+        return null;
+    }
     
     private void OnValidate()
     {

@@ -21,7 +21,6 @@ public class PlayerEquipped : MonoBehaviour
     public Image bootsImage;
     
     [Header("Equipment Slot Frames")]
-    [Tooltip("The actual InventoryFrame slots where items appear (those 5 squares on the right)")]
     public InventoryFrame helmetSlot;
     public InventoryFrame primarySlot;
     public InventoryFrame secondarySlot;
@@ -100,6 +99,10 @@ public class PlayerEquipped : MonoBehaviour
         }
 
         GlobalDebugger.Log("Equipped " + item.itemType.ToString());
+        
+        // Notify CharacterVisual components to update
+        NotifyCharacterVisualsUpdated();
+        
         return true;
     }
 
@@ -174,6 +177,10 @@ public class PlayerEquipped : MonoBehaviour
         }
 
         GlobalDebugger.Log("Unequipped " + item.itemType.ToString());
+        
+        // Notify CharacterVisual components to update
+        NotifyCharacterVisualsUpdated();
+        
         return true;
     }
 
@@ -491,5 +498,33 @@ public class PlayerEquipped : MonoBehaviour
         }
         
         GlobalDebugger.Log("[PlayerEquipped] All equipment cleared");
+    }
+
+    /// <summary>
+    /// Get the equipped item instance for a specific slot type
+    /// </summary>
+    public ItemInstance GetEquippedItem(ItemTypes itemType)
+    {
+        return itemType switch
+        {
+            ItemTypes.Helmet => helmet,
+            ItemTypes.Primary => primary,
+            ItemTypes.Secondary => secondary,
+            ItemTypes.Armor => armor,
+            ItemTypes.Boots => boots,
+            _ => null,
+        };
+    }
+    
+    /// <summary>
+    /// Notify all CharacterVisual components in the scene to update
+    /// </summary>
+    private static void NotifyCharacterVisualsUpdated()
+    {
+        var characterVisuals = FindObjectsOfType<CharacterVisual>();
+        foreach (var visual in characterVisuals)
+        {
+            visual.UpdateAllVisuals();
+        }
     }
 }
