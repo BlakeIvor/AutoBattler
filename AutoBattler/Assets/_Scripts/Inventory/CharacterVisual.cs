@@ -11,6 +11,8 @@ public class CharacterVisual : MonoBehaviour
     [Header("References")]
     [Tooltip("Reference to PlayerEquipped component (leave null to auto-find)")]
     public PlayerEquipped playerEquipped;
+    [Tooltip("Reference to CombatActor component (for combat scenes)")]
+    public CombatActor combatActor;
 
     [Header("Body Part Sprite Resolvers")]
     [Tooltip("Assign SpriteResolver components for each body part")]
@@ -48,6 +50,12 @@ public class CharacterVisual : MonoBehaviour
             {
                 playerEquipped = PlayerEquipped.Instance;
             }
+        }
+        
+        // Auto-find CombatActor if not assigned
+        if (combatActor == null)
+        {
+            combatActor = GetComponent<CombatActor>();
         }
         
         // Initialize body part renderer dictionary
@@ -97,9 +105,13 @@ public class CharacterVisual : MonoBehaviour
     /// </summary>
     public void UpdateAllVisuals()
     {
-        if (playerEquipped == null)
+        // Determine which equipment source to use
+        bool hasPlayerEquipped = playerEquipped != null;
+        bool hasCombatActor = combatActor != null;
+        
+        if (!hasPlayerEquipped && !hasCombatActor)
         {
-            GlobalDebugger.Log("[CharacterVisual] PlayerEquipped reference not found!");
+            GlobalDebugger.Log("[CharacterVisual] No equipment source found (PlayerEquipped or CombatActor)!");
             return;
         }
         
@@ -120,14 +132,9 @@ public class CharacterVisual : MonoBehaviour
     /// </summary>
     private void ApplyItemVisuals(ItemTypes itemType)
     {
-        ItemInstance equippedItem = playerEquipped.GetEquippedItem(itemType);
+        // Get equipped item from either PlayerEquipped or CombatActor
+        ItemData itemData = GetEquippedItemData(itemType);
         
-        if (equippedItem == null)
-        {
-            return;
-        }
-        
-        ItemData itemData = equippedItem.ItemData;
         if (itemData == null)
         {
             return;
@@ -153,6 +160,30 @@ public class CharacterVisual : MonoBehaviour
                 }
             }
         }
+    }
+    
+    /// <summary>
+    /// Get equipped item data from either PlayerEquipped or CombatActor
+    /// </summary>
+    private ItemData GetEquippedItemData(ItemTypes itemType)
+    {
+        // Try PlayerEquipped first
+        if (playerEquipped != null)
+        {
+            ItemInstance equippedItem = playerEquipped.GetEquippedItem(itemType);
+            if (equippedItem != null)
+            {
+                return equippedItem.ItemData;
+            }
+        }
+        
+        // Try CombatActor
+        if (combatActor != null)
+        {
+            return combatActor.GetEquippedItem(itemType);
+        }
+        
+        return null;
     }
     
     /// <summary>
