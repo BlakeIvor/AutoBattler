@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.U2D.Animation;
 using System.Collections.Generic;
 
 /// <summary>
 /// Manages character visual representation by applying sprites from equipped items to body parts
+/// Uses Unity's Sprite Library system for runtime sprite swapping
 /// </summary>
 public class CharacterVisual : MonoBehaviour
 {
@@ -10,26 +12,31 @@ public class CharacterVisual : MonoBehaviour
     [Tooltip("Reference to PlayerEquipped component (leave null to auto-find)")]
     public PlayerEquipped playerEquipped;
 
-    [Header("Body Part Renderers")]
-    [Tooltip("Assign SpriteRenderers for each body part")]
-    public SpriteRenderer lShoulderRenderer;
-    public SpriteRenderer rShoulderRenderer;
-    public SpriteRenderer chestRenderer;
-    public SpriteRenderer rArmUpperRenderer;
-    public SpriteRenderer lArmUpperRenderer;
-    public SpriteRenderer rArmLowerRenderer;
-    public SpriteRenderer lArmLowerRenderer;
-    public SpriteRenderer rLegUpperRenderer;
-    public SpriteRenderer lLegUpperRenderer;
-    public SpriteRenderer rLegLowerRenderer;
-    public SpriteRenderer lLegLowerRenderer;
-    public SpriteRenderer headRenderer;
+    [Header("Body Part Sprite Resolvers")]
+    [Tooltip("Assign SpriteResolver components for each body part")]
+    public SpriteResolver lShoulderResolver;
+    public SpriteResolver rShoulderResolver;
+    public SpriteResolver chestResolver;
+    public SpriteResolver rArmUpperResolver;
+    public SpriteResolver lArmUpperResolver;
+    public SpriteResolver rArmLowerResolver;
+    public SpriteResolver lArmLowerResolver;
+    public SpriteResolver rLegUpperResolver;
+    public SpriteResolver lLegUpperResolver;
+    public SpriteResolver rLegLowerResolver;
+    public SpriteResolver lLegLowerResolver;
+    public SpriteResolver headResolver;
+    
+    [Header("Weapon Sprite Resolvers")]
+    [Tooltip("Assign SpriteResolver components for equipped weapons")]
+    public SpriteResolver primaryWeaponResolver;
+    public SpriteResolver secondaryWeaponResolver;
 
     [Header("Settings")]
     [Tooltip("Update visuals every frame (disable if only updating on equipment change)")]
     public bool updateEveryFrame = false;
     
-    private Dictionary<BodyPartType, SpriteRenderer> bodyPartRenderers;
+    private Dictionary<BodyPartType, SpriteResolver> bodyPartResolvers;
 
     private void Awake()
     {
@@ -62,24 +69,26 @@ public class CharacterVisual : MonoBehaviour
     }
     
     /// <summary>
-    /// Initialize the dictionary mapping body parts to their renderers
+    /// Initialize the dictionary mapping body parts to their sprite resolvers
     /// </summary>
     private void InitializeBodyPartRenderers()
     {
-        bodyPartRenderers = new Dictionary<BodyPartType, SpriteRenderer>
+        bodyPartResolvers = new Dictionary<BodyPartType, SpriteResolver>
         {
-            { BodyPartType.LShoulder, lShoulderRenderer },
-            { BodyPartType.RShoulder, rShoulderRenderer },
-            { BodyPartType.Chest, chestRenderer },
-            { BodyPartType.RArmUpper, rArmUpperRenderer },
-            { BodyPartType.LArmUpper, lArmUpperRenderer },
-            { BodyPartType.RArmLower, rArmLowerRenderer },
-            { BodyPartType.LArmLower, lArmLowerRenderer },
-            { BodyPartType.RLegUpper, rLegUpperRenderer },
-            { BodyPartType.LLegUpper, lLegUpperRenderer },
-            { BodyPartType.RLegLower, rLegLowerRenderer },
-            { BodyPartType.LLegLower, lLegLowerRenderer },
-            { BodyPartType.Head, headRenderer }
+            { BodyPartType.LShoulder, lShoulderResolver },
+            { BodyPartType.RShoulder, rShoulderResolver },
+            { BodyPartType.Chest, chestResolver },
+            { BodyPartType.RArmUpper, rArmUpperResolver },
+            { BodyPartType.LArmUpper, lArmUpperResolver },
+            { BodyPartType.RArmLower, rArmLowerResolver },
+            { BodyPartType.LArmLower, lArmLowerResolver },
+            { BodyPartType.RLegUpper, rLegUpperResolver },
+            { BodyPartType.LLegUpper, lLegUpperResolver },
+            { BodyPartType.RLegLower, rLegLowerResolver },
+            { BodyPartType.LLegLower, lLegLowerResolver },
+            { BodyPartType.Head, headResolver },
+            { BodyPartType.PrimaryWeapon, primaryWeaponResolver },
+            { BodyPartType.SecondaryWeapon, secondaryWeaponResolver }
         };
     }
     
@@ -106,7 +115,8 @@ public class CharacterVisual : MonoBehaviour
     }
     
     /// <summary>
-    /// Apply visuals from a specific equipped item type
+    /// Apply visuals from a specific equipped item type using Sprite Library
+    /// Category = BodyPartType (e.g., "RShoulder"), Label = ItemID (e.g., "IronChestplate")
     /// </summary>
     private void ApplyItemVisuals(ItemTypes itemType)
     {
@@ -118,40 +128,97 @@ public class CharacterVisual : MonoBehaviour
         }
         
         ItemData itemData = equippedItem.ItemData;
-        if (itemData == null || itemData.bodyPartSprites == null)
+        if (itemData == null)
         {
             return;
         }
         
-        // Apply each body part sprite from this item
-        foreach (var bodyPartSprite in itemData.bodyPartSprites)
+        string itemLabel = itemData.itemID;
+        
+        // Apply sprite to each relevant body part using Sprite Library
+        // The category is the body part type, the label is the item ID
+        foreach (var kvp in bodyPartResolvers)
         {
-            if (bodyPartSprite.sprite == null)
-                continue;
-                
-            if (bodyPartRenderers.TryGetValue(bodyPartSprite.bodyPart, out SpriteRenderer renderer))
+            BodyPartType bodyPart = kvp.Key;
+            SpriteResolver resolver = kvp.Value;
+            
+            if (resolver != null && ShouldApplyToBodyPart(itemType, bodyPart))
             {
-                if (renderer != null)
+                // Set category to body part name, label to item ID
+                string category = bodyPart.ToString();
+                
+                if (SetSpriteResolverLabel(resolver, category, itemLabel))
                 {
-                    renderer.sprite = bodyPartSprite.sprite;
-                    renderer.enabled = true;
-                    GlobalDebugger.Log($"[CharacterVisual] Applied {bodyPartSprite.bodyPart} sprite from {itemData.displayName}");
+                    GlobalDebugger.Log($"[CharacterVisual] Applied {category}:{itemLabel} from {itemData.displayName}");
                 }
             }
         }
     }
     
     /// <summary>
-    /// Clear all body part sprites
+    /// Determine if an item type should apply to a specific body part
+    /// </summary>
+    private bool ShouldApplyToBodyPart(ItemTypes itemType, BodyPartType bodyPart)
+    {
+        switch (itemType)
+        {
+            case ItemTypes.Helmet:
+                return bodyPart == BodyPartType.Head;
+            case ItemTypes.Armor:
+                return bodyPart == BodyPartType.Chest || 
+                       bodyPart == BodyPartType.LShoulder || 
+                       bodyPart == BodyPartType.RShoulder ||
+                       bodyPart == BodyPartType.LArmUpper ||
+                       bodyPart == BodyPartType.RArmUpper ||
+                       bodyPart == BodyPartType.LArmLower ||
+                       bodyPart == BodyPartType.RArmLower;
+            case ItemTypes.Boots:
+                return bodyPart == BodyPartType.LLegLower || 
+                       bodyPart == BodyPartType.RLegLower ||
+                       bodyPart == BodyPartType.LLegUpper ||
+                       bodyPart == BodyPartType.RLegUpper;
+            case ItemTypes.Primary:
+                return bodyPart == BodyPartType.PrimaryWeapon;
+            case ItemTypes.Secondary:
+                return bodyPart == BodyPartType.SecondaryWeapon;
+            default:
+                return false;
+        }
+    }
+    
+    /// <summary>
+    /// Safely set sprite resolver category and label
+    /// </summary>
+    private bool SetSpriteResolverLabel(SpriteResolver resolver, string category, string label)
+    {
+        try
+        {
+            resolver.SetCategoryAndLabel(category, label);
+            resolver.ResolveSpriteToSpriteRenderer();
+            return true;
+        }
+        catch (System.Exception)
+        {
+            // Label doesn't exist in this category - this is normal for body parts not used by this item
+            return false;
+        }
+    }
+    
+    /// <summary>
+    /// Clear all body part sprites by setting them to empty/default
     /// </summary>
     public void ClearAllBodyParts()
     {
-        foreach (var renderer in bodyPartRenderers.Values)
+        foreach (var resolver in bodyPartResolvers.Values)
         {
-            if (renderer != null)
+            if (resolver != null)
             {
-                renderer.sprite = null;
-                renderer.enabled = false;
+                // Set to a default "Empty" label if it exists, or just clear the sprite
+                var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
+                if (spriteRenderer != null)
+                {
+                    spriteRenderer.sprite = null;
+                }
             }
         }
     }
@@ -161,40 +228,33 @@ public class CharacterVisual : MonoBehaviour
     /// </summary>
     public void ClearItemVisuals(ItemTypes itemType)
     {
-        ItemInstance equippedItem = playerEquipped.GetEquippedItem(itemType);
-        
-        if (equippedItem == null)
-            return;
-        
-        ItemData itemData = equippedItem.ItemData;
-        if (itemData == null || itemData.bodyPartSprites == null)
-            return;
-        
-        // Clear only the body parts used by this item
-        foreach (var bodyPartSprite in itemData.bodyPartSprites)
+        // Clear only the body parts used by this item type
+        foreach (var kvp in bodyPartResolvers)
         {
-            if (bodyPartRenderers.TryGetValue(bodyPartSprite.bodyPart, out SpriteRenderer renderer))
+            BodyPartType bodyPart = kvp.Key;
+            SpriteResolver resolver = kvp.Value;
+            
+            if (resolver != null && ShouldApplyToBodyPart(itemType, bodyPart))
             {
-                if (renderer != null)
+                var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
+                if (spriteRenderer != null)
                 {
-                    renderer.sprite = null;
-                    renderer.enabled = false;
+                    spriteRenderer.sprite = null;
                 }
             }
         }
     }
     
     /// <summary>
-    /// Update visuals for a specific body part
+    /// Update visuals for a specific body part using Sprite Library
     /// </summary>
-    public void UpdateBodyPart(BodyPartType bodyPart, Sprite sprite)
+    public void UpdateBodyPart(BodyPartType bodyPart, string category, string label)
     {
-        if (bodyPartRenderers.TryGetValue(bodyPart, out SpriteRenderer renderer))
+        if (bodyPartResolvers.TryGetValue(bodyPart, out SpriteResolver resolver))
         {
-            if (renderer != null)
+            if (resolver != null)
             {
-                renderer.sprite = sprite;
-                renderer.enabled = sprite != null;
+                SetSpriteResolverLabel(resolver, category, label);
             }
         }
     }

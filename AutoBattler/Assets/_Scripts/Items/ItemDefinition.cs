@@ -25,25 +25,10 @@ public class ItemData : ScriptableObject
     [Tooltip("Cooldown in seconds for weapon attacks")]
     public float cooldown = 1.0f;
 
-    [Header("Character Visual Sprites")]
-    [Tooltip("For armor/equipment items: sprites for each body part")]
-    public BodyPartSprite[] bodyPartSprites;
-    
-    /// <summary>
-    /// Get sprite for a specific body part
-    /// </summary>
-    public Sprite GetBodyPartSprite(BodyPartType bodyPart)
-    {
-        if (bodyPartSprites == null) return null;
-        
-        foreach (var partSprite in bodyPartSprites)
-        {
-            if (partSprite.bodyPart == bodyPart)
-                return partSprite.sprite;
-        }
-        
-        return null;
-    }
+    [Header("Sprite Library Integration")]
+    [Tooltip("For armor/equipment items: sprites are loaded from Sprite Library Asset at runtime. Category = BodyPartType (e.g., 'RShoulder'), Label = itemID (e.g., 'IronChestplate')")]
+    [TextArea(2, 3)]
+    public string spriteLibraryNote = "Configure sprites in the Sprite Library Asset.\nCategory: BodyPartType, Label: itemID";
     
     private void OnValidate()
     {

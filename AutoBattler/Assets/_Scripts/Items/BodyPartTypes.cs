@@ -17,7 +17,9 @@ public enum BodyPartType
     LLegUpper,
     RLegLower,
     LLegLower,
-    Head
+    Head,
+    PrimaryWeapon,
+    SecondaryWeapon
 }
 
 /// <summary>

@@ -47,55 +47,23 @@ public class PlayerEquipped : MonoBehaviour
     {
         if (item == null || item.gameObject == null) return false;
         
-        if(item.itemType == ItemTypes.Helmet)
+        ItemInstance currentEquipped = Instance.GetEquippedItem(item.itemType);
+        Image targetImage = GetEquipmentImage(item.itemType);
+        
+        // Unequip current item if exists
+        if (currentEquipped != null)
         {
-            Instance.helmet = item;
-            if (Instance.helmetImage != null)
-            {
-                Instance.helmetImage.sprite = item.GetIcon();
-                Instance.helmetImage.enabled = true;
-            }
+            UnequipItem(currentEquipped);
         }
-        else if(item.itemType == ItemTypes.Primary)
+        
+        // Set the equipped item
+        SetEquippedItemSlot(item.itemType, item);
+        
+        // Update character visual image
+        if (targetImage != null)
         {
-            Instance.primary = item;
-            if (Instance.primaryImage != null)
-            {
-                Instance.primaryImage.sprite = item.GetIcon();
-                Instance.primaryImage.enabled = true;
-            }
-        }
-        else if(item.itemType == ItemTypes.Secondary)
-        {
-            Instance.secondary = item;
-            if (Instance.secondaryImage != null)
-            {
-                Instance.secondaryImage.sprite = item.GetIcon();
-                Instance.secondaryImage.enabled = true;
-            }
-        }
-        else if(item.itemType == ItemTypes.Armor)
-        {
-            Instance.armor = item;
-            if (Instance.armorImage != null)
-            {
-                Instance.armorImage.sprite = item.GetIcon();
-                Instance.armorImage.enabled = true;
-            }
-        }
-        else if(item.itemType == ItemTypes.Boots)
-        {
-            Instance.boots = item;
-            if (Instance.bootsImage != null)
-            {
-                Instance.bootsImage.sprite = item.GetIcon();
-                Instance.bootsImage.enabled = true;
-            }
-        }
-        else
-        {
-            GlobalDebugger.Log("Cannot equip item of type: " + item.itemType.ToString());
-            return false;
+            targetImage.sprite = item.GetIcon();
+            targetImage.enabled = true;
         }
 
         GlobalDebugger.Log("Equipped " + item.itemType.ToString());
@@ -110,70 +78,19 @@ public class PlayerEquipped : MonoBehaviour
     {
         if (item == null) return false;
         
-        if(item.itemType == ItemTypes.Helmet)
+        ItemInstance currentEquipped = Instance.GetEquippedItem(item.itemType);
+        
+        if (currentEquipped != item) return false;
+        
+        // Clear the equipped slot
+        SetEquippedItemSlot(item.itemType, null);
+        
+        // Clear character visual image
+        Image targetImage = GetEquipmentImage(item.itemType);
+        if (targetImage != null)
         {
-            if(Instance.helmet == item)
-            {
-                Instance.helmet = null;
-                if (Instance.helmetImage != null)
-                {
-                    Instance.helmetImage.sprite = null;
-                    Instance.helmetImage.enabled = false;
-                }
-            }
-        }
-        else if(item.itemType == ItemTypes.Primary)
-        {
-            if(Instance.primary == item)
-            {
-                Instance.primary = null;
-                if (Instance.primaryImage != null)
-                {
-                    Instance.primaryImage.sprite = null;
-                    Instance.primaryImage.enabled = false;
-                }
-            }
-        }
-        else if(item.itemType == ItemTypes.Secondary)
-        {
-            if(Instance.secondary == item)
-            {
-                Instance.secondary = null;
-                if (Instance.secondaryImage != null)
-                {
-                    Instance.secondaryImage.sprite = null;
-                    Instance.secondaryImage.enabled = false;
-                }
-            }
-        }
-        else if(item.itemType == ItemTypes.Armor)
-        {
-            if(Instance.armor == item)
-            {
-                Instance.armor = null;
-                if (Instance.armorImage != null)
-                {
-                    Instance.armorImage.sprite = null;
-                    Instance.armorImage.enabled = false;
-                }
-            }
-        }
-        else if(item.itemType == ItemTypes.Boots)
-        {
-            if(Instance.boots == item)
-            {
-                Instance.boots = null;
-                if (Instance.bootsImage != null)
-                {
-                    Instance.bootsImage.sprite = null;
-                    Instance.bootsImage.enabled = false;
-                }
-            }
-        }
-        else
-        {
-            GlobalDebugger.Log("Cannot unequip item of type: " + item.itemType.ToString());
-            return false;
+            targetImage.sprite = null;
+            targetImage.enabled = false;
         }
 
         GlobalDebugger.Log("Unequipped " + item.itemType.ToString());
@@ -305,55 +222,29 @@ public class PlayerEquipped : MonoBehaviour
             
             GlobalDebugger.Log($"[PlayerEquipped] Item spawned successfully in slot frame, updating character visual: {slotType}");
             
-            // Assign to the appropriate slot and update character visual
-            if (slotType == "Helmet")
+            // Parse slot type to ItemTypes
+            ItemTypes itemType = slotType switch
             {
-                Instance.helmet = itemInstance;
-                if (Instance.helmetImage != null)
-                {
-                    Instance.helmetImage.sprite = itemInstance.GetIcon();
-                    Instance.helmetImage.enabled = true;
-                    GlobalDebugger.Log("[PlayerEquipped] Helmet character visual updated");
-                }
-            }
-            else if (slotType == "Primary")
+                "Helmet" => ItemTypes.Helmet,
+                "Primary" => ItemTypes.Primary,
+                "Secondary" => ItemTypes.Secondary,
+                "Armor" => ItemTypes.Armor,
+                "Boots" => ItemTypes.Boots,
+                _ => ItemTypes.Any
+            };
+            
+            if (itemType != ItemTypes.Any)
             {
-                Instance.primary = itemInstance;
-                if (Instance.primaryImage != null)
+                // Set the equipped item
+                SetEquippedItemSlot(itemType, itemInstance);
+                
+                // Update character visual image
+                Image targetImage = GetEquipmentImage(itemType);
+                if (targetImage != null)
                 {
-                    Instance.primaryImage.sprite = itemInstance.GetIcon();
-                    Instance.primaryImage.enabled = true;
-                    GlobalDebugger.Log("[PlayerEquipped] Primary character visual updated");
-                }
-            }
-            else if (slotType == "Secondary")
-            {
-                Instance.secondary = itemInstance;
-                if (Instance.secondaryImage != null)
-                {
-                    Instance.secondaryImage.sprite = itemInstance.GetIcon();
-                    Instance.secondaryImage.enabled = true;
-                    GlobalDebugger.Log("[PlayerEquipped] Secondary character visual updated");
-                }
-            }
-            else if (slotType == "Armor")
-            {
-                Instance.armor = itemInstance;
-                if (Instance.armorImage != null)
-                {
-                    Instance.armorImage.sprite = itemInstance.GetIcon();
-                    Instance.armorImage.enabled = true;
-                    GlobalDebugger.Log("[PlayerEquipped] Armor character visual updated");
-                }
-            }
-            else if (slotType == "Boots")
-            {
-                Instance.boots = itemInstance;
-                if (Instance.bootsImage != null)
-                {
-                    Instance.bootsImage.sprite = itemInstance.GetIcon();
-                    Instance.bootsImage.enabled = true;
-                    GlobalDebugger.Log("[PlayerEquipped] Boots character visual updated");
+                    targetImage.sprite = itemInstance.GetIcon();
+                    targetImage.enabled = true;
+                    GlobalDebugger.Log($"[PlayerEquipped] {slotType} character visual updated");
                 }
             }
 
@@ -512,6 +403,47 @@ public class PlayerEquipped : MonoBehaviour
             ItemTypes.Secondary => secondary,
             ItemTypes.Armor => armor,
             ItemTypes.Boots => boots,
+            _ => null,
+        };
+    }
+    
+    /// <summary>
+    /// Set the equipped item for a specific slot type
+    /// </summary>
+    private static void SetEquippedItemSlot(ItemTypes itemType, ItemInstance item)
+    {
+        switch (itemType)
+        {
+            case ItemTypes.Helmet:
+                Instance.helmet = item;
+                break;
+            case ItemTypes.Primary:
+                Instance.primary = item;
+                break;
+            case ItemTypes.Secondary:
+                Instance.secondary = item;
+                break;
+            case ItemTypes.Armor:
+                Instance.armor = item;
+                break;
+            case ItemTypes.Boots:
+                Instance.boots = item;
+                break;
+        }
+    }
+    
+    /// <summary>
+    /// Get the character visual image for a specific equipment slot
+    /// </summary>
+    private static Image GetEquipmentImage(ItemTypes itemType)
+    {
+        return itemType switch
+        {
+            ItemTypes.Helmet => Instance.helmetImage,
+            ItemTypes.Primary => Instance.primaryImage,
+            ItemTypes.Secondary => Instance.secondaryImage,
+            ItemTypes.Armor => Instance.armorImage,
+            ItemTypes.Boots => Instance.bootsImage,
             _ => null,
         };
     }
