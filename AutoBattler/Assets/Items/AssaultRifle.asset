@@ -19,3 +19,7 @@ MonoBehaviour:
   description: 
   effectValue: 20
   cooldown: 0.3
+  spriteLibraryNote: 'Configure sprites in the Sprite Library Asset.
+
+    Category:
+    BodyPartType, Label: itemID'
