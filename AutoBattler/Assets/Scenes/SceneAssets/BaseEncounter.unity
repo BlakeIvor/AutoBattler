@@ -3606,69 +3606,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 927628701}
     m_Modifications:
-    - target: {fileID: 259333642881705319, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_SortingOrder
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 673152969332416879, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 2069698437881073071, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_labelHash
-      value: 2.275433e-19
-      objectReference: {fileID: 0}
-    - target: {fileID: 2069698437881073071, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_CategoryHash
-      value: 4.0616155e-10
-      objectReference: {fileID: 0}
-    - target: {fileID: 2805846278660696603, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_labelHash
-      value: 2.275433e-19
-      objectReference: {fileID: 0}
-    - target: {fileID: 2805846278660696603, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_CategoryHash
-      value: 0.0000014614246
-      objectReference: {fileID: 0}
-    - target: {fileID: 3043950532446967319, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_labelHash
-      value: 2.275433e-19
-      objectReference: {fileID: 0}
-    - target: {fileID: 3043950532446967319, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_CategoryHash
-      value: 1.1003433e-15
-      objectReference: {fileID: 0}
-    - target: {fileID: 3285564019146449401, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_labelHash
-      value: 2.275433e-19
-      objectReference: {fileID: 0}
-    - target: {fileID: 3285564019146449401, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_CategoryHash
-      value: 2.9092094e-34
-      objectReference: {fileID: 0}
-    - target: {fileID: 4010671775194987482, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_Size.x
-      value: 0.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4010671775194987482, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_Size.y
-      value: 1.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 4010671775194987482, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 7262119653502517537, guid: 08df2bd24d06c954baafa5ad0e4c56e7, type: 3}
-    - target: {fileID: 4010671775194987482, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_WasSpriteAssigned
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5972453459653318161, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_labelHash
-      value: 2.275433e-19
-      objectReference: {fileID: 0}
-    - target: {fileID: 5972453459653318161, guid: b2ff028f689369645be50333847ed7e9, type: 3}
-      propertyPath: m_CategoryHash
-      value: 9.0274456e-26
       objectReference: {fileID: 0}
     - target: {fileID: 6089939322831895217, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3710,13 +3650,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8448990460188417100, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+    - target: {fileID: 6168764204190202549, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_CategoryHash
+      value: 7.897845e-20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7694061977127459604, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_labelHash
+      value: 0.00016631918
+      objectReference: {fileID: 0}
+    - target: {fileID: 7694061977127459604, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_CategoryHash
+      value: 1.0000928e-30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8059536825980499667, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_labelHash
       value: 2.275433e-19
       objectReference: {fileID: 0}
-    - target: {fileID: 8448990460188417100, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+    - target: {fileID: 8059536825980499667, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_CategoryHash
-      value: 0.000000096813224
+      value: 2.1521555e-21
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
