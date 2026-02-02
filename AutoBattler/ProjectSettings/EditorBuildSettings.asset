@@ -11,6 +11,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Login.unity
     guid: 0b44af567e61b7d488c494693e6fb923
+  - enabled: 1
+    path: Assets/Scenes/SceneAssets/BaseEncounter.unity
+    guid: 9c2d86048d08cdd4fb07bbacf0db841a
+  - enabled: 1
+    path: Assets/Scenes/SceneAssets/CharacterEquipment.unity
+    guid: 8ce5f9919cb1cee4096714d7b8a30772
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
