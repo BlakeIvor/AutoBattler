@@ -51,7 +51,7 @@ public class CharacterEquipmentScene : MonoBehaviour
         // Find references if not assigned
         if (inventoryHolder == null)
         {
-            inventoryHolder = FindObjectOfType<InventoryHolder>();
+            inventoryHolder = FindFirstObjectByType<InventoryHolder>();
             GlobalDebugger.Log($"CharacterEquipmentScene: InventoryHolder {(inventoryHolder != null ? "found" : "NOT FOUND")}");
         }
         
