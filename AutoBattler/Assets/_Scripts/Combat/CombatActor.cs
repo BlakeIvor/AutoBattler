@@ -269,7 +269,7 @@ public class CombatActor : MonoBehaviour
         ItemData weaponData = usePrimary ? equipmentData.primary : equipmentData.secondary;
         
         if (weaponData == null)
-            return 5; // Base attack if no weapon
+            return 1; // Base attack if no weapon
         
         return weaponData.effectValue;
     }
