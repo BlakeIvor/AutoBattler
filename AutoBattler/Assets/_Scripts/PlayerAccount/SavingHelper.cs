@@ -11,7 +11,7 @@ public class SavingHelper : MonoBehaviour
             // Find inventory holder if not assigned
             if (inventoryHolder == null)
             {
-                inventoryHolder = FindObjectOfType<InventoryHolder>();
+                inventoryHolder = FindFirstObjectByType<InventoryHolder>();
             }
 
             // Save with inventory and equipment

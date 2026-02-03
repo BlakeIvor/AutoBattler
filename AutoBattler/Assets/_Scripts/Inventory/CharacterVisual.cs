@@ -5,6 +5,7 @@ using System.Collections.Generic;
 /// <summary>
 /// Manages character visual representation by applying sprites from equipped items to body parts
 /// Uses Unity's Sprite Library system for runtime sprite swapping
+/// Updated to support the new body part structure
 /// </summary>
 public class CharacterVisual : MonoBehaviour
 {
@@ -16,18 +17,21 @@ public class CharacterVisual : MonoBehaviour
 
     [Header("Body Part Sprite Resolvers")]
     [Tooltip("Assign SpriteResolver components for each body part")]
-    public SpriteResolver lShoulderResolver;
-    public SpriteResolver rShoulderResolver;
-    public SpriteResolver chestResolver;
-    public SpriteResolver rArmUpperResolver;
-    public SpriteResolver lArmUpperResolver;
-    public SpriteResolver rArmLowerResolver;
-    public SpriteResolver lArmLowerResolver;
-    public SpriteResolver rLegUpperResolver;
-    public SpriteResolver lLegUpperResolver;
-    public SpriteResolver rLegLowerResolver;
-    public SpriteResolver lLegLowerResolver;
+    public SpriteResolver torsoResolver;
     public SpriteResolver headResolver;
+    public SpriteResolver frontShoulderResolver;
+    public SpriteResolver frontThighResolver;
+    public SpriteResolver frontCalveResolver;
+    public SpriteResolver frontHandResolver;
+    public SpriteResolver frontForearmResolver;
+    public SpriteResolver frontFootResolver;
+    public SpriteResolver rearShoulderResolver;
+    public SpriteResolver rearThighResolver;
+    public SpriteResolver rearCalveResolver;
+    public SpriteResolver rearHandResolver;
+    public SpriteResolver rearForearmResolver;
+    public SpriteResolver rearFootResolver;
+    public SpriteResolver helmetResolver;
     
     [Header("Weapon Sprite Resolvers")]
     [Tooltip("Assign SpriteResolver components for equipped weapons")]
@@ -78,23 +82,34 @@ public class CharacterVisual : MonoBehaviour
     
     /// <summary>
     /// Initialize the dictionary mapping body parts to their sprite resolvers
+    /// Updated to support the new body part structure with fallbacks for legacy resolvers
     /// </summary>
     private void InitializeBodyPartRenderers()
     {
         bodyPartResolvers = new Dictionary<BodyPartType, SpriteResolver>
         {
-            { BodyPartType.LShoulder, lShoulderResolver },
-            { BodyPartType.RShoulder, rShoulderResolver },
-            { BodyPartType.Chest, chestResolver },
-            { BodyPartType.RArmUpper, rArmUpperResolver },
-            { BodyPartType.LArmUpper, lArmUpperResolver },
-            { BodyPartType.RArmLower, rArmLowerResolver },
-            { BodyPartType.LArmLower, lArmLowerResolver },
-            { BodyPartType.RLegUpper, rLegUpperResolver },
-            { BodyPartType.LLegUpper, lLegUpperResolver },
-            { BodyPartType.RLegLower, rLegLowerResolver },
-            { BodyPartType.LLegLower, lLegLowerResolver },
+            // Core body parts
+            { BodyPartType.Torso, torsoResolver  },
             { BodyPartType.Head, headResolver },
+            
+            // Front layer body parts
+            { BodyPartType.FrontShoulder, frontShoulderResolver },
+            { BodyPartType.FrontThigh, frontThighResolver },
+            { BodyPartType.FrontCalve, frontCalveResolver }, 
+            { BodyPartType.FrontHand, frontHandResolver },
+            { BodyPartType.FrontForearm, frontForearmResolver },
+            { BodyPartType.FrontFoot, frontFootResolver },
+            
+            // Rear layer body parts
+            { BodyPartType.RearShoulder, rearShoulderResolver },
+            { BodyPartType.RearThigh, rearThighResolver },
+            { BodyPartType.RearCalve, rearCalveResolver },
+            { BodyPartType.RearHand, rearHandResolver },
+            { BodyPartType.RearForearm, rearForearmResolver },
+            { BodyPartType.RearFoot, rearFootResolver },
+            
+            // Equipment
+            { BodyPartType.Helmet, helmetResolver },
             { BodyPartType.PrimaryWeapon, primaryWeaponResolver },
             { BodyPartType.SecondaryWeapon, secondaryWeaponResolver }
         };
@@ -188,30 +203,44 @@ public class CharacterVisual : MonoBehaviour
     
     /// <summary>
     /// Determine if an item type should apply to a specific body part
+    /// Updated to support: boots affect legs and feet, helmet affects helmet and head, 
+    /// primary affects primary weapon, secondary affects secondary weapon, 
+    /// armor affects arms, hands, and torso
     /// </summary>
     private bool ShouldApplyToBodyPart(ItemTypes itemType, BodyPartType bodyPart)
     {
         switch (itemType)
         {
             case ItemTypes.Helmet:
-                return bodyPart == BodyPartType.Head;
+                // Helmet affects helmet and head
+                return bodyPart == BodyPartType.Helmet || 
+                       bodyPart == BodyPartType.Head;
+                       
             case ItemTypes.Armor:
-                return bodyPart == BodyPartType.Chest || 
-                       bodyPart == BodyPartType.LShoulder || 
-                       bodyPart == BodyPartType.RShoulder ||
-                       bodyPart == BodyPartType.LArmUpper ||
-                       bodyPart == BodyPartType.RArmUpper ||
-                       bodyPart == BodyPartType.LArmLower ||
-                       bodyPart == BodyPartType.RArmLower;
+                // Armor affects torso, arms, hands, and shoulders
+                return bodyPart == BodyPartType.Torso ||
+                       bodyPart == BodyPartType.FrontShoulder ||
+                       bodyPart == BodyPartType.RearShoulder ||
+                       bodyPart == BodyPartType.FrontHand ||
+                       bodyPart == BodyPartType.RearHand ||
+                       bodyPart == BodyPartType.FrontForearm ||
+                       bodyPart == BodyPartType.RearForearm;
+                       
             case ItemTypes.Boots:
-                return bodyPart == BodyPartType.LLegLower || 
-                       bodyPart == BodyPartType.RLegLower ||
-                       bodyPart == BodyPartType.LLegUpper ||
-                       bodyPart == BodyPartType.RLegUpper;
+                // Boots affect legs and feet
+                return bodyPart == BodyPartType.FrontThigh ||
+                       bodyPart == BodyPartType.RearThigh ||
+                       bodyPart == BodyPartType.FrontCalve ||
+                       bodyPart == BodyPartType.RearCalve ||
+                       bodyPart == BodyPartType.FrontFoot ||
+                       bodyPart == BodyPartType.RearFoot;
+                       
             case ItemTypes.Primary:
                 return bodyPart == BodyPartType.PrimaryWeapon;
+                
             case ItemTypes.Secondary:
                 return bodyPart == BodyPartType.SecondaryWeapon;
+                
             default:
                 return false;
         }

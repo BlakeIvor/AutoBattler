@@ -124,4 +124,24 @@ public class CooldownManager
         primaryCooldown = 0f;
         secondaryCooldown = 0f;
     }
+    
+    /// <summary>
+    /// Reduce cooldowns by a turn amount (for turn-based systems)
+    /// </summary>
+    public void ReduceCooldownsByTurn(float turnReduction)
+    {
+        if (primaryCooldown > 0)
+        {
+            primaryCooldown -= turnReduction;
+            if (primaryCooldown < 0) primaryCooldown = 0;
+        }
+        
+        if (secondaryCooldown > 0)
+        {
+            secondaryCooldown -= turnReduction;
+            if (secondaryCooldown < 0) secondaryCooldown = 0;
+        }
+        
+        GlobalDebugger.Log($"[CooldownManager] Reduced cooldowns by {turnReduction} turns. Primary: {primaryCooldown:F1}s, Secondary: {secondaryCooldown:F1}s");
+    }
 }

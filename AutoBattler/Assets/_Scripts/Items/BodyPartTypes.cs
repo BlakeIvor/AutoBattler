@@ -6,20 +6,24 @@ using System;
 /// </summary>
 public enum BodyPartType
 {
-    LShoulder,
-    RShoulder,
-    Chest,
-    RArmUpper,
-    LArmUpper,
-    RArmLower,
-    LArmLower,
-    RLegUpper,
-    LLegUpper,
-    RLegLower,
-    LLegLower,
-    Head,
+    RearShoulder,
+    RearForearm,
+    RearHand,
+    FrontShoulder,
+    FrontForearm,
+    FrontHand,
+    FrontThigh,
+    FrontCalve,
+    FrontFoot,
+    RearThigh,
+    RearCalve,
+    RearFoot,
     PrimaryWeapon,
-    SecondaryWeapon
+    SecondaryWeapon,
+    Helmet,
+    Head,
+    Torso,
+
 }
 
 /// <summary>

@@ -79,7 +79,7 @@ public class GameManager : MonoBehaviour
         // Find PlayerAccount if not assigned
         if (playerAccount == null)
         {
-            playerAccount = FindObjectOfType<PlayerAccount>();
+            playerAccount = FindFirstObjectByType<PlayerAccount>();
         }
         
         if (playerAccount != null)

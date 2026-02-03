@@ -94,7 +94,7 @@ public class CombatActor : MonoBehaviour
         }
         
         // Find encounter manager
-        encounterManager = FindObjectOfType<BaseEncounter>();
+        encounterManager = FindFirstObjectByType<BaseEncounter>();
         
         // Store initial health bar scale
         if (healthBarFill != null)
