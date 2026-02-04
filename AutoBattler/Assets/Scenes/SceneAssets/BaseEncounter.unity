@@ -3462,6 +3462,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5156638973896639898, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
+      propertyPath: primaryID
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
       propertyPath: m_Name
       value: ENEMY1
@@ -3512,6 +3516,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+      propertyPath: enemyActionInterval
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: primaryAttackButton
       value: 
       objectReference: {fileID: 243923142}
@@ -3523,6 +3531,10 @@ PrefabInstance:
       propertyPath: secondaryWeaponIcon
       value: 
       objectReference: {fileID: 2107601477}
+    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+      propertyPath: playerActionInterval
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: 'enemies.Array.data[0]'
       value: 

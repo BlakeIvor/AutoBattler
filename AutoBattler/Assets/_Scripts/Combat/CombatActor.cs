@@ -343,7 +343,7 @@ public class CombatActor : MonoBehaviour
     public int TakeDamage(int incomingDamage)
     {
         int defense = GetDefense();
-        int actualDamage = Mathf.Max(1, incomingDamage - defense); // Minimum 1 damage
+        int actualDamage = Mathf.Max(10, incomingDamage - defense); // Minimum 10 damage
         
         currentHealth = Mathf.Max(0, currentHealth - actualDamage);
         
