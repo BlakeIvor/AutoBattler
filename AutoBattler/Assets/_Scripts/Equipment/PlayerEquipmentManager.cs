@@ -1,11 +1,10 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
 using System.Collections.Generic;
 
 /// <summary>
 /// Global data manager for player equipment. 
-/// Handles data persistence and provides equipment information to all scenes.
-/// Separates data management from UI instantiation.
+/// Handles ONLY data persistence and provides equipment information to all scenes.
+/// UI management is handled by CharacterEquipmentScene for better separation of concerns.
 /// </summary>
 public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
 {
@@ -17,30 +16,6 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     [SerializeField] private ItemData secondaryData;
     [SerializeField] private ItemData armorData;
     [SerializeField] private ItemData bootsData;
-    
-    [Header("UI Elements - Only for Equipment Scene")]
-    public Image helmetImage;
-    public Image primaryImage;
-    public Image secondaryImage;
-    public Image armorImage;
-    public Image bootsImage;
-    
-    [Header("Equipment Slot Frames - Only for Equipment Scene")]
-    public InventoryFrame helmetSlot;
-    public InventoryFrame primarySlot;
-    public InventoryFrame secondarySlot;
-    public InventoryFrame armorSlot;
-    public InventoryFrame bootsSlot;
-    
-    [Header("Item Spawning - Only for Equipment Scene")]
-    public ItemInstance itemInstancePrefab;
-    
-    // UI-specific ItemInstances (only used in equipment scene)
-    private ItemInstance helmetInstance;
-    private ItemInstance primaryInstance;
-    private ItemInstance secondaryInstance;
-    private ItemInstance armorInstance;
-    private ItemInstance bootsInstance;
 
     void Awake()
     {
@@ -129,7 +104,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     /// </summary>
     public void LoadEquipmentData(string[] equippedItemIDs)
     {
-        Debug.Log($"[PlayerEquipmentManager] Loading equipment data for {(equippedItemIDs?.Length ?? 0)} items");
+        Debug.Log($"[PlayerEquipmentManager] 🔄 Loading equipment data for {(equippedItemIDs?.Length ?? 0)} items");
         
         if (equippedItemIDs == null || equippedItemIDs.Length == 0)
         {
@@ -191,7 +166,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     }
     
     /// <summary>
-    /// Set equipment data directly (used by equipment scene when items are equipped)
+    /// Set equipment data directly (used when items are equipped/unequipped)
     /// </summary>
     public void SetEquippedItem(ItemTypes itemType, ItemData itemData)
     {
@@ -257,203 +232,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     
     #endregion
     
-    #region UI Scene Management (Equipment Scene Only)
-    
-    /// <summary>
-    /// Equip item with UI instantiation (only for equipment scene)
-    /// </summary>
-    public bool EquipItemWithUI(ItemInstance item)
-    {
-        if (item == null || item.gameObject == null) return false;
-        
-        Debug.Log($"[PlayerEquipmentManager] Equipping item with UI: {item.itemType}");
-        
-        // Unequip current item if exists
-        UnequipItemWithUI(item.itemType);
-        
-        // Set the equipped item data
-        SetEquippedItem(item.itemType, item.ItemData);
-        
-        // Set UI instance
-        SetEquippedItemInstance(item.itemType, item);
-        
-        // Update character visual image
-        Image targetImage = GetEquipmentImage(item.itemType);
-        if (targetImage != null)
-        {
-            targetImage.sprite = item.GetIcon();
-            targetImage.enabled = true;
-        }
-
-        Debug.Log($"[PlayerEquipmentManager] Equipped {item.itemType} with UI");
-        return true;
-    }
-
-    /// <summary>
-    /// Unequip item with UI cleanup (only for equipment scene)
-    /// </summary>
-    public bool UnequipItemWithUI(ItemTypes itemType)
-    {
-        ItemInstance currentEquipped = GetEquippedItemInstance(itemType);
-        
-        if (currentEquipped != null)
-        {
-            // Destroy the UI instance
-            Destroy(currentEquipped.gameObject);
-            SetEquippedItemInstance(itemType, null);
-        }
-        
-        // Clear the equipment data
-        SetEquippedItem(itemType, null);
-        
-        // Clear character visual image
-        Image targetImage = GetEquipmentImage(itemType);
-        if (targetImage != null)
-        {
-            targetImage.sprite = null;
-            targetImage.enabled = false;
-        }
-
-        Debug.Log($"[PlayerEquipmentManager] Unequipped {itemType} with UI cleanup");
-        return true;
-    }
-    
-    /// <summary>
-    /// Load equipment with full UI instantiation (only for equipment scene)
-    /// </summary>
-    public void LoadEquipmentWithUI(string[] equippedItemIDs)
-    {
-        Debug.Log("[PlayerEquipmentManager] Loading equipment with UI instantiation");
-        
-        // First load the data
-        LoadEquipmentData(equippedItemIDs);
-        
-        // Then create UI instances for the equipment scene
-        if (HasUIComponents())
-        {
-            CreateUIInstancesFromData();
-        }
-    }
-    
-    /// <summary>
-    /// Create UI instances from loaded data (equipment scene only)
-    /// </summary>
-    private void CreateUIInstancesFromData()
-    {
-        Debug.Log("[PlayerEquipmentManager] Creating UI instances from data");
-        
-        if (helmetData != null) CreateUIInstanceForItem(ItemTypes.Helmet, helmetData);
-        if (primaryData != null) CreateUIInstanceForItem(ItemTypes.Primary, primaryData);
-        if (secondaryData != null) CreateUIInstanceForItem(ItemTypes.Secondary, secondaryData);
-        if (armorData != null) CreateUIInstanceForItem(ItemTypes.Armor, armorData);
-        if (bootsData != null) CreateUIInstanceForItem(ItemTypes.Boots, bootsData);
-    }
-    
-    /// <summary>
-    /// Create UI instance for a specific item (equipment scene only)
-    /// </summary>
-    private void CreateUIInstanceForItem(ItemTypes itemType, ItemData itemData)
-    {
-        if (itemInstancePrefab == null) return;
-        
-        InventoryFrame targetSlot = GetEquipmentSlot(itemType);
-        if (targetSlot == null) return;
-        
-        // Create ItemInstance
-        ItemInstance itemInstance = Instantiate(itemInstancePrefab, targetSlot.transform);
-        itemInstance.Initialize(itemData.itemID);
-        
-        // Set in slot frame
-        targetSlot.SetStoredItem(itemInstance);
-        
-        // Store reference
-        SetEquippedItemInstance(itemType, itemInstance);
-        
-        // Update UI image
-        Image targetImage = GetEquipmentImage(itemType);
-        if (targetImage != null)
-        {
-            targetImage.sprite = itemData.icon;
-            targetImage.enabled = true;
-        }
-        
-        Debug.Log($"[PlayerEquipmentManager] Created UI instance for {itemType}: {itemData.itemID}");
-    }
-    
-    /// <summary>
-    /// Check if this instance has UI components (equipment scene)
-    /// </summary>
-    private bool HasUIComponents()
-    {
-        return helmetSlot != null && primarySlot != null && itemInstancePrefab != null;
-    }
-    
-    #endregion
-    
     #region Helper Methods
-    
-    /// <summary>
-    /// Get the equipped item instance (UI only)
-    /// </summary>
-    public ItemInstance GetEquippedItemInstance(ItemTypes itemType)
-    {
-        return itemType switch
-        {
-            ItemTypes.Helmet => helmetInstance,
-            ItemTypes.Primary => primaryInstance,
-            ItemTypes.Secondary => secondaryInstance,
-            ItemTypes.Armor => armorInstance,
-            ItemTypes.Boots => bootsInstance,
-            _ => null,
-        };
-    }
-    
-    /// <summary>
-    /// Set the equipped item instance (UI only)
-    /// </summary>
-    private void SetEquippedItemInstance(ItemTypes itemType, ItemInstance item)
-    {
-        switch (itemType)
-        {
-            case ItemTypes.Helmet: helmetInstance = item; break;
-            case ItemTypes.Primary: primaryInstance = item; break;
-            case ItemTypes.Secondary: secondaryInstance = item; break;
-            case ItemTypes.Armor: armorInstance = item; break;
-            case ItemTypes.Boots: bootsInstance = item; break;
-        }
-    }
-    
-    /// <summary>
-    /// Get the equipment slot frame for a given item type
-    /// </summary>
-    private InventoryFrame GetEquipmentSlot(ItemTypes itemType)
-    {
-        return itemType switch
-        {
-            ItemTypes.Helmet => helmetSlot,
-            ItemTypes.Primary => primarySlot,
-            ItemTypes.Secondary => secondarySlot,
-            ItemTypes.Armor => armorSlot,
-            ItemTypes.Boots => bootsSlot,
-            _ => null
-        };
-    }
-    
-    /// <summary>
-    /// Get the character visual image for a specific equipment slot
-    /// </summary>
-    private Image GetEquipmentImage(ItemTypes itemType)
-    {
-        return itemType switch
-        {
-            ItemTypes.Helmet => helmetImage,
-            ItemTypes.Primary => primaryImage,
-            ItemTypes.Secondary => secondaryImage,
-            ItemTypes.Armor => armorImage,
-            ItemTypes.Boots => bootsImage,
-            _ => null,
-        };
-    }
     
     /// <summary>
     /// Notify all CharacterVisual components in the scene to update
@@ -468,7 +247,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         
         if (characterVisuals.Length > 0)
         {
-            Debug.Log($"[PlayerEquipmentManager] Updated {characterVisuals.Length} CharacterVisual components");
+            Debug.Log($"[PlayerEquipmentManager] 📡 Updated {characterVisuals.Length} CharacterVisual components");
         }
     }
     
@@ -490,7 +269,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         
         foreach (var (name, data) in items)
         {
-            string status = data != null ? $" {data.itemID} ({data.displayName})" : " EMPTY";
+            string status = data != null ? $"✅ {data.itemID} ({data.displayName})" : "❌ EMPTY";
             Debug.Log($"  {name}: {status}");
         }
         

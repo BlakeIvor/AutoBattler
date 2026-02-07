@@ -150,7 +150,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   itemDatabase: {fileID: 11400000, guid: 4a2bb1f7f66b7684fadfbed6489e1f8b, type: 2}
   playerAccount: {fileID: 418688397}
-  enableLogging: 1
 --- !u!4 &138948837
 Transform:
   m_ObjectHideFlags: 0
@@ -401,7 +400,6 @@ GameObject:
   - component: {fileID: 270620646}
   - component: {fileID: 270620645}
   - component: {fileID: 270620644}
-  - component: {fileID: 270620647}
   m_Layer: 5
   m_Name: Save
   m_TagString: Untagged
@@ -473,9 +471,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 270620647}
-        m_TargetAssemblyTypeName: SavingHelper, Assembly-CSharp
-        m_MethodName: Save
+      - m_Target: {fileID: 1438806579}
+        m_TargetAssemblyTypeName: CharacterEquipmentScene, Assembly-CSharp
+        m_MethodName: SavePlayerData
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -523,19 +521,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 270620642}
   m_CullTransparentMesh: 1
---- !u!114 &270620647
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 270620642}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c443bd1783dd3844c90611ea64cc5fa0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SavingHelper
-  inventoryHolder: {fileID: 0}
 --- !u!1 &335611347
 GameObject:
   m_ObjectHideFlags: 0
@@ -643,8 +628,6 @@ MonoBehaviour:
   isOnline: 0
   playerData:
     playerName: NewPlayer
-    playerLevel: 1
-    experiencePoints: 0
     ownedItems: []
     equippedItems: []
 --- !u!4 &418688398
@@ -1304,66 +1287,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5934005115536463328, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
   m_PrefabInstance: {fileID: 741291749}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &981158849
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 981158851}
-  - component: {fileID: 981158850}
-  m_Layer: 0
-  m_Name: PlayerEquipment
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &981158850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 981158849}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bac4eed105f8e2d428681a7fd965c210, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerEquipped
-  helmet: {fileID: 0}
-  primary: {fileID: 0}
-  secondary: {fileID: 0}
-  armor: {fileID: 0}
-  boots: {fileID: 0}
-  helmetImage: {fileID: 335611349}
-  primaryImage: {fileID: 0}
-  secondaryImage: {fileID: 0}
-  armorImage: {fileID: 1063171912}
-  bootsImage: {fileID: 538943482}
-  helmetSlot: {fileID: 1914132175}
-  primarySlot: {fileID: 191749275}
-  secondarySlot: {fileID: 1168429078}
-  armorSlot: {fileID: 1824366234}
-  bootsSlot: {fileID: 1925104514}
-  itemInstancePrefab: {fileID: 7345620855339520561, guid: bae4613ff1c970e4e9edb1060d78afdf, type: 3}
---- !u!4 &981158851
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 981158849}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.000061035156, y: 56.08072, z: 0}
-  m_LocalScale: {x: 0, y: 0, z: 0}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1063171910
 GameObject:
   m_ObjectHideFlags: 0
@@ -1439,67 +1362,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1063171910}
   m_CullTransparentMesh: 1
---- !u!1001 &1083009365
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1080.4993
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 498.7283
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605778826698171774, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2992170688797484585, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: m_Name
-      value: DEBUG
-      objectReference: {fileID: 0}
-    - target: {fileID: 7751395643682927473, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
-      propertyPath: enableLogging
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2a410dc7582e53e47add204be3c0be8f, type: 3}
 --- !u!1 &1119693103
 GameObject:
   m_ObjectHideFlags: 0
@@ -1700,6 +1562,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1438806580}
   - component: {fileID: 1438806579}
+  - component: {fileID: 1438806581}
   m_Layer: 0
   m_Name: CharacterEquipmentSceneManager
   m_TagString: Untagged
@@ -1720,6 +1583,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterEquipmentScene
   inventoryHolder: {fileID: 1836307330}
+  helmetImage: {fileID: 0}
+  primaryImage: {fileID: 0}
+  secondaryImage: {fileID: 0}
+  armorImage: {fileID: 0}
+  bootsImage: {fileID: 0}
+  helmetSlot: {fileID: 1914132175}
+  primarySlot: {fileID: 191749275}
+  secondarySlot: {fileID: 1168429078}
+  armorSlot: {fileID: 1824366234}
+  bootsSlot: {fileID: 1925104514}
+  itemInstancePrefab: {fileID: 7345620855339520561, guid: bae4613ff1c970e4e9edb1060d78afdf, type: 3}
   autoLoadPlayerData: 1
 --- !u!4 &1438806580
 Transform:
@@ -1736,6 +1610,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1438806581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1438806578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b586fe448ff5fb4ea94b5dd3ec912e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEquipmentManager
+  helmetData: {fileID: 0}
+  primaryData: {fileID: 0}
+  secondaryData: {fileID: 0}
+  armorData: {fileID: 0}
+  bootsData: {fileID: 0}
 --- !u!1 &1473661142
 GameObject:
   m_ObjectHideFlags: 0
@@ -2601,9 +2492,7 @@ SceneRoots:
   - {fileID: 1119693104}
   - {fileID: 1991922088}
   - {fileID: 138948837}
-  - {fileID: 981158851}
   - {fileID: 418688398}
   - {fileID: 1438806580}
-  - {fileID: 1083009365}
   - {fileID: 1535679200}
   - {fileID: 1376040643}

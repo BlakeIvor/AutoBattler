@@ -213,32 +213,34 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     }
 
     /// <summary>
-    /// Equip an item using the new PlayerEquipmentManager system
+    /// Equip an item using the CharacterEquipmentScene system
     /// </summary>
     private void EquipItem(ItemInstance item)
     {
-        if (PlayerEquipmentManager.Instance != null)
+        var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
+        if (equipmentScene != null)
         {
-            PlayerEquipmentManager.Instance.EquipItemWithUI(item);
+            equipmentScene.EquipItemWithUI(item);
         }
         else
         {
-            Debug.LogError("InventoryFrame: PlayerEquipmentManager.Instance is null!");
+            Debug.LogError("InventoryFrame: CharacterEquipmentScene not found! Make sure there's a CharacterEquipmentScene in the scene.");
         }
     }
     
     /// <summary>
-    /// Unequip an item using the new PlayerEquipmentManager system
+    /// Unequip an item using the CharacterEquipmentScene system
     /// </summary>
     private void UnequipItem(ItemInstance item)
     {
-        if (PlayerEquipmentManager.Instance != null)
+        var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
+        if (equipmentScene != null)
         {
-            PlayerEquipmentManager.Instance.UnequipItemWithUI(item.itemType);
+            equipmentScene.UnequipItemWithUI(item.itemType);
         }
         else
         {
-            Debug.LogError("InventoryFrame: PlayerEquipmentManager.Instance is null!");
+            Debug.LogError("InventoryFrame: CharacterEquipmentScene not found! Make sure there's a CharacterEquipmentScene in the scene.");
         }
     }
 }

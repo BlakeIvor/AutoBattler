@@ -1,61 +1,95 @@
 using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
 
-/// <summary>
-/// Manages the Character Equipment scene.
-/// Handles UI instantiation while PlayerEquipmentManager handles data.
-/// Clear separation of concerns: this handles scene setup, PEM handles data.
-/// </summary>
 public class CharacterEquipmentScene : MonoBehaviour
 {
     [Header("UI References")]
     public InventoryHolder inventoryHolder;
     
+    [Header("Equipment Visual Images")]
+    [Tooltip("UI images that show equipped items on character")]
+    public Image helmetImage;
+    public Image primaryImage;
+    public Image secondaryImage;
+    public Image armorImage;
+    public Image bootsImage;
+    
+    [Header("Equipment Slot Frames")]
+    [Tooltip("InventoryFrame slots where equipment can be placed")]
+    public InventoryFrame helmetSlot;
+    public InventoryFrame primarySlot;
+    public InventoryFrame secondarySlot;
+    public InventoryFrame armorSlot;
+    public InventoryFrame bootsSlot;
+    
+    [Header("Item Spawning")]
+    [Tooltip("Prefab used to create item UI instances")]
+    public ItemInstance itemInstancePrefab;
+    
     [Header("Settings")]
     public bool autoLoadPlayerData = true;
+    
+    // UI-specific ItemInstances (only used in this scene)
+    private ItemInstance helmetInstance;
+    private ItemInstance primaryInstance;
+    private ItemInstance secondaryInstance;
+    private ItemInstance armorInstance;
+    private ItemInstance bootsInstance;
 
     private void Start()
     {
         Debug.Log("[CharacterEquipmentScene] Start called");
         
-        // Check if GameManager is ready
-        if (GameManager.Instance != null && GameManager.Instance.IsReady)
-        {
-            Debug.Log("[CharacterEquipmentScene] GameManager ready, initializing scene");
-            OnGameReady();
-        }
-        else
-        {
-            Debug.Log("[CharacterEquipmentScene] Waiting for GameManager");
-            GameManager.OnGameReady += OnGameReady;
-        }
-    }
-    
-    private void OnDestroy()
-    {
-        GameManager.OnGameReady -= OnGameReady;
+        // Start initialization process
+        StartCoroutine(InitializeEquipmentScene());
     }
     
     /// <summary>
-    /// Called when GameManager and all systems are ready
+    /// Initialize the equipment scene with proper timing
     /// </summary>
-    private void OnGameReady()
+    private IEnumerator InitializeEquipmentScene()
     {
-        Debug.Log("[CharacterEquipmentScene] Game systems ready, setting up scene");
+        // Step 1: Wait for GameManager to be ready
+        Debug.Log("[CharacterEquipmentScene] Waiting for GameManager...");
+        while (GameManager.Instance == null || !GameManager.Instance.IsReady)
+        {
+            yield return null;
+        }
+        Debug.Log("[CharacterEquipmentScene] GameManager ready!");
         
-        // Unsubscribe to prevent double-calling
-        GameManager.OnGameReady -= OnGameReady;
+        // Step 2: Wait for PlayerEquipmentManager to be ready
+        Debug.Log("[CharacterEquipmentScene] Waiting for PlayerEquipmentManager...");
+        while (PlayerEquipmentManager.Instance == null)
+        {
+            yield return null;
+        }
+        Debug.Log("[CharacterEquipmentScene] PlayerEquipmentManager ready!");
+        
+        // Step 3: Initialize scene
+        OnSystemsReady();
+    }
+    
+    /// <summary>
+    /// Called when all systems are ready
+    /// </summary>
+    private void OnSystemsReady()
+    {
+        Debug.Log("[CharacterEquipmentScene] All systems ready, setting up scene");
         
         // Find UI references if not assigned
         FindUIReferences();
         
-        // Setup the equipment scene
-        SetupEquipmentScene();
+        // Validate UI setup
+        ValidateUISetup();
         
         // Load player data if configured
         if (autoLoadPlayerData)
         {
             LoadPlayerData();
         }
+        
+        Debug.Log("[CharacterEquipmentScene] Equipment scene setup complete!");
     }
     
     /// <summary>
@@ -68,30 +102,49 @@ public class CharacterEquipmentScene : MonoBehaviour
             inventoryHolder = FindFirstObjectByType<InventoryHolder>();
             Debug.Log($"[CharacterEquipmentScene] InventoryHolder {(inventoryHolder != null ? "found" : "NOT FOUND")}");
         }
+        
+        // Auto-find UI elements if not assigned
+        if (helmetSlot == null || primarySlot == null)
+        {
+            var allFrames = FindObjectsByType<InventoryFrame>(FindObjectsSortMode.None);
+            foreach (var frame in allFrames)
+            {
+                switch (frame.acceptedItemType)
+                {
+                    case ItemTypes.Helmet: if (helmetSlot == null) helmetSlot = frame; break;
+                    case ItemTypes.Primary: if (primarySlot == null) primarySlot = frame; break;
+                    case ItemTypes.Secondary: if (secondarySlot == null) secondarySlot = frame; break;
+                    case ItemTypes.Armor: if (armorSlot == null) armorSlot = frame; break;
+                    case ItemTypes.Boots: if (bootsSlot == null) bootsSlot = frame; break;
+                }
+            }
+            Debug.Log("[CharacterEquipmentScene] Auto-found equipment slots");
+        }
     }
     
     /// <summary>
-    /// Setup the equipment scene UI
+    /// Validate that all required UI components are assigned
     /// </summary>
-    private void SetupEquipmentScene()
+    private void ValidateUISetup()
     {
-        Debug.Log("[CharacterEquipmentScene] Setting up equipment scene UI");
+        bool hasRequiredComponents = true;
         
-        // Ensure PlayerEquipmentManager has UI references for this scene
-        if (PlayerEquipmentManager.Instance != null)
+        if (helmetSlot == null) { Debug.LogError("[CharacterEquipmentScene] helmetSlot not assigned!"); hasRequiredComponents = false; }
+        if (primarySlot == null) { Debug.LogError("[CharacterEquipmentScene] primarySlot not assigned!"); hasRequiredComponents = false; }
+        if (itemInstancePrefab == null) { Debug.LogError("[CharacterEquipmentScene] itemInstancePrefab not assigned!"); hasRequiredComponents = false; }
+        
+        if (hasRequiredComponents)
         {
-            // The PlayerEquipmentManager should already have UI references assigned in the scene
-            // If not, you may need to assign them in the inspector or find them programmatically
-            Debug.Log("[CharacterEquipmentScene] PlayerEquipmentManager available for UI operations");
+            Debug.Log("[CharacterEquipmentScene] All required UI components are assigned");
         }
         else
         {
-            Debug.LogError("[CharacterEquipmentScene] PlayerEquipmentManager not available!");
+            Debug.LogError("[CharacterEquipmentScene] Missing required UI components! Equipment UI may not work correctly.");
         }
     }
     
     /// <summary>
-    /// Load player data into the equipment scene
+    /// Load player data into the equipment scene with UI
     /// </summary>
     private void LoadPlayerData()
     {
@@ -109,28 +162,143 @@ public class CharacterEquipmentScene : MonoBehaviour
             return;
         }
         
-        // Load data with UI instantiation for the equipment scene only
-        // The data should already be loaded by GameManager, but we need UI instances
-        if (inventoryHolder != null)
+        // Load inventory items into UI
+        if (inventoryHolder != null && PlayerAccount.instance.playerData.ownedItems != null)
         {
-            // Load inventory items into UI
-            if (PlayerAccount.instance.playerData.ownedItems != null)
-            {
-                inventoryHolder.LoadOwnedItems(PlayerAccount.instance.playerData.ownedItems);
-                Debug.Log($"[CharacterEquipmentScene] Loaded {PlayerAccount.instance.playerData.ownedItems.Length} owned items into inventory UI");
-            }
-            
-            // Load equipped items with UI instantiation
-            PlayerEquipmentManager.Instance.LoadEquipmentWithUI(PlayerAccount.instance.playerData.equippedItems);
-            Debug.Log("[CharacterEquipmentScene] Equipment UI instances created");
-        }
-        else
-        {
-            Debug.LogWarning("[CharacterEquipmentScene] No InventoryHolder found - loading data only");
-            PlayerEquipmentManager.Instance.LoadEquipmentData(PlayerAccount.instance.playerData.equippedItems);
+            inventoryHolder.LoadOwnedItems(PlayerAccount.instance.playerData.ownedItems);
+            Debug.Log($"[CharacterEquipmentScene] Loaded {PlayerAccount.instance.playerData.ownedItems.Length} owned items into inventory UI");
         }
         
+        // Load equipped items with UI instantiation
+        LoadEquipmentWithUI(PlayerAccount.instance.playerData.equippedItems);
+        
         Debug.Log("[CharacterEquipmentScene] Player data loaded with UI instantiation complete");
+    }
+    
+    /// <summary>
+    /// Load equipment with full UI instantiation (equipment scene only)
+    /// </summary>
+    public void LoadEquipmentWithUI(string[] equippedItemIDs)
+    {
+        Debug.Log("[CharacterEquipmentScene] Loading equipment with UI instantiation");
+        
+        // First ensure data is loaded in PlayerEquipmentManager
+        PlayerEquipmentManager.Instance.LoadEquipmentData(equippedItemIDs);
+        
+        // Then create UI instances for the equipment scene
+        CreateUIInstancesFromData();
+    }
+    
+    /// <summary>
+    /// Create UI instances from loaded data (equipment scene only)
+    /// </summary>
+    private void CreateUIInstancesFromData()
+    {
+        Debug.Log("[CharacterEquipmentScene] Creating UI instances from data");
+        
+        var helmet = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Helmet);
+        var primary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Primary);
+        var secondary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Secondary);
+        var armor = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Armor);
+        var boots = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Boots);
+        
+        if (helmet != null) CreateUIInstanceForItem(ItemTypes.Helmet, helmet);
+        if (primary != null) CreateUIInstanceForItem(ItemTypes.Primary, primary);
+        if (secondary != null) CreateUIInstanceForItem(ItemTypes.Secondary, secondary);
+        if (armor != null) CreateUIInstanceForItem(ItemTypes.Armor, armor);
+        if (boots != null) CreateUIInstanceForItem(ItemTypes.Boots, boots);
+    }
+    
+    /// <summary>
+    /// Create UI instance for a specific item (equipment scene only)
+    /// </summary>
+    private void CreateUIInstanceForItem(ItemTypes itemType, ItemData itemData)
+    {
+        if (itemInstancePrefab == null) return;
+        
+        InventoryFrame targetSlot = GetEquipmentSlot(itemType);
+        if (targetSlot == null)
+        {
+            Debug.LogWarning($"[CharacterEquipmentScene] No slot found for {itemType}");
+            return;
+        }
+        
+        // Create ItemInstance
+        ItemInstance itemInstance = Instantiate(itemInstancePrefab, targetSlot.transform);
+        itemInstance.Initialize(itemData.itemID);
+        
+        // Set in slot frame
+        targetSlot.SetStoredItem(itemInstance);
+        
+        // Store reference
+        SetEquippedItemInstance(itemType, itemInstance);
+        
+        // Update UI image
+        Image targetImage = GetEquipmentImage(itemType);
+        if (targetImage != null)
+        {
+            targetImage.sprite = itemData.icon;
+            targetImage.enabled = true;
+        }
+        
+        Debug.Log($"[CharacterEquipmentScene] Created UI instance for {itemType}: {itemData.itemID}");
+    }
+    
+    /// <summary>
+    /// Equip item with UI instantiation (called by UI drag/drop system)
+    /// </summary>
+    public void EquipItemWithUI(ItemInstance item)
+    {
+        if (item == null || item.gameObject == null) return;
+        
+        Debug.Log($"[CharacterEquipmentScene] Equipping item with UI: {item.itemType}");
+        
+        // Unequip current item if exists
+        UnequipItemWithUI(item.itemType);
+        
+        // Set the equipped item data in PlayerEquipmentManager
+        PlayerEquipmentManager.Instance.SetEquippedItem(item.itemType, item.ItemData);
+        
+        // Set UI instance
+        SetEquippedItemInstance(item.itemType, item);
+        
+        // Update character visual image
+        Image targetImage = GetEquipmentImage(item.itemType);
+        if (targetImage != null)
+        {
+            targetImage.sprite = item.GetIcon();
+            targetImage.enabled = true;
+        }
+
+        Debug.Log($"[CharacterEquipmentScene] Equipped {item.itemType} with UI");
+    }
+
+    /// <summary>
+    /// Unequip item with UI cleanup (called by UI drag/drop system)
+    /// </summary>
+    public void UnequipItemWithUI(ItemTypes itemType)
+    {
+        ItemInstance currentEquipped = GetEquippedItemInstance(itemType);
+        
+        if (currentEquipped != null)
+        {
+            // Destroy the UI instance
+            Destroy(currentEquipped.gameObject);
+            SetEquippedItemInstance(itemType, null);
+        }
+        
+        // Clear the equipment data in PlayerEquipmentManager
+        PlayerEquipmentManager.Instance.SetEquippedItem(itemType, null);
+        
+        // Clear character visual image
+        Image targetImage = GetEquipmentImage(itemType);
+        if (targetImage != null)
+        {
+            targetImage.sprite = null;
+            targetImage.enabled = false;
+        }
+
+        Debug.Log($"[CharacterEquipmentScene] Unequipped {itemType} with UI cleanup");
     }
     
     /// <summary>
@@ -149,25 +317,92 @@ public class CharacterEquipmentScene : MonoBehaviour
         Debug.Log("[CharacterEquipmentScene] Player data saved");
     }
     
+    #region UI Helper Methods
+    
     /// <summary>
-    /// Called when an item is equipped in the UI (connect this to your equipment UI)
+    /// Get the equipped item instance (UI only)
     /// </summary>
-    public void OnItemEquipped(ItemInstance item)
+    public ItemInstance GetEquippedItemInstance(ItemTypes itemType)
     {
-        if (PlayerEquipmentManager.Instance != null)
+        return itemType switch
         {
-            PlayerEquipmentManager.Instance.EquipItemWithUI(item);
+            ItemTypes.Helmet => helmetInstance,
+            ItemTypes.Primary => primaryInstance,
+            ItemTypes.Secondary => secondaryInstance,
+            ItemTypes.Armor => armorInstance,
+            ItemTypes.Boots => bootsInstance,
+            _ => null,
+        };
+    }
+    
+    /// <summary>
+    /// Set the equipped item instance (UI only)
+    /// </summary>
+    private void SetEquippedItemInstance(ItemTypes itemType, ItemInstance item)
+    {
+        switch (itemType)
+        {
+            case ItemTypes.Helmet: helmetInstance = item; break;
+            case ItemTypes.Primary: primaryInstance = item; break;
+            case ItemTypes.Secondary: secondaryInstance = item; break;
+            case ItemTypes.Armor: armorInstance = item; break;
+            case ItemTypes.Boots: bootsInstance = item; break;
         }
     }
     
     /// <summary>
+    /// Get the equipment slot frame for a given item type
+    /// </summary>
+    private InventoryFrame GetEquipmentSlot(ItemTypes itemType)
+    {
+        return itemType switch
+        {
+            ItemTypes.Helmet => helmetSlot,
+            ItemTypes.Primary => primarySlot,
+            ItemTypes.Secondary => secondarySlot,
+            ItemTypes.Armor => armorSlot,
+            ItemTypes.Boots => bootsSlot,
+            _ => null
+        };
+    }
+    
+    /// <summary>
+    /// Get the character visual image for a specific equipment slot
+    /// </summary>
+    private Image GetEquipmentImage(ItemTypes itemType)
+    {
+        return itemType switch
+        {
+            ItemTypes.Helmet => helmetImage,
+            ItemTypes.Primary => primaryImage,
+            ItemTypes.Secondary => secondaryImage,
+            ItemTypes.Armor => armorImage,
+            ItemTypes.Boots => bootsImage,
+            _ => null,
+        };
+    }
+    
+    #endregion
+    
+    #region Legacy Compatibility (for InventoryFrame callbacks)
+    
+    /// <summary>
+    /// Called when an item is equipped in the UI (connect this to your equipment UI)
+    /// Legacy method for compatibility with existing InventoryFrame system
+    /// </summary>
+    public void OnItemEquipped(ItemInstance item)
+    {
+        EquipItemWithUI(item);
+    }
+    
+    /// <summary>
     /// Called when an item is unequipped in the UI (connect this to your equipment UI)
+    /// Legacy method for compatibility with existing InventoryFrame system
     /// </summary>
     public void OnItemUnequipped(ItemTypes itemType)
     {
-        if (PlayerEquipmentManager.Instance != null)
-        {
-            PlayerEquipmentManager.Instance.UnequipItemWithUI(itemType);
-        }
+        UnequipItemWithUI(itemType);
     }
+    
+    #endregion
 }

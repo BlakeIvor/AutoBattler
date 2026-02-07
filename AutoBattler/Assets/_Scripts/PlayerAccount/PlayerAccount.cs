@@ -108,20 +108,27 @@ public class PlayerAccount : MonoBehaviour
             Debug.Log("Skipping inventory loading (no InventoryHolder).");
         }
 
-        // Always load equipment data into PlayerEquipmentManager
+        // Always load equipment data into PlayerEquipmentManager (data only)
         if (PlayerEquipmentManager.Instance != null && playerData.equippedItems != null)
         {
+            // PlayerEquipmentManager only handles data now
+            PlayerEquipmentManager.Instance.LoadEquipmentData(playerData.equippedItems);
+            Debug.Log($"Loaded {playerData.equippedItems.Length} equipped items (data only).");
+            
+            // If there's an InventoryHolder, we're in the equipment scene
+            // The CharacterEquipmentScene will handle UI loading separately
             if (inventoryHolder != null)
             {
-                // Equipment scene with UI - use full UI loading
-                PlayerEquipmentManager.Instance.LoadEquipmentWithUI(playerData.equippedItems);
-                Debug.Log($"Loaded {playerData.equippedItems.Length} equipped items with UI.");
-            }
-            else
-            {
-                // Combat/visual scene - use data-only loading
-                PlayerEquipmentManager.Instance.LoadEquipmentData(playerData.equippedItems);
-                Debug.Log($"Loaded {playerData.equippedItems.Length} equipped items (data only).");
+                var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
+                if (equipmentScene != null)
+                {
+                    equipmentScene.LoadEquipmentWithUI(playerData.equippedItems);
+                    Debug.Log("UI loading delegated to CharacterEquipmentScene.");
+                }
+                else
+                {
+                    Debug.LogWarning("InventoryHolder present but no CharacterEquipmentScene found for UI loading.");
+                }
             }
             
             // Update CharacterVisual components
