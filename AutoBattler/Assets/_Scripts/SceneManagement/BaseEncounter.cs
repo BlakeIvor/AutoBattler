@@ -5,12 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 
-/// <summary>
-/// Main scene manager for INDEPENDENT TIMER combat encounters.
-/// Player acts on 3-second intervals, enemies act on 5-second intervals.
-/// All timers run independently and do not block each other.
-/// Uses wave system for enemy spawning with scriptable object support.
-/// </summary>
 public class BaseEncounter : MonoBehaviour
 {
     [Header("Combat Actors")]
@@ -62,17 +56,13 @@ public class BaseEncounter : MonoBehaviour
     
     private void Start()
     {
-        GlobalDebugger.Log("[BaseEncounter] Starting independent timer combat scene...");
-        
         // Check if GameManager is ready
         if (GameManager.Instance != null && GameManager.Instance.IsReady)
         {
-            GlobalDebugger.Log("[BaseEncounter] GameManager ready, initializing combat");
             OnGameReady();
         }
         else
         {
-            GlobalDebugger.Log("[BaseEncounter] Waiting for GameManager...");
             GameManager.OnGameReady += OnGameReady;
         }
     }
@@ -87,7 +77,6 @@ public class BaseEncounter : MonoBehaviour
     /// </summary>
     private void OnGameReady()
     {
-        GlobalDebugger.Log("[BaseEncounter] Game systems ready!");
         GameManager.OnGameReady -= OnGameReady;
         
         if (autoInitialize)
@@ -103,11 +92,10 @@ public class BaseEncounter : MonoBehaviour
     {
         if (isInitialized)
         {
-            GlobalDebugger.Log("[BaseEncounter] Already initialized!");
+            Debug.LogWarning("[BaseEncounter] Already initialized!");
             return;
         }
         
-        GlobalDebugger.Log("[BaseEncounter] === INITIALIZING INDEPENDENT TIMER COMBAT WITH WAVES ===");
         
         // Initialize wave pool and spawn first wave
         InitializeWavePool();
@@ -142,7 +130,6 @@ public class BaseEncounter : MonoBehaviour
         StartIndependentCombat();
         
         isInitialized = true;
-        GlobalDebugger.Log("[BaseEncounter] Independent timer combat with waves initialized successfully");
     }
     
     /// <summary>
@@ -154,11 +141,10 @@ public class BaseEncounter : MonoBehaviour
         if (wavesList != null && wavesList.allWaves != null)
         {
             remainingWaves = new List<EnemyWave>(wavesList.allWaves);
-            GlobalDebugger.Log($"[BaseEncounter] Wave pool initialized: {remainingWaves.Count} waves");
         }
         else
         {
-            GlobalDebugger.Log("[BaseEncounter] Warning: No waves list found or waves are empty!");
+            Debug.LogWarning("[BaseEncounter] No waves list found or waves are empty!");
         }
     }
 
@@ -169,14 +155,14 @@ public class BaseEncounter : MonoBehaviour
     {
         if (remainingWaves.Count == 0)
         {
-            GlobalDebugger.Log("[BaseEncounter] No waves left!");
+            Debug.LogWarning("[BaseEncounter] No waves left!");
             return;
         }
         
         int randomIndex = Random.Range(0, remainingWaves.Count);
         EnemyWave wave = remainingWaves[randomIndex];
         
-        GlobalDebugger.Log($"[BaseEncounter] Spawning wave with {wave.enemies.Count} enemies");
+        Debug.Log($"[BaseEncounter] Spawning wave with {wave.enemies.Count} enemies");
         AddToCombatLog($"New wave incoming! {wave.enemies.Count} enemies!");
         
         foreach (GameObject enemyPrefab in wave.enemies)
@@ -197,7 +183,6 @@ public class BaseEncounter : MonoBehaviour
             {
                 enemies.Add(actor);
                 enemyCooldownManagers[actor] = new CooldownManager();
-                GlobalDebugger.Log($"[BaseEncounter] Spawned enemy: {actor.actorName}");
             }
         }
         
@@ -206,48 +191,53 @@ public class BaseEncounter : MonoBehaviour
     }
     
     /// <summary>
-    /// Setup player actor with equipment from PlayerEquipped
+    /// Setup player from PlayerEquipped data
     /// </summary>
     private void SetupPlayer()
     {
         if (player == null)
         {
-            GlobalDebugger.Log("[BaseEncounter] ERROR: Player actor not assigned!");
+            Debug.LogError("[BaseEncounter] Player actor not assigned!");
             return;
         }
         
         player.isPlayer = true;
         player.actorName = "Player";
         
-        // Load equipment from PlayerAccount saved data and PlayerEquipped fallback
-        if (PlayerAccount.instance != null && PlayerAccount.instance.playerData != null)
+        // Check if player equipment was loaded properly
+        if (PlayerEquipmentManager.Instance != null)
         {
-            string[] equippedItems = PlayerAccount.instance.playerData.equippedItems;
-            if (equippedItems != null && equippedItems.Length > 0)
+            Debug.Log("[BaseEncounter] Player equipment status:");
+            var helmet = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Helmet);
+            var primary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Primary);
+            var secondary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Secondary);
+            var armor = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Armor);
+            var boots = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Boots);
+            
+            Debug.Log($"  Helmet: {(helmet != null ? helmet.itemID : "NONE")}");
+            Debug.Log($"  Primary: {(primary != null ? primary.itemID : "NONE")}");
+            Debug.Log($"  Secondary: {(secondary != null ? secondary.itemID : "NONE")}");
+            Debug.Log($"  Armor: {(armor != null ? armor.itemID : "NONE")}");
+            Debug.Log($"  Boots: {(boots != null ? boots.itemID : "NONE")}");
+            
+            // Calculate total stats for verification
+            int totalAttack = player.GetAttackPower(true) + player.GetAttackPower(false);
+            int totalDefense = player.GetDefense();
+            
+            Debug.Log($"[BaseEncounter] Player combat stats - Attack: {totalAttack}, Defense: {totalDefense}");
+            AddToCombatLog($"Player ready - ATK: {totalAttack}, DEF: {totalDefense}");
+            
+            if (helmet == null && primary == null)
             {
-                foreach (string itemEntry in equippedItems)
-                {
-                    if (string.IsNullOrEmpty(itemEntry)) continue;
-                    
-                    string[] parts = itemEntry.Split(':');
-                    if (parts.Length != 2) continue;
-                    
-                    string slotType = parts[0];
-                    string itemID = parts[1];
-                    
-                    switch (slotType)
-                    {
-                        case "Helmet": player.helmetID = itemID; break;
-                        case "Primary": player.primaryID = itemID; break;
-                        case "Secondary": player.secondaryID = itemID; break;
-                        case "Armor": player.armorID = itemID; break;
-                        case "Boots": player.bootsID = itemID; break;
-                    }
-                }
+                Debug.LogWarning("[BaseEncounter] Player has no equipment loaded! Combat may not work properly.");
+                AddToCombatLog("?? Warning: Player has no equipment!");
             }
         }
-        
-        GlobalDebugger.Log($"[BaseEncounter] Player equipment loaded");
+        else
+        {
+            Debug.LogError("[BaseEncounter] PlayerEquipmentManager not available during player setup!");
+            AddToCombatLog("? Error: Equipment system not available!");
+        }
     }
     
     private void SetupUI()
@@ -287,7 +277,6 @@ public class BaseEncounter : MonoBehaviour
     
     private void StartIndependentCombat()
     {
-        GlobalDebugger.Log("[BaseEncounter] === INDEPENDENT TIMER COMBAT START ===");
         AddToCombatLog("Combat begins!");
         AddToCombatLog("Player actions: 3-second intervals");
         AddToCombatLog("Enemy actions: 5-second intervals");
@@ -302,11 +291,6 @@ public class BaseEncounter : MonoBehaviour
         
         // Start enemy timers for all alive enemies
         InitializeEnemyTimers();
-        
-        // Log timer status
-        GlobalDebugger.Log($"[BaseEncounter] Player timer: {playerActionInterval}s intervals");
-        GlobalDebugger.Log($"[BaseEncounter] Enemy timers: {enemyActionInterval}s intervals");
-        GlobalDebugger.Log($"[BaseEncounter] Active enemies: {enemies.Count(e => e != null && e.IsAlive)}");
     }
     
     private void StartPlayerTimer()
@@ -316,7 +300,6 @@ public class BaseEncounter : MonoBehaviour
             playerTimer = playerActionInterval;
             playerTimerActive = true;
             playerPendingAction = null;
-            GlobalDebugger.Log($"[BaseEncounter] Player action timer started - {playerActionInterval} seconds");
         }
     }
     
@@ -328,19 +311,12 @@ public class BaseEncounter : MonoBehaviour
             {
                 enemyTimers[enemy] = enemyActionInterval;
                 enemyTimersActive[enemy] = true;
-                GlobalDebugger.Log($"[BaseEncounter] {enemy.actorName} timer started - {enemyActionInterval} seconds");
             }
         }
     }
     
     private void Update()
     {
-        // Debug key to force next wave (for testing)
-        if (Input.GetKeyDown(KeyCode.N))
-        {
-            GlobalDebugger.Log("[DEBUG] Force spawn next wave");
-            OnVictory(); // This will clean up current enemies and spawn next wave
-        }
         
         if (!isInitialized || !combatActive) return;
         
@@ -482,14 +458,14 @@ public class BaseEncounter : MonoBehaviour
     
     private void OnPlayerTimerExpired()
     {
-        GlobalDebugger.Log("[BaseEncounter] Player timer expired - no action taken");
+        Debug.Log("[BaseEncounter] Player timer expired - no action taken");
         AddToCombatLog("Player action timer expired - no action taken");
         OnPlayerActionComplete();
     }
     
     private void ProcessPlayerAction(CombatAction action)
     {
-        GlobalDebugger.Log($"[BaseEncounter] Processing player action: {action.attacker.actorName} -> {action.target.actorName}");
+        Debug.Log($"[BaseEncounter] Processing player action: {action.attacker.actorName} -> {action.target.actorName}");
         action.Execute();
         
         // Set cooldown for player
@@ -504,9 +480,7 @@ public class BaseEncounter : MonoBehaviour
     }
     
     private void OnPlayerActionComplete()
-    {
-        GlobalDebugger.Log("[BaseEncounter] Player action phase completed - restarting timer");
-        
+    {   
         // Reset visual indicators to normal state
         foreach (var indicator in playerTimeIndicators)
         {
@@ -548,7 +522,7 @@ public class BaseEncounter : MonoBehaviour
         else
         {
             // No weapons available
-            GlobalDebugger.Log($"[BaseEncounter] {enemy.actorName} has no available weapons");
+            Debug.Log($"[BaseEncounter] {enemy.actorName} has no available weapons");
             AddToCombatLog($"{enemy.actorName} cannot attack (weapons on cooldown)");
             OnEnemyActionComplete(enemy);
         }
@@ -556,7 +530,7 @@ public class BaseEncounter : MonoBehaviour
     
     private void ProcessEnemyAction(CombatActor enemy, CombatAction action)
     {
-        GlobalDebugger.Log($"[BaseEncounter] Processing {enemy.actorName} action");
+        Debug.Log($"[BaseEncounter] Processing {enemy.actorName} action");
         action.Execute();
         
         // Set cooldown for enemy
@@ -600,7 +574,7 @@ public class BaseEncounter : MonoBehaviour
     {
         if (!combatActive || isVictory || isDefeat || player == null || !player.IsAlive)
         {
-            GlobalDebugger.Log("[BaseEncounter] Combat not active or player dead!");
+            Debug.Log("[BaseEncounter] Combat not active or player dead!");
             return;
         }
         
@@ -633,7 +607,7 @@ public class BaseEncounter : MonoBehaviour
     {
         if (!combatActive || isVictory || isDefeat || player == null || !player.IsAlive)
         {
-            GlobalDebugger.Log("[BaseEncounter] Combat not active or player dead!");
+            Debug.Log("[BaseEncounter] Combat not active or player dead!");
             return;
         }
         
@@ -668,7 +642,6 @@ public class BaseEncounter : MonoBehaviour
         if (firstAlive != null)
         {
             SetSelectedTarget(firstAlive);
-            GlobalDebugger.Log($"[BaseEncounter] Auto-selected first enemy: {firstAlive.actorName}");
         }
     }
     
@@ -687,22 +660,6 @@ public class BaseEncounter : MonoBehaviour
         }
     }
     
-    public void OnEnemyClicked(CombatActor enemy)
-    {
-        if (!combatActive || isVictory || isDefeat)
-        {
-            return;
-        }
-        
-        if (!enemy.IsAlive)
-        {
-            AddToCombatLog($"{enemy.actorName} is already defeated!");
-            return;
-        }
-        
-        SetSelectedTarget(enemy);
-    }
-    
     private bool CheckVictory()
     {
         return enemies.All(e => e == null || !e.IsAlive);
@@ -715,7 +672,6 @@ public class BaseEncounter : MonoBehaviour
     
     private void OnVictory()
     {
-        GlobalDebugger.Log("[BaseEncounter] === WAVE CLEARED ===");
         AddToCombatLog("Wave cleared!");
 
         // Destroy existing enemies
@@ -760,7 +716,7 @@ public class BaseEncounter : MonoBehaviour
             // No more waves - true victory
             isVictory = true;
             combatActive = false;
-            GlobalDebugger.Log("[BaseEncounter] === TRUE VICTORY - ALL WAVES CLEARED ===");
+            Debug.Log("[BaseEncounter] === TRUE VICTORY - ALL WAVES CLEARED ===");
             AddToCombatLog("VICTORY! All waves defeated!");
             UpdateCombatStatusUI();
             StopAllTimers();
@@ -774,7 +730,7 @@ public class BaseEncounter : MonoBehaviour
         isDefeat = true;
         combatActive = false;
         
-        GlobalDebugger.Log("[BaseEncounter] === DEFEAT ===");
+        Debug.Log("[BaseEncounter] === DEFEAT ===");
         AddToCombatLog("DEFEAT! You have been defeated!");
         UpdateCombatStatusUI();
         
@@ -895,7 +851,6 @@ public class BaseEncounter : MonoBehaviour
     public void AddToCombatLog(string message)
     {
         string timestampedMessage = $"[{Time.time:F1}s] {message}";
-        GlobalDebugger.Log($"[Combat Log] {timestampedMessage}");
         
         if (combatLogText != null)
         {
@@ -923,5 +878,21 @@ public class BaseEncounter : MonoBehaviour
         }
         
         return null;
+    }
+
+    public void OnEnemyClicked(CombatActor enemy)
+    {
+        if (!combatActive || isVictory || isDefeat)
+        {
+            return;
+        }
+        
+        if (!enemy.IsAlive)
+        {
+            AddToCombatLog($"{enemy.actorName} is already defeated!");
+            return;
+        }
+        
+        SetSelectedTarget(enemy);
     }
 }

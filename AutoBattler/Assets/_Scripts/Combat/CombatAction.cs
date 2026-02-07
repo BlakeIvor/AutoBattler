@@ -37,8 +37,6 @@ public class CombatAction
         // Calculate final damage (minimum 1)
         damage = Mathf.Max(1, attackPower - defense);
         
-        GlobalDebugger.Log($"[CombatAction] {attacker.actorName} attacking {target.actorName}");
-        GlobalDebugger.Log($"[CombatAction] Attack: {attackPower}, Defense: {defense}, Final Damage: {damage}");
     }
     
     /// <summary>
@@ -46,31 +44,29 @@ public class CombatAction
     /// </summary>
     public void Execute()
     {
-        GlobalDebugger.Log($"[CombatAction] Executing: {attacker.actorName} -> {target.actorName}");
         
         if (!target.IsAlive)
         {
-            GlobalDebugger.Log($"[CombatAction] Target {target.actorName} is already dead!");
+            Debug.LogWarning($"[CombatAction] Target {target.actorName} is already dead!");
             return;
         }
         
         // Apply damage
         int finalDamage = damage;
 
-        // 如果目标是玩家，就不掉血（调试用）
         if (target.isPlayer) finalDamage = 0;
 
         int actualDamage = target.TakeDamage(finalDamage);
         if (finalDamage <= 0)
             {
-                GlobalDebugger.Log("[CombatAction] Damage blocked (debug): target is player");
+                Debug.Log("[CombatAction] Damage blocked (debug): target is player");
                 return;
             }
         
         int actualdamage = target.TakeDamage(finalDamage);
                 
-        GlobalDebugger.Log($"[CombatAction] {target.actorName} took {actualDamage} damage!");
-        GlobalDebugger.Log($"[DEBUG] target={target.actorName} isPlayer={target.isPlayer} isEnemy={target.isEnemy} dmg={damage}");
+        Debug.Log($"[CombatAction] {target.actorName} took {actualDamage} damage!");
+        Debug.Log($"[DEBUG] target={target.actorName} isPlayer={target.isPlayer} isEnemy={target.isEnemy} dmg={damage}");
 
     }
 }
@@ -118,7 +114,7 @@ public class CooldownManager
     public void SetPrimaryCooldown(float duration)
     {
         primaryCooldown = duration;
-        GlobalDebugger.Log($"[CooldownManager] Primary weapon on cooldown: {duration}s");
+        Debug.Log($"[CooldownManager] Primary weapon on cooldown: {duration}s");
     }
     
     /// <summary>
@@ -127,7 +123,7 @@ public class CooldownManager
     public void SetSecondaryCooldown(float duration)
     {
         secondaryCooldown = duration;
-        GlobalDebugger.Log($"[CooldownManager] Secondary weapon on cooldown: {duration}s");
+        Debug.Log($"[CooldownManager] Secondary weapon on cooldown: {duration}s");
     }
     
     /// <summary>

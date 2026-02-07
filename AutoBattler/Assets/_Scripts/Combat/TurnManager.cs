@@ -28,7 +28,6 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     public void StartPlayerTurn(CombatActor player)
     {
-        GlobalDebugger.Log("[TurnManager] === PLAYER TURN ===");
         currentState = TurnState.PlayerTurn;
         currentActor = player;
     }
@@ -38,7 +37,6 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     public void StartEnemyTurn(List<CombatActor> enemies)
     {
-        GlobalDebugger.Log("[TurnManager] === ENEMY TURN ===");
         currentState = TurnState.EnemyTurn;
         currentEnemyIndex = 0;
         
@@ -71,13 +69,9 @@ public class TurnManager : MonoBehaviour
             {
                 currentActor = enemies[i];
                 currentEnemyIndex = i;
-                GlobalDebugger.Log($"[TurnManager] Next enemy turn: {currentActor.actorName}");
                 return true;
             }
         }
-        
-        // No more enemies, return to player turn
-        GlobalDebugger.Log("[TurnManager] All enemies have acted, returning to player turn");
         return false;
     }
     
@@ -120,8 +114,8 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     private void SetVictory()
     {
-        GlobalDebugger.Log("[TurnManager] === VICTORY ===");
         currentState = TurnState.Victory;
+        Debug.Log("[TurnManager] Victory state set");
     }
     
     /// <summary>
@@ -129,8 +123,8 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     private void SetDefeat()
     {
-        GlobalDebugger.Log("[TurnManager] === DEFEAT ===");
         currentState = TurnState.Defeat;
+        Debug.Log("[TurnManager] Defeat state set");
     }
     
     /// <summary>

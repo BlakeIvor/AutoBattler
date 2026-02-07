@@ -3,35 +3,25 @@ using TMPro;
 using System.Collections.Generic;
 
 /// <summary>
-/// Equipment data holder for CombatActor
-/// Mimics PlayerEquipped structure but for combat-specific actors
-/// </summary>
-public class CombatEquipment
-{
-    public ItemData helmet;
-    public ItemData primary;
-    public ItemData secondary;
-    public ItemData armor;
-    public ItemData boots;
-}
-
-/// <summary>
 /// Represents a combatant (player or enemy) in the combat system.
-/// Holds equipment, stats, and visual representation.
+/// Now uses EquipmentConfiguration for simpler equipment management.
+/// Implements IEquipmentProvider for unified equipment access.
+/// Can be configured using ActorConfiguration ScriptableObjects for easy level design.
 /// </summary>
-public class CombatActor : MonoBehaviour
+public class CombatActor : MonoBehaviour, IEquipmentProvider
 {
+    [Header("Actor Configuration")]
+    [Tooltip("Actor configuration template (optional - for level designers)")]
+    public ActorConfiguration actorConfig;
+    
     [Header("Actor Identity")]
     public string actorName = "Actor";
     public bool isPlayer = false;
     public bool isEnemy = false;
     
-    [Header("Equipment - Item IDs")]
-    public string helmetID;
-    public string primaryID;
-    public string secondaryID;
-    public string armorID;
-    public string bootsID;
+    [Header("Equipment Configuration")]
+    [Tooltip("Equipment setup for this combat actor. For players, this may be overridden by EquipmentManager.")]
+    public EquipmentConfiguration equipment = new EquipmentConfiguration();
     
     [Header("Visual System")]
     [Tooltip("CharacterVisual component for Sprite Library integration")]
@@ -44,7 +34,6 @@ public class CombatActor : MonoBehaviour
     public int maxHealth = 100;
     
     [Header("UI References")]
-    public TextMeshPro healthText;
     public SpriteRenderer healthBarFill;
     public SpriteRenderer healthBarBackground;
     public GameObject selectionIndicator;
@@ -54,9 +43,6 @@ public class CombatActor : MonoBehaviour
     public bool enableHoverFeedback = true;
     [Tooltip("Color tint when hovering over this actor")]
     public Color hoverTint = new Color(1f, 1f, 1f, 1.2f);
-    
-    // Equipment data holder (mimics PlayerEquipped for combat actors)
-    private CombatEquipment equipmentData;
     
     // Health bar configuration
     private Vector3 healthBarMaxScale;
@@ -74,16 +60,91 @@ public class CombatActor : MonoBehaviour
     public bool IsSelected => isSelected;
     public bool IsHovered => isHovered;
     
+    private void Awake()
+    {
+        // Apply actor configuration if provided
+        if (actorConfig != null)
+        {
+            actorConfig.ApplyToActor(this);
+        }
+    }
+    
+    #region IEquipmentProvider Implementation
+    
+    /// <summary>
+    /// Get equipped item data for a specific slot.
+    /// For player actors, delegates to EquipmentManager.
+    /// For enemy actors, uses local EquipmentConfiguration.
+    /// </summary>
+    public ItemData GetEquippedItem(ItemTypes itemType)
+    {
+        // For player actors, always use EquipmentManager if available
+        if (isPlayer && PlayerEquipmentManager.Instance != null)
+        {
+            return PlayerEquipmentManager.Instance.GetEquippedItem(itemType);
+        }
+        
+        // For enemy actors, use local equipment configuration
+        return equipment.GetEquippedItem(itemType);
+    }
+    
+    /// <summary>
+    /// Get attack power for weapons
+    /// </summary>
+    public int GetAttackPower(bool usePrimary)
+    {
+        ItemData weaponData = usePrimary ? GetEquippedItem(ItemTypes.Primary) : GetEquippedItem(ItemTypes.Secondary);
+        return weaponData?.effectValue ?? 1; // Default attack if no weapon
+    }
+    
+    /// <summary>
+    /// Get total defense value from armor pieces
+    /// </summary>
+    public int GetDefense()
+    {
+        int defense = 0;
+        
+        var helmetData = GetEquippedItem(ItemTypes.Helmet);
+        var armorData = GetEquippedItem(ItemTypes.Armor);
+        var bootsData = GetEquippedItem(ItemTypes.Boots);
+        
+        if (helmetData != null) defense += helmetData.effectValue;
+        if (armorData != null) defense += armorData.effectValue;
+        if (bootsData != null) defense += bootsData.effectValue;
+        
+        return defense;
+    }
+    
+    /// <summary>
+    /// Get weapon cooldown
+    /// </summary>
+    public float GetWeaponCooldown(bool usePrimary)
+    {
+        ItemData weaponData = usePrimary ? GetEquippedItem(ItemTypes.Primary) : GetEquippedItem(ItemTypes.Secondary);
+        return weaponData?.cooldown ?? 1.0f; // Default cooldown
+    }
+    
+    /// <summary>
+    /// Get weapon icon for UI display
+    /// </summary>
+    public Sprite GetWeaponIcon(bool usePrimary)
+    {
+        ItemData weaponData = usePrimary ? GetEquippedItem(ItemTypes.Primary) : GetEquippedItem(ItemTypes.Secondary);
+        return weaponData?.icon;
+    }
+    
+    #endregion
+    
     /// <summary>
     /// Initialize actor with equipment from ItemDatabase
     /// </summary>
     public void Initialize()
     {
-        GlobalDebugger.Log($"[CombatActor] Initializing {actorName}...");
+        Debug.Log($"[CombatActor] Initializing {actorName}... (Player: {isPlayer})");
         
         if (GameManager.Instance == null || GameManager.Instance.itemDatabase == null)
         {
-            GlobalDebugger.Log("[CombatActor] ERROR: GameManager or ItemDatabase not available!");
+            Debug.LogError("[CombatActor] GameManager or ItemDatabase not available!");
             return;
         }
         
@@ -108,12 +169,26 @@ public class CombatActor : MonoBehaviour
             characterVisual = GetComponent<CharacterVisual>();
             if (characterVisual == null)
             {
-                GlobalDebugger.Log($"[CombatActor] WARNING: No CharacterVisual component found on {actorName}!");
+                Debug.LogWarning($"[CombatActor] No CharacterVisual component found on {actorName}!");
             }
         }
         
-        // Load equipment and setup visuals through CharacterVisual system
-        LoadEquipment();
+        // For player actors, verify equipment is loaded
+        if (isPlayer && PlayerEquipmentManager.Instance != null)
+        {
+            Debug.Log($"[CombatActor] Player equipment verification:");
+            var helmet = GetEquippedItem(ItemTypes.Helmet);
+            var primary = GetEquippedItem(ItemTypes.Primary);
+            Debug.Log($"  Has helmet: {helmet != null} ({helmet?.itemID ?? "null"})");
+            Debug.Log($"  Has primary weapon: {primary != null} ({primary?.itemID ?? "null"})");
+        }
+        
+        // Update visuals through CharacterVisual system
+        if (characterVisual != null)
+        {
+            Debug.Log($"[CombatActor] Updating visuals for {actorName}");
+            characterVisual.UpdateAllVisuals();
+        }
         
         // Update UI
         UpdateHealthUI();
@@ -121,46 +196,10 @@ public class CombatActor : MonoBehaviour
         // Hide selection indicator
         if (selectionIndicator != null)
             selectionIndicator.SetActive(false);
-        
-        // Ensure we have a collider for click detection
-        EnsureCollider();
-        
-        GlobalDebugger.Log($"[CombatActor] {actorName} initialized successfully");
-    }
-    
-    /// <summary>
-    /// Ensure actor has a collider for mouse click detection
-    /// </summary>
-    private void EnsureCollider()
-    {
-        // Check if we already have a collider
-        var existingCollider = GetComponent<Collider2D>();
-        if (existingCollider != null)
-        {
-            GlobalDebugger.Log($"[CombatActor] {actorName} already has a collider");
-            return;
-        }
-        
-        // Add BoxCollider2D based on character sprite bounds
-        if (characterSprite != null)
-        {
-            var boxCollider = gameObject.AddComponent<BoxCollider2D>();
             
-            // Set collider size based on sprite bounds
-            var bounds = characterSprite.bounds;
-            boxCollider.size = bounds.size;
-            boxCollider.offset = characterSprite.transform.localPosition;
-            
-            GlobalDebugger.Log($"[CombatActor] Added BoxCollider2D to {actorName} with size {bounds.size}");
-        }
-        else
-        {
-            // Fallback: add default collider
-            var boxCollider = gameObject.AddComponent<BoxCollider2D>();
-            boxCollider.size = new Vector2(1f, 1f);
-            GlobalDebugger.Log($"[CombatActor] Added default BoxCollider2D to {actorName}");
-        }
+        Debug.Log($"[CombatActor] Initialization complete for {actorName}");
     }
+ 
     
     /// <summary>
     /// Called when mouse clicks on this actor
@@ -170,11 +209,9 @@ public class CombatActor : MonoBehaviour
         // Only enemies can be clicked for targeting
         if (!isEnemy || !IsAlive)
         {
-            GlobalDebugger.Log($"[CombatActor] {actorName} click ignored (isEnemy: {isEnemy}, IsAlive: {IsAlive})");
             return;
         }
         
-        GlobalDebugger.Log($"[CombatActor] {actorName} clicked!");
         
         // Notify encounter manager
         if (encounterManager != null)
@@ -183,7 +220,7 @@ public class CombatActor : MonoBehaviour
         }
         else
         {
-            GlobalDebugger.Log($"[CombatActor] ERROR: No BaseEncounter found!");
+            Debug.LogWarning("[CombatActor] No encounter manager found!");
         }
     }
     
@@ -202,8 +239,6 @@ public class CombatActor : MonoBehaviour
         {
             characterSprite.color = originalCharacterColor * hoverTint;
         }
-        
-        GlobalDebugger.Log($"[CombatActor] Mouse entered {actorName}");
     }
 
     /// <summary>
@@ -221,120 +256,6 @@ public class CombatActor : MonoBehaviour
         {
             characterSprite.color = originalCharacterColor;
         }
-        
-        GlobalDebugger.Log($"[CombatActor] Mouse exited {actorName}");
-    }
-    
-    /// <summary>
-    /// Load equipment item data from database and setup visuals through CharacterVisual
-    /// </summary>
-    private void LoadEquipment()
-    {
-        // Create equipment data holder
-        equipmentData = new CombatEquipment();
-        
-        var db = GameManager.Instance.itemDatabase;
-        
-        if (!string.IsNullOrEmpty(helmetID))
-            equipmentData.helmet = db.GetItem(helmetID);
-        if (!string.IsNullOrEmpty(primaryID))
-            equipmentData.primary = db.GetItem(primaryID);
-        if (!string.IsNullOrEmpty(secondaryID))
-            equipmentData.secondary = db.GetItem(secondaryID);
-        if (!string.IsNullOrEmpty(armorID))
-            equipmentData.armor = db.GetItem(armorID);
-        if (!string.IsNullOrEmpty(bootsID))
-            equipmentData.boots = db.GetItem(bootsID);
-        
-        // Update visuals through CharacterVisual component if available
-        if (characterVisual != null)
-        {
-            // CharacterVisual will handle all sprite updates through Sprite Library
-            characterVisual.UpdateAllVisuals();
-            GlobalDebugger.Log($"[CombatActor] {actorName} visuals updated through CharacterVisual");
-        }
-        else
-        {
-            GlobalDebugger.Log($"[CombatActor] {actorName} has no CharacterVisual - visuals not updated");
-        }
-    }
-    
-    /// <summary>
-    /// Calculate total attack power from weapon
-    /// </summary>
-    public int GetAttackPower(bool usePrimary)
-    {
-        if (equipmentData == null) return 5;
-        
-        ItemData weaponData = usePrimary ? equipmentData.primary : equipmentData.secondary;
-        
-        if (weaponData == null)
-            return 1; // Base attack if no weapon
-        
-        return weaponData.effectValue;
-    }
-    
-    /// <summary>
-    /// Calculate total defense from armor
-    /// </summary>
-    public int GetDefense()
-    {
-        if (equipmentData == null) return 0;
-        
-        int defense = 0;
-        
-        if (equipmentData.helmet != null)
-            defense += equipmentData.helmet.effectValue;
-        if (equipmentData.armor != null)
-            defense += equipmentData.armor.effectValue;
-        if (equipmentData.boots != null)
-            defense += equipmentData.boots.effectValue;
-        
-        return defense;
-    }
-    
-    /// <summary>
-    /// Get weapon cooldown
-    /// </summary>
-    public float GetWeaponCooldown(bool usePrimary)
-    {
-        if (equipmentData == null) return 1.0f;
-        
-        ItemData weaponData = usePrimary ? equipmentData.primary : equipmentData.secondary;
-        
-        if (weaponData == null)
-            return 1.0f; // Default cooldown
-        
-        return weaponData.cooldown;
-    }
-    
-    /// <summary>
-    /// Get weapon icon
-    /// </summary>
-    public Sprite GetWeaponIcon(bool usePrimary)
-    {
-        if (equipmentData == null) return null;
-        
-        ItemData weaponData = usePrimary ? equipmentData.primary : equipmentData.secondary;
-        return weaponData != null ? weaponData.icon : null;
-    }
-
-    /// <summary>
-    /// Get equipped item by type (for CharacterVisual integration)
-    /// </summary>
-    public ItemData GetEquippedItem(ItemTypes itemType)
-    {
-        if (equipmentData == null) return null;
-        
-        return itemType switch
-        {
-            ItemTypes.Helmet => equipmentData.helmet,
-            ItemTypes.Primary => equipmentData.primary,
-            ItemTypes.Secondary => equipmentData.secondary,
-            ItemTypes.Armor => equipmentData.armor,
-            ItemTypes.Boots => equipmentData.boots,
-            _ => null,
-        };
     }
     
     /// <summary>
@@ -346,8 +267,6 @@ public class CombatActor : MonoBehaviour
         int actualDamage = Mathf.Max(10, incomingDamage - defense); // Minimum 10 damage
         
         currentHealth = Mathf.Max(0, currentHealth - actualDamage);
-        
-        GlobalDebugger.Log($"[CombatActor] {actorName} took {actualDamage} damage (Defense: {defense}, Remaining HP: {currentHealth})");
         
         UpdateHealthUI();
         
@@ -365,7 +284,7 @@ public class CombatActor : MonoBehaviour
     private void Die()
     {
         isAlive = false;
-        GlobalDebugger.Log($"[CombatActor] {actorName} has been defeated!");
+        Debug.Log($"[CombatActor] {actorName} has been defeated!");
         
         // Visual feedback
         if (characterSprite != null)
@@ -384,13 +303,7 @@ public class CombatActor : MonoBehaviour
     /// Update health UI display using SpriteRenderer scale
     /// </summary>
     private void UpdateHealthUI()
-    {
-        // Update health text
-        if (healthText != null)
-        {
-            healthText.text = $"{currentHealth}/{maxHealth}";
-        }
-        
+    {  
         // Update health bar using scale
         if (healthBarFill != null)
         {
@@ -444,13 +357,6 @@ public class CombatActor : MonoBehaviour
     /// </summary>
     public List<string> GetAllEquipmentIDs()
     {
-        var list = new List<string>();
-        if (!string.IsNullOrEmpty(helmetID)) list.Add(helmetID);
-        if (!string.IsNullOrEmpty(primaryID)) list.Add(primaryID);
-        if (!string.IsNullOrEmpty(secondaryID)) list.Add(secondaryID);
-        if (!string.IsNullOrEmpty(armorID)) list.Add(armorID);
-        if (!string.IsNullOrEmpty(bootsID)) list.Add(bootsID);
-        return list;
+        return new List<string>(equipment.GetAllEquippedItemIDs());
     }
-
 }

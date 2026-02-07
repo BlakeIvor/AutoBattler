@@ -24,11 +24,6 @@ public class ItemData : ScriptableObject
     
     [Tooltip("Cooldown in seconds for weapon attacks")]
     public float cooldown = 1.0f;
-
-    [Header("Sprite Library Integration")]
-    [Tooltip("For armor/equipment items: sprites are loaded from Sprite Library Asset at runtime. Category = BodyPartType (e.g., 'RShoulder'), Label = itemID (e.g., 'IronChestplate')")]
-    [TextArea(2, 3)]
-    public string spriteLibraryNote = "Configure sprites in the Sprite Library Asset.\nCategory: BodyPartType, Label: itemID";
     
     private void OnValidate()
     {

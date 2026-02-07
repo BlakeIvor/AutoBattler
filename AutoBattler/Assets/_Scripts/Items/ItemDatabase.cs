@@ -1,10 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-/// <summary>
-/// ScriptableObject that holds all item definitions. Single source of truth for items.
-/// Replaces ItemTable MonoBehaviour.
-/// </summary>
 [CreateAssetMenu(fileName = "ItemDatabase", menuName = "Inventory/Item Database")]
 public class ItemDatabase : ScriptableObject
 {

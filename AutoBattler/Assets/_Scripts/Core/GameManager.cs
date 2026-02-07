@@ -1,24 +1,19 @@
 using UnityEngine;
 using System;
+using System.Collections;
 
 /// <summary>
 /// Central manager that handles initialization order and holds references.
 /// Replaces multiple singleton systems with a single, clear entry point.
+/// Ensures proper initialization order: ItemDatabase -> PlayerAccount -> PlayerEquipmentManager -> OnGameReady
 /// </summary>
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
     
-    [Header("Data Assets")]
-    [Tooltip("ScriptableObject containing all item definitions")]
+    [Header("Core Systems")]
     public ItemDatabase itemDatabase;
-    
-    [Header("System References")]
-    [Tooltip("Assigned in inspector or found at runtime")]
     public PlayerAccount playerAccount;
-    
-    [Header("Settings")]
-    public bool enableLogging = true;
     
     // Initialization state
     private bool isInitialized = false;
@@ -30,7 +25,6 @@ public class GameManager : MonoBehaviour
     
     private void Awake()
     {
-        // Singleton pattern - only one GameManager
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -40,66 +34,146 @@ public class GameManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
         
-        Log("=== Game Manager Starting ===");
-        
-        // Initialize in specific order
-        InitializeGame();
+        // Start initialization process
+        StartCoroutine(InitializeGameSystems());
     }
     
-    private void InitializeGame()
+    /// <summary>
+    /// Initialize all game systems in the correct order
+    /// </summary>
+    private IEnumerator InitializeGameSystems()
     {
-        // Step 1: Initialize data (no dependencies)
-        InitializeData();
+        Debug.Log("[GameManager] Starting game initialization sequence");
         
-        // Step 2: Initialize systems (depends on data)
-        InitializeSystems();
-        
-        // Mark as ready
-        isInitialized = true;
-        OnGameReady?.Invoke();
-        
-        Log("=== Game Manager Ready ===");
-    }
-    
-    private void InitializeData()
-    {
-        if (itemDatabase != null)
+        // Step 1: Initialize ItemDatabase
+        if (!InitializeItemDatabase())
         {
-            itemDatabase.Initialize();
-            Log($"? Item Database initialized ({itemDatabase.Count} items)");
+            Debug.LogError("[GameManager] Failed to initialize ItemDatabase!");
+            yield break;
         }
-        else
+        
+        // Step 2: Find and initialize PlayerAccount
+        if (!InitializePlayerAccount())
+        {
+            Debug.LogError("[GameManager] Failed to initialize PlayerAccount!");
+            yield break;
+        }
+        
+        // Step 3: Wait for PlayerEquipmentManager to be ready
+        yield return StartCoroutine(WaitForPlayerEquipmentManager());
+        
+        // Step 4: Load player equipment data into PlayerEquipmentManager
+        LoadPlayerEquipmentData();
+        
+        // Step 5: Mark as ready and notify all systems
+        isInitialized = true;
+        Debug.Log("[GameManager] All systems initialized - firing OnGameReady event");
+        OnGameReady?.Invoke();
+    }
+    
+    /// <summary>
+    /// Initialize the ItemDatabase
+    /// </summary>
+    private bool InitializeItemDatabase()
+    {
+        if (itemDatabase == null)
         {
             Debug.LogError("[GameManager] ItemDatabase not assigned!");
+            return false;
         }
+        
+        Debug.Log("[GameManager] Initializing ItemDatabase");
+        itemDatabase.Initialize();
+        Debug.Log($"[GameManager] ItemDatabase initialized with {itemDatabase.Count} items");
+        return true;
     }
     
-    private void InitializeSystems()
+    /// <summary>
+    /// Find and initialize PlayerAccount
+    /// </summary>
+    private bool InitializePlayerAccount()
     {
-        // Find PlayerAccount if not assigned
         if (playerAccount == null)
         {
             playerAccount = FindFirstObjectByType<PlayerAccount>();
         }
         
-        if (playerAccount != null)
+        if (playerAccount == null)
         {
-            // PlayerAccount will initialize itself in its Awake, but we can verify
-            Log("? Player Account found");
+            Debug.LogError("[GameManager] PlayerAccount not found!");
+            return false;
+        }
+        
+        Debug.Log("[GameManager] PlayerAccount found and ready");
+        return true;
+    }
+    
+    /// <summary>
+    /// Wait for PlayerEquipmentManager to be ready
+    /// </summary>
+    private IEnumerator WaitForPlayerEquipmentManager()
+    {
+        Debug.Log("[GameManager] Waiting for PlayerEquipmentManager...");
+        
+        while (PlayerEquipmentManager.Instance == null)
+        {
+            yield return null;
+        }
+        
+        Debug.Log("[GameManager] PlayerEquipmentManager ready");
+    }
+    
+    /// <summary>
+    /// Load player equipment data into PlayerEquipmentManager
+    /// </summary>
+    private void LoadPlayerEquipmentData()
+    {
+        if (playerAccount?.playerData?.equippedItems == null)
+        {
+            Debug.LogWarning("[GameManager] No equipment data to load from PlayerAccount");
+            return;
+        }
+        
+        if (PlayerEquipmentManager.Instance == null)
+        {
+            Debug.LogError("[GameManager] PlayerEquipmentManager not available during equipment loading!");
+            return;
+        }
+        
+        Debug.Log($"[GameManager] Loading {playerAccount.playerData.equippedItems.Length} equipment items into PlayerEquipmentManager");
+        PlayerEquipmentManager.Instance.LoadEquipmentData(playerAccount.playerData.equippedItems);
+        Debug.Log("[GameManager] Player equipment data loaded successfully");
+    }
+    
+    /// <summary>
+    /// Check if all systems are ready
+    /// </summary>
+    public bool IsReady => isInitialized;
+    
+    /// <summary>
+    /// Debug method to check initialization state
+    /// </summary>
+    [ContextMenu("Debug Initialization State")]
+    public void DebugInitializationState()
+    {
+        Debug.Log("=== GameManager Debug State ===");
+        Debug.Log($"Instance: {(Instance != null ? "? Ready" : "? Null")}");
+        Debug.Log($"ItemDatabase: {(itemDatabase != null ? "? Assigned" : "? Null")}");
+        Debug.Log($"PlayerAccount: {(playerAccount != null ? "? Found" : "? Null")}");
+        Debug.Log($"PlayerEquipmentManager: {(PlayerEquipmentManager.Instance != null ? "? Ready" : "? Null")}");
+        Debug.Log($"Is Initialized: {(isInitialized ? "? Yes" : "? No")}");
+        
+        if (playerAccount?.playerData?.equippedItems != null)
+        {
+            Debug.Log($"Equipment items to load: {playerAccount.playerData.equippedItems.Length}");
+            foreach (string item in playerAccount.playerData.equippedItems)
+            {
+                Debug.Log($"  - {item}");
+            }
         }
         else
         {
-            Debug.LogWarning("[GameManager] PlayerAccount not found in scene");
+            Debug.Log("No equipment data in PlayerAccount");
         }
     }
-    
-    public void Log(string message)
-    {
-        if (enableLogging)
-        {
-            Debug.Log($"[GameManager] {message}");
-        }
-    }
-    
-    public bool IsReady => isInitialized;
 }

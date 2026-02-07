@@ -2,8 +2,8 @@ using UnityEngine;
 
 /// <summary>
 /// Manages the Character Equipment scene.
-/// Waits for GameManager to initialize before setting up the scene.
-/// No more FindObjectOfType or complex initialization - just wait for GameManager.
+/// Handles UI instantiation while PlayerEquipmentManager handles data.
+/// Clear separation of concerns: this handles scene setup, PEM handles data.
 /// </summary>
 public class CharacterEquipmentScene : MonoBehaviour
 {
@@ -15,26 +15,23 @@ public class CharacterEquipmentScene : MonoBehaviour
 
     private void Start()
     {
-        // Use Start instead of Awake to ensure GameManager has fully initialized
-        GlobalDebugger.Log("CharacterEquipmentScene: Start called");
+        Debug.Log("[CharacterEquipmentScene] Start called");
         
         // Check if GameManager is ready
         if (GameManager.Instance != null && GameManager.Instance.IsReady)
         {
-            GlobalDebugger.Log("CharacterEquipmentScene: GameManager already ready, calling OnGameReady directly");
+            Debug.Log("[CharacterEquipmentScene] GameManager ready, initializing scene");
             OnGameReady();
         }
         else
         {
-            GlobalDebugger.Log("CharacterEquipmentScene: GameManager not ready, subscribing to event");
-            // Subscribe to the ready event
+            Debug.Log("[CharacterEquipmentScene] Waiting for GameManager");
             GameManager.OnGameReady += OnGameReady;
         }
     }
     
     private void OnDestroy()
     {
-        // Unsubscribe from events
         GameManager.OnGameReady -= OnGameReady;
     }
     
@@ -43,20 +40,16 @@ public class CharacterEquipmentScene : MonoBehaviour
     /// </summary>
     private void OnGameReady()
     {
-        GlobalDebugger.Log("CharacterEquipmentScene: Game systems ready!");
+        Debug.Log("[CharacterEquipmentScene] Game systems ready, setting up scene");
         
         // Unsubscribe to prevent double-calling
         GameManager.OnGameReady -= OnGameReady;
         
-        // Find references if not assigned
-        if (inventoryHolder == null)
-        {
-            inventoryHolder = FindFirstObjectByType<InventoryHolder>();
-            GlobalDebugger.Log($"CharacterEquipmentScene: InventoryHolder {(inventoryHolder != null ? "found" : "NOT FOUND")}");
-        }
+        // Find UI references if not assigned
+        FindUIReferences();
         
-        // Setup the scene
-        SetupScene();
+        // Setup the equipment scene
+        SetupEquipmentScene();
         
         // Load player data if configured
         if (autoLoadPlayerData)
@@ -65,47 +58,116 @@ public class CharacterEquipmentScene : MonoBehaviour
         }
     }
     
-    private void SetupScene()
+    /// <summary>
+    /// Find UI references if not assigned in inspector
+    /// </summary>
+    private void FindUIReferences()
     {
-        GlobalDebugger.Log("CharacterEquipmentScene: Setting up scene...");
-        
-        // Any additional scene setup can go here
-        // For example, spawning UI elements, setting up cameras, etc.
-    }
-    
-    private void LoadPlayerData()
-    {
-        GlobalDebugger.Log("CharacterEquipmentScene: Loading player data...");
-        
-        if (GameManager.Instance == null || GameManager.Instance.playerAccount == null)
-        {
-            GlobalDebugger.Log("CharacterEquipmentScene: Cannot load player data - PlayerAccount not available");
-            return;
-        }
-        
         if (inventoryHolder == null)
         {
-            GlobalDebugger.Log("CharacterEquipmentScene: Cannot load player data - InventoryHolder not available");
-            return;
+            inventoryHolder = FindFirstObjectByType<InventoryHolder>();
+            Debug.Log($"[CharacterEquipmentScene] InventoryHolder {(inventoryHolder != null ? "found" : "NOT FOUND")}");
         }
-        
-        // Load saved inventory and equipment
-        GameManager.Instance.playerAccount.LoadInventoryAndEquipment(inventoryHolder);
-        GlobalDebugger.Log("CharacterEquipmentScene: Player data loaded");
     }
     
     /// <summary>
-    /// Call this to save current changes (e.g., from a Save button)
+    /// Setup the equipment scene UI
     /// </summary>
-    public void SavePlayerData()
+    private void SetupEquipmentScene()
     {
-        if (GameManager.Instance == null || GameManager.Instance.playerAccount == null)
+        Debug.Log("[CharacterEquipmentScene] Setting up equipment scene UI");
+        
+        // Ensure PlayerEquipmentManager has UI references for this scene
+        if (PlayerEquipmentManager.Instance != null)
         {
-            GlobalDebugger.Log("CharacterEquipmentScene: Cannot save - PlayerAccount not available");
+            // The PlayerEquipmentManager should already have UI references assigned in the scene
+            // If not, you may need to assign them in the inspector or find them programmatically
+            Debug.Log("[CharacterEquipmentScene] PlayerEquipmentManager available for UI operations");
+        }
+        else
+        {
+            Debug.LogError("[CharacterEquipmentScene] PlayerEquipmentManager not available!");
+        }
+    }
+    
+    /// <summary>
+    /// Load player data into the equipment scene
+    /// </summary>
+    private void LoadPlayerData()
+    {
+        Debug.Log("[CharacterEquipmentScene] Loading player data for equipment scene with UI");
+        
+        if (PlayerAccount.instance?.playerData == null)
+        {
+            Debug.LogWarning("[CharacterEquipmentScene] Cannot load - PlayerAccount data not available");
             return;
         }
         
+        if (PlayerEquipmentManager.Instance == null)
+        {
+            Debug.LogError("[CharacterEquipmentScene] Cannot load - PlayerEquipmentManager not available");
+            return;
+        }
+        
+        // Load data with UI instantiation for the equipment scene only
+        // The data should already be loaded by GameManager, but we need UI instances
+        if (inventoryHolder != null)
+        {
+            // Load inventory items into UI
+            if (PlayerAccount.instance.playerData.ownedItems != null)
+            {
+                inventoryHolder.LoadOwnedItems(PlayerAccount.instance.playerData.ownedItems);
+                Debug.Log($"[CharacterEquipmentScene] Loaded {PlayerAccount.instance.playerData.ownedItems.Length} owned items into inventory UI");
+            }
+            
+            // Load equipped items with UI instantiation
+            PlayerEquipmentManager.Instance.LoadEquipmentWithUI(PlayerAccount.instance.playerData.equippedItems);
+            Debug.Log("[CharacterEquipmentScene] Equipment UI instances created");
+        }
+        else
+        {
+            Debug.LogWarning("[CharacterEquipmentScene] No InventoryHolder found - loading data only");
+            PlayerEquipmentManager.Instance.LoadEquipmentData(PlayerAccount.instance.playerData.equippedItems);
+        }
+        
+        Debug.Log("[CharacterEquipmentScene] Player data loaded with UI instantiation complete");
+    }
+    
+    /// <summary>
+    /// Save current equipment state (called by UI buttons)
+    /// </summary>
+    public void SavePlayerData()
+    {
+        if (GameManager.Instance?.playerAccount == null)
+        {
+            Debug.LogWarning("[CharacterEquipmentScene] Cannot save - PlayerAccount not available");
+            return;
+        }
+        
+        // Save current state
         GameManager.Instance.playerAccount.SaveInventoryAndEquipment(inventoryHolder);
-        GlobalDebugger.Log("CharacterEquipmentScene: Player data saved");
+        Debug.Log("[CharacterEquipmentScene] Player data saved");
+    }
+    
+    /// <summary>
+    /// Called when an item is equipped in the UI (connect this to your equipment UI)
+    /// </summary>
+    public void OnItemEquipped(ItemInstance item)
+    {
+        if (PlayerEquipmentManager.Instance != null)
+        {
+            PlayerEquipmentManager.Instance.EquipItemWithUI(item);
+        }
+    }
+    
+    /// <summary>
+    /// Called when an item is unequipped in the UI (connect this to your equipment UI)
+    /// </summary>
+    public void OnItemUnequipped(ItemTypes itemType)
+    {
+        if (PlayerEquipmentManager.Instance != null)
+        {
+            PlayerEquipmentManager.Instance.UnequipItemWithUI(itemType);
+        }
     }
 }

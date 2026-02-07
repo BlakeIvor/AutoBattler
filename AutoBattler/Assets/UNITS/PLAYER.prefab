@@ -46,8 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3104e34961e06e849befe1ff4b2058e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterVisual
-  playerEquipped: {fileID: 0}
-  combatActor: {fileID: 8160018187039969194}
+  equipmentProvider: {fileID: 0}
   torsoResolver: {fileID: 3172730749029991432}
   headResolver: {fileID: 6415460678823634290}
   frontShoulderResolver: {fileID: 3348181619982773944}
@@ -78,15 +77,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a371820f21b83f24d974299beaaa61ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatActor
+  actorConfig: {fileID: 0}
   actorName: Actor
   isPlayer: 1
   isEnemy: 0
-  helmetID: 
-  primaryID: 
-  secondaryID: 
-  armorID: 
-  bootsID: 
-  characterVisual: {fileID: 0}
+  equipment:
+    helmetID: 
+    primaryWeaponID: 
+    secondaryWeaponID: 
+    armorID: 
+    bootsID: 
+  characterVisual: {fileID: 7843427089629540876}
   characterSprite: {fileID: 0}
   currentHealth: 100
   maxHealth: 100

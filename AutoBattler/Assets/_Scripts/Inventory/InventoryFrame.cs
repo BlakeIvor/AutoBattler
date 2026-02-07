@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+
 public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IDropHandler
 {
     public GameObject highlight;
@@ -14,8 +15,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     
     public void OnPointerEnter(PointerEventData pointerEventData)
     {
-        //Output to console the GameObject's name and the following message
-        GlobalDebugger.Log("Cursor Entering " + name + " GameObject");
+        Debug.Log("Cursor Entering " + name + " GameObject");
         highlight.SetActive(true);
     }
 
@@ -39,7 +39,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             ItemInstance itemToSwap = storedItem;
             InventoryFrame oldParent = selectedItem.oldParentItem;
             
-            GlobalDebugger.Log("Performing swap between " + selectedItem.itemType.ToString() + " and " + itemToSwap.itemType.ToString());
+            Debug.Log("Performing swap between " + selectedItem.itemType.ToString() + " and " + itemToSwap.itemType.ToString());
             
             // Temporarily store old parent reference before any operations
             InventoryFrame tempOldParent = oldParent;
@@ -60,7 +60,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             // Equip the new item
             if(acceptedItemType != ItemTypes.Any)
             {
-                PlayerEquipped.EquipItem(selectedItem);
+                EquipItem(selectedItem);
             }
             
             // Set the old item in the previous slot
@@ -74,7 +74,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
                 // Equip the swapped item if its new location is an equipment slot
                 if(tempOldParent.acceptedItemType != ItemTypes.Any)
                 {
-                    PlayerEquipped.EquipItem(itemToSwap);
+                    tempOldParent.EquipItem(itemToSwap);
                 }
             }
         }
@@ -86,7 +86,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public void OnItemDropFail()
     {
-        GlobalDebugger.Log("OnItemDropFail");
+        Debug.Log("OnItemDropFail");
         if (storedItem != null)
         {
             // Just reposition the stored item, don't re-equip it (it's already equipped)
@@ -106,7 +106,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             // Unequip from old slot if it was an equipment slot
             if(item.oldParentItem.acceptedItemType != ItemTypes.Any)
             {
-                PlayerEquipped.UnequipItem(item);
+                item.oldParentItem.UnequipItem(item);
             }
         }
         
@@ -122,7 +122,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         // Unequip if this is an equipment slot
         if(storedItem != null && acceptedItemType != ItemTypes.Any)
         {
-            PlayerEquipped.UnequipItem(storedItem);
+            UnequipItem(storedItem);
         }
         
         storedItem = null;
@@ -132,11 +132,11 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         if(storedItem != null)
         {
-            GlobalDebugger.Log("Slot already occupied.");
+            Debug.Log("Slot already occupied.");
             return false;
         }
         if (!ItemInstance.selected) {
-            GlobalDebugger.Log("No item selected.");
+            Debug.Log("No item selected.");
             return false; 
         }
         if (acceptedItemType == ItemTypes.Any) return true;
@@ -144,7 +144,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         {
             return true;
         }
-        GlobalDebugger.Log("Invalid item " + ItemInstance.selected.itemType.ToString() + ". Required: " + acceptedItemType.ToString());
+        Debug.LogWarning("Invalid item " + ItemInstance.selected.itemType.ToString() + ". Required: " + acceptedItemType.ToString());
         return false;
     }
 
@@ -158,12 +158,12 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         
         if (storedItem == null) 
         {
-            GlobalDebugger.Log("Cannot swap: no stored item");
+            Debug.Log("Cannot swap: no stored item");
             return false;
         }
         if (!ItemInstance.selected) 
         {
-            GlobalDebugger.Log("Cannot swap: no selected item");
+            Debug.Log("Cannot swap: no selected item");
             return false;
         }
         
@@ -173,7 +173,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         bool selectedItemFitsHere = (acceptedItemType == ItemTypes.Any || selectedItem.itemType == acceptedItemType);
         if(!selectedItemFitsHere)
         {
-            GlobalDebugger.Log("Cannot swap: selected item doesn't fit here. Selected: " + selectedItem.itemType.ToString() + ", Required: " + acceptedItemType.ToString());
+            Debug.LogWarning("Cannot swap: selected item doesn't fit here. Selected: " + selectedItem.itemType.ToString() + ", Required: " + acceptedItemType.ToString());
         }
         
         // Check if the stored item can go in the old parent slot
@@ -184,19 +184,19 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             storedItemFitsInOldParent = (oldParentType == ItemTypes.Any || storedItem.itemType == oldParentType);
             if(!storedItemFitsInOldParent)
             {
-                GlobalDebugger.Log("Cannot swap: stored item doesn't fit in old parent. Stored: " + storedItem.itemType.ToString() + ", Old Parent Accepts: " + oldParentType.ToString());
+                Debug.LogWarning("Cannot swap: stored item doesn't fit in old parent. Stored: " + storedItem.itemType.ToString() + ", Old Parent Accepts: " + oldParentType.ToString());
             }
         }
         else
         {
-            GlobalDebugger.Log("Cannot swap: no old parent");
+            Debug.Log("Cannot swap: no old parent");
         }
         
         bool canSwap = selectedItemFitsHere && storedItemFitsInOldParent;
         
         if(canSwap)
         {
-            GlobalDebugger.Log("Can swap items: " + selectedItem.itemType.ToString() + " with " + storedItem.itemType.ToString());
+            Debug.Log("Can swap items: " + selectedItem.itemType.ToString() + " with " + storedItem.itemType.ToString());
         }
         
         return canSwap;
@@ -204,7 +204,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     private void TryEquip(ItemInstance item)
     {
-        GlobalDebugger.Log("Trying to equip " + item.itemType.ToString() + " (oldParent: " + (item.oldParentItem != null ? item.oldParentItem.name : "null") + ")");
+        Debug.Log("Trying to equip " + item.itemType.ToString() + " (oldParent: " + (item.oldParentItem != null ? item.oldParentItem.name : "null") + ")");
         // Only equip if this is an equipment slot (not Any type) AND the item was dragged from somewhere else
         if(acceptedItemType != ItemTypes.Any && item.oldParentItem != null) 
         {
@@ -212,8 +212,33 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         }
     }
 
+    /// <summary>
+    /// Equip an item using the new PlayerEquipmentManager system
+    /// </summary>
     private void EquipItem(ItemInstance item)
     {
-        PlayerEquipped.EquipItem(item);
+        if (PlayerEquipmentManager.Instance != null)
+        {
+            PlayerEquipmentManager.Instance.EquipItemWithUI(item);
+        }
+        else
+        {
+            Debug.LogError("InventoryFrame: PlayerEquipmentManager.Instance is null!");
+        }
+    }
+    
+    /// <summary>
+    /// Unequip an item using the new PlayerEquipmentManager system
+    /// </summary>
+    private void UnequipItem(ItemInstance item)
+    {
+        if (PlayerEquipmentManager.Instance != null)
+        {
+            PlayerEquipmentManager.Instance.UnequipItemWithUI(item.itemType);
+        }
+        else
+        {
+            Debug.LogError("InventoryFrame: PlayerEquipmentManager.Instance is null!");
+        }
     }
 }

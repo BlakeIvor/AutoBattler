@@ -3,17 +3,15 @@ using UnityEngine.U2D.Animation;
 using System.Collections.Generic;
 
 /// <summary>
-/// Manages character visual representation by applying sprites from equipped items to body parts
-/// Uses Unity's Sprite Library system for runtime sprite swapping
-/// Updated to support the new body part structure
+/// Manages character visual representation by applying sprites from equipped items to body parts.
+/// Uses Unity's Sprite Library system for runtime sprite swapping.
+/// Gets equipment data from PlayerEquipmentManager (global data) or CombatActor (local data).
 /// </summary>
 public class CharacterVisual : MonoBehaviour
 {
-    [Header("References")]
-    [Tooltip("Reference to PlayerEquipped component (leave null to auto-find)")]
-    public PlayerEquipped playerEquipped;
-    [Tooltip("Reference to CombatActor component (for combat scenes)")]
-    public CombatActor combatActor;
+    [Header("Equipment Provider")]
+    [Tooltip("Equipment provider component (auto-detected if null)")]
+    public MonoBehaviour equipmentProvider;
 
     [Header("Body Part Sprite Resolvers")]
     [Tooltip("Assign SpriteResolver components for each body part")]
@@ -42,33 +40,36 @@ public class CharacterVisual : MonoBehaviour
     [Tooltip("Update visuals every frame (disable if only updating on equipment change)")]
     public bool updateEveryFrame = false;
     
+    [Header("Debug")]
+    [Tooltip("Enable detailed debug logging")]
+    public bool enableDebugLogging = false;
+    
     private Dictionary<BodyPartType, SpriteResolver> bodyPartResolvers;
+    private IEquipmentProvider equipmentProviderInterface;
 
     private void Awake()
     {
-        // Auto-find PlayerEquipped if not assigned
-        if (playerEquipped == null)
-        {
-            playerEquipped = GetComponent<PlayerEquipped>();
-            if (playerEquipped == null)
-            {
-                playerEquipped = PlayerEquipped.Instance;
-            }
-        }
-        
-        // Auto-find CombatActor if not assigned
-        if (combatActor == null)
-        {
-            combatActor = GetComponent<CombatActor>();
-        }
-        
-        // Initialize body part renderer dictionary
+        // Initialize body part renderer dictionary first
         InitializeBodyPartRenderers();
+        
+        // Auto-find equipment provider if not assigned
+        FindEquipmentProvider();
     }
 
     private void Start()
     {
-        // Initial update
+        // Delay initial update to ensure all systems are ready
+        StartCoroutine(DelayedInitialUpdate());
+    }
+    
+    private System.Collections.IEnumerator DelayedInitialUpdate()
+    {
+        yield return new WaitForEndOfFrame();
+        
+        // Re-find equipment provider in case it wasn't ready during Awake
+        FindEquipmentProvider();
+        
+        // Initial visual update
         UpdateAllVisuals();
     }
 
@@ -81,8 +82,49 @@ public class CharacterVisual : MonoBehaviour
     }
     
     /// <summary>
+    /// Find and cache the equipment provider component
+    /// </summary>
+    private void FindEquipmentProvider()
+    {
+        if (equipmentProvider != null)
+        {
+            equipmentProviderInterface = equipmentProvider as IEquipmentProvider;
+            if (enableDebugLogging)
+                Debug.Log($"[CharacterVisual] Using assigned equipment provider: {equipmentProvider.name}");
+        }
+        else
+        {
+            // Try to find CombatActor on this GameObject first (local data)
+            var combatActor = GetComponent<CombatActor>();
+            if (combatActor != null)
+            {
+                equipmentProvider = combatActor;
+                equipmentProviderInterface = combatActor;
+                if (enableDebugLogging)
+                    Debug.Log("[CharacterVisual] Using CombatActor (local data)");
+            }
+            else if (PlayerEquipmentManager.Instance != null)
+            {
+                // Fallback to PlayerEquipmentManager (global data)
+                equipmentProvider = PlayerEquipmentManager.Instance;
+                equipmentProviderInterface = PlayerEquipmentManager.Instance;
+                if (enableDebugLogging)
+                    Debug.Log("[CharacterVisual] Found PlayerEquipmentManager (global data)");
+            }
+        }
+        
+        if (equipmentProviderInterface == null)
+        {
+            Debug.LogError($"[CharacterVisual] No equipment provider found for {gameObject.name}!");
+        }
+        else if (enableDebugLogging)
+        {
+            Debug.Log($"[CharacterVisual] Equipment provider ready: {equipmentProviderInterface.GetType().Name}");
+        }
+    }
+    
+    /// <summary>
     /// Initialize the dictionary mapping body parts to their sprite resolvers
-    /// Updated to support the new body part structure with fallbacks for legacy resolvers
     /// </summary>
     private void InitializeBodyPartRenderers()
     {
@@ -113,6 +155,16 @@ public class CharacterVisual : MonoBehaviour
             { BodyPartType.PrimaryWeapon, primaryWeaponResolver },
             { BodyPartType.SecondaryWeapon, secondaryWeaponResolver }
         };
+        
+        if (enableDebugLogging)
+        {
+            int assignedResolvers = 0;
+            foreach (var kvp in bodyPartResolvers)
+            {
+                if (kvp.Value != null) assignedResolvers++;
+            }
+            Debug.Log($"[CharacterVisual] Initialized {assignedResolvers}/{bodyPartResolvers.Count} sprite resolvers");
+        }
     }
     
     /// <summary>
@@ -120,45 +172,55 @@ public class CharacterVisual : MonoBehaviour
     /// </summary>
     public void UpdateAllVisuals()
     {
-        // Determine which equipment source to use
-        bool hasPlayerEquipped = playerEquipped != null;
-        bool hasCombatActor = combatActor != null;
+        if (enableDebugLogging)
+            Debug.Log("[CharacterVisual] UpdateAllVisuals called");
         
-        if (!hasPlayerEquipped && !hasCombatActor)
+        if (equipmentProviderInterface == null)
         {
-            GlobalDebugger.Log("[CharacterVisual] No equipment source found (PlayerEquipped or CombatActor)!");
+            if (enableDebugLogging)
+                Debug.LogWarning("[CharacterVisual] No equipment provider - setting all to base appearance");
+            SetAllToBaseAppearance();
             return;
         }
         
-        // Clear all body parts first
-        ClearAllBodyParts();
+        // Set all body parts to base appearance first
+        SetAllToBaseAppearance();
         
-        // Apply visuals from each equipped item
+        // Apply visuals from each equipped item (this will override base where equipment exists)
         ApplyItemVisuals(ItemTypes.Helmet);
         ApplyItemVisuals(ItemTypes.Armor);
         ApplyItemVisuals(ItemTypes.Boots);
         ApplyItemVisuals(ItemTypes.Primary);
         ApplyItemVisuals(ItemTypes.Secondary);
+        
+        if (enableDebugLogging)
+            Debug.Log("[CharacterVisual] Visual update completed");
     }
     
     /// <summary>
     /// Apply visuals from a specific equipped item type using Sprite Library
-    /// Category = BodyPartType (e.g., "RShoulder"), Label = ItemID (e.g., "IronChestplate")
     /// </summary>
     private void ApplyItemVisuals(ItemTypes itemType)
     {
-        // Get equipped item from either PlayerEquipped or CombatActor
-        ItemData itemData = GetEquippedItemData(itemType);
+        if (equipmentProviderInterface == null) return;
+        
+        // Get equipped item data
+        ItemData itemData = equipmentProviderInterface.GetEquippedItem(itemType);
         
         if (itemData == null)
         {
+            if (enableDebugLogging)
+                Debug.Log($"[CharacterVisual] No {itemType} equipped - body parts will use base appearance");
             return;
         }
         
+        Debug.Log($"[CharacterVisual] ?? Applying {itemType} visuals: {itemData.itemID} ({itemData.displayName})");
+        
         string itemLabel = itemData.itemID;
+        int appliedCount = 0;
+        int attemptedCount = 0;
         
         // Apply sprite to each relevant body part using Sprite Library
-        // The category is the body part type, the label is the item ID
         foreach (var kvp in bodyPartResolvers)
         {
             BodyPartType bodyPart = kvp.Key;
@@ -166,58 +228,97 @@ public class CharacterVisual : MonoBehaviour
             
             if (resolver != null && ShouldApplyToBodyPart(itemType, bodyPart))
             {
-                // Set category to body part name, label to item ID
+                attemptedCount++;
                 string category = bodyPart.ToString();
+                
+                if (enableDebugLogging)
+                    Debug.Log($"[CharacterVisual] ?? Attempting to set {category}:{itemLabel}");
                 
                 if (SetSpriteResolverLabel(resolver, category, itemLabel))
                 {
-                    GlobalDebugger.Log($"[CharacterVisual] Applied {category}:{itemLabel} from {itemData.displayName}");
+                    appliedCount++;
+                    Debug.Log($"[CharacterVisual] ? Applied {category}:{itemLabel}");
                 }
+                else
+                {
+                    Debug.LogWarning($"[CharacterVisual] ? Failed to apply {category}:{itemLabel} - sprite not found in Sprite Library, falling back to base");
+                    // Fall back to base if equipment sprite doesn't exist
+                    SetSpriteResolverToBase(resolver, category);
+                }
+            }
+        }
+        
+        if (appliedCount > 0)
+        {
+            Debug.Log($"[CharacterVisual] ?? Applied {itemType} to {appliedCount}/{attemptedCount} body parts successfully");
+        }
+        else if (attemptedCount > 0)
+        {
+            Debug.LogWarning($"[CharacterVisual] ?? Failed to apply {itemType} to any body parts - check Sprite Library setup");
+        }
+    }
+    
+    /// <summary>
+    /// Set all sprite resolvers to use "Base" appearance
+    /// </summary>
+    private void SetAllToBaseAppearance()
+    {
+        if (enableDebugLogging)
+            Debug.Log("[CharacterVisual] Setting all body parts to base appearance");
+        
+        foreach (var kvp in bodyPartResolvers)
+        {
+            BodyPartType bodyPart = kvp.Key;
+            SpriteResolver resolver = kvp.Value;
+            
+            if (resolver != null)
+            {
+                string category = bodyPart.ToString();
+                SetSpriteResolverToBase(resolver, category);
             }
         }
     }
     
     /// <summary>
-    /// Get equipped item data from either PlayerEquipped or CombatActor
+    /// Set a specific sprite resolver to use "Base" appearance
     /// </summary>
-    private ItemData GetEquippedItemData(ItemTypes itemType)
+    private bool SetSpriteResolverToBase(SpriteResolver resolver, string category)
     {
-        // Try PlayerEquipped first
-        if (playerEquipped != null)
+        try
         {
-            ItemInstance equippedItem = playerEquipped.GetEquippedItem(itemType);
-            if (equippedItem != null)
+            resolver.SetCategoryAndLabel(category, "Base");
+            resolver.ResolveSpriteToSpriteRenderer();
+            
+            var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
+            bool success = spriteRenderer != null && spriteRenderer.sprite != null;
+            
+            if (enableDebugLogging)
             {
-                return equippedItem.ItemData;
+                string status = success ? "? Set to base" : "? Base not found";
+                Debug.Log($"[CharacterVisual] {category}:Base - {status}");
             }
+            
+            return success;
         }
-        
-        // Try CombatActor
-        if (combatActor != null)
+        catch (System.Exception ex)
         {
-            return combatActor.GetEquippedItem(itemType);
+            if (enableDebugLogging)
+                Debug.LogWarning($"[CharacterVisual] Failed to set {category} to Base: {ex.Message}");
+            return false;
         }
-        
-        return null;
     }
     
     /// <summary>
     /// Determine if an item type should apply to a specific body part
-    /// Updated to support: boots affect legs and feet, helmet affects helmet and head, 
-    /// primary affects primary weapon, secondary affects secondary weapon, 
-    /// armor affects arms, hands, and torso
     /// </summary>
     private bool ShouldApplyToBodyPart(ItemTypes itemType, BodyPartType bodyPart)
     {
         switch (itemType)
         {
             case ItemTypes.Helmet:
-                // Helmet affects helmet and head
-                return bodyPart == BodyPartType.Helmet || 
-                       bodyPart == BodyPartType.Head;
+                return bodyPart == BodyPartType.Helmet || bodyPart == BodyPartType.Head;
                        
             case ItemTypes.Armor:
-                // Armor affects torso, arms, hands, and shoulders
                 return bodyPart == BodyPartType.Torso ||
                        bodyPart == BodyPartType.FrontShoulder ||
                        bodyPart == BodyPartType.RearShoulder ||
@@ -227,7 +328,6 @@ public class CharacterVisual : MonoBehaviour
                        bodyPart == BodyPartType.RearForearm;
                        
             case ItemTypes.Boots:
-                // Boots affect legs and feet
                 return bodyPart == BodyPartType.FrontThigh ||
                        bodyPart == BodyPartType.RearThigh ||
                        bodyPart == BodyPartType.FrontCalve ||
@@ -255,40 +355,27 @@ public class CharacterVisual : MonoBehaviour
         {
             resolver.SetCategoryAndLabel(category, label);
             resolver.ResolveSpriteToSpriteRenderer();
-            return true;
+            
+            // Verify the sprite was actually set
+            var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
+            return spriteRenderer != null && spriteRenderer.sprite != null;
         }
-        catch (System.Exception)
+        catch (System.Exception ex)
         {
-            // Label doesn't exist in this category - this is normal for body parts not used by this item
+            if (enableDebugLogging)
+                Debug.LogWarning($"[CharacterVisual] Sprite resolver error: {ex.Message}");
             return false;
         }
     }
     
     /// <summary>
-    /// Clear all body part sprites by setting them to empty/default
-    /// </summary>
-    public void ClearAllBodyParts()
-    {
-        foreach (var resolver in bodyPartResolvers.Values)
-        {
-            if (resolver != null)
-            {
-                // Set to a default "Empty" label if it exists, or just clear the sprite
-                var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
-                if (spriteRenderer != null)
-                {
-                    spriteRenderer.sprite = null;
-                }
-            }
-        }
-    }
-    
-    /// <summary>
-    /// Clear sprites for a specific item type
+    /// Clear sprites for a specific item type by setting affected body parts back to base
     /// </summary>
     public void ClearItemVisuals(ItemTypes itemType)
     {
-        // Clear only the body parts used by this item type
+        if (enableDebugLogging)
+            Debug.Log($"[CharacterVisual] Clearing {itemType} visuals - setting to base appearance");
+        
         foreach (var kvp in bodyPartResolvers)
         {
             BodyPartType bodyPart = kvp.Key;
@@ -296,17 +383,14 @@ public class CharacterVisual : MonoBehaviour
             
             if (resolver != null && ShouldApplyToBodyPart(itemType, bodyPart))
             {
-                var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
-                if (spriteRenderer != null)
-                {
-                    spriteRenderer.sprite = null;
-                }
+                string category = bodyPart.ToString();
+                SetSpriteResolverToBase(resolver, category);
             }
         }
     }
     
     /// <summary>
-    /// Update visuals for a specific body part using Sprite Library
+    /// Update visuals for a specific body part
     /// </summary>
     public void UpdateBodyPart(BodyPartType bodyPart, string category, string label)
     {
@@ -315,6 +399,50 @@ public class CharacterVisual : MonoBehaviour
             if (resolver != null)
             {
                 SetSpriteResolverLabel(resolver, category, label);
+            }
+        }
+    }
+    
+    /// <summary>
+    /// Debug method to check current equipment and visual state
+    /// </summary>
+    [ContextMenu("Debug Visual State")]
+    public void DebugVisualState()
+    {
+        Debug.Log("=== CharacterVisual Debug State ===");
+        
+        if (equipmentProviderInterface == null)
+        {
+            Debug.LogWarning("? No equipment provider");
+            return;
+        }
+        
+        Debug.Log($"? Equipment provider: {equipmentProviderInterface.GetType().Name}");
+        
+        // Check equipment data
+        foreach (ItemTypes itemType in System.Enum.GetValues(typeof(ItemTypes)))
+        {
+            if (itemType == ItemTypes.Any) continue;
+            
+            var itemData = equipmentProviderInterface.GetEquippedItem(itemType);
+            string status = itemData != null ? $"? {itemData.itemID}" : "? EMPTY";
+            Debug.Log($"  {itemType}: {status}");
+        }
+        
+        // Check sprite resolvers
+        Debug.Log("Sprite Resolvers:");
+        foreach (var kvp in bodyPartResolvers)
+        {
+            var resolver = kvp.Value;
+            if (resolver != null)
+            {
+                var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
+                string spriteStatus = spriteRenderer?.sprite != null ? $"? {spriteRenderer.sprite.name}" : "? null";
+                Debug.Log($"  {kvp.Key}: {spriteStatus}");
+            }
+            else
+            {
+                Debug.Log($"  {kvp.Key}: ? NO RESOLVER");
             }
         }
     }
