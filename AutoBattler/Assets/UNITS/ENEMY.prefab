@@ -1214,8 +1214,8 @@ MonoBehaviour:
   bootsID: 
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 196120386926276115}
-  currentHealth: 100
-  maxHealth: 100
+  currentHealth: 10
+  maxHealth: 10
   healthText: {fileID: 0}
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}

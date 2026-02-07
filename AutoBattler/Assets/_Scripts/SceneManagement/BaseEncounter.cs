@@ -36,14 +36,6 @@ public class BaseEncounter : MonoBehaviour
     [Header("Settings")]
     public bool autoInitialize = true;
     
-    // Independent timer state
-    private float playerTimer;
-    private bool playerTimerActive = false;
-    private CombatAction playerPendingAction = null;
-    private Dictionary<CombatActor, float> enemyTimers = new Dictionary<CombatActor, float>();
-    private Dictionary<CombatActor, bool> enemyTimersActive = new Dictionary<CombatActor, bool>();
-    private Dictionary<CombatActor, CombatAction> enemyPendingActions = new Dictionary<CombatActor, CombatAction>();
-    
     // Systems
     public CooldownManager playerCooldownManager { get; private set; }
     public Dictionary<CombatActor, CooldownManager> enemyCooldownManagers { get; private set; } = new Dictionary<CombatActor, CooldownManager>();
@@ -100,20 +92,15 @@ public class BaseEncounter : MonoBehaviour
         {
             GlobalDebugger.Log("[BaseEncounter] Already initialized!");
             return;
+            
         }
         
-        GlobalDebugger.Log("[BaseEncounter] === INITIALIZING INDEPENDENT TIMER COMBAT ===");
+        GlobalDebugger.Log("[BaseEncounter] === INITIALIZING REAL-TIME COMBAT ===");
         
         // Initialize cooldown managers for all actors
         playerCooldownManager = new CooldownManager();
         
-        foreach (var enemy in enemies)
-        {
-            if (enemy != null)
-            {
-                enemyCooldownManagers[enemy] = new CooldownManager();
-            }
-        }
+        
         
         // Setup player from PlayerEquipped data
         SetupPlayer();
@@ -299,7 +286,7 @@ public class BaseEncounter : MonoBehaviour
     
     private void UpdateAllCooldowns()
     {
-        float deltaTime = Time.deltaTime;
+        if (!isInitialized || !combatActive) return;
         
         // Update player cooldowns
         if (playerCooldownManager != null)
@@ -645,17 +632,33 @@ public class BaseEncounter : MonoBehaviour
     
     private void OnVictory()
     {
-        if (isVictory) return;
-        
-        isVictory = true;
-        combatActive = false;
-        
-        GlobalDebugger.Log("[BaseEncounter] === VICTORY ===");
-        AddToCombatLog("VICTORY! All enemies defeated!");
+         GlobalDebugger.Log("[DEBUG] Victory triggered — but NOT ending combat");
+
+        // destroy exisitng enemies
+        foreach (var e in enemies)
+            if (e != null)
+                Destroy(e.gameObject);
+
+        enemies.Clear();
+        enemyCooldownManagers.Clear();
+        selectedTarget = null;
+
+        // spawn next wave
+        SpawnRandomWave();
+
+        AutoSelectFirstEnemy();
+
+        // reset combat state
+        combatActive = true;
+        isVictory = false;
+        isDefeat = false;
+
         UpdateCombatStatusUI();
         
-        // Stop all timers
-        StopAllTimers();
+        if (primaryAttackButton != null)
+            primaryAttackButton.interactable = false;
+        if (secondaryAttackButton != null)
+            secondaryAttackButton.interactable = false;
     }
     
     private void OnDefeat()
@@ -806,7 +809,6 @@ public class BaseEncounter : MonoBehaviour
         {
             return enemyCooldownManagers[actor];
         }
-        
-        return null;
     }
+
 }

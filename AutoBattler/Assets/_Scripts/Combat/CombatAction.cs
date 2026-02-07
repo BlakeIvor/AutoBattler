@@ -55,9 +55,23 @@ public class CombatAction
         }
         
         // Apply damage
-        int actualDamage = target.TakeDamage(damage);
+        int finalDamage = damage;
+
+        // 如果目标是玩家，就不掉血（调试用）
+        if (target.isPlayer) finalDamage = 0;
+
+        int actualDamage = target.TakeDamage(finalDamage);
+        if (finalDamage <= 0)
+            {
+                GlobalDebugger.Log("[CombatAction] Damage blocked (debug): target is player");
+                return;
+            }
         
+        int actualdamage = target.TakeDamage(finalDamage);
+                
         GlobalDebugger.Log($"[CombatAction] {target.actorName} took {actualDamage} damage!");
+        GlobalDebugger.Log($"[DEBUG] target={target.actorName} isPlayer={target.isPlayer} isEnemy={target.isEnemy} dmg={damage}");
+
     }
 }
 
