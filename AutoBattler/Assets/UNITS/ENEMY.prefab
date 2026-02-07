@@ -1204,7 +1204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a371820f21b83f24d974299beaaa61ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatActor
-  actorName: Enemy1
+  actorName: Enemy2
   isPlayer: 0
   isEnemy: 1
   helmetID: RedHelmet

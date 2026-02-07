@@ -9,6 +9,7 @@ using TMPro;
 /// Main scene manager for INDEPENDENT TIMER combat encounters.
 /// Player acts on 3-second intervals, enemies act on 5-second intervals.
 /// All timers run independently and do not block each other.
+/// Uses wave system for enemy spawning with scriptable object support.
 /// </summary>
 public class BaseEncounter : MonoBehaviour
 {
@@ -33,8 +34,20 @@ public class BaseEncounter : MonoBehaviour
     public float enemyActionInterval = 5f;
     public GameObject[] playerTimeIndicators = new GameObject[3];
     
+    [Header("Wave System")]
+    public Transform spawnPoint;
+    private List<EnemyWave> remainingWaves = new List<EnemyWave>();
+    
     [Header("Settings")]
     public bool autoInitialize = true;
+    
+    // Independent timer state
+    private float playerTimer;
+    private bool playerTimerActive = false;
+    private CombatAction playerPendingAction = null;
+    private Dictionary<CombatActor, float> enemyTimers = new Dictionary<CombatActor, float>();
+    private Dictionary<CombatActor, bool> enemyTimersActive = new Dictionary<CombatActor, bool>();
+    private Dictionary<CombatActor, CombatAction> enemyPendingActions = new Dictionary<CombatActor, CombatAction>();
     
     // Systems
     public CooldownManager playerCooldownManager { get; private set; }
@@ -84,7 +97,7 @@ public class BaseEncounter : MonoBehaviour
     }
     
     /// <summary>
-    /// Initialize combat encounter with independent timers
+    /// Initialize combat encounter with independent timers and wave system
     /// </summary>
     public void InitializeCombat()
     {
@@ -92,15 +105,18 @@ public class BaseEncounter : MonoBehaviour
         {
             GlobalDebugger.Log("[BaseEncounter] Already initialized!");
             return;
-            
         }
         
-        GlobalDebugger.Log("[BaseEncounter] === INITIALIZING REAL-TIME COMBAT ===");
+        GlobalDebugger.Log("[BaseEncounter] === INITIALIZING INDEPENDENT TIMER COMBAT WITH WAVES ===");
+        
+        // Initialize wave pool and spawn first wave
+        InitializeWavePool();
+        enemies.Clear();
+        enemyCooldownManagers.Clear();
+        SpawnRandomWave();
         
         // Initialize cooldown managers for all actors
         playerCooldownManager = new CooldownManager();
-        
-        
         
         // Setup player from PlayerEquipped data
         SetupPlayer();
@@ -126,7 +142,67 @@ public class BaseEncounter : MonoBehaviour
         StartIndependentCombat();
         
         isInitialized = true;
-        GlobalDebugger.Log("[BaseEncounter] Independent timer combat initialized successfully");
+        GlobalDebugger.Log("[BaseEncounter] Independent timer combat with waves initialized successfully");
+    }
+    
+    /// <summary>
+    /// Initialize the wave pool from the lists component
+    /// </summary>
+    private void InitializeWavePool()   
+    {
+        lists wavesList = GetComponent<lists>();
+        if (wavesList != null && wavesList.allWaves != null)
+        {
+            remainingWaves = new List<EnemyWave>(wavesList.allWaves);
+            GlobalDebugger.Log($"[BaseEncounter] Wave pool initialized: {remainingWaves.Count} waves");
+        }
+        else
+        {
+            GlobalDebugger.Log("[BaseEncounter] Warning: No waves list found or waves are empty!");
+        }
+    }
+
+    /// <summary>
+    /// Spawn a random wave of enemies from the wave pool
+    /// </summary>
+    private void SpawnRandomWave()
+    {
+        if (remainingWaves.Count == 0)
+        {
+            GlobalDebugger.Log("[BaseEncounter] No waves left!");
+            return;
+        }
+        
+        int randomIndex = Random.Range(0, remainingWaves.Count);
+        EnemyWave wave = remainingWaves[randomIndex];
+        
+        GlobalDebugger.Log($"[BaseEncounter] Spawning wave with {wave.enemies.Count} enemies");
+        AddToCombatLog($"New wave incoming! {wave.enemies.Count} enemies!");
+        
+        foreach (GameObject enemyPrefab in wave.enemies)
+        {
+            if (enemyPrefab == null) continue;
+            
+            // Create random spawn offset around spawn point
+            Vector2 offset2D = Random.insideUnitCircle * 1.5f;
+            Vector3 offset = new Vector3(offset2D.x, 0f, offset2D.y);
+            
+            Vector3 basePos = spawnPoint != null ? spawnPoint.position : Vector3.zero;
+            Vector3 pos = basePos + offset;
+            
+            GameObject obj = Instantiate(enemyPrefab, pos, Quaternion.identity);
+            
+            CombatActor actor = obj.GetComponent<CombatActor>();
+            if (actor != null)
+            {
+                enemies.Add(actor);
+                enemyCooldownManagers[actor] = new CooldownManager();
+                GlobalDebugger.Log($"[BaseEncounter] Spawned enemy: {actor.actorName}");
+            }
+        }
+        
+        // Remove this wave from the pool (no repeat for now)
+        remainingWaves.RemoveAt(randomIndex);
     }
     
     /// <summary>
@@ -259,6 +335,13 @@ public class BaseEncounter : MonoBehaviour
     
     private void Update()
     {
+        // Debug key to force next wave (for testing)
+        if (Input.GetKeyDown(KeyCode.N))
+        {
+            GlobalDebugger.Log("[DEBUG] Force spawn next wave");
+            OnVictory(); // This will clean up current enemies and spawn next wave
+        }
+        
         if (!isInitialized || !combatActive) return;
         
         // Update all cooldowns continuously in real-time
@@ -286,7 +369,7 @@ public class BaseEncounter : MonoBehaviour
     
     private void UpdateAllCooldowns()
     {
-        if (!isInitialized || !combatActive) return;
+        float deltaTime = Time.deltaTime;
         
         // Update player cooldowns
         if (playerCooldownManager != null)
@@ -632,33 +715,56 @@ public class BaseEncounter : MonoBehaviour
     
     private void OnVictory()
     {
-         GlobalDebugger.Log("[DEBUG] Victory triggered — but NOT ending combat");
+        GlobalDebugger.Log("[BaseEncounter] === WAVE CLEARED ===");
+        AddToCombatLog("Wave cleared!");
 
-        // destroy exisitng enemies
+        // Destroy existing enemies
         foreach (var e in enemies)
+        {
             if (e != null)
                 Destroy(e.gameObject);
+        }
 
         enemies.Clear();
         enemyCooldownManagers.Clear();
         selectedTarget = null;
 
-        // spawn next wave
-        SpawnRandomWave();
+        // Spawn next wave if available
+        if (remainingWaves.Count > 0)
+        {
+            AddToCombatLog($"Preparing next wave... {remainingWaves.Count} waves remaining");
+            SpawnRandomWave();
+            
+            // Initialize new enemies
+            foreach (var enemy in enemies)
+            {
+                if (enemy != null)
+                {
+                    enemy.Initialize();
+                }
+            }
+            
+            AutoSelectFirstEnemy();
+            InitializeEnemyTimers();
 
-        AutoSelectFirstEnemy();
-
-        // reset combat state
-        combatActive = true;
-        isVictory = false;
-        isDefeat = false;
-
-        UpdateCombatStatusUI();
-        
-        if (primaryAttackButton != null)
-            primaryAttackButton.interactable = false;
-        if (secondaryAttackButton != null)
-            secondaryAttackButton.interactable = false;
+            // Reset combat state for next wave
+            combatActive = true;
+            isVictory = false;
+            isDefeat = false;
+            
+            UpdateCombatStatusUI();
+            AddToCombatLog("Next wave spawned! Fight continues!");
+        }
+        else
+        {
+            // No more waves - true victory
+            isVictory = true;
+            combatActive = false;
+            GlobalDebugger.Log("[BaseEncounter] === TRUE VICTORY - ALL WAVES CLEARED ===");
+            AddToCombatLog("VICTORY! All waves defeated!");
+            UpdateCombatStatusUI();
+            StopAllTimers();
+        }
     }
     
     private void OnDefeat()
@@ -715,7 +821,13 @@ public class BaseEncounter : MonoBehaviour
                     timerInfo += " [ACTION QUEUED]";
             }
             
-            combatStatusText.text = "INDEPENDENT TIMER COMBAT" + timerInfo;
+            string waveInfo = "";
+            if (remainingWaves.Count > 0)
+            {
+                waveInfo = $" | Waves: {remainingWaves.Count}";
+            }
+            
+            combatStatusText.text = "INDEPENDENT TIMER COMBAT" + timerInfo + waveInfo;
             combatStatusText.color = Color.green;
         }
         else
@@ -809,6 +921,7 @@ public class BaseEncounter : MonoBehaviour
         {
             return enemyCooldownManagers[actor];
         }
+        
+        return null;
     }
-
 }
