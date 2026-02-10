@@ -40,21 +40,44 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: -2935915139601322294, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: -5156993582514690110, guid: ca210a36827f2254188c20cccdc8dda2, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -2935915139601322294, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
-    - m_Name: RedHelmet
-      m_Hash: 295432516
-      m_Sprite: {fileID: -2935915139601322294, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -2935915139601322294, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
-    - m_Name: GreyHelmet
-      m_Hash: 747040488
-      m_Sprite: {fileID: -2935915139601322294, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -2935915139601322294, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: -5156993582514690110, guid: ca210a36827f2254188c20cccdc8dda2, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 3
+    m_EntryOverrideCount: 1
+  - m_Name: Nose
+    m_Hash: 550421485
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Base
+      m_Hash: 545673567
+      m_Sprite: {fileID: 629553134381121590, guid: 8c8af294255fde24fa20e6c538118110, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 629553134381121590, guid: 8c8af294255fde24fa20e6c538118110, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 1
+  - m_Name: EyeOutlineLeft
+    m_Hash: 553189788
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Base
+      m_Hash: 545673567
+      m_Sprite: {fileID: 5141760670510271424, guid: cc8b789945a15ba418afa6b959d22b41, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 5141760670510271424, guid: cc8b789945a15ba418afa6b959d22b41, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 1
+  - m_Name: EyeOutlineRight
+    m_Hash: 234937847
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Base
+      m_Hash: 545673567
+      m_Sprite: {fileID: -4077014396740012951, guid: cc8b789945a15ba418afa6b959d22b41, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -4077014396740012951, guid: cc8b789945a15ba418afa6b959d22b41, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 1
   - m_Name: PrimaryWeapon
     m_Hash: 47176804
     m_CategoryList: []
@@ -86,22 +109,27 @@ MonoBehaviour:
     m_Hash: 466739925
     m_CategoryList: []
     m_OverrideEntries:
-    - m_Name: Base
-      m_Hash: 545673567
+    - m_Name: BaseOld
+      m_Hash: 126595560
       m_Sprite: {fileID: 3589993050914570440, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 3589993050914570440, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+    - m_Name: Base
+      m_Hash: 545673567
+      m_Sprite: {fileID: -7434415034931289899, guid: eee1be597b011d849bf94fcd3a85a929, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -7434415034931289899, guid: eee1be597b011d849bf94fcd3a85a929, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 1
+    m_EntryOverrideCount: 2
   - m_Name: Front-Foot
     m_Hash: 488807614
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: 2763663899355065091, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: 4018814452851649147, guid: 5d1e389664b32fe4b87aad0413d562d8, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 2763663899355065091, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: 4018814452851649147, guid: 5d1e389664b32fe4b87aad0413d562d8, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Front-Forearm
@@ -110,9 +138,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: -8409194148289495985, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: 4532184272158799668, guid: c5069ccd846479a499a82968c327ca05, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -8409194148289495985, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: 4532184272158799668, guid: c5069ccd846479a499a82968c327ca05, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Front-Hand
@@ -121,9 +149,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: 2841527738877789695, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: 140433255743585067, guid: e6c84f217bf5aeb4a99d70319142d535, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 2841527738877789695, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: 140433255743585067, guid: e6c84f217bf5aeb4a99d70319142d535, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Front-Shoulder
@@ -132,9 +160,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: 1403434328484048991, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: -8172951491898735231, guid: b64619f691143944c92e7e1d78603f85, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 1403434328484048991, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: -8172951491898735231, guid: b64619f691143944c92e7e1d78603f85, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Front-Thigh
@@ -143,9 +171,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: -7172828257870117103, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: -6403658811604531045, guid: b024e17d7ff585844bbae392f08f9ef4, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -7172828257870117103, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: -6403658811604531045, guid: b024e17d7ff585844bbae392f08f9ef4, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Rear-Calve
@@ -154,9 +182,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Rear-Calve_0
       m_Hash: 959342071
-      m_Sprite: {fileID: 7329405879784972165, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: -7434415034931289899, guid: 1545d05e80fffb84a956af9f9ef28f88, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 7329405879784972165, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: -7434415034931289899, guid: 1545d05e80fffb84a956af9f9ef28f88, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Rear-Foot
@@ -165,9 +193,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: -9142358665394490649, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: 4018814452851649147, guid: c6e7bd5eef4f94449a026c148a32db78, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -9142358665394490649, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: 4018814452851649147, guid: c6e7bd5eef4f94449a026c148a32db78, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Rear-Forearm
@@ -176,9 +204,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: 6968591500741025445, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: 4532184272158799668, guid: 73008b97be57f5a4696a3e3ab12cfe39, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 6968591500741025445, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: 4532184272158799668, guid: 73008b97be57f5a4696a3e3ab12cfe39, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Rear-Hand
@@ -187,9 +215,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: -7226779730768151477, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: 140433255743585067, guid: 44e5c2de1e3ad944495c848de1576d21, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -7226779730768151477, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: 140433255743585067, guid: 44e5c2de1e3ad944495c848de1576d21, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Rear-Shoulder
@@ -198,9 +226,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: 4547367221291077109, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: -8172951491898735231, guid: 68c5877d2463deb4db2f265b0a73c0e6, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 4547367221291077109, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: -8172951491898735231, guid: 68c5877d2463deb4db2f265b0a73c0e6, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Rear-Thigh
@@ -209,9 +237,9 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: 1769508049858464648, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: -6403658811604531045, guid: 46eb4e22b6dee494d8c353babebaa45f, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 1769508049858464648, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: -6403658811604531045, guid: 46eb4e22b6dee494d8c353babebaa45f, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Torso
@@ -220,11 +248,22 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: -9085448197959909372, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_Sprite: {fileID: -5281422124547630143, guid: d1ea43bc86661e24a89f9551a3db32ca, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -9085448197959909372, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
+      m_SpriteOverride: {fileID: -5281422124547630143, guid: d1ea43bc86661e24a89f9551a3db32ca, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 1
+  - m_Name: Hips
+    m_Hash: 517015057
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Base
+      m_Hash: 545673567
+      m_Sprite: {fileID: -1709720086395690108, guid: 2d69d2c16e7820f40a373a91fa8ef300, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1709720086395690108, guid: 2d69d2c16e7820f40a373a91fa8ef300, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639056856376807084
+  m_ModificationHash: 639063049852836562
   m_Version: 1
