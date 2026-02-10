@@ -183,6 +183,9 @@ public class BaseEncounter : MonoBehaviour
             {
                 enemies.Add(actor);
                 enemyCooldownManagers[actor] = new CooldownManager();
+                
+                // Initialize weapon effects for this enemy
+                InitializeWeaponEffects(actor, enemyCooldownManagers[actor]);
             }
         }
         
@@ -220,6 +223,9 @@ public class BaseEncounter : MonoBehaviour
             Debug.Log($"  Armor: {(armor != null ? armor.itemID : "NONE")}");
             Debug.Log($"  Boots: {(boots != null ? boots.itemID : "NONE")}");
             
+            // Initialize weapon effects for player
+            InitializeWeaponEffects(player, playerCooldownManager);
+            
             // Calculate total stats for verification
             int totalAttack = player.GetAttackPower(true) + player.GetAttackPower(false);
             int totalDefense = player.GetDefense();
@@ -237,6 +243,28 @@ public class BaseEncounter : MonoBehaviour
         {
             Debug.LogError("[BaseEncounter] PlayerEquipmentManager not available during player setup!");
             AddToCombatLog("? Error: Equipment system not available!");
+        }
+    }
+    
+    /// <summary>
+    /// Initialize weapon effects for an actor
+    /// </summary>
+    private void InitializeWeaponEffects(CombatActor actor, CooldownManager cooldownManager)
+    {
+        // Initialize primary weapon effect
+        ItemData primaryWeapon = actor.GetEquippedItem(ItemTypes.Primary);
+        if (primaryWeapon?.weaponEffect != null)
+        {
+            primaryWeapon.weaponEffect.OnEquipped(cooldownManager, true);
+            AddToCombatLog($"?? Primary weapon effect: {primaryWeapon.weaponEffect.effectName}");
+        }
+        
+        // Initialize secondary weapon effect
+        ItemData secondaryWeapon = actor.GetEquippedItem(ItemTypes.Secondary);
+        if (secondaryWeapon?.weaponEffect != null)
+        {
+            secondaryWeapon.weaponEffect.OnEquipped(cooldownManager, false);
+            AddToCombatLog($"?? Secondary weapon effect: {secondaryWeapon.weaponEffect.effectName}");
         }
     }
     
@@ -278,9 +306,9 @@ public class BaseEncounter : MonoBehaviour
     private void StartIndependentCombat()
     {
         AddToCombatLog("Combat begins!");
-        AddToCombatLog("Player actions: 3-second intervals");
-        AddToCombatLog("Enemy actions: 5-second intervals");
-        AddToCombatLog("All timers run independently!");
+        AddToCombatLog("Player actions: 3-second intervals (cooldowns are turn-based)");
+        AddToCombatLog("Enemy actions: 5-second intervals (cooldowns are turn-based)");
+        AddToCombatLog("Weapon cooldowns decrement each turn/interval!");
         
         AutoSelectFirstEnemy();
         combatActive = true;
@@ -320,8 +348,7 @@ public class BaseEncounter : MonoBehaviour
         
         if (!isInitialized || !combatActive) return;
         
-        // Update all cooldowns continuously in real-time
-        UpdateAllCooldowns();
+        // Note: No longer updating cooldowns with deltaTime - they are now turn-based
         
         // Process player timer
         ProcessPlayerTimer();
@@ -343,26 +370,6 @@ public class BaseEncounter : MonoBehaviour
         }
     }
     
-    private void UpdateAllCooldowns()
-    {
-        float deltaTime = Time.deltaTime;
-        
-        // Update player cooldowns
-        if (playerCooldownManager != null)
-        {
-            playerCooldownManager.Update(deltaTime);
-        }
-        
-        // Update enemy cooldowns
-        foreach (var enemy in enemies)
-        {
-            if (enemy != null && enemy.IsAlive && enemyCooldownManagers.ContainsKey(enemy))
-            {
-                enemyCooldownManagers[enemy].Update(deltaTime);
-            }
-        }
-    }
-    
     private void ProcessPlayerTimer()
     {
         if (!playerTimerActive || player == null || !player.IsAlive) return;
@@ -372,7 +379,13 @@ public class BaseEncounter : MonoBehaviour
         
         if (playerTimer <= 0f)
         {
-            // Player timer expired 
+            // Player timer expired - this represents a "turn" completion
+            // Decrement player cooldowns by one turn
+            if (playerCooldownManager != null)
+            {
+                playerCooldownManager.DecrementCooldowns();
+            }
+            
             if (playerPendingAction == null)
             {
                 // No action queued - timer expires with no action
@@ -401,6 +414,13 @@ public class BaseEncounter : MonoBehaviour
                 
                 if (enemyTimers[enemy] <= 0f)
                 {
+                    // Enemy timer expired - this represents a "turn" completion for this enemy
+                    // Decrement enemy cooldowns by one turn
+                    if (enemyCooldownManagers.ContainsKey(enemy))
+                    {
+                        enemyCooldownManagers[enemy].DecrementCooldowns();
+                    }
+                    
                     if (!enemyPendingActions.ContainsKey(enemy))
                     {
                         // Enemy timer expired - make decision
@@ -507,9 +527,9 @@ public class BaseEncounter : MonoBehaviour
         var cooldownManager = enemyCooldownManagers[enemy];
         if (cooldownManager == null) return;
         
-        // Choose weapon based on availability
-        bool useSecondary = (cooldownManager.SecondaryCooldown <= 0f);
-        bool usePrimary = !useSecondary && (cooldownManager.PrimaryCooldown <= 0f);
+        // Choose weapon based on availability (now using turn-based cooldowns)
+        bool useSecondary = (cooldownManager.SecondaryCooldown <= 0);
+        bool usePrimary = !useSecondary && (cooldownManager.PrimaryCooldown <= 0);
         
         if (useSecondary || usePrimary)
         {
@@ -578,9 +598,9 @@ public class BaseEncounter : MonoBehaviour
             return;
         }
         
-        if (playerCooldownManager.PrimaryCooldown > 0f)
+        if (playerCooldownManager.PrimaryCooldown > 0)
         {
-            AddToCombatLog("Primary weapon still on cooldown!");
+            AddToCombatLog($"Primary weapon still on cooldown! ({playerCooldownManager.PrimaryCooldown} turns remaining)");
             return;
         }
         
@@ -611,9 +631,9 @@ public class BaseEncounter : MonoBehaviour
             return;
         }
         
-        if (playerCooldownManager.SecondaryCooldown > 0f)
+        if (playerCooldownManager.SecondaryCooldown > 0)
         {
-            AddToCombatLog("Secondary weapon still on cooldown!");
+            AddToCombatLog($"Secondary weapon still on cooldown! ({playerCooldownManager.SecondaryCooldown} turns remaining)");
             return;
         }
         
@@ -799,28 +819,30 @@ public class BaseEncounter : MonoBehaviour
         
         if (primaryCooldownText != null)
         {
-            if (playerCooldownManager.PrimaryCooldown <= 0f)
+            if (playerCooldownManager.PrimaryCooldown <= 0)
             {
                 primaryCooldownText.text = "READY";
                 primaryCooldownText.color = Color.green;
             }
             else
             {
-                primaryCooldownText.text = $"{playerCooldownManager.PrimaryCooldown:F1}s";
+                string turnText = playerCooldownManager.PrimaryCooldown == 1 ? "turn" : "turns";
+                primaryCooldownText.text = $"{playerCooldownManager.PrimaryCooldown} {turnText}";
                 primaryCooldownText.color = Color.yellow;
             }
         }
         
         if (secondaryCooldownText != null)
         {
-            if (playerCooldownManager.SecondaryCooldown <= 0f)
+            if (playerCooldownManager.SecondaryCooldown <= 0)
             {
                 secondaryCooldownText.text = "READY";
                 secondaryCooldownText.color = Color.green;
             }
             else
             {
-                secondaryCooldownText.text = $"{playerCooldownManager.SecondaryCooldown:F1}s";
+                string turnText = playerCooldownManager.SecondaryCooldown == 1 ? "turn" : "turns";
+                secondaryCooldownText.text = $"{playerCooldownManager.SecondaryCooldown} {turnText}";
                 secondaryCooldownText.color = Color.yellow;
             }
         }
@@ -836,14 +858,14 @@ public class BaseEncounter : MonoBehaviour
         if (primaryAttackButton != null)
         {
             primaryAttackButton.interactable = combatIsActive && 
-                                             (playerCooldownManager.PrimaryCooldown <= 0f) && 
+                                             (playerCooldownManager.PrimaryCooldown <= 0) && 
                                              noActionQueued;
         }
         
         if (secondaryAttackButton != null)
         {
             secondaryAttackButton.interactable = combatIsActive && 
-                                               (playerCooldownManager.SecondaryCooldown <= 0f) && 
+                                               (playerCooldownManager.SecondaryCooldown <= 0) && 
                                                noActionQueued;
         }
     }

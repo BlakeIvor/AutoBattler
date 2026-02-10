@@ -1,3 +1,4 @@
+using AutoBattlerCombat;
 using UnityEngine;
 
 /// <summary>
@@ -22,8 +23,12 @@ public class ItemData : ScriptableObject
     [Tooltip("Attack power for weapons, defense for armor")]
     public int effectValue = 10;
     
-    [Tooltip("Cooldown in seconds for weapon attacks")]
-    public float cooldown = 1.0f;
+    [Tooltip("Cooldown in turns for weapon attacks")]
+    public int cooldown = 1;
+    
+    [Header("Special Effects")]
+    [Tooltip("Optional weapon effect for special behaviors")]
+    public CustomWeaponEffect weaponEffect;
     
     private void OnValidate()
     {
@@ -36,11 +41,11 @@ public class ItemData : ScriptableObject
         // Set default cooldowns based on item type
         if (itemType == ItemTypes.Primary && cooldown == 0)
         {
-            cooldown = 1.5f;
+            cooldown = 0;
         }
         else if (itemType == ItemTypes.Secondary && cooldown == 0)
         {
-            cooldown = 2.5f;
+            cooldown = 1;
         }
     }
 }

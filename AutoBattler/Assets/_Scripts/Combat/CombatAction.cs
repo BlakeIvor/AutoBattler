@@ -34,104 +34,64 @@ public class CombatAction
         // Get target's defense
         int defense = target.GetDefense();
         
-        // Calculate final damage (minimum 1)
-        damage = Mathf.Max(1, attackPower - defense);
+        // Calculate base damage (minimum 1)
+        int baseDamage = Mathf.Max(1, attackPower - defense);
         
+        // Apply weapon effect damage modifications
+        ItemData weaponData = attacker.GetEquippedItem(usePrimaryWeapon ? ItemTypes.Primary : ItemTypes.Secondary);
+        if (weaponData?.weaponEffect != null)
+        {
+            baseDamage = weaponData.weaponEffect.ModifyDamage(attacker, target, weaponData, usePrimaryWeapon, baseDamage);
+        }
+        
+        damage = baseDamage;
     }
     
     /// <summary>
-    /// Execute the combat action
+    /// Execute the combat action with weapon effects
     /// </summary>
     public void Execute()
     {
-        
         if (!target.IsAlive)
         {
             Debug.LogWarning($"[CombatAction] Target {target.actorName} is already dead!");
             return;
         }
         
+        // Get weapon data for effects
+        ItemData weaponData = attacker.GetEquippedItem(usePrimaryWeapon ? ItemTypes.Primary : ItemTypes.Secondary);
+        
         // Apply damage
         int finalDamage = damage;
-
-        if (target.isPlayer) finalDamage = 0;
-
-        int actualDamage = target.TakeDamage(finalDamage);
-        if (finalDamage <= 0)
+        if (target.isPlayer) finalDamage = 0; // Your existing debug logic
+        
+        // Call weapon effect OnAttack (for visual effects, multiple hits, etc.)
+        if (weaponData?.weaponEffect != null)
+        {
+            weaponData.weaponEffect.OnAttack(attacker, target, weaponData, usePrimaryWeapon, finalDamage);
+        }
+        else
+        {
+            // Standard single attack if no special effect
+            int actualDamage = target.TakeDamage(finalDamage);
+            if (finalDamage > 0)
             {
-                Debug.Log("[CombatAction] Damage blocked (debug): target is player");
-                return;
+                Debug.Log($"[CombatAction] {target.actorName} took {actualDamage} damage!");
             }
+        }
         
-        int actualdamage = target.TakeDamage(finalDamage);
-                
-        Debug.Log($"[CombatAction] {target.actorName} took {actualDamage} damage!");
+        if (finalDamage <= 0)
+        {
+            Debug.Log("[CombatAction] Damage blocked (debug): target is player");
+            return;
+        }
+        
+        // Call weapon effect OnAttackComplete (for state updates, hit counting, etc.)
+        if (weaponData?.weaponEffect != null)
+        {
+            weaponData.weaponEffect.OnAttackComplete(attacker, target, weaponData, usePrimaryWeapon, finalDamage);
+        }
+        
         Debug.Log($"[DEBUG] target={target.actorName} isPlayer={target.isPlayer} isEnemy={target.isEnemy} dmg={damage}");
-
-    }
-}
-
-/// <summary>
-/// Manages cooldowns for an actor's abilities
-/// </summary>
-public class CooldownManager
-{
-    private float primaryCooldown = 0f;
-    private float secondaryCooldown = 0f;
-    
-    public float PrimaryCooldown => primaryCooldown;
-    public float SecondaryCooldown => secondaryCooldown;
-    
-    public bool IsPrimaryReady => primaryCooldown <= 0f;
-    public bool IsSecondaryReady => secondaryCooldown <= 0f;
-    
-    /// <summary>
-    /// Check if any weapon is ready
-    /// </summary>
-    public bool IsAnyWeaponReady => IsPrimaryReady || IsSecondaryReady;
-    
-    /// <summary>
-    /// Update cooldowns based on delta time (for independent timer system)
-    /// </summary>
-    public void Update(float deltaTime)
-    {
-        if (primaryCooldown > 0)
-        {
-            primaryCooldown -= deltaTime;
-            if (primaryCooldown < 0) primaryCooldown = 0;
-        }
-        
-        if (secondaryCooldown > 0)
-        {
-            secondaryCooldown -= deltaTime;
-            if (secondaryCooldown < 0) secondaryCooldown = 0;
-        }
-    }
-    
-    /// <summary>
-    /// Set primary weapon on cooldown
-    /// </summary>
-    public void SetPrimaryCooldown(float duration)
-    {
-        primaryCooldown = duration;
-        Debug.Log($"[CooldownManager] Primary weapon on cooldown: {duration}s");
-    }
-    
-    /// <summary>
-    /// Set secondary weapon on cooldown
-    /// </summary>
-    public void SetSecondaryCooldown(float duration)
-    {
-        secondaryCooldown = duration;
-        Debug.Log($"[CooldownManager] Secondary weapon on cooldown: {duration}s");
-    }
-    
-    /// <summary>
-    /// Reset all cooldowns
-    /// </summary>
-    public void Reset()
-    {
-        primaryCooldown = 0f;
-        secondaryCooldown = 0f;
     }
 }

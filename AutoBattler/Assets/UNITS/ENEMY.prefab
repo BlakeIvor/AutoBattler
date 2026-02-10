@@ -1204,19 +1204,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a371820f21b83f24d974299beaaa61ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatActor
+  actorConfig: {fileID: 0}
   actorName: Enemy2
   isPlayer: 0
   isEnemy: 1
-  helmetID: RedHelmet
-  primaryID: 
-  secondaryID: 
-  armorID: 
-  bootsID: 
+  equipment:
+    helmetID: 
+    primaryWeaponID: 
+    secondaryWeaponID: 
+    armorID: 
+    bootsID: 
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 196120386926276115}
-  currentHealth: 10
-  maxHealth: 10
-  healthText: {fileID: 0}
+  currentHealth: 100
+  maxHealth: 100
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
   selectionIndicator: {fileID: 4437130487468490975}

@@ -18,8 +18,4 @@ MonoBehaviour:
   icon: {fileID: -8224449061652494951, guid: 37d6a851ceec27c4c8a697e9cf612d93, type: 3}
   description: 
   effectValue: 20
-  cooldown: 0.3
-  spriteLibraryNote: 'Configure sprites in the Sprite Library Asset.
-
-    Category:
-    BodyPartType, Label: itemID'
+  cooldown: 1
