@@ -2474,8 +2474,7 @@ MonoBehaviour:
     - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
     - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
   - enemies:
-    - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
-    - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
+    - {fileID: 6141642892547769415, guid: e560f037fd33b50439a75f02c243ab69, type: 3}
 --- !u!1 &1758410657
 GameObject:
   m_ObjectHideFlags: 0
