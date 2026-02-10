@@ -15,5 +15,5 @@ MonoBehaviour:
   effectName: Rocket Effect
   description: Rocket Effect does extra AOE damage
   initialCooldown: 4
-  AOEDamagePercent: 0.6
+  AOEDamagePercent: 60
   readyMessage: Weapon is now fully charged!
