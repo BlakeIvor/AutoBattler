@@ -71,11 +71,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 216
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 188.427
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_LocalPosition.x
@@ -111,7 +111,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 85
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -177,11 +177,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 216
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 188.427
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_LocalPosition.x
@@ -213,11 +213,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -58.00001
+      value: -24.3687
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 85
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -230,10 +230,6 @@ PrefabInstance:
     - target: {fileID: 442425300802226279, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6077307947685011611, guid: d126008bd04e5994b815f231d953e0db, type: 3}
-      propertyPath: m_Name
-      value: PrimaryImage
       objectReference: {fileID: 0}
     - target: {fileID: 6409952808183953196, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_Name
