@@ -3,19 +3,19 @@ using UnityEngine;
 
 public class PlayerAccount : MonoBehaviour
 {
-    static public PlayerAccount instance;
+    static public PlayerAccount Instance;
     public bool isOnline = false;
     public PlayerData playerData;
 
     private void Awake()
     {
-        if (instance != null && instance != this)
+        if (Instance != null && Instance != this)
         {
             Destroy(this.gameObject);
             return;
         }
         DontDestroyOnLoad(this.gameObject);
-        instance = this;
+        Instance = this;
 
         // Initialize player data
         if (isOnline)

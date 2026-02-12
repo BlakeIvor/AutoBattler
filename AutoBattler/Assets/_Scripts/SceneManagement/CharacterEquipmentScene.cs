@@ -150,7 +150,7 @@ public class CharacterEquipmentScene : MonoBehaviour
     {
         Debug.Log("[CharacterEquipmentScene] Loading player data for equipment scene with UI");
         
-        if (PlayerAccount.instance?.playerData == null)
+        if (PlayerAccount.Instance?.playerData == null)
         {
             Debug.LogWarning("[CharacterEquipmentScene] Cannot load - PlayerAccount data not available");
             return;
@@ -163,14 +163,14 @@ public class CharacterEquipmentScene : MonoBehaviour
         }
         
         // Load inventory items into UI
-        if (inventoryHolder != null && PlayerAccount.instance.playerData.ownedItems != null)
+        if (inventoryHolder != null && PlayerAccount.Instance.playerData.ownedItems != null)
         {
-            inventoryHolder.LoadOwnedItems(PlayerAccount.instance.playerData.ownedItems);
-            Debug.Log($"[CharacterEquipmentScene] Loaded {PlayerAccount.instance.playerData.ownedItems.Length} owned items into inventory UI");
+            inventoryHolder.LoadOwnedItems(PlayerAccount.Instance.playerData.ownedItems);
+            Debug.Log($"[CharacterEquipmentScene] Loaded {PlayerAccount.Instance.playerData.ownedItems.Length} owned items into inventory UI");
         }
         
         // Load equipped items with UI instantiation
-        LoadEquipmentWithUI(PlayerAccount.instance.playerData.equippedItems);
+        LoadEquipmentWithUI(PlayerAccount.Instance.playerData.equippedItems);
         
         Debug.Log("[CharacterEquipmentScene] Player data loaded with UI instantiation complete");
     }
