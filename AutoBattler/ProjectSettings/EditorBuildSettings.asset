@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SceneAssets/CharacterEquipment.unity
     guid: 8ce5f9919cb1cee4096714d7b8a30772
+  - enabled: 1
+    path: Assets/Scenes/Menus/Menus.unity
+    guid: 99ce4b5f5b26fd14caa93794ba2442d5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
