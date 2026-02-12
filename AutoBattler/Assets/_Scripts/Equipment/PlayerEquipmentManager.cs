@@ -22,6 +22,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         if (Instance == null)
         {
             Instance = this;
+            this.gameObject.transform.parent = null;
             DontDestroyOnLoad(gameObject);
         }
         else

@@ -1564,7 +1564,7 @@ GameObject:
   - component: {fileID: 1438806579}
   - component: {fileID: 1438806581}
   m_Layer: 0
-  m_Name: CharacterEquipmentSceneManager
+  m_Name: EquipmentManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
