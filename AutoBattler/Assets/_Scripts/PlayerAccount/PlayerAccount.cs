@@ -160,6 +160,10 @@ public class PlayerData
     [Header("Player Information")]
     public string playerName;
 
+    [Header("Class Selection")]
+    public string selectedClassId;
+
+
     [Header("Inventory")]
     public string[] ownedItems;
     public string[] equippedItems;
@@ -169,6 +173,8 @@ public class PlayerData
         playerName = "NewPlayer";
         ownedItems = new string[0];
         equippedItems = new string[0];
+        selectedClassId = "";
+
     }
 
     public PlayerData(string name, string[] items, string[] equipped)
