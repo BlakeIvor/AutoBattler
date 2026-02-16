@@ -45,26 +45,36 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             // Temporarily store old parent reference before any operations
             InventoryFrame tempOldParent = oldParent;
             
-            // Clear both slots first (this will unequip both items if they're in equipment slots)
-            ClearStoredItem();
-            if(tempOldParent != null)
+            // Handle unequipping for equipment slots without destroying ItemInstances
+            var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
+            
+            // Unequip the dragged item if it's from equipment slot
+            if (selectedItem.oldParentItem != null && selectedItem.oldParentItem.acceptedItemType != ItemTypes.Any && equipmentScene != null)
             {
-                tempOldParent.ClearStoredItem();
+                equipmentScene.UnequipItemWithoutDestroy(selectedItem.itemType);
             }
             
-            // Now place items in their new locations without clearing old parents
-            // Set the new item in this slot
+            // Unequip the target item if it's in equipment slot
+            if (this.acceptedItemType != ItemTypes.Any && equipmentScene != null)
+            {
+                equipmentScene.UnequipItemWithoutDestroy(itemToSwap.itemType);
+            }
+            
+            // Clear slot references without calling unequip logic
+            this.ClearStoredItemReference();
+            if(tempOldParent != null)
+            {
+                tempOldParent.ClearStoredItemReference();
+            }
+            
+            // Now place items in their new locations
+            // Set the dragged item in this slot
             storedItem = selectedItem;
             selectedItem.transform.SetParent(this.transform);
             selectedItem.parentItem = this;
             selectedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-            // Equip the new item
-            if(acceptedItemType != ItemTypes.Any)
-            {
-                EquipItem(selectedItem);
-            }
             
-            // Set the old item in the previous slot
+            // Set the target item in the old parent slot
             if(tempOldParent != null)
             {
                 tempOldParent.storedItem = itemToSwap;
@@ -72,11 +82,17 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
                 itemToSwap.parentItem = tempOldParent;
                 itemToSwap.oldParentItem = tempOldParent;
                 itemToSwap.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-                // Equip the swapped item if its new location is an equipment slot
-                if(tempOldParent.acceptedItemType != ItemTypes.Any)
-                {
-                    tempOldParent.EquipItem(itemToSwap);
-                }
+            }
+            
+            // Now handle equipping for items that moved to equipment slots
+            if(acceptedItemType != ItemTypes.Any && equipmentScene != null)
+            {
+                equipmentScene.EquipItemWithUI(selectedItem);
+            }
+            
+            if(tempOldParent != null && tempOldParent.acceptedItemType != ItemTypes.Any && equipmentScene != null)
+            {
+                equipmentScene.EquipItemWithUI(itemToSwap);
             }
             
             selectedItem.MarkDropHandled();
