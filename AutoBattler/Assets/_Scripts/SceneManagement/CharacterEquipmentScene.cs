@@ -180,7 +180,7 @@ public class CharacterEquipmentScene : MonoBehaviour
     /// </summary>
     public void LoadEquipmentWithUI(string[] equippedItemIDs)
     {
-        Debug.Log("[CharacterEquipmentScene] Loading equipment with UI instantiation");
+        Debug.Log($"[CharacterEquipmentScene] LoadEquipmentWithUI called with {(equippedItemIDs?.Length ?? 0)} items");
         
         // First ensure data is loaded in PlayerEquipmentManager
         PlayerEquipmentManager.Instance.LoadEquipmentData(equippedItemIDs);
@@ -190,11 +190,81 @@ public class CharacterEquipmentScene : MonoBehaviour
     }
     
     /// <summary>
+    /// Refresh equipment UI from current PlayerEquipmentManager data (called by PlayerEquipmentManager)
+    /// This recreates UI instances without reloading the data
+    /// </summary>
+    public void RefreshEquipmentUI()
+    {
+        Debug.Log("[CharacterEquipmentScene]  RefreshEquipmentUI called - recreating UI from current equipment data");
+        
+        if (PlayerEquipmentManager.Instance == null)
+        {
+            Debug.LogError("[CharacterEquipmentScene] PlayerEquipmentManager not available for UI refresh");
+            return;
+        }
+        
+        // Clear existing equipment UI instances first
+        ClearEquipmentUI();
+        
+        // Create fresh UI instances from current data
+        CreateUIInstancesFromData();
+        
+        Debug.Log("[CharacterEquipmentScene] Equipment UI refresh complete");
+    }
+    
+    /// <summary>
+    /// Clear existing equipment UI instances
+    /// </summary>
+    private void ClearEquipmentUI()
+    {
+        Debug.Log("[CharacterEquipmentScene] Clearing existing equipment UI instances");
+        
+        var equipmentSlots = new[] { helmetSlot, primarySlot, secondarySlot, armorSlot, bootsSlot };
+        var equipmentImages = new[] { helmetImage, primaryImage, secondaryImage, armorImage, bootsImage };
+        
+        // Clear equipment slot instances
+        for (int i = 0; i < equipmentSlots.Length; i++)
+        {
+            var slot = equipmentSlots[i];
+            if (slot != null)
+            {
+                var storedItem = slot.GetStoredItem();
+                if (storedItem != null)
+                {
+                    Debug.Log($"[CharacterEquipmentScene] Destroying existing item in slot: {storedItem.itemID}");
+                    slot.ClearStoredItem();
+                    Destroy(storedItem.gameObject);
+                }
+            }
+        }
+        
+        // Clear equipment visual images
+        for (int i = 0; i < equipmentImages.Length; i++)
+        {
+            var image = equipmentImages[i];
+            if (image != null)
+            {
+                image.sprite = null;
+                image.enabled = false;
+            }
+        }
+        
+        // Clear internal references
+        helmetInstance = null;
+        primaryInstance = null;
+        secondaryInstance = null;
+        armorInstance = null;
+        bootsInstance = null;
+        
+        Debug.Log("[CharacterEquipmentScene] Equipment UI cleared");
+    }
+    
+    /// <summary>
     /// Create UI instances from loaded data (equipment scene only)
     /// </summary>
     private void CreateUIInstancesFromData()
     {
-        Debug.Log("[CharacterEquipmentScene] Creating UI instances from data");
+        Debug.Log("[CharacterEquipmentScene] Creating UI instances from PlayerEquipmentManager data");
         
         var helmet = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Helmet);
         var primary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Primary);
@@ -202,11 +272,35 @@ public class CharacterEquipmentScene : MonoBehaviour
         var armor = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Armor);
         var boots = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Boots);
         
-        if (helmet != null) CreateUIInstanceForItem(ItemTypes.Helmet, helmet);
-        if (primary != null) CreateUIInstanceForItem(ItemTypes.Primary, primary);
-        if (secondary != null) CreateUIInstanceForItem(ItemTypes.Secondary, secondary);
-        if (armor != null) CreateUIInstanceForItem(ItemTypes.Armor, armor);
-        if (boots != null) CreateUIInstanceForItem(ItemTypes.Boots, boots);
+        int itemsCreated = 0;
+        
+        if (helmet != null) 
+        { 
+            CreateUIInstanceForItem(ItemTypes.Helmet, helmet); 
+            itemsCreated++; 
+        }
+        if (primary != null) 
+        { 
+            CreateUIInstanceForItem(ItemTypes.Primary, primary); 
+            itemsCreated++; 
+        }
+        if (secondary != null) 
+        { 
+            CreateUIInstanceForItem(ItemTypes.Secondary, secondary); 
+            itemsCreated++; 
+        }
+        if (armor != null) 
+        { 
+            CreateUIInstanceForItem(ItemTypes.Armor, armor); 
+            itemsCreated++; 
+        }
+        if (boots != null) 
+        { 
+            CreateUIInstanceForItem(ItemTypes.Boots, boots); 
+            itemsCreated++; 
+        }
+        
+        Debug.Log($"[CharacterEquipmentScene] Created {itemsCreated} equipment UI instances");
     }
     
     /// <summary>
@@ -214,7 +308,11 @@ public class CharacterEquipmentScene : MonoBehaviour
     /// </summary>
     private void CreateUIInstanceForItem(ItemTypes itemType, ItemData itemData)
     {
-        if (itemInstancePrefab == null) return;
+        if (itemInstancePrefab == null) 
+        {
+            Debug.LogError("[CharacterEquipmentScene] ItemInstance prefab not assigned!");
+            return;
+        }
         
         InventoryFrame targetSlot = GetEquipmentSlot(itemType);
         if (targetSlot == null)
@@ -222,6 +320,8 @@ public class CharacterEquipmentScene : MonoBehaviour
             Debug.LogWarning($"[CharacterEquipmentScene] No slot found for {itemType}");
             return;
         }
+        
+        Debug.Log($"[CharacterEquipmentScene] Creating ItemInstance for {itemType}: {itemData.itemID} in slot on {targetSlot.gameObject.name}");
         
         // Create ItemInstance
         ItemInstance itemInstance = Instantiate(itemInstancePrefab, targetSlot.transform);
@@ -278,6 +378,8 @@ public class CharacterEquipmentScene : MonoBehaviour
     /// </summary>
     public void UnequipItemWithUI(ItemTypes itemType)
     {
+        Debug.Log($"[CharacterEquipmentScene] Unequipping {itemType} with UI cleanup");
+        
         ItemInstance currentEquipped = GetEquippedItemInstance(itemType);
         
         if (currentEquipped != null)
@@ -298,7 +400,31 @@ public class CharacterEquipmentScene : MonoBehaviour
             targetImage.enabled = false;
         }
 
-        Debug.Log($"[CharacterEquipmentScene] Unequipped {itemType} with UI cleanup");
+        Debug.Log($"[CharacterEquipmentScene] Unequipped {itemType} with UI cleanup complete");
+    }
+    
+    /// <summary>
+    /// Unequip item without destroying the ItemInstance (used when moving to inventory)
+    /// </summary>
+    public void UnequipItemWithoutDestroy(ItemTypes itemType)
+    {
+        Debug.Log($"[CharacterEquipmentScene] Unequipping {itemType} without destroying UI instance");
+        
+        // Just clear the internal reference, don't destroy the ItemInstance
+        SetEquippedItemInstance(itemType, null);
+        
+        // Clear the equipment data in PlayerEquipmentManager
+        PlayerEquipmentManager.Instance.SetEquippedItem(itemType, null);
+        
+        // Clear character visual image
+        Image targetImage = GetEquipmentImage(itemType);
+        if (targetImage != null)
+        {
+            targetImage.sprite = null;
+            targetImage.enabled = false;
+        }
+
+        Debug.Log($"[CharacterEquipmentScene] Unequipped {itemType} without destroying instance - item moved to inventory");
     }
     
     /// <summary>

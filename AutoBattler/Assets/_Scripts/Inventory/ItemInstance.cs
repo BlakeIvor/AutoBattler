@@ -23,6 +23,7 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
     private RectTransform rectTransform;
     public InventoryFrame parentItem;
     public InventoryFrame oldParentItem;
+    private bool wasDropHandled = false;
     
     // Cached item data
     private ItemData itemData;
@@ -124,6 +125,7 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
         canvasGroup.blocksRaycasts = false;
         selected = this;
         oldParentItem = parentItem;
+        wasDropHandled = false;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -141,10 +143,22 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
     public void OnEndDrag(PointerEventData eventData)
     {
         canvasGroup.blocksRaycasts = true;
-        if(parentItem == oldParentItem)
+        
+        // If the drop wasn't handled by any InventoryFrame, return to original position
+        if (!wasDropHandled && oldParentItem != null)
         {
             oldParentItem.OnItemDropFail();
         }
+        
         selected = null;
+        wasDropHandled = false;
+    }
+    
+    /// <summary>
+    /// Mark that this item's drop was successfully handled
+    /// </summary>
+    public void MarkDropHandled()
+    {
+        wasDropHandled = true;
     }
 }

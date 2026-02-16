@@ -17,6 +17,9 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     [SerializeField] private ItemData armorData;
     [SerializeField] private ItemData bootsData;
 
+    // UI update control
+    private bool suppressUIUpdates = false;
+
     void Awake()
     {
         if (Instance == null)
@@ -105,7 +108,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     /// </summary>
     public void LoadEquipmentData(string[] equippedItemIDs)
     {
-        Debug.Log($"[PlayerEquipmentManager] 🔄 Loading equipment data for {(equippedItemIDs?.Length ?? 0)} items");
+        Debug.Log($"[PlayerEquipmentManager] Loading equipment data for {(equippedItemIDs?.Length ?? 0)} items");
         
         if (equippedItemIDs == null || equippedItemIDs.Length == 0)
         {
@@ -160,7 +163,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
             }
         }
         
-        // Now notify CharacterVisual components to update with the loaded data
+        // Trigger full UI refresh when loading from save data
         NotifyCharacterVisualsUpdated();
         
         Debug.Log("[PlayerEquipmentManager] Equipment data loading completed");
@@ -174,10 +177,41 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         SetEquippedItemInternal(itemType, itemData);
         Debug.Log($"[PlayerEquipmentManager] Equipment data set: {itemType} = {itemData?.itemID ?? "null"}");
         
-        // Notify CharacterVisual components to update
-        NotifyCharacterVisualsUpdated();
+        // Only notify CharacterVisuals (3D models), not UI during individual equip/unequip
+        // UI is handled directly by CharacterEquipmentScene.EquipItemWithUI/UnequipItemWithUI
+        if (!suppressUIUpdates)
+        {
+            NotifyCharacterVisualsOnly();
+        }
     }
     
+    /// <summary>
+    /// Notify only CharacterVisual components without triggering UI refresh
+    /// Used for individual equip/unequip operations
+    /// </summary>
+    private void NotifyCharacterVisualsOnly()
+    {
+        var characterVisuals = FindObjectsByType<CharacterVisual>(FindObjectsSortMode.None);
+        
+        if (characterVisuals.Length > 0)
+        {
+            Debug.Log($"[PlayerEquipmentManager] Updating {characterVisuals.Length} CharacterVisual components (no UI refresh)");
+            foreach (var visual in characterVisuals)
+            {
+                visual.UpdateAllVisuals();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Temporarily suppress UI updates (used during drag/drop operations)
+    /// </summary>
+    public void SetSuppressUIUpdates(bool suppress)
+    {
+        suppressUIUpdates = suppress;
+        Debug.Log($"[PlayerEquipmentManager] UI updates {(suppress ? "suppressed" : "enabled")}");
+    }
+
     /// <summary>
     /// Internal method to set equipment data without triggering notifications
     /// </summary>
@@ -240,15 +274,86 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     /// </summary>
     private void NotifyCharacterVisualsUpdated()
     {
+        Debug.Log("[PlayerEquipmentManager] Looking for CharacterVisual components...");
+        
         var characterVisuals = FindObjectsByType<CharacterVisual>(FindObjectsSortMode.None);
+        
+        Debug.Log($"[PlayerEquipmentManager] Found {characterVisuals.Length} CharacterVisual components");
+        
+        if (characterVisuals.Length == 0)
+        {
+            Debug.LogWarning("[PlayerEquipmentManager] No CharacterVisual components found in current scene!");
+            Debug.LogWarning("[PlayerEquipmentManager] Equipment data is loaded but no CharacterVisual to update");
+            
+            // For Menu scenes, we should trigger InventoryFrame updates instead
+            NotifyEquipmentUIUpdated();
+            return;
+        }
+        
         foreach (var visual in characterVisuals)
         {
+            Debug.Log($"[PlayerEquipmentManager] Updating CharacterVisual on GameObject: {visual.gameObject.name}");
             visual.UpdateAllVisuals();
         }
         
-        if (characterVisuals.Length > 0)
+        Debug.Log($"[PlayerEquipmentManager] 📡 Successfully updated {characterVisuals.Length} CharacterVisual components");
+    }
+
+    /// <summary>
+    /// Notify CharacterEquipmentScene to update InventoryFrames with equipment
+    /// </summary>
+    private void NotifyEquipmentUIUpdated()
+    {
+        Debug.Log("[PlayerEquipmentManager] Looking for CharacterEquipmentScene to update equipment UI...");
+        
+        // Start coroutine to wait for CharacterEquipmentScene to be ready
+        StartCoroutine(WaitForEquipmentSceneAndUpdate());
+    }
+
+    /// <summary>
+    /// Coroutine to wait for CharacterEquipmentScene to complete initialization before updating UI
+    /// </summary>
+    private System.Collections.IEnumerator WaitForEquipmentSceneAndUpdate()
+    {
+        CharacterEquipmentScene equipmentScene = null;
+        float timeout = 5f;
+        float elapsed = 0f;
+        
+        // Wait for CharacterEquipmentScene to exist and be ready
+        while (elapsed < timeout)
         {
-            Debug.Log($"[PlayerEquipmentManager] 📡 Updated {characterVisuals.Length} CharacterVisual components");
+            equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
+            
+            if (equipmentScene != null)
+            {
+                yield return new WaitForSeconds(0.1f);
+                break;
+            }
+            
+            yield return new WaitForEndOfFrame();
+            elapsed += Time.deltaTime;
+        }
+        
+        if (equipmentScene != null)
+        {
+            Debug.Log("[PlayerEquipmentManager] Found CharacterEquipmentScene, triggering UI update");
+            
+            // Update both equipment slots and inventory
+            string[] currentEquipment = GetEquippedItemNames();
+            equipmentScene.RefreshEquipmentUI();
+            
+            // Also refresh inventory if InventoryHolder exists
+            if (equipmentScene.inventoryHolder != null && GameManager.Instance?.playerAccount?.playerData?.ownedItems != null)
+            {
+                equipmentScene.inventoryHolder.LoadOwnedItems(GameManager.Instance.playerAccount.playerData.ownedItems);
+                Debug.Log($"[PlayerEquipmentManager] Also refreshed inventory with {GameManager.Instance.playerAccount.playerData.ownedItems.Length} items");
+            }
+            
+            Debug.Log($"[PlayerEquipmentManager] Updated equipment UI with {currentEquipment.Length} items");
+        }
+        else
+        {
+            Debug.LogWarning("[PlayerEquipmentManager] No CharacterEquipmentScene found - cannot update equipment UI");
         }
     }
     
@@ -270,7 +375,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         
         foreach (var (name, data) in items)
         {
-            string status = data != null ? $"✅ {data.itemID} ({data.displayName})" : "❌ EMPTY";
+            string status = data != null ? $" {data.itemID} ({data.displayName})" : "EMPTY";
             Debug.Log($"  {name}: {status}");
         }
         

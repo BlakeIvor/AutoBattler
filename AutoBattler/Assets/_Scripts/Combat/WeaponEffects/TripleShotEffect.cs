@@ -48,7 +48,7 @@ namespace AutoBattlerCombat
                     
                     // Apply damage
                     int actualDamage = target.TakeDamage(shotDamage);
-                    Debug.Log($"⚡ Triple Shot {i + 1}/3: {target.actorName} takes {actualDamage} damage!");
+                    Debug.Log($" Triple Shot {i + 1}/3: {target.actorName} takes {actualDamage} damage!");
                     
                     // Wait before next shot (except for the last one)
                     if (i < 2)

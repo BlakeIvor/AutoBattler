@@ -31,6 +31,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             ItemInstance selectedItem = ItemInstance.selected;
             SetStoredItem(selectedItem, false);
             selectedItem.parentItem = this;
+            selectedItem.MarkDropHandled();
         }
         else if(canSwapItems())
         {
@@ -77,6 +78,8 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
                     tempOldParent.EquipItem(itemToSwap);
                 }
             }
+            
+            selectedItem.MarkDropHandled();
         }
         else
         {
@@ -87,12 +90,20 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public void OnItemDropFail()
     {
         Debug.Log("OnItemDropFail");
-        if (storedItem != null)
+        
+        // Return the dragged item to its original position
+        if (ItemInstance.selected != null && ItemInstance.selected.oldParentItem != null)
         {
-            // Just reposition the stored item, don't re-equip it (it's already equipped)
-            storedItem.transform.SetParent(this.transform);
-            storedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+            ItemInstance draggedItem = ItemInstance.selected;
+            InventoryFrame originalSlot = draggedItem.oldParentItem;
+            
+            // Return the item to its original slot
+            originalSlot.storedItem = draggedItem;
+            draggedItem.transform.SetParent(originalSlot.transform);
+            draggedItem.parentItem = originalSlot;
+            draggedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
         }
+        
         ItemInstance.selected = null;
     }
 
@@ -101,12 +112,33 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         // Clear the item from its old parent if it exists (unless we're doing a swap)
         if (!skipClearOldParent && item.oldParentItem != null && item.oldParentItem != this)
         {
-            item.oldParentItem.ClearStoredItem();
+            // Check if we're moving FROM an equipment slot TO an inventory slot
+            bool movingFromEquipmentToInventory = (item.oldParentItem.acceptedItemType != ItemTypes.Any) && (this.acceptedItemType == ItemTypes.Any);
             
-            // Unequip from old slot if it was an equipment slot
-            if(item.oldParentItem.acceptedItemType != ItemTypes.Any)
+            if (movingFromEquipmentToInventory)
             {
-                item.oldParentItem.UnequipItem(item);
+                Debug.Log($"Moving equipped {item.itemType} to inventory - unequipping without destroying");
+                
+                // Just clear the old parent's stored item reference WITHOUT calling UnequipItem
+                item.oldParentItem.ClearStoredItemReference();
+                
+                // Unequip from data and visuals but don't destroy the ItemInstance
+                var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
+                if (equipmentScene != null)
+                {
+                    equipmentScene.UnequipItemWithoutDestroy(item.itemType);
+                }
+            }
+            else
+            {
+                // Normal flow for other cases
+                item.oldParentItem.ClearStoredItem();
+                
+                // Unequip from old slot if it was an equipment slot
+                if(item.oldParentItem.acceptedItemType != ItemTypes.Any)
+                {
+                    item.oldParentItem.UnequipItem(item);
+                }
             }
         }
         
@@ -125,6 +157,14 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             UnequipItem(storedItem);
         }
         
+        storedItem = null;
+    }
+    
+    /// <summary>
+    /// Clear the stored item reference without triggering unequip logic (used when moving items)
+    /// </summary>
+    public void ClearStoredItemReference()
+    {
         storedItem = null;
     }
 
