@@ -3,6 +3,15 @@ using UnityEngine.SceneManagement;
 
 public class SceneControl : MonoBehaviour
 {
+    public enum SceneName
+    {
+        Menus,
+        BaseEncounter,
+        Login
+    }
+
+    public SceneName currentScene;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

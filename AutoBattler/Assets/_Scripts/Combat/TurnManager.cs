@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Manages turn-based combat flow between player and enemies
@@ -15,14 +16,14 @@ public class TurnManager : MonoBehaviour
         Victory,
         Defeat
     }
-    
+
     private TurnState currentState = TurnState.PlayerTurn;
     private CombatActor currentActor;
     private int currentEnemyIndex = 0;
-    
+
     public TurnState CurrentState => currentState;
     public CombatActor CurrentActor => currentActor;
-    
+
     /// <summary>
     /// Start player's turn
     /// </summary>
@@ -31,7 +32,7 @@ public class TurnManager : MonoBehaviour
         currentState = TurnState.PlayerTurn;
         currentActor = player;
     }
-    
+
     /// <summary>
     /// Start enemy turn sequence
     /// </summary>
@@ -39,7 +40,7 @@ public class TurnManager : MonoBehaviour
     {
         currentState = TurnState.EnemyTurn;
         currentEnemyIndex = 0;
-        
+
         // Find first alive enemy
         for (int i = 0; i < enemies.Count; i++)
         {
@@ -50,18 +51,18 @@ public class TurnManager : MonoBehaviour
                 return;
             }
         }
-        
+
         // No alive enemies found
         SetVictory();
     }
-    
+
     /// <summary>
     /// Move to next enemy in turn order
     /// </summary>
     public bool NextEnemy(List<CombatActor> enemies)
     {
         currentEnemyIndex++;
-        
+
         // Find next alive enemy
         for (int i = currentEnemyIndex; i < enemies.Count; i++)
         {
@@ -74,7 +75,7 @@ public class TurnManager : MonoBehaviour
         }
         return false;
     }
-    
+
     /// <summary>
     /// Set state to processing (during actions)
     /// </summary>
@@ -82,7 +83,7 @@ public class TurnManager : MonoBehaviour
     {
         currentState = TurnState.Processing;
     }
-    
+
     /// <summary>
     /// Check if all enemies are defeated
     /// </summary>
@@ -95,7 +96,7 @@ public class TurnManager : MonoBehaviour
         }
         return allDead;
     }
-    
+
     /// <summary>
     /// Check if player is defeated
     /// </summary>
@@ -108,7 +109,7 @@ public class TurnManager : MonoBehaviour
         }
         return false;
     }
-    
+
     /// <summary>
     /// Set victory state
     /// </summary>
@@ -116,8 +117,9 @@ public class TurnManager : MonoBehaviour
     {
         currentState = TurnState.Victory;
         Debug.Log("[TurnManager] Victory state set");
+        StartCoroutine(TransitionScene());
     }
-    
+
     /// <summary>
     /// Set defeat state
     /// </summary>
@@ -125,8 +127,9 @@ public class TurnManager : MonoBehaviour
     {
         currentState = TurnState.Defeat;
         Debug.Log("[TurnManager] Defeat state set");
+        StartCoroutine(TransitionScene());
     }
-    
+
     /// <summary>
     /// Check if it's player's turn and player can act
     /// </summary>
@@ -134,12 +137,19 @@ public class TurnManager : MonoBehaviour
     {
         return currentState == TurnState.PlayerTurn;
     }
-    
+
     /// <summary>
     /// Check if it's enemy turn
     /// </summary>
     public bool IsEnemyTurn()
     {
         return currentState == TurnState.EnemyTurn;
+    }
+
+    // Change this later to allow transition to victory rewards/loss screen instead of main menu
+    private IEnumerator<WaitForSeconds> TransitionScene()
+    {
+        yield return new WaitForSeconds(2f);
+        SceneManager.LoadScene("Menus");
     }
 }

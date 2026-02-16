@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class BaseEncounter : MonoBehaviour
 {
@@ -756,6 +757,7 @@ public class BaseEncounter : MonoBehaviour
         
         // Stop all timers
         StopAllTimers();
+        StartCoroutine(HandleDefeat());
     }
     
     private void StopAllTimers()
@@ -916,5 +918,12 @@ public class BaseEncounter : MonoBehaviour
         }
         
         SetSelectedTarget(enemy);
+    }
+
+    private IEnumerator HandleDefeat()
+    {
+        yield return new WaitForSeconds(3f);
+        AddToCombatLog("Returning to main menu...");
+        SceneManager.LoadScene("Menus");
     }
 }

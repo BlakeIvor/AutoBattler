@@ -1347,7 +1347,7 @@ Transform:
   m_GameObject: {fileID: 718306262}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.73, y: -6.795, z: 0.7500001}
+  m_LocalPosition: {x: 8.18, y: -6.795, z: 0}
   m_LocalScale: {x: 1.75, y: 1.7500002, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1709,15 +1709,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 927628700}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0740096, y: -0, z: -0, w: 0.99725753}
-  m_LocalPosition: {x: 0.03, y: -0.86020756, z: -3.3112445}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 718306263}
   - {fileID: 5679254930021816902}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 8.489, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &943426152 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1379623549529291008, guid: d82e1e92cd117d548a734ac2a6210d51, type: 3}
@@ -2467,9 +2467,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::lists
   allWaves:
-  - enemies:
-    - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
-    - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
   - enemies:
     - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
     - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
@@ -3254,7 +3251,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6089939322831895217, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.04
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6089939322831895217, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_LocalRotation.w
