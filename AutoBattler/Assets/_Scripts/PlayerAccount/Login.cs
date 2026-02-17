@@ -43,19 +43,12 @@ public class Login : MonoBehaviour
     public static int CurrentUserId { get; private set; }
     public static bool IsLoggedIn { get; private set; }
     
-    // Database manager
-    private UserDatabaseManager databaseManager;
-    
     private void Start()
     {
         Debug.Log("[Login] Starting authentication system");
         
-        // Initialize database manager for offline mode
-        if (!isOnlineMode)
-        {
-            databaseManager = new UserDatabaseManager();
-            databaseManager.Initialize();
-        }
+        // Note: Database manager is now created as needed with proper disposal
+        // No longer keeping a persistent reference
         
         // Setup UI
         SetupUI();
@@ -183,25 +176,30 @@ public class Login : MonoBehaviour
     {
         try
         {
-            if (databaseManager.UserExists(username))
+            using (var databaseManager = new UserDatabaseManager())
             {
-                UpdateStatusText($"Username '{username}' already exists", true);
-                return;
-            }
-            
-            int userId = databaseManager.CreateUser(username, password);
-            
-            if (userId > 0)
-            {
-                UpdateStatusText($"Account created successfully for '{username}'", false);
+                databaseManager.Initialize();
                 
-                // Automatically log in the new user
-                SetLoginState(userId, username);
-                OnLoginSuccess();
-            }
-            else
-            {
-                UpdateStatusText("Failed to create account", true);
+                if (databaseManager.UserExists(username))
+                {
+                    UpdateStatusText($"Username '{username}' already exists", true);
+                    return;
+                }
+                
+                int userId = databaseManager.CreateUser(username, password);
+                
+                if (userId > 0)
+                {
+                    UpdateStatusText($"Account created successfully for '{username}'", false);
+                    
+                    // Automatically log in the new user
+                    SetLoginState(userId, username);
+                    OnLoginSuccess();
+                }
+                else
+                {
+                    UpdateStatusText("Failed to create account", true);
+                }
             }
         }
         catch (Exception ex)
@@ -218,19 +216,24 @@ public class Login : MonoBehaviour
     {
         try
         {
-            int userId = databaseManager.ValidateUser(username, password);
-            
-            Debug.Log($"[Login] ValidateUser returned userId: {userId}");
-            
-            if (userId > 0)
+            using (var databaseManager = new UserDatabaseManager())
             {
-                SetLoginState(userId, username);
-                UpdateStatusText($"Login successful! Welcome {username}", false);
-                OnLoginSuccess();
-            }
-            else
-            {
-                UpdateStatusText("Invalid username or password", true);
+                databaseManager.Initialize();
+                
+                int userId = databaseManager.ValidateUser(username, password);
+                
+                Debug.Log($"[Login] ValidateUser returned userId: {userId}");
+                
+                if (userId > 0)
+                {
+                    SetLoginState(userId, username);
+                    UpdateStatusText($"Login successful! Welcome {username}", false);
+                    OnLoginSuccess();
+                }
+                else
+                {
+                    UpdateStatusText("Invalid username or password", true);
+                }
             }
         }
         catch (Exception ex)
@@ -287,8 +290,8 @@ public class Login : MonoBehaviour
     /// </summary>
     private void OnLoginSuccess()
     {
-        // Update PlayerAccount with the logged-in user
-        UpdatePlayerAccountWithLoggedInUser();
+        // Load player data from database
+        LoadPlayerDataFromDatabase();
         
         // Navigate to next scene or panel
         if (!string.IsNullOrEmpty(nextSceneAfterLogin))
@@ -305,53 +308,75 @@ public class Login : MonoBehaviour
     }
     
     /// <summary>
-    /// Update PlayerAccount system with logged-in user's data
+    /// Load player data from database and update PlayerAccount
     /// </summary>
-    private void UpdatePlayerAccountWithLoggedInUser()
+    private void LoadPlayerDataFromDatabase()
     {
         if (PlayerAccount.Instance != null)
         {
-            // Check if we need to create user-specific player data
-            string userDataPath = GetUserDataPath(CurrentUsername);
-            
-            if (System.IO.File.Exists(userDataPath))
+            try
             {
-                // Load existing user data
-                Debug.Log($"[Login] Loading existing data for user: {CurrentUsername}");
-                string userJson = System.IO.File.ReadAllText(userDataPath);
-                PlayerAccount.Instance.playerData = PlayerData.FromJson(userJson);
+                using (var databaseManager = new UserDatabaseManager())
+                {
+                    databaseManager.Initialize();
+                    
+                    // Load player data from database
+                    var playerData = databaseManager.GetPlayerData(CurrentUserId);
+                    
+                    if (playerData != null)
+                    {
+                        Debug.Log($"[Login] Loaded player data from database for user: {CurrentUsername}");
+                        PlayerAccount.Instance.playerData = playerData;
+                    }
+                    else
+                    {
+                        Debug.Log($"[Login] No player data found in database for user: {CurrentUsername}, creating new");
+                        PlayerAccount.Instance.playerData = new PlayerData();
+                        PlayerAccount.Instance.playerData.playerName = CurrentUsername;
+                        SavePlayerDataToDatabase();
+                    }
+                }
             }
-            else
+            catch (Exception ex)
             {
-                // Create new player data for this user
-                Debug.Log($"[Login] Creating new player data for user: {CurrentUsername}");
+                Debug.LogError($"[Login] Failed to load player data from database: {ex.Message}");
+                // Fallback to empty data
                 PlayerAccount.Instance.playerData = new PlayerData();
                 PlayerAccount.Instance.playerData.playerName = CurrentUsername;
-                SaveUserPlayerData();
             }
         }
     }
     
     /// <summary>
-    /// Save current player data for the logged-in user
+    /// Save current player data to database
     /// </summary>
-    public static void SaveUserPlayerData()
+    public static void SavePlayerDataToDatabase()
     {
         if (IsLoggedIn && PlayerAccount.Instance?.playerData != null)
         {
-            string userDataPath = GetUserDataPath(CurrentUsername);
-            string json = PlayerAccount.Instance.playerData.ToJson();
-            System.IO.File.WriteAllText(userDataPath, json);
-            Debug.Log($"[Login] Saved player data for user: {CurrentUsername} to {userDataPath}");
+            try
+            {
+                using (var databaseManager = new UserDatabaseManager())
+                {
+                    databaseManager.Initialize();
+                    
+                    bool success = databaseManager.SavePlayerData(CurrentUserId, PlayerAccount.Instance.playerData);
+                    
+                    if (success)
+                    {
+                        Debug.Log($"[Login] Successfully saved player data to database for user: {CurrentUsername}");
+                    }
+                    else
+                    {
+                        Debug.LogError($"[Login] Failed to save player data to database for user: {CurrentUsername}");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[Login] Exception while saving player data to database: {ex.Message}");
+            }
         }
-    }
-    
-    /// <summary>
-    /// Get the file path for user-specific player data
-    /// </summary>
-    private static string GetUserDataPath(string username)
-    {
-        return Application.persistentDataPath + $"/playerdata_{username}.json";
     }
     
     /// <summary>
@@ -385,7 +410,7 @@ public class Login : MonoBehaviour
         if (IsLoggedIn)
         {
             Debug.Log($"[Login] Logging out user: {CurrentUsername}");
-            SaveUserPlayerData(); // Save before logout
+            SavePlayerDataToDatabase(); // Save before logout
             ClearLoginState();
         }
     }
@@ -395,7 +420,7 @@ public class Login : MonoBehaviour
         // Save data when component is destroyed
         if (IsLoggedIn)
         {
-            SaveUserPlayerData();
+            SavePlayerDataToDatabase();
         }
     }
 }
