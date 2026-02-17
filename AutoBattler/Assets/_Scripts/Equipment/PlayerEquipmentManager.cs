@@ -341,10 +341,10 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
             equipmentScene.RefreshEquipmentUI();
             
             // Also refresh inventory if InventoryHolder exists
-            if (equipmentScene.inventoryHolder != null && GameManager.Instance?.playerAccount?.playerData?.ownedItems != null)
+            if (equipmentScene.inventoryHolder != null && PlayerAccount.Instance?.playerData?.ownedItems != null)
             {
-                equipmentScene.inventoryHolder.LoadOwnedItems(GameManager.Instance.playerAccount.playerData.ownedItems);
-                Debug.Log($"[PlayerEquipmentManager] Also refreshed inventory with {GameManager.Instance.playerAccount.playerData.ownedItems.Length} items");
+                equipmentScene.inventoryHolder.LoadOwnedItems(PlayerAccount.Instance.playerData.ownedItems);
+                Debug.Log($"[PlayerEquipmentManager] Also refreshed inventory with {PlayerAccount.Instance.playerData.ownedItems.Length} items");
             }
             
             Debug.Log($"[PlayerEquipmentManager] Updated equipment UI with {currentEquipment.Length} items");

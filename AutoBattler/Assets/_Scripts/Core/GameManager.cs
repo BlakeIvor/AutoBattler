@@ -5,7 +5,8 @@ using System.Collections;
 /// <summary>
 /// Central manager that handles initialization order and holds references.
 /// Replaces multiple singleton systems with a single, clear entry point.
-/// Ensures proper initialization order: ItemDatabase -> PlayerAccount -> PlayerEquipmentManager -> OnGameReady
+/// Ensures proper initialization order: ItemDatabase -> PlayerEquipmentManager -> OnGameReady
+/// Note: PlayerAccount is now a singleton and handles its own initialization.
 /// </summary>
 public class GameManager : MonoBehaviour
 {
@@ -13,7 +14,6 @@ public class GameManager : MonoBehaviour
     
     [Header("Core Systems")]
     public ItemDatabase itemDatabase;
-    public PlayerAccount playerAccount;
     
     // Initialization state
     private bool isInitialized = false;
@@ -52,20 +52,13 @@ public class GameManager : MonoBehaviour
             yield break;
         }
         
-        // Step 2: Find and initialize PlayerAccount
-        if (!InitializePlayerAccount())
-        {
-            Debug.LogError("[GameManager] Failed to initialize PlayerAccount!");
-            yield break;
-        }
-        
-        // Step 3: Wait for PlayerEquipmentManager to be ready
+        // Step 2: Wait for PlayerEquipmentManager to be ready
         yield return StartCoroutine(WaitForPlayerEquipmentManager());
         
-        // Step 4: Load player equipment data into PlayerEquipmentManager
+        // Step 3: Load player equipment data into PlayerEquipmentManager if user is logged in
         LoadPlayerEquipmentData();
         
-        // Step 5: Mark as ready and notify all systems
+        // Step 4: Mark as ready and notify all systems
         isInitialized = true;
         Debug.Log("[GameManager] All systems initialized - firing OnGameReady event");
         OnGameReady?.Invoke();
@@ -89,30 +82,6 @@ public class GameManager : MonoBehaviour
     }
     
     /// <summary>
-    /// Find and initialize PlayerAccount
-    /// </summary>
-    private bool InitializePlayerAccount()
-    {
-        if (playerAccount == null)
-        {
-            playerAccount = FindFirstObjectByType<PlayerAccount>();
-        }
-        
-        if (playerAccount == null)
-        {
-            Debug.LogError("[GameManager] PlayerAccount not found!");
-            return false;
-        }
-        
-        // Force reload player data from file to ensure we have the latest data
-        Debug.Log("[GameManager] Reloading player data to ensure latest data is available");
-        playerAccount.ReloadPlayerData();
-        
-        Debug.Log("[GameManager] PlayerAccount found and ready");
-        return true;
-    }
-    
-    /// <summary>
     /// Wait for PlayerEquipmentManager to be ready
     /// </summary>
     private IEnumerator WaitForPlayerEquipmentManager()
@@ -132,15 +101,30 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void LoadPlayerEquipmentData()
     {
-        // Add more detailed debugging
         Debug.Log($"[GameManager] LoadPlayerEquipmentData called");
-        Debug.Log($"[GameManager] playerAccount: {(playerAccount != null ? "exists" : "null")}");
-        Debug.Log($"[GameManager] playerData: {(playerAccount?.playerData != null ? "exists" : "null")}");
-        Debug.Log($"[GameManager] equippedItems: {(playerAccount?.playerData?.equippedItems != null ? $"array with {playerAccount.playerData.equippedItems.Length} items" : "null")}");
         
-        if (playerAccount?.playerData?.equippedItems == null || playerAccount.playerData.equippedItems.Length == 0)
+        // Check if user is logged in
+        if (!Login.IsLoggedIn)
         {
-            Debug.LogWarning("[GameManager] No equipment data to load from PlayerAccount (null or empty array)");
+            Debug.Log("[GameManager] No user logged in - skipping equipment data loading");
+            return;
+        }
+        
+        // Check if PlayerAccount is available
+        if (PlayerAccount.Instance == null)
+        {
+            Debug.LogWarning("[GameManager] PlayerAccount.Instance not available - skipping equipment data loading");
+            return;
+        }
+        
+        var playerData = PlayerAccount.Instance.playerData;
+        Debug.Log($"[GameManager] PlayerAccount.Instance: {(PlayerAccount.Instance != null ? "exists" : "null")}");
+        Debug.Log($"[GameManager] playerData: {(playerData != null ? "exists" : "null")}");
+        Debug.Log($"[GameManager] equippedItems: {(playerData?.equippedItems != null ? $"array with {playerData.equippedItems.Length} items" : "null")}");
+        
+        if (playerData?.equippedItems == null || playerData.equippedItems.Length == 0)
+        {
+            Debug.Log("[GameManager] No equipment data to load from PlayerAccount (null or empty array)");
             // Still call with empty array to clear any existing equipment
             PlayerEquipmentManager.Instance?.LoadEquipmentData(new string[0]);
             return;
@@ -152,8 +136,8 @@ public class GameManager : MonoBehaviour
             return;
         }
         
-        Debug.Log($"[GameManager] Loading {playerAccount.playerData.equippedItems.Length} equipment items into PlayerEquipmentManager");
-        PlayerEquipmentManager.Instance.LoadEquipmentData(playerAccount.playerData.equippedItems);
+        Debug.Log($"[GameManager] Loading {playerData.equippedItems.Length} equipment items into PlayerEquipmentManager for user: {Login.CurrentUsername}");
+        PlayerEquipmentManager.Instance.LoadEquipmentData(playerData.equippedItems);
         Debug.Log("[GameManager] Player equipment data loaded successfully");
     }
     
@@ -171,21 +155,22 @@ public class GameManager : MonoBehaviour
         Debug.Log("=== GameManager Debug State ===");
         Debug.Log($"Instance: {(Instance != null ? "? Ready" : "? Null")}");
         Debug.Log($"ItemDatabase: {(itemDatabase != null ? "? Assigned" : "? Null")}");
-        Debug.Log($"PlayerAccount: {(playerAccount != null ? "? Found" : "? Null")}");
+        Debug.Log($"Login.IsLoggedIn: {(Login.IsLoggedIn ? $"? Yes ({Login.CurrentUsername})" : "? No")}");
+        Debug.Log($"PlayerAccount.Instance: {(PlayerAccount.Instance != null ? "? Ready" : "? Null")}");
         Debug.Log($"PlayerEquipmentManager: {(PlayerEquipmentManager.Instance != null ? "? Ready" : "? Null")}");
         Debug.Log($"Is Initialized: {(isInitialized ? "? Yes" : "? No")}");
         
-        if (playerAccount?.playerData?.equippedItems != null)
+        if (Login.IsLoggedIn && PlayerAccount.Instance?.playerData?.equippedItems != null)
         {
-            Debug.Log($"Equipment items to load: {playerAccount.playerData.equippedItems.Length}");
-            foreach (string item in playerAccount.playerData.equippedItems)
+            Debug.Log($"Equipment items to load: {PlayerAccount.Instance.playerData.equippedItems.Length}");
+            foreach (string item in PlayerAccount.Instance.playerData.equippedItems)
             {
                 Debug.Log($"  - {item}");
             }
         }
         else
         {
-            Debug.Log("No equipment data in PlayerAccount");
+            Debug.Log("No equipment data available (user not logged in or no data)");
         }
     }
 }

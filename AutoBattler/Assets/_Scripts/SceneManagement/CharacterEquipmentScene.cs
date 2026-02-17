@@ -430,14 +430,14 @@ public class CharacterEquipmentScene : MonoBehaviour
     /// </summary>
     public void SavePlayerData()
     {
-        if (GameManager.Instance?.playerAccount == null)
+        if (PlayerAccount.Instance == null)
         {
             Debug.LogWarning("[CharacterEquipmentScene] Cannot save - PlayerAccount not available");
             return;
         }
         
         // Save current state
-        GameManager.Instance.playerAccount.SaveInventoryAndEquipment(inventoryHolder);
+        PlayerAccount.Instance.SaveInventoryAndEquipment(inventoryHolder);
         Debug.Log("[CharacterEquipmentScene] Player data saved");
     }
     

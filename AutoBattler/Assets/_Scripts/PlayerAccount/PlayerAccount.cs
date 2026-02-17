@@ -17,36 +17,75 @@ public class PlayerAccount : MonoBehaviour
         DontDestroyOnLoad(this.gameObject);
         Instance = this;
 
-        // Initialize player data
-        if (isOnline)
+        // Authentication is now mandatory - no player data without login
+        if (Login.IsLoggedIn)
         {
-            // Load from online source (not implemented)
+            Debug.Log($"[PlayerAccount] User {Login.CurrentUsername} is logged in, loading user-specific data");
+            LoadLoggedInUserData();
         }
         else
         {
+            Debug.Log("[PlayerAccount] No user logged in - waiting for authentication");
+            // PlayerData will be loaded after login in Login.cs
+        }
+    }
+    
+    /// <summary>
+    /// Load data for the currently logged-in user
+    /// </summary>
+    private void LoadLoggedInUserData()
+    {
+        if (!Login.IsLoggedIn)
+        {
+            Debug.LogError("[PlayerAccount] Cannot load user data - no user logged in!");
+            return;
+        }
+        
+        string userDataPath = Application.persistentDataPath + $"/playerdata_{Login.CurrentUsername}.json";
+        
+        if (System.IO.File.Exists(userDataPath))
+        {
             try
             {
-                playerData = PlayerData.LoadFromFile();
-                Debug.Log("Loaded Player Data: " + playerData.ToString());
-                // Note: Equipment loading is now handled by GameManager for proper initialization order
+                string userJson = System.IO.File.ReadAllText(userDataPath);
+                playerData = PlayerData.FromJson(userJson);
+                Debug.Log($"[PlayerAccount] Loaded data for logged-in user: {Login.CurrentUsername}");
             }
-            catch(Exception e)
+            catch (Exception e)
             {
-                Debug.LogWarning("Failed to load player data: " + e.Message);
-                Debug.Log("Creating new player data.");
+                Debug.LogWarning($"[PlayerAccount] Failed to load user data for {Login.CurrentUsername}: {e.Message}");
+                // Create new data for this user
                 playerData = new PlayerData();
-                playerData.SaveToFile();
+                playerData.playerName = Login.CurrentUsername;
+                Login.SaveUserPlayerData();
             }
+        }
+        else
+        {
+            // Create new player data for this user
+            Debug.Log($"[PlayerAccount] Creating new player data for logged-in user: {Login.CurrentUsername}");
+            playerData = new PlayerData();
+            playerData.playerName = Login.CurrentUsername;
+            Login.SaveUserPlayerData();
         }
     }
 
     public void SavePlayerData()
     {
-        if (playerData != null)
+        if (playerData == null)
         {
-            playerData.SaveToFile();
-            Debug.Log("Player data saved.");
+            Debug.LogWarning("[PlayerAccount] PlayerData is null, cannot save.");
+            return;
         }
+        
+        if (!Login.IsLoggedIn)
+        {
+            Debug.LogError("[PlayerAccount] Cannot save - no user logged in!");
+            return;
+        }
+        
+        Login.SaveUserPlayerData();
+        Debug.Log("[PlayerAccount] Player data saved for logged-in user.");
     }
 
     /// <summary>
@@ -56,14 +95,35 @@ public class PlayerAccount : MonoBehaviour
     {
         Debug.Log("[PlayerAccount] Reloading player data from file");
         
+        if (!Login.IsLoggedIn)
+        {
+            Debug.LogError("[PlayerAccount] Cannot reload data - no user logged in!");
+            return;
+        }
+        
         try
         {
-            playerData = PlayerData.LoadFromFile();
+            // Load user-specific data
+            string userDataPath = Application.persistentDataPath + $"/playerdata_{Login.CurrentUsername}.json";
+            if (System.IO.File.Exists(userDataPath))
+            {
+                string userJson = System.IO.File.ReadAllText(userDataPath);
+                playerData = PlayerData.FromJson(userJson);
+                Debug.Log($"[PlayerAccount] User-specific data reloaded for: {Login.CurrentUsername}");
+            }
+            else
+            {
+                // Create new player data for logged-in user
+                playerData = new PlayerData();
+                playerData.playerName = Login.CurrentUsername;
+                Debug.Log($"[PlayerAccount] Created new player data for: {Login.CurrentUsername}");
+            }
+            
             Debug.Log($"[PlayerAccount] Player data reloaded: {playerData.ToString()}");
         }
         catch(Exception e)
         {
-            Debug.LogWarning($"[PlayerAccount] Failed to reload player data: {e.Message}");
+            Debug.LogError($"[PlayerAccount] Failed to reload player data for {Login.CurrentUsername}: {e.Message}");
         }
     }
 
@@ -222,22 +282,30 @@ public class PlayerData
         return JsonUtility.ToJson(this, true);
     }
 
-    public static PlayerData FromJson(string json)
-    {
-        return JsonUtility.FromJson<PlayerData>(json);
-    }
-
     public void SaveToFile()
     {
+        if (!Login.IsLoggedIn)
+        {
+            Debug.LogError("[PlayerData] Cannot save - no user logged in! Authentication is required.");
+            return;
+        }
+        
         string json = ToJson();
-        string path = Application.persistentDataPath + "/playerdata.json";
+        string path = Application.persistentDataPath + $"/playerdata_{Login.CurrentUsername}.json";
         System.IO.File.WriteAllText(path, json);
-        Debug.Log($"Player data saved to: {path}");
+        Debug.Log($"Player data saved to user-specific file: {path}");
     }
 
     public static PlayerData LoadFromFile()
     {
-        string path = Application.persistentDataPath + "/playerdata.json";
+        if (!Login.IsLoggedIn)
+        {
+            Debug.LogError("[PlayerData] Cannot load - no user logged in! Authentication is required.");
+            return new PlayerData();
+        }
+        
+        string path = Application.persistentDataPath + $"/playerdata_{Login.CurrentUsername}.json";
+        
         if (System.IO.File.Exists(path))
         {
             string json = System.IO.File.ReadAllText(path);
@@ -249,8 +317,18 @@ public class PlayerData
             if (data.equippedItems == null)
                 data.equippedItems = new string[0];
                 
+            Debug.Log($"Player data loaded from: {path}");
             return data;
         }
-        return new PlayerData();
+        
+        Debug.Log($"No player data found at: {path}, creating new data for user: {Login.CurrentUsername}");
+        var newData = new PlayerData();
+        newData.playerName = Login.CurrentUsername;
+        return newData;
+    }
+
+    public static PlayerData FromJson(string json)
+    {
+        return JsonUtility.FromJson<PlayerData>(json);
     }
 }

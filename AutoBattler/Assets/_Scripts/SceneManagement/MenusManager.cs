@@ -52,7 +52,17 @@ public class MenusManager : MonoBehaviour
     {
         Debug.Log("[MenusManager] Starting menus scene initialization");
         
-        // Step 1: Wait for GameManager to be ready
+        // Step 1: Ensure user is logged in
+        Debug.Log("[MenusManager] Checking authentication...");
+        if (!Login.IsLoggedIn)
+        {
+            Debug.LogError("[MenusManager] No user logged in! MenusManager requires authentication. Returning to login scene.");
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Login"); // or your login scene name
+            yield break;
+        }
+        Debug.Log($"[MenusManager] User {Login.CurrentUsername} is authenticated!");
+        
+        // Step 2: Wait for GameManager to be ready
         Debug.Log("[MenusManager] Waiting for GameManager...");
         while (GameManager.Instance == null || !GameManager.Instance.IsReady)
         {
@@ -60,17 +70,24 @@ public class MenusManager : MonoBehaviour
         }
         Debug.Log("[MenusManager] GameManager ready!");
         
-        // Step 2: Force reload player data to ensure latest data from file
-        // This fixes the issue where transitioning from class picker doesn't reload data
+        // Step 3: Wait for PlayerAccount to be available
+        Debug.Log("[MenusManager] Waiting for PlayerAccount...");
+        while (PlayerAccount.Instance == null || PlayerAccount.Instance.playerData == null)
+        {
+            yield return null;
+        }
+        Debug.Log("[MenusManager] PlayerAccount ready!");
+        
+        // Step 4: Force reload player data to ensure latest data from file
         yield return StartCoroutine(ReloadPlayerData());
         
-        // Step 3: Setup UI and tabs
+        // Step 5: Setup UI and tabs
         SetupTabs();
         
-        // Step 4: Mark as ready BEFORE setting default tab
+        // Step 6: Mark as ready BEFORE setting default tab
         isInitialized = true;
         
-        // Step 5: Set default active tab (now that we're initialized)
+        // Step 7: Set default active tab (now that we're initialized)
         SwitchToTab(defaultTab);
         
         Debug.Log("[MenusManager] Menus scene initialization complete!");
@@ -83,14 +100,20 @@ public class MenusManager : MonoBehaviour
     {
         Debug.Log("[MenusManager] Reloading player data to ensure latest data is available");
         
-        if (GameManager.Instance?.playerAccount == null)
+        if (!Login.IsLoggedIn)
+        {
+            Debug.LogError("[MenusManager] Cannot reload data - no user logged in!");
+            yield break;
+        }
+        
+        if (PlayerAccount.Instance == null)
         {
             Debug.LogError("[MenusManager] PlayerAccount not available for data reload!");
             yield break;
         }
         
         // Force reload from file
-        GameManager.Instance.playerAccount.ReloadPlayerData();
+        PlayerAccount.Instance.ReloadPlayerData();
         
         // Wait a frame for the data to be processed
         yield return null;
@@ -98,7 +121,7 @@ public class MenusManager : MonoBehaviour
         // Reload equipment data into PlayerEquipmentManager with fresh data
         if (PlayerEquipmentManager.Instance != null)
         {
-            var playerData = GameManager.Instance.playerAccount.playerData;
+            var playerData = PlayerAccount.Instance.playerData;
             if (playerData?.equippedItems != null)
             {
                 Debug.Log($"[MenusManager] Reloading {playerData.equippedItems.Length} equipment items with fresh data");
@@ -325,9 +348,15 @@ public class MenusManager : MonoBehaviour
     /// </summary>
     public void SaveData()
     {
-        if (GameManager.Instance?.playerAccount == null)
+        if (!Login.IsLoggedIn)
         {
-            Debug.LogWarning("[MenusManager] Cannot save - PlayerAccount not available");
+            Debug.LogError("[MenusManager] Cannot save - no user logged in!");
+            return;
+        }
+        
+        if (PlayerAccount.Instance == null)
+        {
+            Debug.LogError("[MenusManager] Cannot save - PlayerAccount not available");
             return;
         }
         
@@ -339,7 +368,7 @@ public class MenusManager : MonoBehaviour
         else
         {
             // General save
-            GameManager.Instance.playerAccount.SavePlayerData();
+            PlayerAccount.Instance.SavePlayerData();
         }
         
         Debug.Log("[MenusManager] Data saved");
