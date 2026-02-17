@@ -7,7 +7,8 @@ public class SceneControl : MonoBehaviour
     {
         Menus,
         BaseEncounter,
-        Login
+        Login,
+        ClassSelect,
     }
 
     public SceneName currentScene;

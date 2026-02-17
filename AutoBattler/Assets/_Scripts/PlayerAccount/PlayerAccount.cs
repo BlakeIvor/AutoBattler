@@ -50,6 +50,24 @@ public class PlayerAccount : MonoBehaviour
     }
 
     /// <summary>
+    /// Force reload player data from file (used when transitioning between scenes)
+    /// </summary>
+    public void ReloadPlayerData()
+    {
+        Debug.Log("[PlayerAccount] Reloading player data from file");
+        
+        try
+        {
+            playerData = PlayerData.LoadFromFile();
+            Debug.Log($"[PlayerAccount] Player data reloaded: {playerData.ToString()}");
+        }
+        catch(Exception e)
+        {
+            Debug.LogWarning($"[PlayerAccount] Failed to reload player data: {e.Message}");
+        }
+    }
+
+    /// <summary>
     /// Update PlayerData with current inventory and equipped items, then save
     /// </summary>
     public void SaveInventoryAndEquipment(InventoryHolder inventoryHolder)

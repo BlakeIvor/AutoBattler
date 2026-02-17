@@ -104,6 +104,10 @@ public class GameManager : MonoBehaviour
             return false;
         }
         
+        // Force reload player data from file to ensure we have the latest data
+        Debug.Log("[GameManager] Reloading player data to ensure latest data is available");
+        playerAccount.ReloadPlayerData();
+        
         Debug.Log("[GameManager] PlayerAccount found and ready");
         return true;
     }
@@ -128,9 +132,17 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void LoadPlayerEquipmentData()
     {
-        if (playerAccount?.playerData?.equippedItems == null)
+        // Add more detailed debugging
+        Debug.Log($"[GameManager] LoadPlayerEquipmentData called");
+        Debug.Log($"[GameManager] playerAccount: {(playerAccount != null ? "exists" : "null")}");
+        Debug.Log($"[GameManager] playerData: {(playerAccount?.playerData != null ? "exists" : "null")}");
+        Debug.Log($"[GameManager] equippedItems: {(playerAccount?.playerData?.equippedItems != null ? $"array with {playerAccount.playerData.equippedItems.Length} items" : "null")}");
+        
+        if (playerAccount?.playerData?.equippedItems == null || playerAccount.playerData.equippedItems.Length == 0)
         {
-            Debug.LogWarning("[GameManager] No equipment data to load from PlayerAccount");
+            Debug.LogWarning("[GameManager] No equipment data to load from PlayerAccount (null or empty array)");
+            // Still call with empty array to clear any existing equipment
+            PlayerEquipmentManager.Instance?.LoadEquipmentData(new string[0]);
             return;
         }
         

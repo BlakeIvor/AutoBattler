@@ -282,8 +282,6 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         
         if (characterVisuals.Length == 0)
         {
-            Debug.LogWarning("[PlayerEquipmentManager] No CharacterVisual components found in current scene!");
-            Debug.LogWarning("[PlayerEquipmentManager] Equipment data is loaded but no CharacterVisual to update");
             
             // For Menu scenes, we should trigger InventoryFrame updates instead
             NotifyEquipmentUIUpdated();

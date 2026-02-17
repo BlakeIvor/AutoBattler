@@ -54,18 +54,18 @@ public class ClassPickerUI : MonoBehaviour
 
     public void ConfirmSelection()
     {
-        if (PlayerAccount.instance == null || PlayerAccount.instance.playerData == null)
+        if (PlayerAccount.Instance == null || PlayerAccount.Instance.playerData == null)
         {
             Debug.LogWarning("PlayerAccount/playerData not ready, cannot save class selection.");
             return;
         }
 
-        PlayerAccount.instance.playerData.selectedClassId =  classes[currentIndex].classId;
-        PlayerAccount.instance.SavePlayerData();
+        PlayerAccount.Instance.playerData.selectedClassId =  classes[currentIndex].classId;
+        PlayerAccount.Instance.SavePlayerData();
 
         Debug.Log("Class saved. Loading next scene...");
 
-        SceneManager.LoadScene("CharacterEquipment");  // scene name
+        SceneManager.LoadScene("Menus");  // scene name
     }
 
 

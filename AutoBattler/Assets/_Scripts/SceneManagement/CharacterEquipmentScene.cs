@@ -2,6 +2,11 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 
+/// <summary>
+/// Equipment management component designed to work as a tab within MenusManager.
+/// Handles equipment UI, drag/drop functionality, and visual updates.
+/// No longer supports standalone operation - always used as part of tab system.
+/// </summary>
 public class CharacterEquipmentScene : MonoBehaviour
 {
     [Header("UI References")]
@@ -27,55 +32,52 @@ public class CharacterEquipmentScene : MonoBehaviour
     [Tooltip("Prefab used to create item UI instances")]
     public ItemInstance itemInstancePrefab;
     
-    [Header("Settings")]
-    public bool autoLoadPlayerData = true;
-    
     // UI-specific ItemInstances (only used in this scene)
     private ItemInstance helmetInstance;
     private ItemInstance primaryInstance;
     private ItemInstance secondaryInstance;
     private ItemInstance armorInstance;
     private ItemInstance bootsInstance;
+    
+    // Initialization state
+    private bool isInitialized = false;
 
-    private void Start()
+    /// <summary>
+    /// Initialize as a tab within MenusManager
+    /// </summary>
+    public void InitializeAsTab()
     {
-        Debug.Log("[CharacterEquipmentScene] Start called");
+        if (isInitialized)
+        {
+            Debug.Log("[CharacterEquipmentScene] Already initialized, skipping");
+            return;
+        }
         
-        // Start initialization process
-        StartCoroutine(InitializeEquipmentScene());
+        Debug.Log("[CharacterEquipmentScene] Initializing as tab");
+        
+        if (GameManager.Instance == null || !GameManager.Instance.IsReady)
+        {
+            Debug.LogWarning("[CharacterEquipmentScene] GameManager not ready - cannot initialize yet");
+            return;
+        }
+        
+        if (PlayerEquipmentManager.Instance == null)
+        {
+            Debug.LogWarning("[CharacterEquipmentScene] PlayerEquipmentManager not ready - cannot initialize yet");
+            return;
+        }
+        
+        // Initialize immediately since systems should already be ready when called by MenusManager
+        SetupEquipmentTab();
+        isInitialized = true;
     }
     
     /// <summary>
-    /// Initialize the equipment scene with proper timing
+    /// Setup the equipment tab
     /// </summary>
-    private IEnumerator InitializeEquipmentScene()
+    private void SetupEquipmentTab()
     {
-        // Step 1: Wait for GameManager to be ready
-        Debug.Log("[CharacterEquipmentScene] Waiting for GameManager...");
-        while (GameManager.Instance == null || !GameManager.Instance.IsReady)
-        {
-            yield return null;
-        }
-        Debug.Log("[CharacterEquipmentScene] GameManager ready!");
-        
-        // Step 2: Wait for PlayerEquipmentManager to be ready
-        Debug.Log("[CharacterEquipmentScene] Waiting for PlayerEquipmentManager...");
-        while (PlayerEquipmentManager.Instance == null)
-        {
-            yield return null;
-        }
-        Debug.Log("[CharacterEquipmentScene] PlayerEquipmentManager ready!");
-        
-        // Step 3: Initialize scene
-        OnSystemsReady();
-    }
-    
-    /// <summary>
-    /// Called when all systems are ready
-    /// </summary>
-    private void OnSystemsReady()
-    {
-        Debug.Log("[CharacterEquipmentScene] All systems ready, setting up scene");
+        Debug.Log("[CharacterEquipmentScene] Setting up equipment tab");
         
         // Find UI references if not assigned
         FindUIReferences();
@@ -83,13 +85,10 @@ public class CharacterEquipmentScene : MonoBehaviour
         // Validate UI setup
         ValidateUISetup();
         
-        // Load player data if configured
-        if (autoLoadPlayerData)
-        {
-            LoadPlayerData();
-        }
+        // Load player data
+        LoadPlayerData();
         
-        Debug.Log("[CharacterEquipmentScene] Equipment scene setup complete!");
+        Debug.Log("[CharacterEquipmentScene] Equipment tab setup complete!");
     }
     
     /// <summary>
@@ -144,11 +143,11 @@ public class CharacterEquipmentScene : MonoBehaviour
     }
     
     /// <summary>
-    /// Load player data into the equipment scene with UI
+    /// Load player data into the equipment tab
     /// </summary>
     private void LoadPlayerData()
     {
-        Debug.Log("[CharacterEquipmentScene] Loading player data for equipment scene with UI");
+        Debug.Log("[CharacterEquipmentScene] Loading player data for equipment tab");
         
         if (PlayerAccount.Instance?.playerData == null)
         {
@@ -176,7 +175,7 @@ public class CharacterEquipmentScene : MonoBehaviour
     }
     
     /// <summary>
-    /// Load equipment with full UI instantiation (equipment scene only)
+    /// Load equipment with full UI instantiation
     /// </summary>
     public void LoadEquipmentWithUI(string[] equippedItemIDs)
     {
@@ -190,12 +189,11 @@ public class CharacterEquipmentScene : MonoBehaviour
     }
     
     /// <summary>
-    /// Refresh equipment UI from current PlayerEquipmentManager data (called by PlayerEquipmentManager)
-    /// This recreates UI instances without reloading the data
+    /// Refresh equipment UI from current PlayerEquipmentManager data
     /// </summary>
     public void RefreshEquipmentUI()
     {
-        Debug.Log("[CharacterEquipmentScene]  RefreshEquipmentUI called - recreating UI from current equipment data");
+        Debug.Log("[CharacterEquipmentScene] RefreshEquipmentUI called - recreating UI from current equipment data");
         
         if (PlayerEquipmentManager.Instance == null)
         {

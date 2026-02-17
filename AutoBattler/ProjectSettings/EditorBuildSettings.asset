@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/SceneAssets/BaseUIScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 0
-    path: Assets/Scenes/Login.unity
+    path: Assets/Scenes/Menus/Login.unity
     guid: 0b44af567e61b7d488c494693e6fb923
   - enabled: 0
     path: Assets/Scenes/SceneAssets/CharacterEquipment.unity
