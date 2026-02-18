@@ -125,7 +125,7 @@ public class ClassPickerUI : MonoBehaviour
             // Add to owned items if not already owned
             if (!currentOwnedItems.Contains(itemID))
             {
-                currentOwnedItems.Add(itemID);
+                //currentOwnedItems.Add(itemID);
                 Debug.Log($"Added starting item to inventory: {itemID}");
             }
             else
@@ -160,6 +160,10 @@ public class ClassPickerUI : MonoBehaviour
             PlayerEquipmentManager.Instance.LoadEquipmentData(currentEquippedItems.ToArray());
             Debug.Log("Starting items loaded into PlayerEquipmentManager");
         }
+        else
+        {
+            Debug.LogWarning("PlayerEquipmentManager.Instance not available - equipment will be loaded on next scene");
+        }
     }
 
     /// <summary>
@@ -180,6 +184,7 @@ public class ClassPickerUI : MonoBehaviour
             case ItemTypes.Boots:
                 return "Boots";
             default:
+                Debug.Log("Could not equip item.");
                 return null; // Item can't be equipped
         }
     }

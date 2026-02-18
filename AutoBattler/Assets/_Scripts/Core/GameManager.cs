@@ -142,6 +142,16 @@ public class GameManager : MonoBehaviour
     }
     
     /// <summary>
+    /// Public method to reload equipment data from PlayerAccount
+    /// Call this when equipment data has been updated (e.g., after class selection)
+    /// </summary>
+    public void ReloadPlayerEquipment()
+    {
+        Debug.Log("[GameManager] ReloadPlayerEquipment requested");
+        LoadPlayerEquipmentData();
+    }
+    
+    /// <summary>
     /// Check if all systems are ready
     /// </summary>
     public bool IsReady => isInitialized;

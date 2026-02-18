@@ -239,8 +239,40 @@ public class BaseEncounter : MonoBehaviour
             
             if (helmet == null && primary == null)
             {
-                Debug.LogWarning("[BaseEncounter] Player has no equipment loaded! Combat may not work properly.");
-                AddToCombatLog("?? Warning: Player has no equipment!");
+                Debug.LogWarning("[BaseEncounter] Player has no equipment loaded! Attempting to reload...");
+                AddToCombatLog("Warning: No equipment detected, reloading...");
+                
+                // Reload equipment data from PlayerAccount
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.ReloadPlayerEquipment();
+                    
+                    // Check again after reload
+                    helmet = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Helmet);
+                    primary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Primary);
+                    
+                    if (helmet != null || primary != null)
+                    {
+                        Debug.Log("[BaseEncounter] Equipment successfully reloaded!");
+                        AddToCombatLog("Equipment reloaded successfully!");
+                        
+                        // Recalculate stats after reload
+                        totalAttack = player.GetAttackPower(true) + player.GetAttackPower(false);
+                        totalDefense = player.GetDefense();
+                        
+                        Debug.Log($"[BaseEncounter] Updated combat stats - Attack: {totalAttack}, Defense: {totalDefense}");
+                        AddToCombatLog($"Updated stats - ATK: {totalAttack}, DEF: {totalDefense}");
+                    }
+                    else
+                    {
+                        Debug.LogError("[BaseEncounter] Equipment still not loaded after reload attempt!");
+                        AddToCombatLog("Error: Equipment could not be loaded!");
+                    }
+                }
+                else
+                {
+                    Debug.LogError("[BaseEncounter] GameManager not available for equipment reload!");
+                }
             }
         }
         else

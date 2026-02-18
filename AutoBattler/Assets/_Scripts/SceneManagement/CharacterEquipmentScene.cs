@@ -220,7 +220,7 @@ public class CharacterEquipmentScene : MonoBehaviour
         var equipmentSlots = new[] { helmetSlot, primarySlot, secondarySlot, armorSlot, bootsSlot };
         var equipmentImages = new[] { helmetImage, primaryImage, secondaryImage, armorImage, bootsImage };
         
-        // Clear equipment slot instances
+        // Clear equipment slot instances WITHOUT calling UnequipItemWithUI (which clears PlayerEquipmentManager)
         for (int i = 0; i < equipmentSlots.Length; i++)
         {
             var slot = equipmentSlots[i];
@@ -229,8 +229,10 @@ public class CharacterEquipmentScene : MonoBehaviour
                 var storedItem = slot.GetStoredItem();
                 if (storedItem != null)
                 {
-                    Debug.Log($"[CharacterEquipmentScene] Destroying existing item in slot: {storedItem.itemID}");
-                    slot.ClearStoredItem();
+                    Debug.Log($"[CharacterEquipmentScene] Destroying existing item UI in slot: {storedItem.itemID}");
+                    // Clear the slot reference WITHOUT triggering unequip logic
+                    slot.ClearStoredItemReference();
+                    // Destroy only the UI GameObject
                     Destroy(storedItem.gameObject);
                 }
             }
@@ -254,7 +256,7 @@ public class CharacterEquipmentScene : MonoBehaviour
         armorInstance = null;
         bootsInstance = null;
         
-        Debug.Log("[CharacterEquipmentScene] Equipment UI cleared");
+        Debug.Log("[CharacterEquipmentScene] Equipment UI cleared (data preserved in PlayerEquipmentManager)");
     }
     
     /// <summary>
@@ -349,13 +351,17 @@ public class CharacterEquipmentScene : MonoBehaviour
     {
         if (item == null || item.gameObject == null) return;
         
-        Debug.Log($"[CharacterEquipmentScene] Equipping item with UI: {item.itemType}");
+        Debug.Log($"[CharacterEquipmentScene] Equipping item with UI: {item.itemType} - {item.itemID}");
         
         // Unequip current item if exists
         UnequipItemWithUI(item.itemType);
         
         // Set the equipped item data in PlayerEquipmentManager
         PlayerEquipmentManager.Instance.SetEquippedItem(item.itemType, item.ItemData);
+        
+        // Verify it was set
+        ItemData verifyData = PlayerEquipmentManager.Instance.GetEquippedItem(item.itemType);
+        Debug.Log($"[CharacterEquipmentScene] Verification - {item.itemType} now equipped: {(verifyData != null ? verifyData.itemID : "NULL")}");
         
         // Set UI instance
         SetEquippedItemInstance(item.itemType, item);
@@ -368,7 +374,7 @@ public class CharacterEquipmentScene : MonoBehaviour
             targetImage.enabled = true;
         }
 
-        Debug.Log($"[CharacterEquipmentScene] Equipped {item.itemType} with UI");
+        Debug.Log($"[CharacterEquipmentScene] Equipped {item.itemType} with UI complete");
     }
 
     /// <summary>
@@ -382,13 +388,22 @@ public class CharacterEquipmentScene : MonoBehaviour
         
         if (currentEquipped != null)
         {
+            Debug.Log($"[CharacterEquipmentScene] Destroying UI instance for {itemType}: {currentEquipped.itemID}");
             // Destroy the UI instance
             Destroy(currentEquipped.gameObject);
             SetEquippedItemInstance(itemType, null);
         }
+        else
+        {
+            Debug.Log($"[CharacterEquipmentScene] No UI instance to destroy for {itemType}");
+        }
         
         // Clear the equipment data in PlayerEquipmentManager
         PlayerEquipmentManager.Instance.SetEquippedItem(itemType, null);
+        
+        // Verify it was cleared
+        ItemData verifyData = PlayerEquipmentManager.Instance.GetEquippedItem(itemType);
+        Debug.Log($"[CharacterEquipmentScene] Verification - {itemType} now equipped: {(verifyData != null ? verifyData.itemID : "NULL")}");
         
         // Clear character visual image
         Image targetImage = GetEquipmentImage(itemType);
@@ -436,9 +451,23 @@ public class CharacterEquipmentScene : MonoBehaviour
             return;
         }
         
+        if (PlayerEquipmentManager.Instance == null)
+        {
+            Debug.LogWarning("[CharacterEquipmentScene] Cannot save - PlayerEquipmentManager not available");
+            return;
+        }
+        
+        // Log current equipment state before saving
+        Debug.Log("[CharacterEquipmentScene] Current equipment state before save:");
+        string[] currentEquipment = PlayerEquipmentManager.Instance.GetEquippedItemNames();
+        foreach (string item in currentEquipment)
+        {
+            Debug.Log($"  - {item}");
+        }
+        
         // Save current state
         PlayerAccount.Instance.SaveInventoryAndEquipment(inventoryHolder);
-        Debug.Log("[CharacterEquipmentScene] Player data saved");
+        Debug.Log($"[CharacterEquipmentScene] Player data saved - {currentEquipment.Length} equipped items");
     }
     
     #region UI Helper Methods
