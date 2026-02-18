@@ -89,39 +89,98 @@ public class ClassPickerUI : MonoBehaviour
             return;
         }
 
+        if (GameManager.Instance?.itemDatabase == null)
+        {
+            Debug.LogWarning("Cannot apply starting items - ItemDatabase not available");
+            return;
+        }
+
         List<string> currentOwnedItems = new List<string>();
+        List<string> currentEquippedItems = new List<string>();
         
         // Preserve existing items if any
         if (PlayerAccount.Instance.playerData.ownedItems != null)
         {
             currentOwnedItems.AddRange(PlayerAccount.Instance.playerData.ownedItems);
         }
+        
+        if (PlayerAccount.Instance.playerData.equippedItems != null)
+        {
+            currentEquippedItems.AddRange(PlayerAccount.Instance.playerData.equippedItems);
+        }
 
-        // Add starting items (avoid duplicates)
+        // Process each starting item
         foreach (string itemID in startingItemIDs)
         {
             if (string.IsNullOrEmpty(itemID)) continue;
 
+            // Get the item data from database
+            ItemData itemData = GameManager.Instance.itemDatabase.GetItem(itemID);
+            if (itemData == null)
+            {
+                Debug.LogWarning($"Starting item not found in database: {itemID}");
+                continue;
+            }
+
+            // Add to owned items if not already owned
             if (!currentOwnedItems.Contains(itemID))
             {
                 currentOwnedItems.Add(itemID);
-                Debug.Log($"Added starting item: {itemID}");
+                Debug.Log($"Added starting item to inventory: {itemID}");
             }
             else
             {
                 Debug.Log($"Starting item already owned: {itemID}");
             }
+
+            // Equip the item based on its type
+            string equipSlot = GetEquipSlotForItemType(itemData.itemType);
+            if (!string.IsNullOrEmpty(equipSlot))
+            {
+                // Remove any existing item in this slot
+                currentEquippedItems.RemoveAll(e => e.StartsWith(equipSlot + ":"));
+                
+                // Add the new item to equipped items
+                string equippedEntry = $"{equipSlot}:{itemID}";
+                currentEquippedItems.Add(equippedEntry);
+                Debug.Log($"Auto-equipped starting item: {itemData.displayName} in slot {equipSlot}");
+            }
         }
 
         // Update player data
         PlayerAccount.Instance.playerData.ownedItems = currentOwnedItems.ToArray();
-        Debug.Log($"Total owned items after applying starting items: {currentOwnedItems.Count}");
+        PlayerAccount.Instance.playerData.equippedItems = currentEquippedItems.ToArray();
+        
+        Debug.Log($"Total owned items: {currentOwnedItems.Count}");
+        Debug.Log($"Total equipped items: {currentEquippedItems.Count}");
+        
+        // Update PlayerEquipmentManager with the equipped items
+        if (PlayerEquipmentManager.Instance != null)
+        {
+            PlayerEquipmentManager.Instance.LoadEquipmentData(currentEquippedItems.ToArray());
+            Debug.Log("Starting items loaded into PlayerEquipmentManager");
+        }
     }
 
-
-
-    
-
-
-
+    /// <summary>
+    /// Get the equipment slot name for an item type
+    /// </summary>
+    private string GetEquipSlotForItemType(ItemTypes itemType)
+    {
+        switch (itemType)
+        {
+            case ItemTypes.Helmet:
+                return "Helmet";
+            case ItemTypes.Primary:
+                return "Primary";
+            case ItemTypes.Secondary:
+                return "Secondary";
+            case ItemTypes.Armor:
+                return "Armor";
+            case ItemTypes.Boots:
+                return "Boots";
+            default:
+                return null; // Item can't be equipped
+        }
+    }
 }
