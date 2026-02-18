@@ -1296,7 +1296,8 @@ MonoBehaviour:
   createAccountButton: {fileID: 1794513224}
   loginButton: {fileID: 1873001766}
   statusText: {fileID: 0}
-  nextSceneAfterLogin: ClassSelection
+  loginSceneName: Menus
+  createAccountSceneName: ClassSelection
   nextUIPanel: {fileID: 0}
 --- !u!4 &1031742075
 Transform:

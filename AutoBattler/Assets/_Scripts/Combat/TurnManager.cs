@@ -146,10 +146,9 @@ public class TurnManager : MonoBehaviour
         return currentState == TurnState.EnemyTurn;
     }
 
-    // Change this later to allow transition to victory rewards/loss screen instead of main menu
     private IEnumerator<WaitForSeconds> TransitionScene()
     {
         yield return new WaitForSeconds(2f);
-        SceneManager.LoadScene("Menus");
+        SceneManager.LoadScene("Rewards");
     }
 }

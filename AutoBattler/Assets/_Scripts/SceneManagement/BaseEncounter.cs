@@ -36,6 +36,9 @@ public class BaseEncounter : MonoBehaviour
     [Header("Settings")]
     public bool autoInitialize = true;
     
+    [Tooltip("Scene to load after victory (all waves defeated)")]
+    public string victorySceneName = "Rewards";
+    
     // Independent timer state
     private float playerTimer;
     private bool playerTimerActive = false;
@@ -741,6 +744,9 @@ public class BaseEncounter : MonoBehaviour
             AddToCombatLog("VICTORY! All waves defeated!");
             UpdateCombatStatusUI();
             StopAllTimers();
+            
+            // Navigate to reward scene
+            StartCoroutine(HandleVictory());
         }
     }
     
@@ -920,6 +926,30 @@ public class BaseEncounter : MonoBehaviour
         SetSelectedTarget(enemy);
     }
 
+    private IEnumerator HandleVictory()
+    {
+        yield return new WaitForSeconds(2f);
+        AddToCombatLog("Proceeding to rewards...");
+        
+        // Save player data before transitioning
+        if (PlayerAccount.Instance != null)
+        {
+            PlayerAccount.Instance.SavePlayerData();
+        }
+        
+        yield return new WaitForSeconds(1f);
+        
+        if (!string.IsNullOrEmpty(victorySceneName))
+        {
+            Debug.Log($"[BaseEncounter] Loading reward scene: {victorySceneName}");
+            SceneManager.LoadScene(victorySceneName);
+        }
+        else
+        {
+            Debug.LogWarning("[BaseEncounter] No victory scene configured, staying in combat");
+        }
+    }
+    
     private IEnumerator HandleDefeat()
     {
         yield return new WaitForSeconds(3f);

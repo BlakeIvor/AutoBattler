@@ -32,8 +32,11 @@ public class Login : MonoBehaviour
     public TextMeshProUGUI statusText;
     
     [Header("Navigation")]
-    [Tooltip("Scene to load after successful login")]
-    public string nextSceneAfterLogin = "ClassPicker";
+    [Tooltip("Scene to load after successful login (existing account)")]
+    public string loginSceneName = "Menus";
+    
+    [Tooltip("Scene to load after account creation (new account)")]
+    public string createAccountSceneName = "ClassPicker";
     
     [Tooltip("GameObject to activate after successful login (if staying in same scene)")]
     public GameObject nextUIPanel;
@@ -194,7 +197,7 @@ public class Login : MonoBehaviour
                     
                     // Automatically log in the new user
                     SetLoginState(userId, username);
-                    OnLoginSuccess();
+                    OnLoginSuccess(true); // Pass true to indicate this is a new account
                 }
                 else
                 {
@@ -228,7 +231,7 @@ public class Login : MonoBehaviour
                 {
                     SetLoginState(userId, username);
                     UpdateStatusText($"Login successful! Welcome {username}", false);
-                    OnLoginSuccess();
+                    OnLoginSuccess(false); // Pass false to indicate this is an existing account
                 }
                 else
                 {
@@ -288,22 +291,30 @@ public class Login : MonoBehaviour
     /// <summary>
     /// Called when login is successful
     /// </summary>
-    private void OnLoginSuccess()
+    /// <param name="isNewAccount">True if this is a newly created account, false for existing account login</param>
+    private void OnLoginSuccess(bool isNewAccount)
     {
         // Load player data from database
         LoadPlayerDataFromDatabase();
         
-        // Navigate to next scene or panel
-        if (!string.IsNullOrEmpty(nextSceneAfterLogin))
+        // Determine which scene to load based on account status
+        string targetScene = isNewAccount ? createAccountSceneName : loginSceneName;
+        
+        // Navigate to appropriate scene or panel
+        if (!string.IsNullOrEmpty(targetScene))
         {
-            Debug.Log($"[Login] Loading next scene: {nextSceneAfterLogin}");
-            UnityEngine.SceneManagement.SceneManager.LoadScene(nextSceneAfterLogin);
+            Debug.Log($"[Login] Loading scene: {targetScene} (New Account: {isNewAccount})");
+            UnityEngine.SceneManagement.SceneManager.LoadScene(targetScene);
         }
         else if (nextUIPanel != null)
         {
             Debug.Log("[Login] Activating next UI panel");
             nextUIPanel.SetActive(true);
             gameObject.SetActive(false);
+        }
+        else
+        {
+            Debug.LogWarning("[Login] No navigation target configured");
         }
     }
     
