@@ -11,4 +11,8 @@ public class ClassData : ScriptableObject
     public Sprite icon;           // UI图标（可以先空）
     [TextArea(3, 8)]
     public string description;    // UI描述
+
+    [Header("Starting Equipment")]
+    [Tooltip("List of item IDs that the player starts with when selecting this class")]
+    public string[] startingItemIDs;
 }

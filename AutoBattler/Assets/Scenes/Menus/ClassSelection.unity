@@ -267,7 +267,7 @@ GameObject:
   - component: {fileID: 182913859}
   - component: {fileID: 182913858}
   m_Layer: 0
-  m_Name: PlayerAccount (1)
+  m_Name: PlayerAccount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2802,8 +2802,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClassPickerUI
   classes:
-  - {fileID: 11400000, guid: de7eff73b282c49189e1944e30afb78b, type: 2}
-  - {fileID: 11400000, guid: 16723f8cbb9f7453e83065622110b5e8, type: 2}
+  - {fileID: 11400000, guid: 555c9dad48fb3c04bba6bc68f857834d, type: 2}
   classIcon: {fileID: 1143082765}
   classNameText: {fileID: 1034247908}
   classDescriptionText: {fileID: 270756952}

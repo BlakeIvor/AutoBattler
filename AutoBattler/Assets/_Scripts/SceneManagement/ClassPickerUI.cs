@@ -60,12 +60,62 @@ public class ClassPickerUI : MonoBehaviour
             return;
         }
 
-        PlayerAccount.Instance.playerData.selectedClassId =  classes[currentIndex].classId;
+        ClassData selectedClass = classes[currentIndex];
+        PlayerAccount.Instance.playerData.selectedClassId = selectedClass.classId;
+
+        // Apply starting items for the selected class
+        if (selectedClass.startingItemIDs != null && selectedClass.startingItemIDs.Length > 0)
+        {
+            Debug.Log($"Applying {selectedClass.startingItemIDs.Length} starting items for class: {selectedClass.displayName}");
+            ApplyStartingItems(selectedClass.startingItemIDs);
+        }
+        else
+        {
+            Debug.Log($"No starting items configured for class: {selectedClass.displayName}");
+        }
+
         PlayerAccount.Instance.SavePlayerData();
 
         Debug.Log("Class saved. Loading next scene...");
 
         SceneManager.LoadScene("Menus");  // scene name
+    }
+
+    private void ApplyStartingItems(string[] startingItemIDs)
+    {
+        if (PlayerAccount.Instance?.playerData == null)
+        {
+            Debug.LogWarning("Cannot apply starting items - PlayerData not available");
+            return;
+        }
+
+        List<string> currentOwnedItems = new List<string>();
+        
+        // Preserve existing items if any
+        if (PlayerAccount.Instance.playerData.ownedItems != null)
+        {
+            currentOwnedItems.AddRange(PlayerAccount.Instance.playerData.ownedItems);
+        }
+
+        // Add starting items (avoid duplicates)
+        foreach (string itemID in startingItemIDs)
+        {
+            if (string.IsNullOrEmpty(itemID)) continue;
+
+            if (!currentOwnedItems.Contains(itemID))
+            {
+                currentOwnedItems.Add(itemID);
+                Debug.Log($"Added starting item: {itemID}");
+            }
+            else
+            {
+                Debug.Log($"Starting item already owned: {itemID}");
+            }
+        }
+
+        // Update player data
+        PlayerAccount.Instance.playerData.ownedItems = currentOwnedItems.ToArray();
+        Debug.Log($"Total owned items after applying starting items: {currentOwnedItems.Count}");
     }
 
 
