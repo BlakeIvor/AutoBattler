@@ -17,6 +17,6 @@ MonoBehaviour:
   itemType: 5
   icon: {fileID: 5190117787203456751, guid: f33dfd6d3fb17004dae9029c5f06a8ea, type: 3}
   description: 
-  effectValue: 70
-  cooldown: 4
+  effectValue: 150
+  cooldown: 3
   weaponEffect: {fileID: 11400000, guid: 75754ea150346344ea3975cb5b04b2e0, type: 2}
