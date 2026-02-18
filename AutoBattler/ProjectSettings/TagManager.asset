@@ -47,6 +47,9 @@ TagManager:
   - name: Ground
     uniqueID: 3411486813
     locked: 0
+  - name: Players
+    uniqueID: 3095027527
+    locked: 0
   m_RenderingLayers:
   - Default
   - UNITS
