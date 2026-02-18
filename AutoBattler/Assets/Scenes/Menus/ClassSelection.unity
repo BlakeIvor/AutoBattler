@@ -2803,6 +2803,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClassPickerUI
   classes:
   - {fileID: 11400000, guid: 555c9dad48fb3c04bba6bc68f857834d, type: 2}
+  - {fileID: 11400000, guid: 969306651d5b20844a7562278b8406ba, type: 2}
   classIcon: {fileID: 1143082765}
   classNameText: {fileID: 1034247908}
   classDescriptionText: {fileID: 270756952}
