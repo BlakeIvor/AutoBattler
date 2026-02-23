@@ -43,9 +43,12 @@ public class PlayerAccount : MonoBehaviour
         
         try
         {
+            var loginComponent = FindFirstObjectByType<Login>();
+            bool useOnlineMode = loginComponent != null ? loginComponent.isOnlineMode : false;
+            
             using (var databaseManager = new UserDatabaseManager())
             {
-                databaseManager.Initialize();
+                databaseManager.Initialize(useOnlineMode);
                 
                 playerData = databaseManager.GetPlayerData(Login.CurrentUserId);
                 
@@ -105,9 +108,12 @@ public class PlayerAccount : MonoBehaviour
         
         try
         {
+            var loginComponent = FindFirstObjectByType<Login>();
+            bool useOnlineMode = loginComponent != null ? loginComponent.isOnlineMode : false;
+            
             using (var databaseManager = new UserDatabaseManager())
             {
-                databaseManager.Initialize();
+                databaseManager.Initialize(useOnlineMode);
                 
                 var reloadedData = databaseManager.GetPlayerData(Login.CurrentUserId);
                 

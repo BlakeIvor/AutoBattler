@@ -181,7 +181,7 @@ public class Login : MonoBehaviour
         {
             using (var databaseManager = new UserDatabaseManager())
             {
-                databaseManager.Initialize();
+                databaseManager.Initialize(isOnlineMode);
                 
                 if (databaseManager.UserExists(username))
                 {
@@ -221,7 +221,7 @@ public class Login : MonoBehaviour
         {
             using (var databaseManager = new UserDatabaseManager())
             {
-                databaseManager.Initialize();
+                databaseManager.Initialize(isOnlineMode);
                 
                 int userId = databaseManager.ValidateUser(username, password);
                 
@@ -329,7 +329,7 @@ public class Login : MonoBehaviour
             {
                 using (var databaseManager = new UserDatabaseManager())
                 {
-                    databaseManager.Initialize();
+                    databaseManager.Initialize(isOnlineMode);
                     
                     // Load player data from database
                     var playerData = databaseManager.GetPlayerData(CurrentUserId);
@@ -367,9 +367,12 @@ public class Login : MonoBehaviour
         {
             try
             {
+                var loginComponent = FindFirstObjectByType<Login>();
+                bool useOnlineMode = loginComponent != null ? loginComponent.isOnlineMode : false;
+                
                 using (var databaseManager = new UserDatabaseManager())
                 {
-                    databaseManager.Initialize();
+                    databaseManager.Initialize(useOnlineMode);
                     
                     bool success = databaseManager.SavePlayerData(CurrentUserId, PlayerAccount.Instance.playerData);
                     

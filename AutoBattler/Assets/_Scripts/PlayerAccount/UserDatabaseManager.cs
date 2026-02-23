@@ -5,66 +5,105 @@ using System.Text;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Unity.VisualScripting.Dependencies.Sqlite;
+using UnityEngine.Networking;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 /// <summary>
-/// Comprehensive SQLite database manager for all user and game data.
+/// Comprehensive database manager for all user and game data.
 /// Handles user authentication, player progression, inventory, and equipment.
-/// This replaces both JSON files and simulates future remote database architecture.
+/// Supports both online database and offline JSON fallback.
+/// 
+/// CONFIGURATION:
+/// - For OFFLINE mode: Set isOnlineMode = false in Login.cs component
+///   Data will be stored locally in JSON files in persistent data path
+///   
+/// - For ONLINE mode: Set isOnlineMode = true in Login.cs component
+///   Update the 'onlineServerUrl' field below to point to your API server
+///   Uncomment and implement the online methods as needed
+///   
+/// OFFLINE FEATURES (IMPLEMENTED):
+/// User registration with password hashing (SHA256 + salt)
+/// User authentication
+/// Player data persistence (inventory, equipment, class selection)
+/// JSON file storage in persistent data path
+/// Automatic fallback if online mode fails
+/// 
+/// ONLINE FEATURES (STUBS READY):
+/// User registration API calls
+/// User authentication API calls  
+/// Player data synchronization
+/// Server-side data validation
+/// 
+/// JSON FILES CREATED (in persistent data path):
+/// - userdata.json: User account information
+/// - playerdata.json: Player game data (inventory, equipment, etc.)
 /// </summary>
 public class UserDatabaseManager : IDisposable
 {
-    private SQLiteConnection database;
-    private string databasePath;
-    private const string DATABASE_NAME = "autobattler.db";
+    private bool isOnlineMode = false;
+    private string localDataPath;
+    private const string USER_DATA_FILE = "userdata.json";
+    private const string PLAYER_DATA_FILE = "playerdata.json";
+    
+    // Online database connection details (configure these for your server)
+    private string onlineServerUrl = "https://your-api-server.com/api"; // Change later when implementing online server
+    private HttpClient httpClient;
     
     /// <summary>
-    /// Initialize the database and create all tables
+    /// Initialize the database system
     /// </summary>
-    public void Initialize()
+    public void Initialize(bool useOnlineMode = false)
     {
-        databasePath = Path.Combine(Application.persistentDataPath, DATABASE_NAME);
-        Debug.Log($"[UserDatabaseManager] Database path: {databasePath}");
+        isOnlineMode = useOnlineMode;
+        localDataPath = Application.persistentDataPath;
         
+        if (isOnlineMode)
+        {
+            InitializeOnlineConnection();
+        }
+        else
+        {
+            InitializeLocalStorage();
+        }
+        
+        Debug.Log($"[UserDatabaseManager] Initialized in {(isOnlineMode ? "Online" : "Offline")} mode");
+    }
+    
+    /// <summary>
+    /// Initialize online connection
+    /// </summary>
+    private void InitializeOnlineConnection()
+    {
         try
         {
-            // Create the SQLite database connection
-            database = new SQLiteConnection(databasePath);
-            CreateAllTables();
-            
-            Debug.Log("[UserDatabaseManager] SQLite database initialized successfully with all tables");
+            httpClient = new HttpClient();
+            httpClient.Timeout = TimeSpan.FromSeconds(30);
+            Debug.Log("[UserDatabaseManager] Online connection initialized");
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to initialize SQLite database: {ex.Message}");
-            throw;
+            Debug.LogError($"[UserDatabaseManager] Failed to initialize online connection: {ex.Message}");
+            // Fallback to offline mode
+            isOnlineMode = false;
+            InitializeLocalStorage();
         }
     }
     
     /// <summary>
-    /// Create all database tables
+    /// Initialize local JSON storage
     /// </summary>
-    private void CreateAllTables()
+    private void InitializeLocalStorage()
     {
         try
         {
-            // User accounts table
-            database.CreateTable<UserAccountRow>();
-            
-            // Player data table
-            database.CreateTable<PlayerDataRow>();
-            
-            // Inventory items table
-            database.CreateTable<PlayerInventoryRow>();
-            
-            // Equipped items table
-            database.CreateTable<PlayerEquipmentRow>();
-            
-            Debug.Log("[UserDatabaseManager] All database tables created/verified");
+            // Ensure local storage directory exists
+            Directory.CreateDirectory(localDataPath);
+            Debug.Log($"[UserDatabaseManager] Local storage initialized at: {localDataPath}");
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to create tables: {ex.Message}");
+            Debug.LogError($"[UserDatabaseManager] Failed to initialize local storage: {ex.Message}");
             throw;
         }
     }
@@ -78,12 +117,14 @@ public class UserDatabaseManager : IDisposable
     {
         try
         {
-            EnsureInitialized();
-            
-            var query = "SELECT COUNT(*) FROM UserAccountRow WHERE username = ?";
-            var result = database.ExecuteScalar<int>(query, username);
-            
-            return result > 0;
+            if (isOnlineMode)
+            {
+                return UserExistsOnline(username);
+            }
+            else
+            {
+                return UserExistsLocal(username);
+            }
         }
         catch (Exception ex)
         {
@@ -99,59 +140,19 @@ public class UserDatabaseManager : IDisposable
     {
         try
         {
-            EnsureInitialized();
-            
             if (UserExists(username))
             {
                 Debug.LogWarning($"[UserDatabaseManager] User already exists: {username}");
                 return -1;
             }
             
-            // Begin transaction for creating user and initial player data
-            database.BeginTransaction();
-            try
+            if (isOnlineMode)
             {
-                // Generate user ID
-                int userId = GenerateUserId();
-                
-                // Hash the password
-                string passwordHash = HashPassword(password);
-                
-                // Create user record
-                var userRow = new UserAccountRow
-                {
-                    userId = userId,
-                    username = username,
-                    passwordHash = passwordHash,
-                    createdDate = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
-                    lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss")
-                };
-                
-                // Insert user account
-                database.Insert(userRow);
-                
-                // Create initial player data
-                var playerDataRow = new PlayerDataRow
-                {
-                    userId = userId,
-                    playerName = username,
-                    selectedClassId = "",
-                    createdDate = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
-                    lastUpdated = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss")
-                };
-                
-                // Insert initial player data
-                database.Insert(playerDataRow);
-                
-                database.Commit();
-                
-                Debug.Log($"[UserDatabaseManager] Created user: {username} with ID: {userId}");
-                return userId;
+                return CreateUserOnline(username, password);
             }
-            catch
+            else
             {
-                database.Rollback();
-                throw;
+                return CreateUserLocal(username, password);
             }
         }
         catch (Exception ex)
@@ -168,33 +169,13 @@ public class UserDatabaseManager : IDisposable
     {
         try
         {
-            EnsureInitialized();
-            
-            var query = "SELECT * FROM UserAccountRow WHERE username = ?";
-            var userRow = database.Query<UserAccountRow>(query, username).FirstOrDefault();
-            
-            if (userRow == null)
+            if (isOnlineMode)
             {
-                Debug.Log($"[UserDatabaseManager] User not found: {username}");
-                return -1;
-            }
-            
-            Debug.Log($"[UserDatabaseManager] Loaded user data - ID: {userRow.userId}, Username: {userRow.username}");
-            
-            // Verify password
-            if (VerifyPassword(password, userRow.passwordHash))
-            {
-                // Update last login date
-                userRow.lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss");
-                database.Update(userRow);
-                
-                Debug.Log($"[UserDatabaseManager] User validated: {username} with ID: {userRow.userId}");
-                return userRow.userId;
+                return ValidateUserOnline(username, password);
             }
             else
             {
-                Debug.Log($"[UserDatabaseManager] Invalid password for user: {username}");
-                return -1;
+                return ValidateUserLocal(username, password);
             }
         }
         catch (Exception ex)
@@ -211,15 +192,14 @@ public class UserDatabaseManager : IDisposable
     {
         try
         {
-            EnsureInitialized();
-            
-            var query = "SELECT * FROM UserAccountRow WHERE username = ?";
-            var userRow = database.Query<UserAccountRow>(query, username).FirstOrDefault();
-            
-            if (userRow == null)
-                return null;
-                
-            return userRow.ToUserAccountData();
+            if (isOnlineMode)
+            {
+                return GetUserDataOnline(username);
+            }
+            else
+            {
+                return GetUserDataLocal(username);
+            }
         }
         catch (Exception ex)
         {
@@ -235,39 +215,13 @@ public class UserDatabaseManager : IDisposable
     {
         try
         {
-            EnsureInitialized();
-            
-            var userQuery = "SELECT userId FROM UserAccountRow WHERE username = ?";
-            var userId = database.ExecuteScalar<int>(userQuery, username);
-            
-            if (userId <= 0)
-                return false;
-            
-            // Delete all user data in transaction
-            database.BeginTransaction();
-            try
+            if (isOnlineMode)
             {
-                // Delete inventory items
-                database.Execute("DELETE FROM PlayerInventoryRow WHERE userId = ?", userId);
-                
-                // Delete equipment
-                database.Execute("DELETE FROM PlayerEquipmentRow WHERE userId = ?", userId);
-                
-                // Delete player data
-                database.Execute("DELETE FROM PlayerDataRow WHERE userId = ?", userId);
-                
-                // Delete user account
-                database.Execute("DELETE FROM UserAccountRow WHERE userId = ?", userId);
-                
-                database.Commit();
-                
-                Debug.Log($"[UserDatabaseManager] Deleted user and all data: {username}");
-                return true;
+                return DeleteUserOnline(username);
             }
-            catch
+            else
             {
-                database.Rollback();
-                throw;
+                return DeleteUserLocal(username);
             }
         }
         catch (Exception ex)
@@ -284,13 +238,14 @@ public class UserDatabaseManager : IDisposable
     {
         try
         {
-            EnsureInitialized();
-            
-            var query = "SELECT username FROM UserAccountRow ORDER BY username";
-            var userRows = database.Query<UserAccountRow>(query);
-            var usernames = userRows.Select(row => row.username).ToArray();
-            
-            return usernames;
+            if (isOnlineMode)
+            {
+                return GetAllUsernamesOnline();
+            }
+            else
+            {
+                return GetAllUsernamesLocal();
+            }
         }
         catch (Exception ex)
         {
@@ -306,10 +261,14 @@ public class UserDatabaseManager : IDisposable
     {
         try
         {
-            EnsureInitialized();
-            
-            var query = "SELECT COUNT(*) FROM UserAccountRow";
-            return database.ExecuteScalar<int>(query);
+            if (isOnlineMode)
+            {
+                return GetUserCountOnline();
+            }
+            else
+            {
+                return GetUserCountLocal();
+            }
         }
         catch (Exception ex)
         {
@@ -329,39 +288,14 @@ public class UserDatabaseManager : IDisposable
     {
         try
         {
-            EnsureInitialized();
-            
-            // Get basic player data
-            var playerQuery = "SELECT * FROM PlayerDataRow WHERE userId = ?";
-            var playerRow = database.Query<PlayerDataRow>(playerQuery, userId).FirstOrDefault();
-            
-            if (playerRow == null)
+            if (isOnlineMode)
             {
-                Debug.LogWarning($"[UserDatabaseManager] No player data found for userId: {userId}");
-                return null;
+                return GetPlayerDataOnline(userId);
             }
-            
-            // Get inventory items
-            var inventoryQuery = "SELECT itemId FROM PlayerInventoryRow WHERE userId = ?";
-            var inventoryRows = database.Query<PlayerInventoryRow>(inventoryQuery, userId);
-            var inventoryItems = inventoryRows.Select(row => row.itemId).ToArray();
-            
-            // Get equipped items
-            var equipmentQuery = "SELECT slotType, itemId FROM PlayerEquipmentRow WHERE userId = ?";
-            var equipmentRows = database.Query<PlayerEquipmentRow>(equipmentQuery, userId);
-            var equippedItems = equipmentRows.Select(row => $"{row.slotType}:{row.itemId}").ToArray();
-            
-            // Create PlayerData object
-            var playerData = new PlayerData
+            else
             {
-                playerName = playerRow.playerName,
-                selectedClassId = playerRow.selectedClassId,
-                ownedItems = inventoryItems,
-                equippedItems = equippedItems
-            };
-            
-            Debug.Log($"[UserDatabaseManager] Loaded player data for userId {userId}: {playerData.ToString()}");
-            return playerData;
+                return GetPlayerDataLocal(userId);
+            }
         }
         catch (Exception ex)
         {
@@ -377,79 +311,19 @@ public class UserDatabaseManager : IDisposable
     {
         try
         {
-            EnsureInitialized();
-            
             if (playerData == null)
             {
                 Debug.LogWarning("[UserDatabaseManager] Cannot save null player data");
                 return false;
             }
             
-            database.BeginTransaction();
-            try
+            if (isOnlineMode)
             {
-                // Update player data
-                var updatePlayerQuery = @"
-                    UPDATE PlayerDataRow 
-                    SET playerName = ?, selectedClassId = ?, lastUpdated = ? 
-                    WHERE userId = ?";
-                
-                database.Execute(updatePlayerQuery, 
-                    playerData.playerName, 
-                    playerData.selectedClassId ?? "", 
-                    DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"), 
-                    userId);
-                
-                // Clear existing inventory
-                database.Execute("DELETE FROM PlayerInventoryRow WHERE userId = ?", userId);
-                
-                // Insert new inventory items
-                if (playerData.ownedItems != null && playerData.ownedItems.Length > 0)
-                {
-                    foreach (string itemId in playerData.ownedItems)
-                    {
-                        var inventoryRow = new PlayerInventoryRow
-                        {
-                            userId = userId,
-                            itemId = itemId
-                        };
-                        database.Insert(inventoryRow);
-                    }
-                }
-                
-                // Clear existing equipment
-                database.Execute("DELETE FROM PlayerEquipmentRow WHERE userId = ?", userId);
-                
-                // Insert new equipment
-                if (playerData.equippedItems != null && playerData.equippedItems.Length > 0)
-                {
-                    foreach (string equipmentEntry in playerData.equippedItems)
-                    {
-                        if (string.IsNullOrEmpty(equipmentEntry)) continue;
-                        
-                        string[] parts = equipmentEntry.Split(':');
-                        if (parts.Length == 2)
-                        {
-                            var equipmentRow = new PlayerEquipmentRow
-                            {
-                                userId = userId,
-                                slotType = parts[0],
-                                itemId = parts[1]
-                            };
-                            database.Insert(equipmentRow);
-                        }
-                    }
-                }
-                
-                database.Commit();
-                
-                Debug.Log($"[UserDatabaseManager] Successfully saved player data for userId {userId}");
-                return true;
+                return SavePlayerDataOnline(userId, playerData);
             }
-            catch
+            else
             {
-                database.Rollback();
-                throw;
+                return SavePlayerDataLocal(userId, playerData);
             }
         }
         catch (Exception ex)
@@ -460,14 +334,12 @@ public class UserDatabaseManager : IDisposable
     }
     
     /// <summary>
-    /// Create player data with initial equipment and inventory (for Player Creation Tool)
+    /// Create player data with initial equipment and inventory
     /// </summary>
     public bool CreatePlayerDataWithItems(int userId, string playerName, string selectedClass, string[] ownedItems, string[] equippedItems)
     {
         try
         {
-            EnsureInitialized();
-            
             var playerData = new PlayerData
             {
                 playerName = playerName,
@@ -476,19 +348,6 @@ public class UserDatabaseManager : IDisposable
                 equippedItems = equippedItems ?? new string[0]
             };
             
-            // First update the player data table
-            var updatePlayerQuery = @"
-                UPDATE PlayerDataRow 
-                SET playerName = ?, selectedClassId = ?, lastUpdated = ? 
-                WHERE userId = ?";
-            
-            database.Execute(updatePlayerQuery, 
-                playerData.playerName, 
-                playerData.selectedClassId, 
-                DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"), 
-                userId);
-            
-            // Then save the complete data
             return SavePlayerData(userId, playerData);
         }
         catch (Exception ex)
@@ -500,18 +359,505 @@ public class UserDatabaseManager : IDisposable
     
     #endregion
     
-    #region Helper Methods
+    #region Online Database Methods
     
-    /// <summary>
-    /// Ensure the database is initialized
-    /// </summary>
-    private void EnsureInitialized()
+    private bool UserExistsOnline(string username)
     {
-        if (database == null)
+        // Example implementation for online user existence check
+        // Uncomment and modify when implementing online server
+        /*
+        try
         {
-            Initialize();
+            var request = new UnityWebRequest($"{onlineServerUrl}/users/exists?username={username}", "GET");
+            request.downloadHandler = new DownloadHandlerBuffer();
+            request.SetRequestHeader("Content-Type", "application/json");
+            
+            var operation = request.SendWebRequest();
+            while (!operation.isDone)
+                System.Threading.Thread.Sleep(10);
+            
+            if (request.result == UnityWebRequest.Result.Success)
+            {
+                var response = JsonUtility.FromJson<UserExistsResponse>(request.downloadHandler.text);
+                return response.exists;
+            }
+            else
+            {
+                Debug.LogError($"[UserDatabaseManager] Online UserExists failed: {request.error}");
+                return false;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Online UserExists exception: {ex.Message}");
+            return false;
+        }
+        */
+        
+        Debug.LogWarning("[UserDatabaseManager] Online UserExists not implemented yet");
+        return false;
+    }
+    
+    private int CreateUserOnline(string username, string password)
+    {
+        // Example implementation for online user creation
+        // Uncomment and modify when implementing online server
+        /*
+        try
+        {
+            var createRequest = new CreateUserRequest
+            {
+                username = username,
+                passwordHash = HashPassword(password)
+            };
+            
+            var json = JsonUtility.ToJson(createRequest);
+            var request = new UnityWebRequest($"{onlineServerUrl}/users/create", "POST");
+            request.uploadHandler = new UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes(json));
+            request.downloadHandler = new DownloadHandlerBuffer();
+            request.SetRequestHeader("Content-Type", "application/json");
+            
+            var operation = request.SendWebRequest();
+            while (!operation.isDone)
+                System.Threading.Thread.Sleep(10);
+            
+            if (request.result == UnityWebRequest.Result.Success)
+            {
+                var response = JsonUtility.FromJson<CreateUserResponse>(request.downloadHandler.text);
+                return response.success ? response.userId : -1;
+            }
+            else
+            {
+                Debug.LogError($"[UserDatabaseManager] Online CreateUser failed: {request.error}");
+                return -1;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Online CreateUser exception: {ex.Message}");
+            return -1;
+        }
+        */
+        
+        Debug.LogWarning("[UserDatabaseManager] Online CreateUser not implemented yet");
+        return -1;
+    }
+    
+    private int ValidateUserOnline(string username, string password)
+    {
+        // Example implementation for online user validation
+        // Uncomment and modify when implementing online server
+        /*
+        try
+        {
+            var loginRequest = new LoginRequest
+            {
+                username = username,
+                passwordHash = HashPassword(password)
+            };
+            
+            var json = JsonUtility.ToJson(loginRequest);
+            var request = new UnityWebRequest($"{onlineServerUrl}/users/login", "POST");
+            request.uploadHandler = new UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes(json));
+            request.downloadHandler = new DownloadHandlerBuffer();
+            request.SetRequestHeader("Content-Type", "application/json");
+            
+            var operation = request.SendWebRequest();
+            while (!operation.isDone)
+                System.Threading.Thread.Sleep(10);
+            
+            if (request.result == UnityWebRequest.Result.Success)
+            {
+                var response = JsonUtility.FromJson<LoginResponse>(request.downloadHandler.text);
+                return response.success ? response.userId : -1;
+            }
+            else
+            {
+                Debug.LogError($"[UserDatabaseManager] Online ValidateUser failed: {request.error}");
+                return -1;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Online ValidateUser exception: {ex.Message}");
+            return -1;
+        }
+        */
+        
+        Debug.LogWarning("[UserDatabaseManager] Online ValidateUser not implemented yet");
+        return -1;
+    }
+    
+    private UserAccountData GetUserDataOnline(string username)
+    {
+        // TODO: Implement online user data retrieval
+        // Example: GET /api/users/{username}
+        Debug.LogWarning("[UserDatabaseManager] Online GetUserData not implemented yet");
+        return null;
+    }
+    
+    private bool DeleteUserOnline(string username)
+    {
+        // TODO: Implement online user deletion
+        // Example: DELETE /api/users/{username}
+        Debug.LogWarning("[UserDatabaseManager] Online DeleteUser not implemented yet");
+        return false;
+    }
+    
+    private string[] GetAllUsernamesOnline()
+    {
+        // TODO: Implement online username retrieval
+        // Example: GET /api/users/list
+        Debug.LogWarning("[UserDatabaseManager] Online GetAllUsernames not implemented yet");
+        return new string[0];
+    }
+    
+    private int GetUserCountOnline()
+    {
+        // TODO: Implement online user count
+        // Example: GET /api/users/count
+        Debug.LogWarning("[UserDatabaseManager] Online GetUserCount not implemented yet");
+        return 0;
+    }
+    
+    private PlayerData GetPlayerDataOnline(int userId)
+    {
+        // Example implementation for online player data retrieval
+        // Uncomment and modify when implementing online server
+        /*
+        try
+        {
+            var request = new UnityWebRequest($"{onlineServerUrl}/players/{userId}", "GET");
+            request.downloadHandler = new DownloadHandlerBuffer();
+            request.SetRequestHeader("Content-Type", "application/json");
+            
+            var operation = request.SendWebRequest();
+            while (!operation.isDone)
+                System.Threading.Thread.Sleep(10);
+            
+            if (request.result == UnityWebRequest.Result.Success)
+            {
+                var playerData = JsonUtility.FromJson<PlayerData>(request.downloadHandler.text);
+                return playerData;
+            }
+            else
+            {
+                Debug.LogError($"[UserDatabaseManager] Online GetPlayerData failed: {request.error}");
+                return null;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Online GetPlayerData exception: {ex.Message}");
+            return null;
+        }
+        */
+        
+        Debug.LogWarning("[UserDatabaseManager] Online GetPlayerData not implemented yet");
+        return null;
+    }
+    
+    private bool SavePlayerDataOnline(int userId, PlayerData playerData)
+    {
+        // Example implementation for online player data saving
+        // Uncomment and modify when implementing online server
+        /*
+        try
+        {
+            var json = JsonUtility.ToJson(playerData);
+            var request = new UnityWebRequest($"{onlineServerUrl}/players/{userId}", "PUT");
+            request.uploadHandler = new UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes(json));
+            request.downloadHandler = new DownloadHandlerBuffer();
+            request.SetRequestHeader("Content-Type", "application/json");
+            
+            var operation = request.SendWebRequest();
+            while (!operation.isDone)
+                System.Threading.Thread.Sleep(10);
+            
+            if (request.result == UnityWebRequest.Result.Success)
+            {
+                Debug.Log($"[UserDatabaseManager] Successfully saved player data online for userId: {userId}");
+                return true;
+            }
+            else
+            {
+                Debug.LogError($"[UserDatabaseManager] Online SavePlayerData failed: {request.error}");
+                return false;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Online SavePlayerData exception: {ex.Message}");
+            return false;
+        }
+        */
+        
+        Debug.LogWarning("[UserDatabaseManager] Online SavePlayerData not implemented yet");
+        return false;
+    }
+    
+    #endregion
+    
+    #region Local JSON Methods
+    
+    private bool UserExistsLocal(string username)
+    {
+        var userData = LoadLocalUserData();
+        return userData.ContainsKey(username);
+    }
+    
+    private int CreateUserLocal(string username, string password)
+    {
+        var userData = LoadLocalUserData();
+        
+        if (userData.ContainsKey(username))
+        {
+            return -1;
+        }
+        
+        // Generate unique user ID
+        int userId = GenerateUserId();
+        string passwordHash = HashPassword(password);
+        
+        var userAccount = new UserAccountData
+        {
+            userId = userId,
+            username = username,
+            passwordHash = passwordHash,
+            createdDate = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
+            lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss")
+        };
+        
+        userData[username] = userAccount;
+        SaveLocalUserData(userData);
+        
+        // Create initial player data
+        var initialPlayerData = new PlayerData
+        {
+            playerName = username,
+            selectedClassId = "",
+            ownedItems = new string[0],
+            equippedItems = new string[0]
+        };
+        
+        SavePlayerDataLocal(userId, initialPlayerData);
+        
+        Debug.Log($"[UserDatabaseManager] Created local user: {username} with ID: {userId}");
+        return userId;
+    }
+    
+    private int ValidateUserLocal(string username, string password)
+    {
+        var userData = LoadLocalUserData();
+        
+        if (!userData.ContainsKey(username))
+        {
+            Debug.Log($"[UserDatabaseManager] User not found: {username}");
+            return -1;
+        }
+        
+        var userAccount = userData[username];
+        
+        if (VerifyPassword(password, userAccount.passwordHash))
+        {
+            // Update last login
+            userAccount.lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss");
+            userData[username] = userAccount;
+            SaveLocalUserData(userData);
+            
+            Debug.Log($"[UserDatabaseManager] User validated: {username} with ID: {userAccount.userId}");
+            return userAccount.userId;
+        }
+        else
+        {
+            Debug.Log($"[UserDatabaseManager] Invalid password for user: {username}");
+            return -1;
         }
     }
+    
+    private UserAccountData GetUserDataLocal(string username)
+    {
+        var userData = LoadLocalUserData();
+        return userData.ContainsKey(username) ? userData[username] : null;
+    }
+    
+    private bool DeleteUserLocal(string username)
+    {
+        var userData = LoadLocalUserData();
+        
+        if (!userData.ContainsKey(username))
+        {
+            return false;
+        }
+        
+        var userAccount = userData[username];
+        int userId = userAccount.userId;
+        
+        // Remove user account
+        userData.Remove(username);
+        SaveLocalUserData(userData);
+        
+        // Remove player data
+        var playerDataDict = LoadLocalPlayerData();
+        if (playerDataDict.ContainsKey(userId))
+        {
+            playerDataDict.Remove(userId);
+            SaveLocalPlayerData(playerDataDict);
+        }
+        
+        Debug.Log($"[UserDatabaseManager] Deleted local user: {username}");
+        return true;
+    }
+    
+    private string[] GetAllUsernamesLocal()
+    {
+        var userData = LoadLocalUserData();
+        return userData.Keys.OrderBy(x => x).ToArray();
+    }
+    
+    private int GetUserCountLocal()
+    {
+        var userData = LoadLocalUserData();
+        return userData.Count;
+    }
+    
+    private PlayerData GetPlayerDataLocal(int userId)
+    {
+        var playerDataDict = LoadLocalPlayerData();
+        return playerDataDict.ContainsKey(userId) ? playerDataDict[userId] : null;
+    }
+    
+    private bool SavePlayerDataLocal(int userId, PlayerData playerData)
+    {
+        var playerDataDict = LoadLocalPlayerData();
+        playerDataDict[userId] = playerData;
+        SaveLocalPlayerData(playerDataDict);
+        
+        Debug.Log($"[UserDatabaseManager] Saved local player data for userId {userId}");
+        return true;
+    }
+    
+    #endregion
+    
+    #region Local Storage Helper Methods
+    
+    private Dictionary<string, UserAccountData> LoadLocalUserData()
+    {
+        var filePath = Path.Combine(localDataPath, USER_DATA_FILE);
+        
+        if (!File.Exists(filePath))
+        {
+            return new Dictionary<string, UserAccountData>();
+        }
+        
+        try
+        {
+            var json = File.ReadAllText(filePath);
+            var wrapper = JsonUtility.FromJson<UserDataWrapper>(json);
+            
+            var result = new Dictionary<string, UserAccountData>();
+            if (wrapper?.users != null)
+            {
+                foreach (var user in wrapper.users)
+                {
+                    result[user.username] = user;
+                }
+            }
+            
+            return result;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Failed to load local user data: {ex.Message}");
+            return new Dictionary<string, UserAccountData>();
+        }
+    }
+    
+    private void SaveLocalUserData(Dictionary<string, UserAccountData> userData)
+    {
+        var filePath = Path.Combine(localDataPath, USER_DATA_FILE);
+        
+        try
+        {
+            var wrapper = new UserDataWrapper
+            {
+                users = userData.Values.ToArray()
+            };
+            
+            var json = JsonUtility.ToJson(wrapper, true);
+            File.WriteAllText(filePath, json);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Failed to save local user data: {ex.Message}");
+        }
+    }
+    
+    private Dictionary<int, PlayerData> LoadLocalPlayerData()
+    {
+        var filePath = Path.Combine(localDataPath, PLAYER_DATA_FILE);
+        
+        if (!File.Exists(filePath))
+        {
+            return new Dictionary<int, PlayerData>();
+        }
+        
+        try
+        {
+            var json = File.ReadAllText(filePath);
+            var wrapper = JsonUtility.FromJson<PlayerDataWrapper>(json);
+            
+            var result = new Dictionary<int, PlayerData>();
+            if (wrapper?.players != null)
+            {
+                foreach (var entry in wrapper.players)
+                {
+                    result[entry.userId] = entry.playerData;
+                }
+            }
+            
+            return result;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Failed to load local player data: {ex.Message}");
+            return new Dictionary<int, PlayerData>();
+        }
+    }
+    
+    private void SaveLocalPlayerData(Dictionary<int, PlayerData> playerDataDict)
+    {
+        var filePath = Path.Combine(localDataPath, PLAYER_DATA_FILE);
+        
+        try
+        {
+            var entries = new List<PlayerDataEntry>();
+            foreach (var kvp in playerDataDict)
+            {
+                entries.Add(new PlayerDataEntry
+                {
+                    userId = kvp.Key,
+                    playerData = kvp.Value
+                });
+            }
+            
+            var wrapper = new PlayerDataWrapper
+            {
+                players = entries.ToArray()
+            };
+            
+            var json = JsonUtility.ToJson(wrapper, true);
+            File.WriteAllText(filePath, json);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Failed to save local player data: {ex.Message}");
+        }
+    }
+    
+    #endregion
+    
+    #region Helper Methods
     
     /// <summary>
     /// Generate a unique user ID
@@ -527,8 +873,9 @@ public class UserDatabaseManager : IDisposable
         var userId = Math.Abs(hash);
         if (userId == 0) userId = 1;
         
-        // Check for uniqueness in database
-        while (IsUserIdExists(userId))
+        // Check for uniqueness
+        var userData = LoadLocalUserData();
+        while (userData.Values.Any(u => u.userId == userId))
         {
             userId = Math.Abs((timeString + UnityEngine.Random.Range(1000, 9999)).GetHashCode());
             if (userId == 0) userId = 1;
@@ -536,23 +883,6 @@ public class UserDatabaseManager : IDisposable
         
         Debug.Log($"[UserDatabaseManager] Generated unique user ID: {userId}");
         return userId;
-    }
-    
-    /// <summary>
-    /// Check if a user ID already exists
-    /// </summary>
-    private bool IsUserIdExists(int userId)
-    {
-        try
-        {
-            var query = "SELECT COUNT(*) FROM UserAccountRow WHERE userId = ?";
-            var result = database.ExecuteScalar<int>(query, userId);
-            return result > 0;
-        }
-        catch
-        {
-            return false;
-        }
     }
     
     /// <summary>
@@ -581,107 +911,25 @@ public class UserDatabaseManager : IDisposable
     #region IDisposable Implementation
     
     /// <summary>
-    /// Dispose of database resources
+    /// Dispose of resources
     /// </summary>
     public void Dispose()
     {
-        if (database != null)
+        if (httpClient != null)
         {
-            database.Close();
-            database = null;
-            Debug.Log("[UserDatabaseManager] Database connection closed");
+            httpClient.Dispose();
+            httpClient = null;
         }
+        Debug.Log("[UserDatabaseManager] Resources disposed");
     }
     
     #endregion
 }
 
-#region Database Table Structures
+#region JSON Data Structures
 
 /// <summary>
-/// User accounts table
-/// </summary>
-public class UserAccountRow
-{
-    [PrimaryKey, AutoIncrement]
-    public int id { get; set; }
-    
-    [Unique]
-    public int userId { get; set; }
-    
-    [Unique]
-    public string username { get; set; }
-    
-    public string passwordHash { get; set; }
-    
-    public string createdDate { get; set; }
-    
-    public string lastLoginDate { get; set; }
-    
-    public UserAccountData ToUserAccountData()
-    {
-        return new UserAccountData
-        {
-            userId = this.userId,
-            username = this.username,
-            passwordHash = this.passwordHash,
-            createdDate = this.createdDate,
-            lastLoginDate = this.lastLoginDate
-        };
-    }
-}
-
-/// <summary>
-/// Player data table
-/// </summary>
-public class PlayerDataRow
-{
-    [PrimaryKey, AutoIncrement]
-    public int id { get; set; }
-    
-    public int userId { get; set; }
-    
-    public string playerName { get; set; }
-    
-    public string selectedClassId { get; set; }
-    
-    public string createdDate { get; set; }
-    
-    public string lastUpdated { get; set; }
-}
-
-/// <summary>
-/// Player inventory table
-/// </summary>
-public class PlayerInventoryRow
-{
-    [PrimaryKey, AutoIncrement]
-    public int id { get; set; }
-    
-    public int userId { get; set; }
-    
-    public string itemId { get; set; }
-}
-
-/// <summary>
-/// Player equipment table
-/// </summary>
-public class PlayerEquipmentRow
-{
-    [PrimaryKey, AutoIncrement]
-    public int id { get; set; }
-    
-    public int userId { get; set; }
-    
-    public string slotType { get; set; }
-    
-    public string itemId { get; set; }
-}
-
-#endregion
-
-/// <summary>
-/// Backward compatibility data structure
+/// User account data structure
 /// </summary>
 [System.Serializable]
 public class UserAccountData
@@ -697,3 +945,88 @@ public class UserAccountData
         return $"User(ID: {userId}, Username: {username}, Created: {createdDate}, LastLogin: {lastLoginDate})";
     }
 }
+
+/// <summary>
+/// JSON wrapper for user data
+/// </summary>
+[System.Serializable]
+public class UserDataWrapper
+{
+    public UserAccountData[] users;
+}
+
+/// <summary>
+/// JSON wrapper for player data
+/// </summary>
+[System.Serializable]
+public class PlayerDataWrapper
+{
+    public PlayerDataEntry[] players;
+}
+
+/// <summary>
+/// Player data entry for JSON storage
+/// </summary>
+[System.Serializable]
+public class PlayerDataEntry
+{
+    public int userId;
+    public PlayerData playerData;
+}
+
+#endregion
+
+#region Online API Request/Response Classes
+
+/// <summary>
+/// Request structure for user creation API
+/// </summary>
+[System.Serializable]
+public class CreateUserRequest
+{
+    public string username;
+    public string passwordHash;
+}
+
+/// <summary>
+/// Response structure for user creation API
+/// </summary>
+[System.Serializable]
+public class CreateUserResponse
+{
+    public bool success;
+    public int userId;
+    public string message;
+}
+
+/// <summary>
+/// Request structure for login API
+/// </summary>
+[System.Serializable]
+public class LoginRequest
+{
+    public string username;
+    public string passwordHash;
+}
+
+/// <summary>
+/// Response structure for login API
+/// </summary>
+[System.Serializable]
+public class LoginResponse
+{
+    public bool success;
+    public int userId;
+    public string message;
+}
+
+/// <summary>
+/// Response structure for user existence check API
+/// </summary>
+[System.Serializable]
+public class UserExistsResponse
+{
+    public bool exists;
+}
+
+#endregion
