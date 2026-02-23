@@ -56,7 +56,7 @@ public class MenusManager : MonoBehaviour
         Debug.Log("[MenusManager] Checking authentication...");
         if (!Login.IsLoggedIn)
         {
-            Debug.LogError("[MenusManager] No user logged in! MenusManager requires authentication. Returning to login scene.");
+            Debug.Log("[MenusManager] No user logged in! MenusManager requires authentication. Returning to login scene.");
             UnityEngine.SceneManagement.SceneManager.LoadScene("Login"); // or your login scene name
             yield break;
         }
@@ -360,18 +360,11 @@ public class MenusManager : MonoBehaviour
             return;
         }
         
-        // If we're on the equipment tab, save from the equipment scene
-        if (currentActiveTab == 1 && characterEquipmentScene != null)
-        {
-            characterEquipmentScene.SavePlayerData();
-        }
-        else
-        {
-            // General save
-            PlayerAccount.Instance.SavePlayerData();
-        }
+        // Save via PlayerAccount (equipment is now auto-saved, but we can force a manual save)
+        var inventoryHolder = FindFirstObjectByType<InventoryHolder>();
+        PlayerAccount.Instance.SaveInventoryAndEquipment(inventoryHolder);
         
-        Debug.Log("[MenusManager] Data saved");
+        Debug.Log("[MenusManager] Data saved manually");
     }
     
     /// <summary>

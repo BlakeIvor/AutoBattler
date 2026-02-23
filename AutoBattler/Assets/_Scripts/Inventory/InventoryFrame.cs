@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -6,7 +7,23 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public GameObject highlight;
     private ItemInstance storedItem;
     public ItemTypes acceptedItemType;
-    
+    [SerializeField] private TextMeshProUGUI textUI;
+
+    private void Awake()
+    {
+        if(textUI != null)
+        {
+            if(acceptedItemType == ItemTypes.Any)
+            {
+                textUI.text = "";
+            }
+            else
+            {
+                textUI.text = acceptedItemType.ToString();
+            }
+        }
+    }
+
     // Public getter for storedItem
     public ItemInstance GetStoredItem()
     {
@@ -118,6 +135,19 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             draggedItem.transform.SetParent(originalSlot.transform);
             draggedItem.parentItem = originalSlot;
             draggedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+            
+            // Special handling for equipment slots - restore equipment tracking
+            if (originalSlot.acceptedItemType != ItemTypes.Any)
+            {
+                Debug.Log($"OnItemDropFail: Restoring equipment slot for {draggedItem.itemType}");
+                
+                var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
+                if (equipmentScene != null)
+                {
+                    // Re-equip the item to restore all tracking and visuals
+                    equipmentScene.EquipItemWithUI(draggedItem);
+                }
+            }
         }
         
         ItemInstance.selected = null;
@@ -135,7 +165,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             {
                 Debug.Log($"Moving equipped {item.itemType} to inventory - unequipping without destroying");
                 
-                // Just clear the old parent's stored item reference WITHOUT calling UnequipItem
+                // Clear the old parent's stored item reference
                 item.oldParentItem.ClearStoredItemReference();
                 
                 // Unequip from data and visuals but don't destroy the ItemInstance
@@ -143,15 +173,24 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
                 if (equipmentScene != null)
                 {
                     equipmentScene.UnequipItemWithoutDestroy(item.itemType);
+                    
+                    // Also clear the equipment slot's internal UI reference to prevent duplicates
+                    var oldEquipmentSlot = equipmentScene.GetEquipmentSlot(item.itemType);
+                    if (oldEquipmentSlot != null && oldEquipmentSlot == item.oldParentItem)
+                    {
+                        // Make sure the slot doesn't retain any reference to this item
+                        oldEquipmentSlot.ClearStoredItemReference();
+                    }
                 }
             }
             else
             {
-                // Normal flow for other cases
-                item.oldParentItem.ClearStoredItem();
+                // Normal flow for inventory-to-inventory or equipment-to-equipment moves
+                // Just clear the reference without any special unequipping logic
+                item.oldParentItem.ClearStoredItemReference();
                 
-                // Unequip from old slot if it was an equipment slot
-                if(item.oldParentItem.acceptedItemType != ItemTypes.Any)
+                // Only do full unequip logic if moving FROM an equipment slot TO a different equipment slot
+                if (item.oldParentItem.acceptedItemType != ItemTypes.Any && this.acceptedItemType != ItemTypes.Any)
                 {
                     item.oldParentItem.UnequipItem(item);
                 }

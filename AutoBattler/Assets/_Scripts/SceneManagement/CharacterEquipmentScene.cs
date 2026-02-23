@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using System;
 
 /// <summary>
 /// Equipment management component designed to work as a tab within MenusManager.
@@ -357,6 +358,7 @@ public class CharacterEquipmentScene : MonoBehaviour
         UnequipItemWithUI(item.itemType);
         
         // Set the equipped item data in PlayerEquipmentManager
+        // This will trigger auto-save via PlayerEquipmentManager.TriggerAutoSave()
         PlayerEquipmentManager.Instance.SetEquippedItem(item.itemType, item.ItemData);
         
         // Verify it was set
@@ -374,9 +376,10 @@ public class CharacterEquipmentScene : MonoBehaviour
             targetImage.enabled = true;
         }
 
-        Debug.Log($"[CharacterEquipmentScene] Equipped {item.itemType} with UI complete");
+        // Note: Auto-save is handled by PlayerEquipmentManager.SetEquippedItem() to avoid duplicate saves
+        Debug.Log($"[CharacterEquipmentScene] Equipped {item.itemType} with UI complete (auto-saved via PlayerEquipmentManager)");
     }
-
+    
     /// <summary>
     /// Unequip item with UI cleanup (called by UI drag/drop system)
     /// </summary>
@@ -385,6 +388,7 @@ public class CharacterEquipmentScene : MonoBehaviour
         Debug.Log($"[CharacterEquipmentScene] Unequipping {itemType} with UI cleanup");
         
         ItemInstance currentEquipped = GetEquippedItemInstance(itemType);
+        string unequippedItemName = currentEquipped?.itemID ?? "unknown";
         
         if (currentEquipped != null)
         {
@@ -399,6 +403,7 @@ public class CharacterEquipmentScene : MonoBehaviour
         }
         
         // Clear the equipment data in PlayerEquipmentManager
+        // This will trigger auto-save via PlayerEquipmentManager.TriggerAutoSave()
         PlayerEquipmentManager.Instance.SetEquippedItem(itemType, null);
         
         // Verify it was cleared
@@ -413,7 +418,8 @@ public class CharacterEquipmentScene : MonoBehaviour
             targetImage.enabled = false;
         }
 
-        Debug.Log($"[CharacterEquipmentScene] Unequipped {itemType} with UI cleanup complete");
+        // Note: Auto-save is handled by PlayerEquipmentManager.SetEquippedItem() to avoid duplicate saves
+        Debug.Log($"[CharacterEquipmentScene] Unequipped {itemType} with UI cleanup complete (auto-saved via PlayerEquipmentManager)");
     }
     
     /// <summary>
@@ -423,10 +429,14 @@ public class CharacterEquipmentScene : MonoBehaviour
     {
         Debug.Log($"[CharacterEquipmentScene] Unequipping {itemType} without destroying UI instance");
         
+        ItemInstance currentEquipped = GetEquippedItemInstance(itemType);
+        string unequippedItemName = currentEquipped?.itemID ?? "unknown";
+        
         // Just clear the internal reference, don't destroy the ItemInstance
         SetEquippedItemInstance(itemType, null);
         
         // Clear the equipment data in PlayerEquipmentManager
+        // This will trigger auto-save via PlayerEquipmentManager.TriggerAutoSave()
         PlayerEquipmentManager.Instance.SetEquippedItem(itemType, null);
         
         // Clear character visual image
@@ -437,37 +447,39 @@ public class CharacterEquipmentScene : MonoBehaviour
             targetImage.enabled = false;
         }
 
-        Debug.Log($"[CharacterEquipmentScene] Unequipped {itemType} without destroying instance - item moved to inventory");
+        // Note: Auto-save is handled by PlayerEquipmentManager.SetEquippedItem() to avoid duplicate saves
+        Debug.Log($"[CharacterEquipmentScene] Unequipped {itemType} without destroying instance - item moved to inventory (auto-saved via PlayerEquipmentManager)");
     }
     
     /// <summary>
-    /// Save current equipment state (called by UI buttons)
+    /// Auto-save player data with optional reason logging
     /// </summary>
-    public void SavePlayerData()
+    private void AutoSavePlayerData(string reason = "equipment change")
     {
+        // Check if auto-save is enabled
+        
         if (PlayerAccount.Instance == null)
         {
-            Debug.LogWarning("[CharacterEquipmentScene] Cannot save - PlayerAccount not available");
+            Debug.LogWarning("[CharacterEquipmentScene] Cannot auto-save - PlayerAccount not available");
             return;
         }
         
         if (PlayerEquipmentManager.Instance == null)
         {
-            Debug.LogWarning("[CharacterEquipmentScene] Cannot save - PlayerEquipmentManager not available");
+            Debug.LogWarning("[CharacterEquipmentScene] Cannot auto-save - PlayerEquipmentManager not available");
             return;
         }
         
-        // Log current equipment state before saving
-        Debug.Log("[CharacterEquipmentScene] Current equipment state before save:");
-        string[] currentEquipment = PlayerEquipmentManager.Instance.GetEquippedItemNames();
-        foreach (string item in currentEquipment)
+        try
         {
-            Debug.Log($"  - {item}");
+            // Update player data with current equipment state
+            PlayerAccount.Instance.SaveInventoryAndEquipment(inventoryHolder);
+            Debug.Log($"[CharacterEquipmentScene] Auto-saved player data: {reason}");
         }
-        
-        // Save current state
-        PlayerAccount.Instance.SaveInventoryAndEquipment(inventoryHolder);
-        Debug.Log($"[CharacterEquipmentScene] Player data saved - {currentEquipment.Length} equipped items");
+        catch (Exception ex)
+        {
+            Debug.LogError($"[CharacterEquipmentScene] Failed to auto-save player data: {ex.Message}");
+        }
     }
     
     #region UI Helper Methods
@@ -506,7 +518,7 @@ public class CharacterEquipmentScene : MonoBehaviour
     /// <summary>
     /// Get the equipment slot frame for a given item type
     /// </summary>
-    private InventoryFrame GetEquipmentSlot(ItemTypes itemType)
+    public InventoryFrame GetEquipmentSlot(ItemTypes itemType)
     {
         return itemType switch
         {

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 /// <summary>
 /// Global data manager for player equipment. 
@@ -110,63 +111,71 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     {
         Debug.Log($"[PlayerEquipmentManager] Loading equipment data for {(equippedItemIDs?.Length ?? 0)} items");
         
-        if (equippedItemIDs == null || equippedItemIDs.Length == 0)
+        // Suppress auto-save and UI updates during loading
+        SetSuppressUIUpdates(true);
+        
+        try
         {
-            Debug.Log("[PlayerEquipmentManager] No equipment data to load - clearing all equipment");
+            if (equippedItemIDs == null || equippedItemIDs.Length == 0)
+            {
+                Debug.Log("[PlayerEquipmentManager] No equipment data to load - clearing all equipment");
+                ClearEquipmentDataInternal();
+                return;
+            }
+            
+            if (GameManager.Instance?.itemDatabase == null)
+            {
+                Debug.LogError("[PlayerEquipmentManager] ItemDatabase not available");
+                return;
+            }
+
+            // Clear current data without triggering updates yet
             ClearEquipmentDataInternal();
+            
+            foreach (string itemEntry in equippedItemIDs)
+            {
+                if (string.IsNullOrEmpty(itemEntry)) continue;
+
+                string[] parts = itemEntry.Split(':');
+                if (parts.Length != 2) continue;
+
+                string slotType = parts[0];
+                string itemID = parts[1];
+
+                // Get ItemData from database
+                ItemData itemData = GameManager.Instance.itemDatabase.GetItem(itemID);
+                if (itemData == null)
+                {
+                    Debug.LogWarning($"[PlayerEquipmentManager] Item not found: {itemID}");
+                    continue;
+                }
+
+                // Parse slot type and store data
+                ItemTypes itemType = slotType switch
+                {
+                    "Helmet" => ItemTypes.Helmet,
+                    "Primary" => ItemTypes.Primary,
+                    "Secondary" => ItemTypes.Secondary,
+                    "Armor" => ItemTypes.Armor,
+                    "Boots" => ItemTypes.Boots,
+                    _ => ItemTypes.Any
+                };
+
+                if (itemType != ItemTypes.Any)
+                {
+                    SetEquippedItemInternal(itemType, itemData);
+                    Debug.Log($"[PlayerEquipmentManager] Loaded {itemType}: {itemData.itemID} ({itemData.displayName})");
+                }
+            }
+            
+            Debug.Log("[PlayerEquipmentManager] Equipment data loading completed");
+        }
+        finally
+        {
+            // Re-enable updates and trigger full UI refresh when loading from save data
+            SetSuppressUIUpdates(false);
             NotifyCharacterVisualsUpdated();
-            return;
         }
-        
-        if (GameManager.Instance?.itemDatabase == null)
-        {
-            Debug.LogError("[PlayerEquipmentManager] ItemDatabase not available");
-            return;
-        }
-
-        // Clear current data without triggering updates yet
-        ClearEquipmentDataInternal();
-        
-        foreach (string itemEntry in equippedItemIDs)
-        {
-            if (string.IsNullOrEmpty(itemEntry)) continue;
-
-            string[] parts = itemEntry.Split(':');
-            if (parts.Length != 2) continue;
-
-            string slotType = parts[0];
-            string itemID = parts[1];
-
-            // Get ItemData from database
-            ItemData itemData = GameManager.Instance.itemDatabase.GetItem(itemID);
-            if (itemData == null)
-            {
-                Debug.LogWarning($"[PlayerEquipmentManager] Item not found: {itemID}");
-                continue;
-            }
-
-            // Parse slot type and store data
-            ItemTypes itemType = slotType switch
-            {
-                "Helmet" => ItemTypes.Helmet,
-                "Primary" => ItemTypes.Primary,
-                "Secondary" => ItemTypes.Secondary,
-                "Armor" => ItemTypes.Armor,
-                "Boots" => ItemTypes.Boots,
-                _ => ItemTypes.Any
-            };
-
-            if (itemType != ItemTypes.Any)
-            {
-                SetEquippedItemInternal(itemType, itemData);
-                Debug.Log($"[PlayerEquipmentManager] Loaded {itemType}: {itemData.itemID} ({itemData.displayName})");
-            }
-        }
-        
-        // Trigger full UI refresh when loading from save data
-        NotifyCharacterVisualsUpdated();
-        
-        Debug.Log("[PlayerEquipmentManager] Equipment data loading completed");
     }
     
     /// <summary>
@@ -177,11 +186,50 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         SetEquippedItemInternal(itemType, itemData);
         Debug.Log($"[PlayerEquipmentManager] Equipment data set: {itemType} = {itemData?.itemID ?? "null"}");
         
+        // AUTO-SAVE: Trigger auto-save when equipment changes
+        TriggerAutoSave(itemType, itemData);
+        
         // Only notify CharacterVisuals (3D models), not UI during individual equip/unequip
         // UI is handled directly by CharacterEquipmentScene.EquipItemWithUI/UnequipItemWithUI
         if (!suppressUIUpdates)
         {
             NotifyCharacterVisualsOnly();
+        }
+    }
+    
+    /// <summary>
+    /// Trigger auto-save when equipment changes (called from SetEquippedItem)
+    /// </summary>
+    private void TriggerAutoSave(ItemTypes itemType, ItemData itemData) { 
+        
+        // Only auto-save if we're not in the middle of loading data
+        if (suppressUIUpdates)
+        {
+            Debug.Log("[PlayerEquipmentManager] Auto-save skipped - currently loading data");
+            return;
+        }
+        
+        // Only auto-save if PlayerAccount is available and user is logged in
+        if (PlayerAccount.Instance == null || !Login.IsLoggedIn)
+        {
+            Debug.Log("[PlayerEquipmentManager] Auto-save skipped - PlayerAccount not available or user not logged in");
+            return;
+        }
+        
+        try
+        {
+            // Find InventoryHolder if available (for scenes with inventory)
+            var inventoryHolder = FindFirstObjectByType<InventoryHolder>();
+            
+            // Update PlayerAccount data and save to database
+            PlayerAccount.Instance.SaveInventoryAndEquipment(inventoryHolder);
+            
+            string action = itemData != null ? $"equipped {itemType}: {itemData.itemID}" : $"unequipped {itemType}";
+            Debug.Log($"[PlayerEquipmentManager] Auto-saved player data: {action}");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[PlayerEquipmentManager] Failed to auto-save player data: {ex.Message}");
         }
     }
     
