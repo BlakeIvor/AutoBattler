@@ -19,3 +19,5 @@ MonoBehaviour:
   description: 
   effectValue: 20
   cooldown: 1
+  weaponEffects:
+  - {fileID: 0}

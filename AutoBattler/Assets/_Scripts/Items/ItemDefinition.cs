@@ -28,7 +28,7 @@ public class ItemData : ScriptableObject
     
     [Header("Special Effects")]
     [Tooltip("Optional weapon effect for special behaviors")]
-    public CustomWeaponEffect weaponEffect;
+    public CustomWeaponEffect[] weaponEffects;
     
     private void OnValidate()
     {

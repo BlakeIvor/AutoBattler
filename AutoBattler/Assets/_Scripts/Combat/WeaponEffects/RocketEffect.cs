@@ -18,6 +18,11 @@ namespace AutoBattlerCombat
         [Tooltip("Message to show when weapon becomes ready")]
         public string readyMessage = "Weapon is now fully charged!";
 
+        public override bool HandlesDamage()
+        {
+            return true; // This effect handles both main and splash damage
+        }
+
         public override void OnEquipped(object cooldownManager, bool usePrimaryWeapon)
         {
             // Cast to proper type
@@ -34,7 +39,7 @@ namespace AutoBattlerCombat
                 manager.SetSecondaryCooldown(initialCooldown);
             }
 
-            Debug.Log($"? {effectName}: Weapon starts with {initialCooldown} turn cooldown");
+            Debug.Log($"?? {effectName}: Weapon starts with {initialCooldown} turn cooldown");
         }
 
         public override int ModifyDamage(object attacker, object target, object weaponData, bool usePrimaryWeapon, int baseDamage)
@@ -48,7 +53,7 @@ namespace AutoBattlerCombat
             BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
             if (encounter != null && !string.IsNullOrEmpty(readyMessage))
             {
-                encounter.AddToCombatLog($"?? {readyMessage}");
+                encounter.AddToCombatLog($"???? {readyMessage}");
             }
 
             // Execute rocket AOE effect
@@ -60,7 +65,7 @@ namespace AutoBattlerCombat
         /// </summary>
         private void ExecuteRocketAOE(object attacker, object target, int finalDamage)
         {
-            Debug.Log($"? {effectName}: Executing Rocket AOE with main damage {finalDamage} and splash damage {Mathf.RoundToInt(finalDamage * AOEDamagePercent)}");
+            Debug.Log($"?? {effectName}: Executing Rocket AOE with main damage {finalDamage} and splash damage {Mathf.RoundToInt(finalDamage * AOEDamagePercent)}");
             // Cast objects to proper types
             CombatActor attackerActor = attacker as CombatActor;
             CombatActor mainTarget = target as CombatActor;
@@ -83,7 +88,7 @@ namespace AutoBattlerCombat
             int actualMainDamage = mainTarget.TakeDamage(finalDamage);
             if (finalDamage > 0)
             {
-                encounter.AddToCombatLog($"? {attackerActor.actorName} hits {mainTarget.actorName} for {actualMainDamage} damage!");
+                encounter.AddToCombatLog($"?? {attackerActor.actorName} hits {mainTarget.actorName} for {actualMainDamage} damage!");
             }
 
             // Calculate splash damage
@@ -92,7 +97,7 @@ namespace AutoBattlerCombat
             if (splashDamage > 0)
             {
                 // Show splash message
-                encounter.AddToCombatLog($"?? Explosion hits nearby enemies!");
+                encounter.AddToCombatLog($"???? Explosion hits nearby enemies!");
 
                 // Apply splash damage to all other alive enemies
                 int splashedEnemies = 0;
@@ -112,7 +117,7 @@ namespace AutoBattlerCombat
 
                 if (splashedEnemies > 0)
                 {
-                    Debug.Log($"? {effectName}: Splash damage hit {splashedEnemies} additional enemies!");
+                    Debug.Log($"?? {effectName}: Splash damage hit {splashedEnemies} additional enemies!");
                 }
             }
         }

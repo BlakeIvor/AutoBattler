@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using AutoBattlerCombat;
 
 /// <summary>
 /// Represents a combat action (attack) from one actor to another
@@ -39,9 +40,12 @@ public class CombatAction
         
         // Apply weapon effect damage modifications
         ItemData weaponData = attacker.GetEquippedItem(usePrimaryWeapon ? ItemTypes.Primary : ItemTypes.Secondary);
-        if (weaponData?.weaponEffect != null)
+        if (weaponData?.weaponEffects != null)
         {
-            baseDamage = weaponData.weaponEffect.ModifyDamage(attacker, target, weaponData, usePrimaryWeapon, baseDamage);
+            foreach (CustomWeaponEffect effect in weaponData.weaponEffects)
+            {
+                baseDamage = effect.ModifyDamage(attacker, target, weaponData, usePrimaryWeapon, baseDamage);
+            }
         }
         
         damage = baseDamage;
@@ -64,32 +68,43 @@ public class CombatAction
         // Apply damage
         int finalDamage = damage;
         if (target.isPlayer) finalDamage = 0; // Your existing debug logic
+
+        bool hasDamageEffect = false;
         
-        // Call weapon effect OnAttack (for visual effects, multiple hits, etc.)
-        if (weaponData?.weaponEffect != null)
+        // Call weapon effect OnAttack for all effects
+        if (weaponData?.weaponEffects != null)
         {
-            weaponData.weaponEffect.OnAttack(attacker, target, weaponData, usePrimaryWeapon, finalDamage);
-        }
-        else
-        {
-            // Standard single attack if no special effect
-            int actualDamage = target.TakeDamage(finalDamage);
-            if (finalDamage > 0)
+            foreach (CustomWeaponEffect effect in weaponData.weaponEffects)
             {
-                Debug.Log($"[CombatAction] {target.actorName} took {actualDamage} damage!");
+                effect.OnAttack(attacker, target, weaponData, usePrimaryWeapon, finalDamage);
+                
+                // Check if this effect handles damage (by checking if it has DoesDamage property or is a damage-dealing effect)
+                if (effect.HandlesDamage())
+                {
+                    hasDamageEffect = true;
+                }
             }
+        }
+        
+        // If no weapon effects handle damage, apply standard damage
+        if (!hasDamageEffect && finalDamage > 0)
+        {
+            int actualDamage = target.TakeDamage(finalDamage);
+            Debug.Log($"[CombatAction] {target.actorName} took {actualDamage} damage (standard attack)!");
         }
         
         if (finalDamage <= 0)
         {
             Debug.Log("[CombatAction] Damage blocked (debug): target is player");
-            return;
         }
         
-        // Call weapon effect OnAttackComplete (for state updates, hit counting, etc.)
-        if (weaponData?.weaponEffect != null)
+        // Call weapon effect OnAttackComplete for all effects
+        if (weaponData?.weaponEffects != null)
         {
-            weaponData.weaponEffect.OnAttackComplete(attacker, target, weaponData, usePrimaryWeapon, finalDamage);
+            foreach(CustomWeaponEffect effect in weaponData.weaponEffects)
+            {
+                effect.OnAttackComplete(attacker, target, weaponData, usePrimaryWeapon, finalDamage);
+            }
         }
         
         Debug.Log($"[DEBUG] target={target.actorName} isPlayer={target.isPlayer} isEnemy={target.isEnemy} dmg={damage}");

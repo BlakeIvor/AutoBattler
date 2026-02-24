@@ -19,6 +19,11 @@ namespace AutoBattlerCombat
         [Tooltip("Projectile prefab for visual effect (optional)")]
         public GameObject projectilePrefab;
         
+        public override bool HandlesDamage()
+        {
+            return true; // This effect handles damage itself
+        }
+        
         public override void OnAttack(object attacker, object target, object weaponData, bool usePrimaryWeapon, int finalDamage)
         {
             // Cast to proper types
@@ -48,7 +53,14 @@ namespace AutoBattlerCombat
                     
                     // Apply damage
                     int actualDamage = target.TakeDamage(shotDamage);
-                    Debug.Log($" Triple Shot {i + 1}/3: {target.actorName} takes {actualDamage} damage!");
+                    Debug.Log($"🔹 Triple Shot {i + 1}/3: {target.actorName} takes {actualDamage} damage!");
+                    
+                    // Add to combat log
+                    BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
+                    if (encounter != null)
+                    {
+                        encounter.AddToCombatLog($"Triple shot {i + 1}/3 hits {target.actorName} for {actualDamage} damage");
+                    }
                     
                     // Wait before next shot (except for the last one)
                     if (i < 2)
@@ -70,46 +82,42 @@ namespace AutoBattlerCombat
                 0f
             );
             
-            GameObject projectile = Instantiate(projectilePrefab, startPos + offset, Quaternion.identity);
+            Vector3 spawnPos = startPos + offset;
+            GameObject projectile = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
             
-            // Simple projectile movement (you can make this more sophisticated)
-            ProjectileMovement movement = projectile.AddComponent<ProjectileMovement>();
-            movement.Initialize(targetPos, 5f); // Speed of 5 units/sec
-        }
-    }
-
-    /// <summary>
-    /// Simple projectile movement component for visual effects
-    /// </summary>
-    public class ProjectileMovement : MonoBehaviour
-    {
-        private Vector3 targetPosition;
-        private float speed;
-        private float startTime;
-        
-        public void Initialize(Vector3 target, float moveSpeed)
-        {
-            targetPosition = target;
-            speed = moveSpeed;
-            startTime = Time.time;
-        }
-        
-        private void Update()
-        {
-            if (Vector3.Distance(transform.position, targetPosition) < 0.1f)
+            // Get a MonoBehaviour to run the coroutine (use the encounter or create a temporary one)
+            BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
+            if (encounter != null)
             {
-                // Reached target - destroy projectile
-                Destroy(gameObject);
-                return;
+                encounter.StartCoroutine(MoveProjectileToTarget(projectile, spawnPos, targetPos));
+            }
+            else
+            {
+                // Fallback: simple direct movement without animation
+                projectile.transform.position = targetPos;
+                Destroy(projectile, 0.5f); // Auto-destroy after short delay
+            }
+        }
+        
+        private IEnumerator MoveProjectileToTarget(GameObject projectile, Vector3 start, Vector3 target)
+        {
+            if (projectile == null) yield break;
+            
+            float duration = 0.3f; // Time for projectile to reach target
+            float elapsedTime = 0f;
+            
+            while (elapsedTime < duration && projectile != null)
+            {
+                float progress = elapsedTime / duration;
+                projectile.transform.position = Vector3.Lerp(start, target, progress);
+                elapsedTime += Time.deltaTime;
+                yield return null;
             }
             
-            // Move towards target
-            transform.position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
-            
-            // Safety: destroy after 3 seconds if it hasn't reached target
-            if (Time.time - startTime > 3f)
+            // Destroy projectile when it reaches target
+            if (projectile != null)
             {
-                Destroy(gameObject);
+                Destroy(projectile);
             }
         }
     }

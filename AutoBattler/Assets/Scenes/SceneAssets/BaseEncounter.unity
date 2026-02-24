@@ -13709,7 +13709,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: enemyActionInterval
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: primaryAttackButton
@@ -13725,7 +13725,7 @@ PrefabInstance:
       objectReference: {fileID: 2107601477}
     - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: playerActionInterval
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: 'enemies.Array.data[0]'

@@ -15,6 +15,20 @@ namespace AutoBattlerCombat
         [Tooltip("Description of what this effect does")]
         public string description = "Custom weapon effect";
         
+        [Header("Effect Behavior")]
+        [Tooltip("Whether this effect handles damage application (prevents default damage if true)")]
+        public bool handlesDamage = false;
+        
+        /// <summary>
+        /// Whether this effect handles applying damage to targets.
+        /// If true, the normal damage application will be skipped.
+        /// </summary>
+        /// <returns>True if this effect applies damage itself</returns>
+        public virtual bool HandlesDamage()
+        {
+            return handlesDamage;
+        }
+        
         /// <summary>
         /// Called when the weapon is first equipped or combat starts.
         /// Use this for effects that modify initial cooldowns.

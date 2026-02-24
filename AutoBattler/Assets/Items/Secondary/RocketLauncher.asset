@@ -19,4 +19,6 @@ MonoBehaviour:
   description: 
   effectValue: 150
   cooldown: 3
-  weaponEffect: {fileID: 11400000, guid: 75754ea150346344ea3975cb5b04b2e0, type: 2}
+  weaponEffects:
+  - {fileID: 11400000, guid: 75754ea150346344ea3975cb5b04b2e0, type: 2}
+  - {fileID: 11400000, guid: 97022437cb6b5994c8d717cbe10e6c9f, type: 2}

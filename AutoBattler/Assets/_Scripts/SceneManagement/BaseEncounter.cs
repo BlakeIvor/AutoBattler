@@ -287,20 +287,40 @@ public class BaseEncounter : MonoBehaviour
     /// </summary>
     private void InitializeWeaponEffects(CombatActor actor, CooldownManager cooldownManager)
     {
-        // Initialize primary weapon effect
+        // Initialize primary weapon effects
         ItemData primaryWeapon = actor.GetEquippedItem(ItemTypes.Primary);
-        if (primaryWeapon?.weaponEffect != null)
+        if (primaryWeapon?.weaponEffects != null && primaryWeapon.weaponEffects.Length > 0)
         {
-            primaryWeapon.weaponEffect.OnEquipped(cooldownManager, true);
-            AddToCombatLog($"?? Primary weapon effect: {primaryWeapon.weaponEffect.effectName}");
+            foreach (var effect in primaryWeapon.weaponEffects)
+            {
+                if (effect != null)
+                {
+                    effect.OnEquipped(cooldownManager, true);
+                    AddToCombatLog($"???? Primary weapon effect: {effect.effectName}");
+                }
+            }
+        }
+        else
+        {
+            AddToCombatLog($"Primary weapon has no special effects");
         }
         
-        // Initialize secondary weapon effect
+        // Initialize secondary weapon effects
         ItemData secondaryWeapon = actor.GetEquippedItem(ItemTypes.Secondary);
-        if (secondaryWeapon?.weaponEffect != null)
+        if (secondaryWeapon?.weaponEffects != null && secondaryWeapon.weaponEffects.Length > 0)
         {
-            secondaryWeapon.weaponEffect.OnEquipped(cooldownManager, false);
-            AddToCombatLog($"?? Secondary weapon effect: {secondaryWeapon.weaponEffect.effectName}");
+            foreach (var effect in secondaryWeapon.weaponEffects)
+            {
+                if (effect != null)
+                {
+                    effect.OnEquipped(cooldownManager, false);
+                    AddToCombatLog($"???? Secondary weapon effect: {effect.effectName}");
+                }
+            }
+        }
+        else
+        {
+            AddToCombatLog($"Secondary weapon has no special effects");
         }
     }
     

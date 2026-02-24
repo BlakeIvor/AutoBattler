@@ -20,7 +20,7 @@ public class ItemCreationTool : EditorWindow
     private string description = "";
     private int effectValue = 10;
     private int cooldown = 1;
-    private CustomWeaponEffect weaponEffect;
+    private CustomWeaponEffect[] weaponEffects = new CustomWeaponEffect[0];
     
     // Enhanced sprite management for multiple categories
     private Dictionary<string, Sprite> categorySprites = new Dictionary<string, Sprite>();
@@ -224,7 +224,21 @@ public class ItemCreationTool : EditorWindow
         EditorGUILayout.Space();
         effectValue = EditorGUILayout.IntField("Effect Value", effectValue);
         cooldown = EditorGUILayout.IntField("Cooldown", cooldown);
-        weaponEffect = (CustomWeaponEffect)EditorGUILayout.ObjectField("Weapon Effect", weaponEffect, typeof(CustomWeaponEffect), false);
+        
+        // Weapon Effects Array
+        SerializedObject serializedObject = new SerializedObject(this);
+        SerializedProperty weaponEffectsProperty = serializedObject.FindProperty("weaponEffects");
+        if (weaponEffectsProperty == null)
+        {
+            // Fallback for when SerializedProperty doesn't work in Editor Window
+            EditorGUILayout.LabelField("Weapon Effects", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Weapon effects can be assigned after creating the item.", MessageType.Info);
+        }
+        else
+        {
+            EditorGUILayout.PropertyField(weaponEffectsProperty, new UnityEngine.GUIContent("Weapon Effects"), true);
+            serializedObject.ApplyModifiedProperties();
+        }
         
         EditorGUILayout.Space();
         
@@ -275,7 +289,19 @@ public class ItemCreationTool : EditorWindow
         EditorGUILayout.Space();
         selectedItem.effectValue = EditorGUILayout.IntField("Effect Value", selectedItem.effectValue);
         selectedItem.cooldown = EditorGUILayout.IntField("Cooldown", selectedItem.cooldown);
-        selectedItem.weaponEffect = (CustomWeaponEffect)EditorGUILayout.ObjectField("Weapon Effect", selectedItem.weaponEffect, typeof(CustomWeaponEffect), false);
+        
+        // Weapon Effects Array
+        SerializedObject serializedItem = new SerializedObject(selectedItem);
+        SerializedProperty weaponEffectsProperty = serializedItem.FindProperty("weaponEffects");
+        if (weaponEffectsProperty != null)
+        {
+            EditorGUILayout.PropertyField(weaponEffectsProperty, new UnityEngine.GUIContent("Weapon Effects"), true);
+            serializedItem.ApplyModifiedProperties();
+        }
+        else
+        {
+            EditorGUILayout.HelpBox("Could not find weapon effects property.", MessageType.Warning);
+        }
         
         if (EditorGUI.EndChangeCheck())
         {
@@ -613,7 +639,7 @@ public class ItemCreationTool : EditorWindow
         description = "";
         effectValue = 10;
         cooldown = 1;
-        weaponEffect = null;
+        weaponEffects = new CustomWeaponEffect[0];
         spriteLabel = "";
         categorySprites.Clear();
     }
@@ -673,7 +699,7 @@ public class ItemCreationTool : EditorWindow
         newItem.description = description;
         newItem.effectValue = effectValue;
         newItem.cooldown = cooldown;
-        newItem.weaponEffect = weaponEffect;
+        newItem.weaponEffects = weaponEffects;
         
         // Ensure directory exists
         if (!Directory.Exists(DEFAULT_ITEM_PATH))
