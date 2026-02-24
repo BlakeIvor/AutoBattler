@@ -14,6 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.RocketEffect
   effectName: Rocket Effect
   description: Rocket Effect does extra AOE damage
+  handlesDamage: 1
+  rocketPrefab: {fileID: 8906181679601589262, guid: bcfe6070e4577704a9e619bc27270aae, type: 3}
+  rocketSpeed: 8
+  rocketLifetime: 1
+  hitDistance: 1
   initialCooldown: 4
-  AOEDamagePercent: 60
+  AOEDamagePercent: 0.6
   readyMessage: Weapon is now fully charged!
+  explosionEffect: {fileID: 0}
+  explosionSound: {fileID: 0}
+  trailEffect: {fileID: 0}
