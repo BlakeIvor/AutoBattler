@@ -4,7 +4,8 @@ using System.Collections;
 namespace AutoBattlerCombat
 {
     /// <summary>
-    /// Weapon effect that fires a rocket projectile with AOE damage on impact
+    /// Weapon effect that fires a rocket projectile with AOE damage on impact.
+    /// Now uses the new equipment instance system.
     /// </summary>
     [CreateAssetMenu(fileName = "RocketEffect", menuName = "Combat/Weapon Effects/Rocket Effect")]
     public class RocketEffect : CustomWeaponEffect
@@ -50,19 +51,8 @@ namespace AutoBattlerCombat
 
         public override void OnEquipped(object cooldownManager, bool usePrimaryWeapon)
         {
-            CooldownManager manager = cooldownManager as CooldownManager;
-            if (manager == null) return;
-
-            if (usePrimaryWeapon)
-            {
-                manager.SetPrimaryCooldown(initialCooldown);
-            }
-            else
-            {
-                manager.SetSecondaryCooldown(initialCooldown);
-            }
-
-            Debug.Log($"{effectName}: Rocket launcher starts with {initialCooldown} turn cooldown");
+            // Initial cooldown is now handled by the RuntimeRocketEffect
+            Debug.Log($"{effectName}: Rocket launcher will start with {initialCooldown} turn cooldown");
         }
 
         public override int ModifyDamage(object attacker, object target, object weaponData, bool usePrimaryWeapon, int baseDamage)
@@ -77,11 +67,7 @@ namespace AutoBattlerCombat
             
             if (attackerActor == null || targetActor == null) return;
             
-            BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
-            if (encounter != null && !string.IsNullOrEmpty(readyMessage))
-            {
-                encounter.AddToCombatLog($"{readyMessage}");
-            }
+            Debug.Log($"{effectName}: {readyMessage}");
 
             // Fire the rocket
             FireRocket(attackerActor, targetActor, finalDamage);
@@ -128,13 +114,7 @@ namespace AutoBattlerCombat
                 trailEffect
             );
             
-            Debug.Log($"[{effectName}] Rocket fired to the right!");
-            
-            BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
-            if (encounter != null)
-            {
-                encounter.AddToCombatLog($"Rocket launched to the right!");
-            }
+            Debug.Log($"[{effectName}] Rocket fired!");
         }
 
         /// <summary>
@@ -163,7 +143,7 @@ namespace AutoBattlerCombat
                 int actualMainDamage = mainTarget.TakeDamage(finalDamage);
                 if (finalDamage > 0)
                 {
-                    encounter.AddToCombatLog($"Direct rocket hit! {mainTarget.actorName} takes {actualMainDamage} damage!");
+                    Debug.Log($"Direct rocket hit! {mainTarget.actorName} takes {actualMainDamage} damage!");
                 }
             }
 
@@ -172,12 +152,9 @@ namespace AutoBattlerCombat
 
             if (splashDamage > 0)
             {
-                encounter.AddToCombatLog($"Rocket explodes, damaging nearby enemies!");
+                Debug.Log($"Rocket explodes, damaging nearby enemies!");
 
                 // Apply splash damage to other targets
-                int splashedTargets = 0;
-                
-                // Determine which targets to hit based on attacker type
                 if (attacker.isPlayer)
                 {
                     // Player rocket - hits all enemies except main target
@@ -186,8 +163,7 @@ namespace AutoBattlerCombat
                         if (enemy == null || !enemy.IsAlive || enemy == mainTarget) continue;
 
                         int actualSplashDamage = enemy.TakeDamage(splashDamage);
-                        encounter.AddToCombatLog($"{enemy.actorName} takes {actualSplashDamage} splash damage!");
-                        splashedTargets++;
+                        Debug.Log($"{enemy.actorName} takes {actualSplashDamage} splash damage!");
                     }
                 }
                 else
@@ -196,18 +172,8 @@ namespace AutoBattlerCombat
                     if (encounter.player != null && encounter.player != mainTarget && encounter.player.IsAlive)
                     {
                         int actualSplashDamage = encounter.player.TakeDamage(splashDamage);
-                        encounter.AddToCombatLog($"  {encounter.player.actorName} takes {actualSplashDamage} splash damage!");
-                        splashedTargets++;
+                        Debug.Log($"{encounter.player.actorName} takes {actualSplashDamage} splash damage!");
                     }
-                }
-
-                if (splashedTargets > 0)
-                {
-                    Debug.Log($"{effectName}: Explosion hit {splashedTargets} additional targets!");
-                }
-                else
-                {
-                    Debug.Log($"{effectName}: No additional targets in blast radius");
                 }
             }
         }
@@ -293,8 +259,6 @@ namespace AutoBattlerCombat
                 Vector2 targetPos2D = new Vector2(target.transform.position.x, target.transform.position.y);
                 float distance2D = Vector2.Distance(rocketPos2D, targetPos2D);
                 
-                Debug.Log($"[RocketProjectile] XY distance to {target.actorName}: {distance2D:F2} (hitDistance: {hitDistance})");
-                
                 if (distance2D <= hitDistance)
                 {
                     Debug.Log($"[RocketProjectile] HIT! Target reached at XY distance: {distance2D:F2}");
@@ -302,12 +266,6 @@ namespace AutoBattlerCombat
                     return;
                 }
             }
-        }
-        
-        private void OnTriggerEnter(Collider other)
-        {
-            // Remove trigger detection entirely since we're only using XY distance to target
-            // This method is kept empty but could be removed if you want
         }
         
         private void Explode()

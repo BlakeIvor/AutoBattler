@@ -3,7 +3,8 @@ using UnityEngine;
 namespace AutoBattlerCombat
 {
     /// <summary>
-    /// Weapon effect that starts on cooldown but becomes powerful after a delay
+    /// Weapon effect that starts on cooldown but becomes powerful after a delay.
+    /// Now uses the new equipment instance system.
     /// </summary>
     [CreateAssetMenu(fileName = "DelayedReadyEffect", menuName = "Combat/Weapon Effects/Delayed Ready")]
     public class DelayedReadyEffect : CustomWeaponEffect
@@ -20,21 +21,8 @@ namespace AutoBattlerCombat
         
         public override void OnEquipped(object cooldownManager, bool usePrimaryWeapon)
         {
-            // Cast to proper type
-            CooldownManager manager = cooldownManager as CooldownManager;
-            if (manager == null) return;
-            
-            // Set initial cooldown when weapon is equipped
-            if (usePrimaryWeapon)
-            {
-                manager.SetPrimaryCooldown(initialCooldown);
-            }
-            else
-            {
-                manager.SetSecondaryCooldown(initialCooldown);
-            }
-            
-            Debug.Log($"? {effectName}: Weapon starts with {initialCooldown} turn cooldown");
+            // This is now handled by the RuntimeDelayedReadyEffect
+            Debug.Log($"{effectName}: Will start with {initialCooldown} turn cooldown");
         }
         
         public override int ModifyDamage(object attacker, object target, object weaponData, bool usePrimaryWeapon, int baseDamage)
@@ -44,7 +32,7 @@ namespace AutoBattlerCombat
             
             if (bonusDamage > baseDamage)
             {
-                Debug.Log($"? {effectName}: Charged weapon deals bonus damage! (+{bonusDamage - baseDamage})");
+                Debug.Log($"{effectName}: Charged weapon deals bonus damage! (+{bonusDamage - baseDamage})");
             }
             
             return bonusDamage;
@@ -52,12 +40,8 @@ namespace AutoBattlerCombat
         
         public override void OnAttack(object attacker, object target, object weaponData, bool usePrimaryWeapon, int finalDamage)
         {
-            // Show ready message when weapon is used (you could track if this is first use)
-            BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
-            if (encounter != null && !string.IsNullOrEmpty(readyMessage))
-            {
-                encounter.AddToCombatLog($"?? {readyMessage}");
-            }
+            // Visual/audio feedback when weapon is used
+            Debug.Log($"{effectName}: {readyMessage}");
         }
     }
 }

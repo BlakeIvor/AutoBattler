@@ -56,6 +56,9 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
     // Reference to encounter manager
     private BaseEncounter encounterManager;
     
+    // Equipment instance management
+    private Dictionary<ItemTypes, EquipmentInstance> equipmentInstances = new Dictionary<ItemTypes, EquipmentInstance>();
+    
     public bool IsAlive => isAlive && currentHealth > 0;
     public bool IsSelected => isSelected;
     public bool IsHovered => isHovered;
@@ -67,6 +70,21 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
         {
             actorConfig.ApplyToActor(this);
         }
+
+        // For player actors, verify equipment is loaded
+        if (isPlayer && PlayerEquipmentManager.Instance != null)
+        {
+            Debug.Log($"[CombatActor] Player equipment verification:");
+            var helmet = GetEquippedItem(ItemTypes.Helmet);
+            var primary = GetEquippedItem(ItemTypes.Primary);
+            Debug.Log($"  Has helmet: {helmet != null} ({helmet?.itemID ?? "null"})");
+            Debug.Log($"  Has primary weapon: {primary != null} ({primary?.itemID ?? "null"})");
+        }
+        
+        // Initialize equipment instances
+        InitializeEquipmentInstances();
+        
+        // Update visuals through CharacterVisual system
     }
     
     #region IEquipmentProvider Implementation
@@ -135,6 +153,120 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
     
     #endregion
     
+    #region Equipment Instance Management
+    
+    /// <summary>
+    /// Initialize equipment instances from ItemData
+    /// </summary>
+    private void InitializeEquipmentInstances()
+    {
+        // Clear existing instances
+        foreach (var instance in equipmentInstances.Values)
+        {
+            instance?.OnUnequipped();
+        }
+        equipmentInstances.Clear();
+        
+        // Create weapon instances
+        var primaryData = GetEquippedItem(ItemTypes.Primary);
+        if (primaryData != null)
+        {
+            equipmentInstances[ItemTypes.Primary] = new WeaponInstance(primaryData, this);
+            equipmentInstances[ItemTypes.Primary].OnEquipped();
+        }
+        
+        var secondaryData = GetEquippedItem(ItemTypes.Secondary);
+        if (secondaryData != null)
+        {
+            equipmentInstances[ItemTypes.Secondary] = new WeaponInstance(secondaryData, this);
+            equipmentInstances[ItemTypes.Secondary].OnEquipped();
+        }
+        
+        // Create armor instances
+        var helmetData = GetEquippedItem(ItemTypes.Helmet);
+        if (helmetData != null)
+        {
+            equipmentInstances[ItemTypes.Helmet] = new ArmorInstance(helmetData, this);
+            equipmentInstances[ItemTypes.Helmet].OnEquipped();
+        }
+        
+        var armorData = GetEquippedItem(ItemTypes.Armor);
+        if (armorData != null)
+        {
+            equipmentInstances[ItemTypes.Armor] = new ArmorInstance(armorData, this);
+            equipmentInstances[ItemTypes.Armor].OnEquipped();
+        }
+        
+        var bootsData = GetEquippedItem(ItemTypes.Boots);
+        if (bootsData != null)
+        {
+            equipmentInstances[ItemTypes.Boots] = new ArmorInstance(bootsData, this);
+            equipmentInstances[ItemTypes.Boots].OnEquipped();
+        }
+        
+        Debug.Log($"[CombatActor] Equipment instances initialized for {actorName}");
+    }
+    
+    public WeaponInstance GetWeaponInstance(bool primary)
+    {
+        var type = primary ? ItemTypes.Primary : ItemTypes.Secondary;
+        return equipmentInstances.TryGetValue(type, out var instance) ? instance as WeaponInstance : null;
+    }
+    
+    public ArmorInstance GetArmorInstance(ItemTypes armorType)
+    {
+        return equipmentInstances.TryGetValue(armorType, out var instance) ? instance as ArmorInstance : null;
+    }
+    
+    /// <summary>
+    /// Process incoming damage with all armor effects
+    /// </summary>
+    public int ProcessIncomingDamage(CombatActor attacker, int incomingDamage)
+    {
+        int modifiedDamage = incomingDamage;
+        
+        // Apply all armor defensive effects
+        foreach (var kvp in equipmentInstances)
+        {
+            if (kvp.Value is ArmorInstance armor)
+            {
+                modifiedDamage = armor.ProcessIncomingDamage(attacker, modifiedDamage);
+            }
+        }
+        
+        return modifiedDamage;
+    }
+    
+    /// <summary>
+    /// Handle reactive armor effects when damage is received
+    /// </summary>
+    public void OnDamageReceived(CombatActor attacker, int damageReceived)
+    {
+        foreach (var kvp in equipmentInstances)
+        {
+            if (kvp.Value is ArmorInstance armor)
+            {
+                armor.OnDamageReceived(attacker, damageReceived);
+            }
+        }
+    }
+    
+    /// <summary>
+    /// Process turn for all equipment (cooldowns, etc.)
+    /// </summary>
+    public void ProcessTurn()
+    {
+        foreach (var equipment in equipmentInstances.Values)
+        {
+            if (equipment is WeaponInstance weapon)
+            {
+                weapon.ProcessTurn();
+            }
+        }
+    }
+    
+    #endregion
+    
     /// <summary>
     /// Initialize actor with equipment from ItemDatabase
     /// </summary>
@@ -183,6 +315,9 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
             Debug.Log($"  Has primary weapon: {primary != null} ({primary?.itemID ?? "null"})");
         }
         
+        // Refresh equipment instances in case equipment changed
+        InitializeEquipmentInstances();
+        
         // Update visuals through CharacterVisual system
         if (characterVisual != null)
         {
@@ -199,10 +334,9 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
             
         Debug.Log($"[CombatActor] Initialization complete for {actorName}");
     }
- 
     
     /// <summary>
-    /// Called when mouse clicks on this actor
+    /// Called when mouse enters this actor's collider
     /// </summary>
     private void OnMouseDown()
     {

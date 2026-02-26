@@ -4,7 +4,7 @@ namespace AutoBattlerCombat
 {
     /// <summary>
     /// Standard attack effect that applies normal damage to a target.
-    /// Use this when you have other non-damage effects but still want basic damage.
+    /// Now uses the new equipment instance system.
     /// </summary>
     [CreateAssetMenu(fileName = "NormalAttackEffect", menuName = "Combat/Weapon Effects/Normal Attack")]
     public class NormalAttackEffect : CustomWeaponEffect
@@ -16,7 +16,7 @@ namespace AutoBattlerCombat
         [Tooltip("Additional flat damage bonus")]
         public int bonusDamage = 0;
         
-        [Tooltip("Combat log message prefix (optional)")]
+        [Tooltip("Combat message prefix (optional)")]
         public string attackMessage = "";
         
         public override bool HandlesDamage()
@@ -42,33 +42,13 @@ namespace AutoBattlerCombat
             // Apply the damage
             int actualDamage = targetActor.TakeDamage(finalDamage);
             
-            // Log the attack
-            string message = "";
-            if (!string.IsNullOrEmpty(attackMessage))
-            {
-                message = $"{attackMessage} - ";
-            }
-            
             if (actualDamage > 0)
             {
-                Debug.Log($"[{effectName}] {message}{targetActor.actorName} takes {actualDamage} damage!");
-                
-                // Add to combat log if encounter is available
-                BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
-                if (encounter != null)
-                {
-                    encounter.AddToCombatLog($"{attackerActor.actorName} attacks {targetActor.actorName} for {actualDamage} damage");
-                }
+                Debug.Log($"[{effectName}] {targetActor.actorName} takes {actualDamage} damage from {attackerActor.actorName}!");
             }
             else
             {
-                Debug.Log($"[{effectName}] {message}Attack was blocked or target immune!");
-                
-                BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
-                if (encounter != null)
-                {
-                    encounter.AddToCombatLog($"{attackerActor.actorName}'s attack was blocked!");
-                }
+                Debug.Log($"[{effectName}] Attack was blocked or target immune!");
             }
         }
     }

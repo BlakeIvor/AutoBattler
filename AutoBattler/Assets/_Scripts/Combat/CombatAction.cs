@@ -1,112 +1,91 @@
 using UnityEngine;
-using System;
-using AutoBattlerCombat;
 
 /// <summary>
-/// Represents a combat action (attack) from one actor to another
+/// Modern combat action system using phase-based execution with WeaponInstance architecture.
+/// Removed all legacy compatibility code for cleaner implementation.
 /// </summary>
 public class CombatAction
 {
-    public CombatActor attacker;
-    public CombatActor target;
-    public bool usePrimaryWeapon;
-    public int damage;
-    public float cooldown;
+    public WeaponInstance weapon { get; private set; }
+    public CombatActor attacker { get; private set; }
+    public CombatActor target { get; private set; }
+    public bool isQueued { get; private set; }
+    public bool isExecuting { get; private set; }
+    public bool isComplete { get; private set; }
     
-    public CombatAction(CombatActor attacker, CombatActor target, bool usePrimaryWeapon)
+    // Combat phases
+    public bool castPhaseComplete { get; private set; }
+    public bool hitPhaseComplete { get; private set; }
+    
+    private int calculatedDamage;
+    
+    public CombatAction(WeaponInstance weapon, CombatActor target)
     {
-        this.attacker = attacker;
+        this.weapon = weapon;
+        this.attacker = weapon.Owner;
         this.target = target;
-        this.usePrimaryWeapon = usePrimaryWeapon;
-        this.cooldown = attacker.GetWeaponCooldown(usePrimaryWeapon);
-        
-        // Calculate damage
-        CalculateDamage();
+        this.isQueued = true;
     }
     
     /// <summary>
-    /// Calculate damage based on attacker's weapon and target's defense
-    /// </summary>
-    private void CalculateDamage()
-    {
-        // Get base attack power from weapon
-        int attackPower = attacker.GetAttackPower(usePrimaryWeapon);
-        
-        // Get target's defense
-        int defense = target.GetDefense();
-        
-        // Calculate base damage (minimum 1)
-        int baseDamage = Mathf.Max(1, attackPower - defense);
-        
-        // Apply weapon effect damage modifications
-        ItemData weaponData = attacker.GetEquippedItem(usePrimaryWeapon ? ItemTypes.Primary : ItemTypes.Secondary);
-        if (weaponData?.weaponEffects != null)
-        {
-            foreach (CustomWeaponEffect effect in weaponData.weaponEffects)
-            {
-                baseDamage = effect.ModifyDamage(attacker, target, weaponData, usePrimaryWeapon, baseDamage);
-            }
-        }
-        
-        damage = baseDamage;
-    }
-    
-    /// <summary>
-    /// Execute the combat action with weapon effects
+    /// Execute the combat action in phases: Cast ? Hit ? Complete
     /// </summary>
     public void Execute()
     {
-        if (!target.IsAlive)
-        {
-            Debug.LogWarning($"[CombatAction] Target {target.actorName} is already dead!");
+        if (isComplete || target == null || !target.IsAlive)
             return;
-        }
+            
+        isExecuting = true;
         
-        // Get weapon data for effects
-        ItemData weaponData = attacker.GetEquippedItem(usePrimaryWeapon ? ItemTypes.Primary : ItemTypes.Secondary);
+        // Phase 1: Cast - immediate effects, animations, sounds
+        ExecuteCastPhase();
         
-        // Apply damage
-        int finalDamage = damage;
-        if (target.isPlayer) finalDamage = 0; // Your existing debug logic
-
-        bool hasDamageEffect = false;
+        // Phase 2: Hit - damage calculation and application
+        ExecuteHitPhase();
         
-        // Call weapon effect OnAttack for all effects
-        if (weaponData?.weaponEffects != null)
+        // Phase 3: Completion - follow-up effects, cooldowns
+        ExecuteCompletionPhase();
+        
+        isComplete = true;
+        isExecuting = false;
+    }
+    
+    private void ExecuteCastPhase()
+    {
+        weapon.OnCast(target);
+        castPhaseComplete = true;
+    }
+    
+    private void ExecuteHitPhase()
+    {
+        // Calculate base damage from weapon
+        int baseDamage = weapon.AttackPower;
+        
+        // Apply weapon hit effects (can modify damage or handle it completely)
+        int weaponDamage = weapon.OnHit(target, baseDamage);
+        
+        // Only apply armor effects if weapon doesn't handle damage completely
+        if (weaponDamage > 0 && !weapon.HandlesDamage())
         {
-            foreach (CustomWeaponEffect effect in weaponData.weaponEffects)
-            {
-                effect.OnAttack(attacker, target, weaponData, usePrimaryWeapon, finalDamage);
-                
-                // Check if this effect handles damage (by checking if it has DoesDamage property or is a damage-dealing effect)
-                if (effect.HandlesDamage())
-                {
-                    hasDamageEffect = true;
-                }
-            }
+            // Apply target's armor defensive effects
+            int finalDamage = target.ProcessIncomingDamage(attacker, weaponDamage);
+            
+            // Apply damage to target
+            calculatedDamage = target.TakeDamage(finalDamage);
+            
+            // Trigger armor reactive effects (thorns, etc.)
+            target.OnDamageReceived(attacker, calculatedDamage);
         }
-        
-        // If no weapon effects handle damage, apply standard damage
-        if (!hasDamageEffect && finalDamage > 0)
+        else
         {
-            int actualDamage = target.TakeDamage(finalDamage);
-            Debug.Log($"[CombatAction] {target.actorName} took {actualDamage} damage (standard attack)!");
+            calculatedDamage = weaponDamage;
         }
         
-        if (finalDamage <= 0)
-        {
-            Debug.Log("[CombatAction] Damage blocked (debug): target is player");
-        }
-        
-        // Call weapon effect OnAttackComplete for all effects
-        if (weaponData?.weaponEffects != null)
-        {
-            foreach(CustomWeaponEffect effect in weaponData.weaponEffects)
-            {
-                effect.OnAttackComplete(attacker, target, weaponData, usePrimaryWeapon, finalDamage);
-            }
-        }
-        
-        Debug.Log($"[DEBUG] target={target.actorName} isPlayer={target.isPlayer} isEnemy={target.isEnemy} dmg={damage}");
+        hitPhaseComplete = true;
+    }
+    
+    private void ExecuteCompletionPhase()
+    {
+        weapon.OnComplete(target, calculatedDamage);
     }
 }

@@ -18,13 +18,5 @@ MonoBehaviour:
   icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   description: 
   effectValue: 10
-  cooldown: 0.3
-  bodyPartSprites:
-  - bodyPart: 2
-    sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  - bodyPart: 1
-    sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  - bodyPart: 0
-    sprite: {fileID: 0}
-  - bodyPart: 0
-    sprite: {fileID: 0}
+  cooldown: 0
+  weaponEffects: []

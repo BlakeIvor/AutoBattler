@@ -4,7 +4,8 @@ using System.Collections;
 namespace AutoBattlerCombat
 {
     /// <summary>
-    /// Weapon effect that spawns 3 projectiles and deals damage 3 times rapidly
+    /// Weapon effect that spawns 3 projectiles and deals damage 3 times rapidly.
+    /// Now uses the new equipment instance system.
     /// </summary>
     [CreateAssetMenu(fileName = "TripleShotEffect", menuName = "Combat/Weapon Effects/Triple Shot")]
     public class TripleShotEffect : CustomWeaponEffect
@@ -55,13 +56,6 @@ namespace AutoBattlerCombat
                     int actualDamage = target.TakeDamage(shotDamage);
                     Debug.Log($"🔹 Triple Shot {i + 1}/3: {target.actorName} takes {actualDamage} damage!");
                     
-                    // Add to combat log
-                    BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
-                    if (encounter != null)
-                    {
-                        encounter.AddToCombatLog($"Triple shot {i + 1}/3 hits {target.actorName} for {actualDamage} damage");
-                    }
-                    
                     // Wait before next shot (except for the last one)
                     if (i < 2)
                     {
@@ -74,15 +68,8 @@ namespace AutoBattlerCombat
         private void SpawnProjectileEffect(Vector3 startPos, Vector3 targetPos)
         {
             if (projectilePrefab == null) return;
-            
-            // Create projectile with slight random offset
-            Vector3 offset = new Vector3(
-                Random.Range(-0.3f, 0.3f),
-                Random.Range(-0.2f, 0.2f),
-                0f
-            );
-            
-            Vector3 spawnPos = startPos + offset;
+
+            Vector3 spawnPos = startPos;
             GameObject projectile = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
             
             // Get a MonoBehaviour to run the coroutine (use the encounter or create a temporary one)
@@ -103,7 +90,7 @@ namespace AutoBattlerCombat
         {
             if (projectile == null) yield break;
             
-            float duration = 0.3f; // Time for projectile to reach target
+            float duration = 1f; // Time for projectile to reach target
             float elapsedTime = 0f;
             
             while (elapsedTime < duration && projectile != null)

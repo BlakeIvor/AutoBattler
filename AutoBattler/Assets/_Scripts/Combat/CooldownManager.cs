@@ -2,43 +2,48 @@ using UnityEngine;
 using System;
 
 /// <summary>
-/// Enhanced CooldownManager with hit counting for weapon effects
+/// Modern cooldown management system that provides access to WeaponInstance cooldowns.
+/// Removed all legacy compatibility code for cleaner architecture.
 /// </summary>
 public class CooldownManager
 {
-    private int primaryCooldown = 0;
-    private int secondaryCooldown = 0;
-    private int primaryHitCount = 0;
-    private int secondaryHitCount = 0;
+    private WeaponInstance primaryWeapon;
+    private WeaponInstance secondaryWeapon;
+    private CombatActor owner;
     
-    public int PrimaryCooldown => primaryCooldown;
-    public int SecondaryCooldown => secondaryCooldown;
+    public int PrimaryCooldown => primaryWeapon?.RemainingCooldown ?? 0;
+    public int SecondaryCooldown => secondaryWeapon?.RemainingCooldown ?? 0;
     
-    public bool IsPrimaryReady => primaryCooldown <= 0;
-    public bool IsSecondaryReady => secondaryCooldown <= 0;
+    public bool IsPrimaryReady => primaryWeapon?.IsReady ?? false;
+    public bool IsSecondaryReady => secondaryWeapon?.IsReady ?? false;
+    
+    public bool IsAnyWeaponReady => IsPrimaryReady || IsSecondaryReady;
+    
+    public CooldownManager(CombatActor owner)
+    {
+        this.owner = owner;
+        RefreshWeaponReferences();
+    }
     
     /// <summary>
-    /// Check if any weapon is ready
+    /// Refresh weapon references from the owner
     /// </summary>
-    public bool IsAnyWeaponReady => IsPrimaryReady || IsSecondaryReady;
+    public void RefreshWeaponReferences()
+    {
+        if (owner != null)
+        {
+            primaryWeapon = owner.GetWeaponInstance(true);
+            secondaryWeapon = owner.GetWeaponInstance(false);
+        }
+    }
     
     /// <summary>
     /// Get hit count for combo tracking
     /// </summary>
     public int GetHitCount(bool usePrimary)
     {
-        return usePrimary ? primaryHitCount : secondaryHitCount;
-    }
-    
-    /// <summary>
-    /// Increment hit count for combo tracking
-    /// </summary>
-    public void IncrementHitCount(bool usePrimary)
-    {
-        if (usePrimary)
-            primaryHitCount++;
-        else
-            secondaryHitCount++;
+        var weapon = usePrimary ? primaryWeapon : secondaryWeapon;
+        return weapon?.HitCount ?? 0;
     }
     
     /// <summary>
@@ -46,56 +51,16 @@ public class CooldownManager
     /// </summary>
     public void ResetHitCount(bool usePrimary)
     {
-        if (usePrimary)
-            primaryHitCount = 0;
-        else
-            secondaryHitCount = 0;
+        var weapon = usePrimary ? primaryWeapon : secondaryWeapon;
+        weapon?.ResetHitCount();
     }
     
     /// <summary>
-    /// Decrement cooldowns by one turn (called when a turn/interval completes)
+    /// Process turn for all weapons (decrement cooldowns)
     /// </summary>
     public void DecrementCooldowns()
     {
-        if (primaryCooldown > 0)
-        {
-            primaryCooldown--;
-            Debug.Log($"[CooldownManager] Primary cooldown reduced to {primaryCooldown} turns");
-        }
-        
-        if (secondaryCooldown > 0)
-        {
-            secondaryCooldown--;
-            Debug.Log($"[CooldownManager] Secondary cooldown reduced to {secondaryCooldown} turns");
-        }
-    }
-    
-    /// <summary>
-    /// Set primary weapon on cooldown for specified number of turns
-    /// </summary>
-    public void SetPrimaryCooldown(float itemCooldownValue)
-    {
-        primaryCooldown = Mathf.RoundToInt(itemCooldownValue);
-        Debug.Log($"[CooldownManager] Primary weapon on cooldown: {primaryCooldown} turns");
-    }
-    
-    /// <summary>
-    /// Set secondary weapon on cooldown for specified number of turns
-    /// </summary>
-    public void SetSecondaryCooldown(float itemCooldownValue)
-    {
-        secondaryCooldown = Mathf.RoundToInt(itemCooldownValue);
-        Debug.Log($"[CooldownManager] Secondary weapon on cooldown: {secondaryCooldown} turns");
-    }
-    
-    /// <summary>
-    /// Reset all cooldowns and hit counts
-    /// </summary>
-    public void Reset()
-    {
-        primaryCooldown = 0;
-        secondaryCooldown = 0;
-        primaryHitCount = 0;
-        secondaryHitCount = 0;
+        primaryWeapon?.ProcessTurn();
+        secondaryWeapon?.ProcessTurn();
     }
 }
