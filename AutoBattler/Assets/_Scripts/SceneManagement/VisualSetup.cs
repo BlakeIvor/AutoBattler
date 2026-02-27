@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 /// <summary>
 /// Handles visual setup for scenes that display player characters but don't need UI.
@@ -125,26 +126,16 @@ public class VisualSetup : MonoBehaviour
 
     /// <summary>
     /// Apply equipment visuals to CharacterVisual components
+    /// Now uses event system instead of FindObjectsByType
     /// </summary>
     private void ApplyEquipmentVisuals()
     {
-        Debug.Log("[VisualSetup] Applying equipment visuals");
+        Debug.Log("[VisualSetup] Applying equipment visuals via event system");
 
-        // Find all CharacterVisual components in the scene
-        var characterVisuals = FindObjectsByType<CharacterVisual>(FindObjectsSortMode.None);
+        // Trigger equipment change event for automatic visual updates
+        // This replaces the expensive FindObjectsByType call and is much more efficient
+        GameEvents.TriggerEquipmentChanged();
 
-        if (characterVisuals.Length == 0)
-        {
-            Debug.LogWarning("[VisualSetup] No CharacterVisual components found in scene");
-            return;
-        }
-
-        // Update all CharacterVisual components
-        foreach (var visual in characterVisuals)
-        {
-            visual.UpdateAllVisuals();
-        }
-
-        Debug.Log($"[VisualSetup] Updated {characterVisuals.Length} CharacterVisual components");
+        Debug.Log($"[VisualSetup] Triggered equipment change event - all CharacterVisual components will update automatically");
     }
 }

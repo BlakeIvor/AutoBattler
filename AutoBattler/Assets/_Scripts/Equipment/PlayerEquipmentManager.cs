@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System;
 
 /// <summary>
-/// Global data manager for player equipment. 
+/// Global data manager for player equipment using event-driven architecture.
 /// Handles ONLY data persistence and provides equipment information to all scenes.
-/// UI management is handled by CharacterEquipmentScene for better separation of concerns.
+/// Uses GameEvents system for decoupled, high-performance notifications.
+/// No more expensive FindObjectsByType calls - all updates are event-driven.
 /// </summary>
 public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
 {
@@ -102,7 +103,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     
     #endregion
 
-    #region Data Management (Core Functions)
+    #region Data Management (Event-Driven)
     
     /// <summary>
     /// Load equipment data from save file (used by all scenes)
@@ -172,36 +173,39 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         }
         finally
         {
-            // Re-enable updates and trigger full UI refresh when loading from save data
+            // Re-enable updates and trigger event-based notification
             SetSuppressUIUpdates(false);
-            NotifyCharacterVisualsUpdated();
+            GameEvents.TriggerEquipmentChanged();
         }
     }
     
     /// <summary>
     /// Set equipment data directly (used when items are equipped/unequipped)
+    /// Now uses event system instead of expensive FindObjectsByType calls
     /// </summary>
     public void SetEquippedItem(ItemTypes itemType, ItemData itemData)
     {
         SetEquippedItemInternal(itemType, itemData);
         Debug.Log($"[PlayerEquipmentManager] Equipment data set: {itemType} = {itemData?.itemID ?? "null"}");
         
-        // AUTO-SAVE: Trigger auto-save when equipment changes
-        TriggerAutoSave(itemType, itemData);
-        
-        // Only notify CharacterVisuals (3D models), not UI during individual equip/unequip
-        // UI is handled directly by CharacterEquipmentScene.EquipItemWithUI/UnequipItemWithUI
+        // Trigger event-based notifications (replaces all FindObjectsByType calls!)
         if (!suppressUIUpdates)
         {
-            NotifyCharacterVisualsOnly();
+            if (itemData != null)
+                GameEvents.TriggerItemEquipped(itemType, (object)itemData);
+            else
+                GameEvents.TriggerItemUnequipped(itemType);
         }
+        
+        // AUTO-SAVE: Trigger auto-save when equipment changes
+        TriggerAutoSave(itemType, itemData);
     }
     
     /// <summary>
     /// Trigger auto-save when equipment changes (called from SetEquippedItem)
     /// </summary>
-    private void TriggerAutoSave(ItemTypes itemType, ItemData itemData) { 
-        
+    private void TriggerAutoSave(ItemTypes itemType, ItemData itemData) 
+    { 
         // Only auto-save if we're not in the middle of loading data
         if (suppressUIUpdates)
         {
@@ -226,28 +230,13 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
             
             string action = itemData != null ? $"equipped {itemType}: {itemData.itemID}" : $"unequipped {itemType}";
             Debug.Log($"[PlayerEquipmentManager] Auto-saved player data: {action}");
+            
+            // Trigger save event for other systems that care about data persistence
+            GameEvents.TriggerPlayerDataChanged(action);
         }
         catch (Exception ex)
         {
             Debug.LogError($"[PlayerEquipmentManager] Failed to auto-save player data: {ex.Message}");
-        }
-    }
-    
-    /// <summary>
-    /// Notify only CharacterVisual components without triggering UI refresh
-    /// Used for individual equip/unequip operations
-    /// </summary>
-    private void NotifyCharacterVisualsOnly()
-    {
-        var characterVisuals = FindObjectsByType<CharacterVisual>(FindObjectsSortMode.None);
-        
-        if (characterVisuals.Length > 0)
-        {
-            Debug.Log($"[PlayerEquipmentManager] Updating {characterVisuals.Length} CharacterVisual components (no UI refresh)");
-            foreach (var visual in characterVisuals)
-            {
-                visual.UpdateAllVisuals();
-            }
         }
     }
 
@@ -297,7 +286,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     public void ClearEquipmentData()
     {
         ClearEquipmentDataInternal();
-        NotifyCharacterVisualsUpdated();
+        GameEvents.TriggerEquipmentChanged();
         Debug.Log("[PlayerEquipmentManager] Equipment data cleared - characters will show base appearance");
     }
     
@@ -315,93 +304,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     
     #endregion
     
-    #region Helper Methods
-    
-    /// <summary>
-    /// Notify all CharacterVisual components in the scene to update
-    /// </summary>
-    private void NotifyCharacterVisualsUpdated()
-    {
-        Debug.Log("[PlayerEquipmentManager] Looking for CharacterVisual components...");
-        
-        var characterVisuals = FindObjectsByType<CharacterVisual>(FindObjectsSortMode.None);
-        
-        Debug.Log($"[PlayerEquipmentManager] Found {characterVisuals.Length} CharacterVisual components");
-        
-        if (characterVisuals.Length == 0)
-        {
-            
-            // For Menu scenes, we should trigger InventoryFrame updates instead
-            NotifyEquipmentUIUpdated();
-            return;
-        }
-        
-        foreach (var visual in characterVisuals)
-        {
-            Debug.Log($"[PlayerEquipmentManager] Updating CharacterVisual on GameObject: {visual.gameObject.name}");
-            visual.UpdateAllVisuals();
-        }
-        
-        Debug.Log($"[PlayerEquipmentManager] 📡 Successfully updated {characterVisuals.Length} CharacterVisual components");
-    }
-
-    /// <summary>
-    /// Notify CharacterEquipmentScene to update InventoryFrames with equipment
-    /// </summary>
-    private void NotifyEquipmentUIUpdated()
-    {
-        Debug.Log("[PlayerEquipmentManager] Looking for CharacterEquipmentScene to update equipment UI...");
-        
-        // Start coroutine to wait for CharacterEquipmentScene to be ready
-        StartCoroutine(WaitForEquipmentSceneAndUpdate());
-    }
-
-    /// <summary>
-    /// Coroutine to wait for CharacterEquipmentScene to complete initialization before updating UI
-    /// </summary>
-    private System.Collections.IEnumerator WaitForEquipmentSceneAndUpdate()
-    {
-        CharacterEquipmentScene equipmentScene = null;
-        float timeout = 5f;
-        float elapsed = 0f;
-        
-        // Wait for CharacterEquipmentScene to exist and be ready
-        while (elapsed < timeout)
-        {
-            equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
-            
-            if (equipmentScene != null)
-            {
-                yield return new WaitForSeconds(0.1f);
-                break;
-            }
-            
-            yield return new WaitForEndOfFrame();
-            elapsed += Time.deltaTime;
-        }
-        
-        if (equipmentScene != null)
-        {
-            Debug.Log("[PlayerEquipmentManager] Found CharacterEquipmentScene, triggering UI update");
-            
-            // Update both equipment slots and inventory
-            string[] currentEquipment = GetEquippedItemNames();
-            equipmentScene.RefreshEquipmentUI();
-            
-            // Also refresh inventory if InventoryHolder exists
-            if (equipmentScene.inventoryHolder != null && PlayerAccount.Instance?.playerData?.ownedItems != null)
-            {
-                equipmentScene.inventoryHolder.LoadOwnedItems(PlayerAccount.Instance.playerData.ownedItems);
-                Debug.Log($"[PlayerEquipmentManager] Also refreshed inventory with {PlayerAccount.Instance.playerData.ownedItems.Length} items");
-            }
-            
-            Debug.Log($"[PlayerEquipmentManager] Updated equipment UI with {currentEquipment.Length} items");
-        }
-        else
-        {
-            Debug.LogWarning("[PlayerEquipmentManager] No CharacterEquipmentScene found - cannot update equipment UI");
-        }
-    }
+    #region Debug Methods
     
     /// <summary>
     /// Debug method to check current equipment state
@@ -426,6 +329,10 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         }
         
         Debug.Log($"Total equipped items: {GetEquippedItemNames().Length}");
+        
+        #if UNITY_EDITOR
+        Debug.Log(GameEvents.GetDebugInfo());
+        #endif
     }
     
     #endregion

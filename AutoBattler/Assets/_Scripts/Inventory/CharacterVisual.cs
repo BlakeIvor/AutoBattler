@@ -3,7 +3,9 @@ using UnityEngine.U2D.Animation;
 using System.Collections.Generic;
 
 /// <summary>
-/// Manages character visual representation by applying sprites from equipped items to body parts.
+/// Manages character visual representation using event-driven architecture.
+/// Now subscribes to GameEvents for automatic updates when equipment changes.
+/// No more manual FindObjectsByType calls - updates happen automatically via events.
 /// Uses Unity's Sprite Library system for runtime sprite swapping.
 /// Gets equipment data from PlayerEquipmentManager (global data) or CombatActor (local data).
 /// </summary>
@@ -47,6 +49,8 @@ public class CharacterVisual : MonoBehaviour
     private Dictionary<BodyPartType, SpriteResolver> bodyPartResolvers;
     private IEquipmentProvider equipmentProviderInterface;
 
+    #region Unity Lifecycle & Event Subscription
+    
     private void Awake()
     {
         // Initialize body part renderer dictionary first
@@ -54,6 +58,24 @@ public class CharacterVisual : MonoBehaviour
         
         // Auto-find equipment provider if not assigned
         FindEquipmentProvider();
+    }
+
+    private void OnEnable()
+    {
+        // Subscribe to equipment events for automatic updates
+        GameEvents.OnEquipmentChanged += UpdateAllVisuals;
+        
+        if (enableDebugLogging)
+            Debug.Log("[CharacterVisual] Subscribed to equipment change events");
+    }
+    
+    private void OnDisable()
+    {
+        // Always unsubscribe to prevent memory leaks
+        GameEvents.OnEquipmentChanged -= UpdateAllVisuals;
+        
+        if (enableDebugLogging)
+            Debug.Log("[CharacterVisual] Unsubscribed from equipment change events");
     }
 
     private void Start()
@@ -80,6 +102,10 @@ public class CharacterVisual : MonoBehaviour
             UpdateAllVisuals();
         }
     }
+    
+    #endregion
+    
+    #region Equipment Provider Management
     
     /// <summary>
     /// Find and cache the equipment provider component
@@ -122,6 +148,10 @@ public class CharacterVisual : MonoBehaviour
             Debug.Log($"[CharacterVisual] Equipment provider ready: {equipmentProviderInterface.GetType().Name}");
         }
     }
+    
+    #endregion
+    
+    #region Sprite Resolver Management
     
     /// <summary>
     /// Initialize the dictionary mapping body parts to their sprite resolvers
@@ -167,13 +197,18 @@ public class CharacterVisual : MonoBehaviour
         }
     }
     
+    #endregion
+    
+    #region Visual Update System (Event-Driven)
+    
     /// <summary>
-    /// Update all character visuals based on currently equipped items
+    /// Update all character visuals based on currently equipped items.
+    /// This method is automatically called via GameEvents when equipment changes.
     /// </summary>
     public void UpdateAllVisuals()
     {
         if (enableDebugLogging)
-            Debug.Log("[CharacterVisual] UpdateAllVisuals called");
+            Debug.Log($"[CharacterVisual] UpdateAllVisuals called on {gameObject.name}");
         
         if (equipmentProviderInterface == null)
         {
@@ -194,7 +229,7 @@ public class CharacterVisual : MonoBehaviour
         ApplyItemVisuals(ItemTypes.Secondary);
         
         if (enableDebugLogging)
-            Debug.Log("[CharacterVisual] Visual update completed");
+            Debug.Log($"[CharacterVisual] Visual update completed for {gameObject.name}");
     }
     
     /// <summary>
@@ -214,7 +249,7 @@ public class CharacterVisual : MonoBehaviour
             return;
         }
         
-        Debug.Log($"[CharacterVisual] ?? Applying {itemType} visuals: {itemData.itemID} ({itemData.displayName})");
+        Debug.Log($"[CharacterVisual] ? Applying {itemType} visuals: {itemData.itemID} ({itemData.displayName})");
         
         string itemLabel = itemData.itemID;
         int appliedCount = 0;
@@ -232,7 +267,7 @@ public class CharacterVisual : MonoBehaviour
                 string category = bodyPart.ToString();
                 
                 if (enableDebugLogging)
-                    Debug.Log($"[CharacterVisual] ?? Attempting to set {category}:{itemLabel}");
+                    Debug.Log($"[CharacterVisual] ? Attempting to set {category}:{itemLabel}");
                 
                 if (SetSpriteResolverLabel(resolver, category, itemLabel))
                 {
@@ -250,11 +285,11 @@ public class CharacterVisual : MonoBehaviour
         
         if (appliedCount > 0)
         {
-            Debug.Log($"[CharacterVisual] ?? Applied {itemType} to {appliedCount}/{attemptedCount} body parts successfully");
+            Debug.Log($"[CharacterVisual] ? Applied {itemType} to {appliedCount}/{attemptedCount} body parts successfully");
         }
         else if (attemptedCount > 0)
         {
-            Debug.LogWarning($"[CharacterVisual] ?? Failed to apply {itemType} to any body parts - check Sprite Library setup");
+            Debug.LogWarning($"[CharacterVisual] ? Failed to apply {itemType} to any body parts - check Sprite Library setup");
         }
     }
     
@@ -278,6 +313,10 @@ public class CharacterVisual : MonoBehaviour
             }
         }
     }
+    
+    #endregion
+    
+    #region Sprite Resolver Helper Methods
     
     /// <summary>
     /// Set a specific sprite resolver to use "Base" appearance
@@ -368,6 +407,10 @@ public class CharacterVisual : MonoBehaviour
         }
     }
     
+    #endregion
+    
+    #region Public API
+    
     /// <summary>
     /// Clear sprites for a specific item type by setting affected body parts back to base
     /// </summary>
@@ -402,6 +445,10 @@ public class CharacterVisual : MonoBehaviour
             }
         }
     }
+    
+    #endregion
+    
+    #region Debug Methods
     
     /// <summary>
     /// Debug method to check current equipment and visual state
@@ -445,5 +492,11 @@ public class CharacterVisual : MonoBehaviour
                 Debug.Log($"  {kvp.Key}: ? NO RESOLVER");
             }
         }
+        
+        #if UNITY_EDITOR
+        Debug.Log(GameEvents.GetDebugInfo());
+        #endif
     }
+    
+    #endregion
 }

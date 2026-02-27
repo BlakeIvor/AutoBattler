@@ -59,60 +59,76 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             
             Debug.Log("Performing swap between " + selectedItem.itemType.ToString() + " and " + itemToSwap.itemType.ToString());
             
-            // Temporarily store old parent reference before any operations
-            InventoryFrame tempOldParent = oldParent;
+            // Use CharacterEquipmentScene's event suppression for smooth swapping
+            CharacterEquipmentScene.SetSuppressEventRefresh(true);
             
-            // Handle unequipping for equipment slots without destroying ItemInstances
-            var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
-            
-            // Unequip the dragged item if it's from equipment slot
-            if (selectedItem.oldParentItem != null && selectedItem.oldParentItem.acceptedItemType != ItemTypes.Any && equipmentScene != null)
+            try
             {
-                equipmentScene.UnequipItemWithoutDestroy(selectedItem.itemType);
+                // Temporarily store old parent reference before any operations
+                InventoryFrame tempOldParent = oldParent;
+                
+                // Handle unequipping for equipment slots without destroying ItemInstances
+                var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
+                
+                // Unequip the dragged item if it's from equipment slot
+                if (selectedItem.oldParentItem != null && selectedItem.oldParentItem.acceptedItemType != ItemTypes.Any && equipmentScene != null)
+                {
+                    equipmentScene.UnequipItemWithoutDestroy(selectedItem.itemType);
+                }
+                
+                // Unequip the target item if it's in equipment slot
+                if (this.acceptedItemType != ItemTypes.Any && equipmentScene != null)
+                {
+                    equipmentScene.UnequipItemWithoutDestroy(itemToSwap.itemType);
+                }
+                
+                // Clear slot references without calling unequip logic
+                this.ClearStoredItemReference();
+                if(tempOldParent != null)
+                {
+                    tempOldParent.ClearStoredItemReference();
+                }
+                
+                // Now place items in their new locations
+                // Set the dragged item in this slot
+                storedItem = selectedItem;
+                selectedItem.transform.SetParent(this.transform);
+                selectedItem.parentItem = this;
+                selectedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                
+                // Set the target item in the old parent slot
+                if(tempOldParent != null)
+                {
+                    tempOldParent.storedItem = itemToSwap;
+                    itemToSwap.transform.SetParent(tempOldParent.transform);
+                    itemToSwap.parentItem = tempOldParent;
+                    itemToSwap.oldParentItem = tempOldParent;
+                    itemToSwap.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                }
+                
+                // Now handle equipping for items that moved to equipment slots
+                if(acceptedItemType != ItemTypes.Any && equipmentScene != null)
+                {
+                    equipmentScene.EquipItemWithUI(selectedItem);
+                }
+                
+                if(tempOldParent != null && tempOldParent.acceptedItemType != ItemTypes.Any && equipmentScene != null)
+                {
+                    equipmentScene.EquipItemWithUI(itemToSwap);
+                }
+                
+                selectedItem.MarkDropHandled();
+                
+                Debug.Log($"[InventoryFrame] Successfully swapped {selectedItem.itemType} with {itemToSwap.itemType}");
             }
-            
-            // Unequip the target item if it's in equipment slot
-            if (this.acceptedItemType != ItemTypes.Any && equipmentScene != null)
+            finally
             {
-                equipmentScene.UnequipItemWithoutDestroy(itemToSwap.itemType);
+                // Re-enable event refresh and trigger a single update
+                CharacterEquipmentScene.SetSuppressEventRefresh(false);
+                
+                // Trigger final event to update visuals after swap is complete
+                GameEvents.TriggerEquipmentChanged();
             }
-            
-            // Clear slot references without calling unequip logic
-            this.ClearStoredItemReference();
-            if(tempOldParent != null)
-            {
-                tempOldParent.ClearStoredItemReference();
-            }
-            
-            // Now place items in their new locations
-            // Set the dragged item in this slot
-            storedItem = selectedItem;
-            selectedItem.transform.SetParent(this.transform);
-            selectedItem.parentItem = this;
-            selectedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-            
-            // Set the target item in the old parent slot
-            if(tempOldParent != null)
-            {
-                tempOldParent.storedItem = itemToSwap;
-                itemToSwap.transform.SetParent(tempOldParent.transform);
-                itemToSwap.parentItem = tempOldParent;
-                itemToSwap.oldParentItem = tempOldParent;
-                itemToSwap.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-            }
-            
-            // Now handle equipping for items that moved to equipment slots
-            if(acceptedItemType != ItemTypes.Any && equipmentScene != null)
-            {
-                equipmentScene.EquipItemWithUI(selectedItem);
-            }
-            
-            if(tempOldParent != null && tempOldParent.acceptedItemType != ItemTypes.Any && equipmentScene != null)
-            {
-                equipmentScene.EquipItemWithUI(itemToSwap);
-            }
-            
-            selectedItem.MarkDropHandled();
         }
         else
         {

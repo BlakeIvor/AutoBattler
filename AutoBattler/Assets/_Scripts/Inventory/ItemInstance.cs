@@ -126,6 +126,11 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
         selected = this;
         oldParentItem = parentItem;
         wasDropHandled = false;
+        
+        // Notify CharacterEquipmentScene that a drag operation has started
+        CharacterEquipmentScene.SetDragOperationActive(true);
+        
+        Debug.Log($"[ItemInstance] Started dragging {itemType} - {itemID}");
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -152,6 +157,11 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
         
         selected = null;
         wasDropHandled = false;
+        
+        // Notify CharacterEquipmentScene that the drag operation has ended
+        CharacterEquipmentScene.SetDragOperationActive(false);
+        
+        Debug.Log($"[ItemInstance] Ended dragging {itemType} - {itemID}");
     }
     
     /// <summary>

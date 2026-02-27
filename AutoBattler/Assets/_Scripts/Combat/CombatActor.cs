@@ -6,9 +6,10 @@ using System.Collections.Generic;
 /// Represents a combatant (player or enemy) in the combat system.
 /// Now uses EquipmentConfiguration for simpler equipment management.
 /// Implements IEquipmentProvider for unified equipment access.
+/// Implements ICombatActor for event system compatibility.
 /// Can be configured using ActorConfiguration ScriptableObjects for easy level design.
 /// </summary>
-public class CombatActor : MonoBehaviour, IEquipmentProvider
+public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
 {
     [Header("Actor Configuration")]
     [Tooltip("Actor configuration template (optional - for level designers)")]
@@ -19,6 +20,11 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
     public bool isPlayer = false;
     public bool isEnemy = false;
     
+    // ICombatActor interface implementation  
+    string ICombatActor.actorName => actorName;
+    int ICombatActor.currentHealth => currentHealth;
+    int ICombatActor.maxHealth => maxHealth;
+
     [Header("Equipment Configuration")]
     [Tooltip("Equipment setup for this combat actor. For players, this may be overridden by EquipmentManager.")]
     public EquipmentConfiguration equipment = new EquipmentConfiguration();
@@ -83,8 +89,30 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
         
         // Initialize equipment instances
         InitializeEquipmentInstances();
-        
-        // Update visuals through CharacterVisual system
+    }
+    
+    private void OnEnable()
+    {
+        // Subscribe to health change events for automatic UI updates
+        GameEvents.OnHealthChanged += OnHealthChangedEvent;
+    }
+    
+    private void OnDisable()
+    {
+        // Always unsubscribe to prevent memory leaks
+        GameEvents.OnHealthChanged -= OnHealthChangedEvent;
+    }
+    
+    /// <summary>
+    /// Handle health change events (only update UI for this actor)
+    /// </summary>
+    private void OnHealthChangedEvent(ICombatActor actor)
+    {
+        // Only update UI if this is the actor that changed
+        if (actor == this)
+        {
+            UpdateHealthUI();
+        }
     }
     
     #region IEquipmentProvider Implementation
@@ -393,7 +421,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
     }
     
     /// <summary>
-    /// Take damage with defense calculation
+    /// Take damage with defense calculation and event notification
     /// </summary>
     public int TakeDamage(int incomingDamage)
     {
@@ -402,7 +430,8 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
         
         currentHealth = Mathf.Max(0, currentHealth - actualDamage);
         
-        UpdateHealthUI();
+        // Trigger health change event for automatic UI updates
+        GameEvents.TriggerHealthChanged(this);
         
         if (currentHealth <= 0)
         {
@@ -413,12 +442,15 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
     }
     
     /// <summary>
-    /// Handle actor death
+    /// Handle actor death with event notification
     /// </summary>
     private void Die()
     {
         isAlive = false;
         Debug.Log($"[CombatActor] {actorName} has been defeated!");
+        
+        // Trigger actor death event
+        GameEvents.TriggerActorDied(this);
         
         // Visual feedback
         if (characterSprite != null)
@@ -435,6 +467,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider
     
     /// <summary>
     /// Update health UI display using SpriteRenderer scale
+    /// This method is automatically called via GameEvents when health changes
     /// </summary>
     private void UpdateHealthUI()
     {  

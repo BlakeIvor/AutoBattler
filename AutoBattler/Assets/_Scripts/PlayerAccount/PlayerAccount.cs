@@ -30,6 +30,28 @@ public class PlayerAccount : MonoBehaviour
         }
     }
     
+    private void OnEnable()
+    {
+        // Subscribe to player data change events for automatic saving
+        GameEvents.OnPlayerDataChanged += OnPlayerDataChanged;
+    }
+    
+    private void OnDisable()
+    {
+        // Always unsubscribe to prevent memory leaks
+        GameEvents.OnPlayerDataChanged -= OnPlayerDataChanged;
+    }
+    
+    /// <summary>
+    /// Handle player data change events for automatic saving
+    /// </summary>
+    private void OnPlayerDataChanged(string changeDescription)
+    {
+        Debug.Log($"[PlayerAccount] Received data change event: {changeDescription}");
+        // The actual saving is already handled by the triggering system
+        // This is just for logging/monitoring purposes
+    }
+    
     /// <summary>
     /// Load data for the currently logged-in user from database
     /// </summary>
@@ -232,15 +254,15 @@ public class PlayerAccount : MonoBehaviour
     
     /// <summary>
     /// Update all CharacterVisual components in the scene
+    /// Now uses event system instead of FindObjectsByType
     /// </summary>
     private void UpdateCharacterVisuals()
     {
-        var characterVisuals = FindObjectsByType<CharacterVisual>(FindObjectsSortMode.None);
-        foreach (var visual in characterVisuals)
-        {
-            visual.UpdateAllVisuals();
-        }
-        Debug.Log($"Updated {characterVisuals.Length} CharacterVisual components.");
+        // Trigger equipment change event for automatic visual updates
+        // This replaces the expensive FindObjectsByType call
+        GameEvents.TriggerEquipmentChanged();
+        
+        Debug.Log($"[PlayerAccount] Triggered equipment change event for automatic visual updates");
     }
 }
 
