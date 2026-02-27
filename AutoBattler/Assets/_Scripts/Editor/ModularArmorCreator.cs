@@ -347,9 +347,31 @@ namespace AutoBattlerEditor
         {
             if (!AssetDatabase.IsValidFolder(path))
             {
-                string parentPath = System.IO.Path.GetDirectoryName(path);
-                string folderName = System.IO.Path.GetFileName(path);
-                AssetDatabase.CreateFolder(parentPath, folderName);
+                // Split the path and create directories recursively
+                string[] pathParts = path.Replace("Assets/", "").Split('/');
+                string currentPath = "Assets";
+                
+                foreach (string part in pathParts)
+                {
+                    if (string.IsNullOrEmpty(part)) continue;
+                    
+                    string nextPath = currentPath + "/" + part;
+                    
+                    if (!AssetDatabase.IsValidFolder(nextPath))
+                    {
+                        string guid = AssetDatabase.CreateFolder(currentPath, part);
+                        if (string.IsNullOrEmpty(guid))
+                        {
+                            Debug.LogError($"[ModularArmorCreator] Failed to create directory: {nextPath}");
+                            return;
+                        }
+                        Debug.Log($"[ModularArmorCreator] Created directory: {nextPath}");
+                    }
+                    
+                    currentPath = nextPath;
+                }
+                
+                AssetDatabase.Refresh();
             }
         }
     }

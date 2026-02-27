@@ -6,6 +6,71 @@ using AutoBattlerCombat;
 namespace AutoBattlerEditor
 {
     /// <summary>
+    /// Shared utilities for editor tools and asset creation wizards
+    /// </summary>
+    public static class EditorUtilities
+    {
+        /// <summary>
+        /// Create directory structure recursively using Unity's AssetDatabase
+        /// </summary>
+        public static bool CreateDirectoryIfNeeded(string path)
+        {
+            if (!AssetDatabase.IsValidFolder(path))
+            {
+                // Split the path and create directories recursively
+                string[] pathParts = path.Replace("Assets/", "").Split('/');
+                string currentPath = "Assets";
+                
+                foreach (string part in pathParts)
+                {
+                    if (string.IsNullOrEmpty(part)) continue;
+                    
+                    string nextPath = currentPath + "/" + part;
+                    
+                    if (!AssetDatabase.IsValidFolder(nextPath))
+                    {
+                        string guid = AssetDatabase.CreateFolder(currentPath, part);
+                        if (string.IsNullOrEmpty(guid))
+                        {
+                            Debug.LogError($"[EditorUtilities] Failed to create directory: {nextPath}");
+                            return false;
+                        }
+                        Debug.Log($"[EditorUtilities] Created directory: {nextPath}");
+                    }
+                    
+                    currentPath = nextPath;
+                }
+                
+                AssetDatabase.Refresh();
+            }
+            
+            return true;
+        }
+        
+        /// <summary>
+        /// Create asset with automatic directory creation
+        /// </summary>
+        public static T CreateAssetWithPath<T>(T asset, string assetPath) where T : ScriptableObject
+        {
+            string directoryPath = System.IO.Path.GetDirectoryName(assetPath);
+            
+            if (!CreateDirectoryIfNeeded(directoryPath))
+            {
+                Debug.LogError($"[EditorUtilities] Failed to create directory for asset: {assetPath}");
+                return null;
+            }
+            
+            AssetDatabase.CreateAsset(asset, assetPath);
+            AssetDatabase.SaveAssets();
+            
+            Selection.activeObject = asset;
+            EditorGUIUtility.PingObject(asset);
+            
+            return asset;
+        }
+    }
+
+    /// <summary>
     /// Production-ready modular weapon creation wizard.
     /// Creates weapons using the new modular system for maximum flexibility and performance.
     /// </summary>
@@ -467,9 +532,9 @@ namespace AutoBattlerEditor
             string basePath = "Assets/Data/Production/Weapons/";
             
             // Create directory if it doesn't exist
-            CreateDirectoryIfNeeded("Assets/Data");
-            CreateDirectoryIfNeeded("Assets/Data/Production");
-            CreateDirectoryIfNeeded(basePath);
+            EditorUtilities.CreateDirectoryIfNeeded("Assets/Data");
+            EditorUtilities.CreateDirectoryIfNeeded("Assets/Data/Production");
+            EditorUtilities.CreateDirectoryIfNeeded(basePath);
             
             // Save the main weapon effect
             string weaponPath = $"{basePath}{weaponName}_Effect.asset";
@@ -508,16 +573,6 @@ namespace AutoBattlerEditor
             AssetDatabase.SaveAssets();
             
             Debug.Log($"? Created ItemData: {weaponName}");
-        }
-        
-        private void CreateDirectoryIfNeeded(string path)
-        {
-            if (!AssetDatabase.IsValidFolder(path))
-            {
-                string parentPath = System.IO.Path.GetDirectoryName(path);
-                string folderName = System.IO.Path.GetFileName(path);
-                AssetDatabase.CreateFolder(parentPath, folderName);
-            }
         }
     }
     

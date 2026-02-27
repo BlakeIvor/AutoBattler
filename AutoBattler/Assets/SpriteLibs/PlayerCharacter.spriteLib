@@ -97,8 +97,8 @@ MonoBehaviour:
       m_Sprite: {fileID: -8224449061652494951, guid: 37d6a851ceec27c4c8a697e9cf612d93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -8224449061652494951, guid: 37d6a851ceec27c4c8a697e9cf612d93, type: 3}
-    - m_Name: BasicSword
-      m_Hash: 491444139
+    - m_Name: basicsword
+      m_Hash: 332856191
       m_Sprite: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
@@ -275,5 +275,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 1
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639077309575041146
+  m_ModificationHash: 639077540794200690
   m_Version: 1
