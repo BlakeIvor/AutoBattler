@@ -15,32 +15,7 @@ public class ArmorInstance : EquipmentInstance
     public ArmorInstance(ItemData data, CombatActor owner) : base(data, owner)
     {
     }
-    
-    protected override void InitializeEffects()
-    {
-        base.InitializeEffects();
-        
-        // Initialize armor-specific effects
-        if (itemData?.weaponEffects != null) // Reuse effect system for armor
-        {
-            foreach (var effectData in itemData.weaponEffects)
-            {
-                if (effectData != null)
-                {
-                    var runtimeEffect = EffectFactory.CreateRuntimeEffect(effectData, this);
-                    if (runtimeEffect != null)
-                    {
-                        effects.Add(runtimeEffect);
-                        
-                        if (runtimeEffect is IDefensiveEffect defensiveEffect)
-                            defensiveEffects.Add(defensiveEffect);
-                        if (runtimeEffect is IReactiveEffect reactiveEffect)
-                            reactiveEffects.Add(reactiveEffect);
-                    }
-                }
-            }
-        }
-    }
+
     
     /// <summary>
     /// Process incoming damage and apply defensive modifications

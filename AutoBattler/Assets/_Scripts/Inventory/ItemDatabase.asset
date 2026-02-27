@@ -12,12 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd8aaaa759f1c44e82f704f97e0040e, type: 3}
   m_Name: ItemDatabase
   m_EditorClassIdentifier: Assembly-CSharp::ItemDatabase
-  items:
-  - {fileID: 11400000, guid: 3ba176540cfab814c94f8d6627540b4b, type: 2}
-  - {fileID: 11400000, guid: e34a3b77d7b2e8443a356ff13693b155, type: 2}
-  - {fileID: 11400000, guid: 35a21272973d71f4cafcab42d0537b52, type: 2}
-  - {fileID: 11400000, guid: 5adcc4f29d9db134fb7a8d887833fe5f, type: 2}
-  - {fileID: 11400000, guid: 4f8573ea85f308a43918b47b9e97d6d6, type: 2}
-  - {fileID: 11400000, guid: 9843999951149d749b38b93ef85ecc3b, type: 2}
-  - {fileID: 11400000, guid: 8490a38bf4731f240a64aa38b2330025, type: 2}
-  - {fileID: 11400000, guid: f4bfe210e86412e458abeb9fa89cac95, type: 2}
+  items: []

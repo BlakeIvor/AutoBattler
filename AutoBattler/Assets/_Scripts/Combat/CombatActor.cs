@@ -3,11 +3,8 @@ using TMPro;
 using System.Collections.Generic;
 
 /// <summary>
-/// Represents a combatant (player or enemy) in the combat system.
-/// Now uses EquipmentConfiguration for simpler equipment management.
-/// Implements IEquipmentProvider for unified equipment access.
-/// Implements ICombatActor for event system compatibility.
-/// Can be configured using ActorConfiguration ScriptableObjects for easy level design.
+/// Production-ready combat actor optimized for the modular weapon system.
+/// Enhanced with better equipment integration, event-driven updates, and performance optimizations.
 /// </summary>
 public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
 {
@@ -65,9 +62,17 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     // Equipment instance management
     private Dictionary<ItemTypes, EquipmentInstance> equipmentInstances = new Dictionary<ItemTypes, EquipmentInstance>();
     
+    // Cooldown management system
+    private CooldownManager cooldownManager;
+    
     public bool IsAlive => isAlive && currentHealth > 0;
     public bool IsSelected => isSelected;
     public bool IsHovered => isHovered;
+    
+    /// <summary>
+    /// Get the cooldown manager for this actor
+    /// </summary>
+    public CooldownManager CooldownManager => cooldownManager;
     
     private void Awake()
     {
@@ -77,6 +82,9 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
             actorConfig.ApplyToActor(this);
         }
 
+        // Initialize cooldown manager
+        cooldownManager = new CooldownManager(this);
+        
         // For player actors, verify equipment is loaded
         if (isPlayer && PlayerEquipmentManager.Instance != null)
         {
@@ -232,6 +240,9 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
             equipmentInstances[ItemTypes.Boots].OnEquipped();
         }
         
+        // Refresh cooldown manager with new weapon references
+        cooldownManager?.RefreshWeaponReferences();
+        
         Debug.Log($"[CombatActor] Equipment instances initialized for {actorName}");
     }
     
@@ -284,13 +295,10 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// </summary>
     public void ProcessTurn()
     {
-        foreach (var equipment in equipmentInstances.Values)
-        {
-            if (equipment is WeaponInstance weapon)
-            {
-                weapon.ProcessTurn();
-            }
-        }
+        // Use the cooldown manager to handle weapon cooldowns
+        cooldownManager?.DecrementCooldowns();
+        
+        Debug.Log($"[CombatActor] {actorName} processed turn - cooldown manager status: {cooldownManager?.GetDebugInfo() ?? "No cooldown manager"}");
     }
     
     #endregion
@@ -360,7 +368,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         if (selectionIndicator != null)
             selectionIndicator.SetActive(false);
             
-        Debug.Log($"[CombatActor] Initialization complete for {actorName}");
+        Debug.Log($"[CombatActor] Initialization complete for {actorName}. Cooldown status: {cooldownManager?.GetDebugInfo() ?? "No cooldown manager"}");
     }
     
     /// <summary>

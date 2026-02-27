@@ -75,6 +75,13 @@ public class BaseEncounter : MonoBehaviour
     private void OnDestroy()
     {
         GameManager.OnGameReady -= OnGameReady;
+        
+        // Unsubscribe from cooldown manager events to prevent memory leaks
+        if (player?.CooldownManager != null)
+        {
+            player.CooldownManager.OnCooldownsChanged -= UpdateCooldownUI;
+            player.CooldownManager.OnCooldownsChanged -= UpdateButtonStates;
+        }
     }
     
     /// <summary>
@@ -253,6 +260,13 @@ public class BaseEncounter : MonoBehaviour
                     secondaryWeaponIcon.enabled = true;
                 }
             }
+        }
+        
+        // Subscribe to cooldown manager events for automatic UI updates
+        if (player?.CooldownManager != null)
+        {
+            player.CooldownManager.OnCooldownsChanged += UpdateCooldownUI;
+            player.CooldownManager.OnCooldownsChanged += UpdateButtonStates;
         }
         
         UpdateCombatStatusUI();
@@ -732,53 +746,42 @@ public class BaseEncounter : MonoBehaviour
     {
         if (player == null) return;
         
+        var cooldownManager = player.CooldownManager;
+        if (cooldownManager == null)
+        {
+            Debug.LogWarning("[BaseEncounter] Player has no CooldownManager!");
+            return;
+        }
+        
         // Update primary weapon cooldown UI
         if (primaryCooldownText != null)
         {
-            var primaryWeapon = player.GetWeaponInstance(true);
-            if (primaryWeapon != null)
+            string cooldownText = cooldownManager.GetCooldownText(true);
+            primaryCooldownText.text = cooldownText;
+            
+            if (cooldownManager.IsPrimaryReady)
             {
-                if (primaryWeapon.IsReady)
-                {
-                    primaryCooldownText.text = "READY";
-                    primaryCooldownText.color = Color.green;
-                }
-                else
-                {
-                    string turnText = primaryWeapon.RemainingCooldown == 1 ? "turn" : "turns";
-                    primaryCooldownText.text = $"{primaryWeapon.RemainingCooldown} {turnText}";
-                    primaryCooldownText.color = Color.yellow;
-                }
+                primaryCooldownText.color = Color.green;
             }
             else
             {
-                primaryCooldownText.text = "NO WEAPON";
-                primaryCooldownText.color = Color.gray;
+                primaryCooldownText.color = Color.yellow;
             }
         }
         
         // Update secondary weapon cooldown UI
         if (secondaryCooldownText != null)
         {
-            var secondaryWeapon = player.GetWeaponInstance(false);
-            if (secondaryWeapon != null)
+            string cooldownText = cooldownManager.GetCooldownText(false);
+            secondaryCooldownText.text = cooldownText;
+            
+            if (cooldownManager.IsSecondaryReady)
             {
-                if (secondaryWeapon.IsReady)
-                {
-                    secondaryCooldownText.text = "READY";
-                    secondaryCooldownText.color = Color.green;
-                }
-                else
-                {
-                    string turnText = secondaryWeapon.RemainingCooldown == 1 ? "turn" : "turns";
-                    secondaryCooldownText.text = $"{secondaryWeapon.RemainingCooldown} {turnText}";
-                    secondaryCooldownText.color = Color.yellow;
-                }
+                secondaryCooldownText.color = Color.green;
             }
             else
             {
-                secondaryCooldownText.text = "NO WEAPON";
-                secondaryCooldownText.color = Color.gray;
+                secondaryCooldownText.color = Color.yellow;
             }
         }
     }
@@ -790,17 +793,17 @@ public class BaseEncounter : MonoBehaviour
         bool combatIsActive = combatActive && !isVictory && !isDefeat && player.IsAlive;
         bool noActionQueued = playerPendingAction == null;
         
+        var cooldownManager = player.CooldownManager;
+        
         if (primaryAttackButton != null)
         {
-            var primaryWeapon = player.GetWeaponInstance(true);
-            bool weaponReady = primaryWeapon != null && primaryWeapon.IsReady;
+            bool weaponReady = cooldownManager?.CanUseWeapon(true) ?? false;
             primaryAttackButton.interactable = combatIsActive && weaponReady && noActionQueued;
         }
         
         if (secondaryAttackButton != null)
         {
-            var secondaryWeapon = player.GetWeaponInstance(false);
-            bool weaponReady = secondaryWeapon != null && secondaryWeapon.IsReady;
+            bool weaponReady = cooldownManager?.CanUseWeapon(false) ?? false;
             secondaryAttackButton.interactable = combatIsActive && weaponReady && noActionQueued;
         }
     }

@@ -28,7 +28,7 @@ MonoBehaviour:
   frameRate: 0.1
   loopOnce: 1
   startDelay: 0
-  endDelay: 0.4
+  endDelay: 1
   drawSound: {fileID: 0}
   releaseSound: {fileID: 0}
   soundVolume: 0.8
