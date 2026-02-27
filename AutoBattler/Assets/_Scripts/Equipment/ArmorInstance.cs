@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using AutoBattlerCombat;
 
 /// <summary>
 /// Armor instance with defensive capabilities and reactive effects like thorns

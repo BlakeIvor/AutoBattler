@@ -175,6 +175,10 @@ public class CharacterEquipmentScene : MonoBehaviour
         if (helmetSlot == null) { Debug.LogError("[CharacterEquipmentScene] helmetSlot not assigned!"); hasRequiredComponents = false; }
         if (primarySlot == null) { Debug.LogError("[CharacterEquipmentScene] primarySlot not assigned!"); hasRequiredComponents = false; }
         if (itemInstancePrefab == null) { Debug.LogError("[CharacterEquipmentScene] itemInstancePrefab not assigned!"); hasRequiredComponents = false; }
+        if (!hasRequiredComponents)
+        {
+            Debug.LogError("[CharacterEquipmentScene] Missing required UI components - please assign in inspector!");
+        }
     }
     
     private void LoadPlayerData()

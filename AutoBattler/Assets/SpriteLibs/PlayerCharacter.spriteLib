@@ -102,8 +102,13 @@ MonoBehaviour:
       m_Sprite: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
+    - m_Name: basic_bow
+      m_Hash: 269293405
+      m_Sprite: {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 4
+    m_EntryOverrideCount: 5
   - m_Name: SecondaryWeapon
     m_Hash: 819504564
     m_CategoryList: []
@@ -270,5 +275,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 1
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639069524280384873
+  m_ModificationHash: 639077309575041146
   m_Version: 1

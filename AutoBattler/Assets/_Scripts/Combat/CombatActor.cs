@@ -109,7 +109,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     private void OnHealthChangedEvent(ICombatActor actor)
     {
         // Only update UI if this is the actor that changed
-        if (actor == this)
+        if ((Object) actor == this)
         {
             UpdateHealthUI();
         }

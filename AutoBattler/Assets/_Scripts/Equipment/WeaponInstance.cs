@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using AutoBattlerCombat;
 
 /// <summary>
 /// Weapon instance with combat capabilities. Handles cooldowns, effects, and combat phases.
