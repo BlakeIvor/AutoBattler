@@ -30,28 +30,68 @@ namespace AutoBattlerCombat
         
         public override void Execute(ModularWeaponContext context)
         {
-            if (animationSprites == null || animationSprites.Length == 0 || animationStarted)
+            Debug.Log($"[{moduleName}] Starting execution...");
+            Debug.Log($"  Animation sprites: {(animationSprites != null ? animationSprites.Length.ToString() : "NULL")}");
+            Debug.Log($"  Animation already started: {animationStarted}");
+            Debug.Log($"  Context weapon renderer: {(context.weaponRenderer != null ? "Found" : "NULL")}");
+            Debug.Log($"  Context attacker: {(context.attacker != null ? context.attacker.actorName : "NULL")}");
+            Debug.Log($"  Is primary weapon: {context.isPrimaryWeapon}");
+            
+            if (animationSprites == null || animationSprites.Length == 0)
+            {
+                Debug.LogWarning($"[{moduleName}] Cannot execute: no sprites assigned");
                 return;
+            }
+            
+            if (animationStarted)
+            {
+                Debug.LogWarning($"[{moduleName}] Cannot execute: animation already in progress - FORCING RESET");
+                // Force reset if stuck
+                animationStarted = false;
+            }
                 
             if (context.weaponRenderer == null)
             {
                 Debug.LogWarning($"[{moduleName}] No weapon renderer found on {context.attacker.name}!");
+                
+                // Try to find the renderer manually for debugging
+                var characterVisual = context.attacker.characterVisual;
+                if (characterVisual != null)
+                {
+                    var resolver = context.isPrimaryWeapon ? characterVisual.primaryWeaponResolver : characterVisual.secondaryWeaponResolver;
+                    Debug.Log($"  Manual check - CharacterVisual: Found");
+                    Debug.Log($"  Manual check - Weapon resolver: {(resolver != null ? "Found" : "NULL")}");
+                    if (resolver != null)
+                    {
+                        var renderer = resolver.GetComponent<SpriteRenderer>();
+                        Debug.Log($"  Manual check - SpriteRenderer: {(renderer != null ? "Found" : "NULL")}");
+                    }
+                }
+                else
+                {
+                    Debug.Log($"  Manual check - CharacterVisual: NULL");
+                }
                 return;
             }
             
             animationStarted = true;
             originalSprite = context.weaponRenderer.sprite;
             
+            Debug.Log($"[{moduleName}] Stored original sprite: {(originalSprite != null ? originalSprite.name : "NULL")}");
+            Debug.Log($"[{moduleName}] Starting coroutine with {animationSprites.Length} frames, frameRate={frameRate}");
+            
             // Start animation coroutine
             context.attacker.StartCoroutine(PlaySpriteAnimation(context));
             
-            Debug.Log($"[{moduleName}] Started sprite animation with {animationSprites.Length} frames");
+            Debug.Log($"[{moduleName}] Coroutine started successfully");
         }
         
         private System.Collections.IEnumerator PlaySpriteAnimation(ModularWeaponContext context)
         {
             int frameCount = animationSprites.Length;
             int startFrame = randomStart ? Random.Range(0, frameCount) : 0;
+            
+            Debug.Log($"[{moduleName}] Starting sprite animation coroutine with {frameCount} frames");
             
             do
             {
@@ -79,7 +119,7 @@ namespace AutoBattlerCombat
             if (restoreOriginal && originalSprite != null && context.weaponRenderer != null)
             {
                 context.weaponRenderer.sprite = originalSprite;
-                Debug.Log($"[{moduleName}] Animation complete, restored original sprite");
+                Debug.Log($"[{moduleName}] Animation complete, restored original sprite: {originalSprite.name}");
             }
             else if (!restoreOriginal && animationSprites.Length > 0 && context.weaponRenderer != null)
             {
@@ -88,7 +128,9 @@ namespace AutoBattlerCombat
                 Debug.Log($"[{moduleName}] Animation complete, staying on final frame");
             }
             
+            // IMPORTANT: Reset the animation flag so it can run again
             animationStarted = false;
+            Debug.Log($"[{moduleName}] Animation sequence complete - reset for next use");
         }
         
         /// <summary>
