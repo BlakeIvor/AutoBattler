@@ -121,7 +121,7 @@ namespace AutoBattlerCombat
             }
             else
             {
-                Debug.LogError($"[ModularWeaponContext] No CharacterVisual component found on {attacker.actorName}!");
+                Debug.Log($"[ModularWeaponContext] No CharacterVisual component found on {attacker.actorName}!");
             }
         }
         
@@ -152,6 +152,12 @@ namespace AutoBattlerCombat
                 weaponType = "Mace";
             else if (weaponName.Contains("spear"))
                 weaponType = "Spear";
+            else if (weaponName.Contains("hammer"))
+                weaponType = "Hammer";
+            else if (weaponName.Contains("crossbow"))
+                weaponType = "Crossbow";
+            else if (weaponName.Contains("lurch") || weaponName.Contains("ram") || weaponName.Contains("physical"))
+                weaponType = "Physical";
             else
                 weaponType = "Generic";
                 

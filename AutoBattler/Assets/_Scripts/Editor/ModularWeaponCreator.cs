@@ -581,6 +581,6 @@ namespace AutoBattlerEditor
     /// </summary>
     public enum WeaponCategory
     {
-        Sword, Bow, Axe, Staff, Dagger, Mace, Spear, Wand, Hammer, Crossbow
+        Sword, Bow, Axe, Staff, Dagger, Mace, Spear, Wand, Hammer, Crossbow, Physical
     }
 }

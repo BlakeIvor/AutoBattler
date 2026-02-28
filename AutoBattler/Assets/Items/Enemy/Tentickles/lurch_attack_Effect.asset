@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d0c050a54caa44faf66406a269372f, type: 3}
+  m_Name: lurch_attack_Effect
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.ModularWeaponEffect
+  effectName: lurch_attack
+  description: "Lurch attack for Tentickles\n "
+  handlesDamage: 0
+  modules:
+  - {fileID: 11400000, guid: fc571ae5fb1c1b44e8b36d8ca753fe2e, type: 2}
+  - {fileID: 8624148441450205416}
+  - {fileID: 11400000, guid: 4da08784cbf7b414a98e8617f69bd5db, type: 2}
+  totalDuration: 1
+  useModuleTiming: 1
+  debugMode: 0
+  previewTiming: 0
+  validateSetup: 0
+--- !u!114 &6912283772136133923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a673ba2760e6842b41192dd42b6bba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.CharacterAnimationModule
+  moduleName: lurch_attack Character Animation
+  description: Triggers Physical character animation
+  activationTime: 0
+  priority: 0
+  condition: 0
+  conditionValue: 0
+  animationVariation: Lurch1
+  customAnimationTrigger: 
+  animationDuration: 1
+  interruptOtherAnimations: 1
+--- !u!114 &8624148441450205416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1bfd57f5be54da4e817dfe2a9bbbe76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.WeaponDamageModule
+  moduleName: lurch_attack Damage
+  description: Single target damage
+  activationTime: 1
+  priority: 20
+  condition: 0
+  conditionValue: 0
+  damageMultiplier: 1
+  bonusDamage: 0
+  isAOE: 0
+  aoeDamagePercent: 0.8
+  includeMainTargetInAOE: 0
+  hitEffect: {fileID: 0}
+  aoeEffect: {fileID: 0}
+  hitSound: {fileID: 0}
+  soundVolume: 0.8

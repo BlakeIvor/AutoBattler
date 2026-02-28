@@ -1209,11 +1209,17 @@ MonoBehaviour:
   isPlayer: 0
   isEnemy: 1
   equipment:
+    useDirectReferences: 1
     helmetID: 
     primaryWeaponID: 
     secondaryWeaponID: 
     armorID: 
     bootsID: 
+    helmetData: {fileID: 0}
+    primaryWeaponData: {fileID: 11400000, guid: 64c1312ca920c954f9ba4b70555c17af, type: 2}
+    secondaryWeaponData: {fileID: 0}
+    armorData: {fileID: 0}
+    bootsData: {fileID: 0}
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 196120386926276115}
   currentHealth: 500
