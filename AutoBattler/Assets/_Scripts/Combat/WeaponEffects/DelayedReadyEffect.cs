@@ -21,27 +21,60 @@ namespace AutoBattlerCombat
         
         public override void OnEquipped(object cooldownManager, bool usePrimaryWeapon)
         {
-            // This is now handled by the RuntimeDelayedReadyEffect
-            Debug.Log($"{effectName}: Will start with {initialCooldown} turn cooldown");
+            // If a CooldownHandler was passed in, initialize its remaining cooldown
+            var ch = cooldownManager as CooldownHandler;
+            if (ch != null)
+            {
+                if (initialCooldown > 0)
+                {
+                    ch.StartWith(initialCooldown);
+                    Debug.Log($"{effectName}: Initialized with {initialCooldown} turn(s) initial cooldown");
+                }
+                else
+                {
+                    Debug.Log($"{effectName}: No initial cooldown required");
+                }
+            }
+            else
+            {
+                Debug.Log($"{effectName}: OnEquipped received non-CooldownHandler object - cannot initialize initial cooldown");
+            }
         }
         
         public override int ModifyDamage(object attacker, object target, object weaponData, bool usePrimaryWeapon, int baseDamage)
         {
-            // Apply damage bonus (this weapon is powerful once it's ready)
-            int bonusDamage = Mathf.RoundToInt(baseDamage * readyDamageBonus);
-            
-            if (bonusDamage > baseDamage)
+            // Only apply bonus damage if the weapon is ready
+            var weaponInstance = weaponData as WeaponInstance;
+            if (weaponInstance != null)
             {
-                Debug.Log($"{effectName}: Charged weapon deals bonus damage! (+{bonusDamage - baseDamage})");
+                if (weaponInstance.IsReady)
+                {
+                    int bonusDamage = Mathf.RoundToInt(baseDamage * readyDamageBonus);
+                    if (bonusDamage > baseDamage)
+                    {
+                        Debug.Log($"{effectName}: Charged weapon deals bonus damage! (+{bonusDamage - baseDamage})");
+                    }
+                    return bonusDamage;
+                }
+                else
+                {
+                    // Not ready yet
+                    return baseDamage;
+                }
             }
-            
-            return bonusDamage;
+
+            // Fallback: if we don't have WeaponInstance, don't modify damage
+            return baseDamage;
         }
         
         public override void OnAttack(object attacker, object target, object weaponData, bool usePrimaryWeapon, int finalDamage)
         {
-            // Visual/audio feedback when weapon is used
-            Debug.Log($"{effectName}: {readyMessage}");
+            // Show ready message only if weapon is ready
+            var weaponInstance = weaponData as WeaponInstance;
+            if (weaponInstance != null && weaponInstance.IsReady)
+            {
+                Debug.Log($"{effectName}: {readyMessage}");
+            }
         }
     }
 }
