@@ -465,15 +465,15 @@ public class BaseEncounter : MonoBehaviour
         
         bool usePrimary = false;
         bool useSecondary = false;
-        
-        // Prioritize primary weapon, then secondary
-        if (primaryWeapon != null && primaryWeapon.IsReady)
-        {
-            usePrimary = true;
-        }
-        else if (secondaryWeapon != null && secondaryWeapon.IsReady)
+
+        // Prioritize secondary weapon, then primary, based on readiness
+        if (secondaryWeapon != null && secondaryWeapon.IsReady)
         {
             useSecondary = true;
+        }
+        else if (primaryWeapon != null && primaryWeapon.IsReady)
+        {
+            usePrimary = true;
         }
         
         if (useSecondary || usePrimary)

@@ -1217,7 +1217,7 @@ MonoBehaviour:
     bootsID: 
     helmetData: {fileID: 0}
     primaryWeaponData: {fileID: 11400000, guid: 64c1312ca920c954f9ba4b70555c17af, type: 2}
-    secondaryWeaponData: {fileID: 0}
+    secondaryWeaponData: {fileID: 11400000, guid: d75a4ea1cb940a74c811fef8e838a0f0, type: 2}
     armorData: {fileID: 0}
     bootsData: {fileID: 0}
   characterVisual: {fileID: 0}
