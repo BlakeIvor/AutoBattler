@@ -19,6 +19,7 @@ MonoBehaviour:
   - {fileID: 6936759829821754851}
   - {fileID: 7734259588976041460}
   - {fileID: 3338574225096274090}
+  - {fileID: 11400000, guid: 06bf72201195a0e498975076f8c1a665, type: 2}
   totalDuration: 1
   useModuleTiming: 1
   debugMode: 1
@@ -45,6 +46,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8283091122472321401, guid: 17c355f0067cb4a44a94ffc7a1e2b1ac, type: 3}
   projectileCount: 1
   spreadAngle: 0
+  projectileDelay: 0.05
   spawnOffset: {x: 0, y: 0, z: 0.3}
   speed: 15
   lifetime: 5
