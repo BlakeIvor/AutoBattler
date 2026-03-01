@@ -92,13 +92,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 8333481726314500824, guid: da13c43624a1a894ca337704163db775, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 8333481726314500824, guid: da13c43624a1a894ca337704163db775, type: 3}
-    - m_Name: Ram
-      m_Hash: 530343119
-      m_Sprite: {fileID: -8224449061652494951, guid: 37d6a851ceec27c4c8a697e9cf612d93, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -8224449061652494951, guid: 37d6a851ceec27c4c8a697e9cf612d93, type: 3}
-    - m_Name: basicsword
-      m_Hash: 332856191
+    - m_Name: basic_sword
+      m_Hash: 13724051
       m_Sprite: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
@@ -107,6 +102,11 @@ MonoBehaviour:
       m_Sprite: {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+    - m_Name: pistol
+      m_Hash: 584133819
+      m_Sprite: {fileID: -4854829337826818713, guid: 77822e80011c2d2419066cecd5e08d65, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -4854829337826818713, guid: 77822e80011c2d2419066cecd5e08d65, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 5
   - m_Name: SecondaryWeapon
@@ -275,5 +275,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 1
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639077540794200690
+  m_ModificationHash: 639079090502992756
   m_Version: 1

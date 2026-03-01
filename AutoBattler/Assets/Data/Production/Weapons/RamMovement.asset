@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f312015006327fc4080988f10626f17f, type: 3}
   m_Name: RamMovement
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.MovementModule
-  moduleName: Weapon Module
+  moduleName: Ram Dash Forward
   description: A weapon effect module
   activationTime: 0.6
-  priority: 0
+  priority: 10
   condition: 0
   conditionValue: 0
   movementType: 1
-  movementDistance: 1
-  movementSpeed: 16
+  movementDistance: 10
+  movementSpeed: 10
   movementDuration: 1
-  stopDistance: 1
+  stopDistance: 20
   directionOffset: {x: 0, y: 0}
   movementCurve:
     serializedVersion: 2
@@ -30,18 +30,18 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0
@@ -49,8 +49,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   returnToOriginalPosition: 1
-  returnDelay: 0.5
-  returnSpeedMultiplier: 1.5
+  returnDelay: 1
+  returnSpeedMultiplier: 1
   startEffect: {fileID: 0}
   endEffect: {fileID: 0}
   movementSound: {fileID: 0}

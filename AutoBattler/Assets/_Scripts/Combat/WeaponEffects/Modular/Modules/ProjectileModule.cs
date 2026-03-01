@@ -19,6 +19,9 @@ namespace AutoBattlerCombat
         [Tooltip("Spread angle between projectiles (degrees)")]
         public float spreadAngle = 0f;
         
+        [Tooltip("Delay between firing each projectile (seconds)")]
+        public float projectileDelay = 0.05f;
+        
         [Tooltip("Spawn offset from weapon position")]
         public Vector3 spawnOffset = Vector3.forward * 0.3f;
         
@@ -49,16 +52,28 @@ namespace AutoBattlerCombat
             if (!context.canSpawnProjectiles || projectilePrefab == null)
                 return;
                 
+            // Start firing projectiles with optional delay
+            context.attacker.StartCoroutine(FireProjectiles(context));
+        }
+        
+        private System.Collections.IEnumerator FireProjectiles(ModularWeaponContext context)
+        {
             // Play fire sound
             if (fireSound != null && context.canPlaySounds)
             {
                 PlayAudio(context, fireSound, soundVolume);
             }
             
-            // Spawn projectiles
+            // Spawn projectiles with delay
             for (int i = 0; i < projectileCount; i++)
             {
                 SpawnProjectile(context, i);
+                
+                // Wait between projectiles if delay is set and not the last projectile
+                if (projectileDelay > 0f && i < projectileCount - 1)
+                {
+                    yield return new WaitForSeconds(projectileDelay);
+                }
             }
             
             Debug.Log($"[{moduleName}] Spawned {projectileCount} projectile(s) from {context.attacker.actorName}");
@@ -77,9 +92,11 @@ namespace AutoBattlerCombat
             Vector3 baseDirection = context.GetProjectileDirection();
             Vector3 direction = ApplySpread(baseDirection, index);
             
+            // Force projectile to face right (positive X in world space)
+            Quaternion rotation = Quaternion.LookRotation(Vector3.right);
+            
             // Spawn projectile
-            GameObject projectile = Object.Instantiate(projectilePrefab, spawnPos, 
-                                                     Quaternion.LookRotation(direction));
+            GameObject projectile = Object.Instantiate(projectilePrefab, spawnPos, rotation);
             
             // Start projectile movement
             context.attacker.StartCoroutine(MoveProjectile(projectile, context, direction));
@@ -112,7 +129,6 @@ namespace AutoBattlerCombat
                 
                 // Move projectile
                 projectile.transform.position += direction * speed * Time.deltaTime;
-                projectile.transform.LookAt(projectile.transform.position + direction);
                 
                 // Check for hit
                 float distance = Vector3.Distance(projectile.transform.position, targetPos);

@@ -45,6 +45,9 @@ namespace AutoBattlerCombat
         public string weaponType;
         public string actionType;
         
+        // Movement tracking for multiple movement modules
+        public Vector3 originalAttackerPosition { get; private set; }
+        
         public ModularWeaponContext(CombatActor attacker, CombatActor target, object weaponData, bool isPrimaryWeapon)
         {
             this.attacker = attacker;
@@ -57,6 +60,9 @@ namespace AutoBattlerCombat
             this.canSpawnProjectiles = true;
             this.canPlaySounds = true;
             this.canShowEffects = true;
+            
+            // Store original position for movement modules
+            this.originalAttackerPosition = attacker.transform.position;
             
             // Setup visual components
             SetupVisualComponents();

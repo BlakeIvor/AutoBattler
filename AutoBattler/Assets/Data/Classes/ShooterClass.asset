@@ -19,7 +19,7 @@ MonoBehaviour:
 
 '
   startingItemIDs:
-  - basic_sword
+  - basic_bow
   - leather_armor
   - leather_boots
   - red_helmet

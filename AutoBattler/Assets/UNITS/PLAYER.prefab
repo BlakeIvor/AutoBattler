@@ -83,11 +83,17 @@ MonoBehaviour:
   isPlayer: 1
   isEnemy: 0
   equipment:
+    useDirectReferences: 0
     helmetID: 
     primaryWeaponID: 
     secondaryWeaponID: 
     armorID: 
     bootsID: 
+    helmetData: {fileID: 0}
+    primaryWeaponData: {fileID: 0}
+    secondaryWeaponData: {fileID: 0}
+    armorData: {fileID: 0}
+    bootsData: {fileID: 0}
   characterVisual: {fileID: 7843427089629540876}
   characterSprite: {fileID: 0}
   currentHealth: 100
@@ -425,17 +431,17 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: 20
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -4854829337826818713, guid: 77822e80011c2d2419066cecd5e08d65, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.04, y: 0.08}
+  m_Size: {x: 0.256, y: 0.102}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!114 &2773485187258085272
 MonoBehaviour:
@@ -450,9 +456,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
   m_CategoryHash: 3.0542414e-37
-  m_labelHash: 2.275433e-19
+  m_labelHash: 5.6696924e-18
   m_SpriteKey: 0
-  m_SpriteHash: 514626137
+  m_SpriteHash: 921052701
 --- !u!114 &1326520332974616975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -918,7 +924,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 20
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1709720086395690108, guid: 2d69d2c16e7820f40a373a91fa8ef300, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1444,7 +1450,7 @@ PrefabInstance:
       objectReference: {fileID: -5281422124547630143, guid: d1ea43bc86661e24a89f9551a3db32ca, type: 3}
     - target: {fileID: 5838552553471336640, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
       propertyPath: m_SortingOrder
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6025560148179953683, guid: 5227f9fe518d9d04e8e801b0e20c0cc6, type: 3}
       propertyPath: m_BoneTransforms.Array.size
