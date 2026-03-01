@@ -17,7 +17,7 @@ MonoBehaviour:
   itemType: 5
   icon: {fileID: -7443756053782179069, guid: bc3961b3336e64cc8b74c72e5d2d7776, type: 3}
   description: "Ram attack for Tentickles\n "
-  effectValue: 40
+  effectValue: 60
   cooldown: 6
   weaponEffects:
   - {fileID: 11400000, guid: f4fcbdf0c82236244b876907250902ba, type: 2}

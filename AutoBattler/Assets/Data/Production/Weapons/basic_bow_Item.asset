@@ -17,7 +17,7 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
   description: A basic bow
-  effectValue: 10
+  effectValue: 100
   cooldown: 0
   weaponEffects:
   - {fileID: 11400000, guid: c5e6c7e3b880e3d4eb8107e8714eb6fb, type: 2}

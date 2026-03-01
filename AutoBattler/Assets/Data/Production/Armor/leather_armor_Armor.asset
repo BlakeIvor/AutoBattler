@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9a60f06d81fb46418a157570a5c91e1, type: 3}
+  m_Name: leather_armor_Armor
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemID: leather_armor
+  displayName: leather_armor
+  itemType: 2
+  icon: {fileID: 3330925726998674930, guid: fd5e41b9a142f2647b183024c7fe75f2, type: 3}
+  description: A Leather armor providing 10 defense.
+  effectValue: 10
+  cooldown: 0
+  weaponEffects: []

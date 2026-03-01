@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClassData
   classId: Shooter
   displayName: Shooter
-  icon: {fileID: 0}
+  icon: {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
   description: 'Shooter
 
 '
   startingItemIDs:
   - basic_sword
-  - basic_bow
+  - leather_armor
+  - leather_boots
+  - red_helmet
