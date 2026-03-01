@@ -19,5 +19,4 @@ MonoBehaviour:
 
 '
   startingItemIDs:
-  - BasicSword
-  - RedHelmet
+  - basic_sword

@@ -19,4 +19,5 @@ MonoBehaviour:
 
 '
   startingItemIDs:
-  - AssaultRifle
+  - basic_sword
+  - basic_bow
