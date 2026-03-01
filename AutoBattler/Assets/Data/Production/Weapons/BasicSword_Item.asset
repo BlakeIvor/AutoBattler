@@ -17,7 +17,7 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
   description: A basic sword
-  effectValue: 20
+  effectValue: 40
   cooldown: 0
   weaponEffects:
   - {fileID: 11400000, guid: cc17949ae65f124478c82640caa1ee04, type: 2}

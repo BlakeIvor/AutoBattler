@@ -17,7 +17,7 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: -7443756053782179069, guid: bc3961b3336e64cc8b74c72e5d2d7776, type: 3}
   description: "Lurch attack for Tentickles\n "
-  effectValue: 30
-  cooldown: 1
+  effectValue: 20
+  cooldown: 2
   weaponEffects:
   - {fileID: 11400000, guid: a14c2fac99a38644baac1d32e5cdaf2f, type: 2}

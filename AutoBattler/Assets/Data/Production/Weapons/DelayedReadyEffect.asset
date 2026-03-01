@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bc40e6e19aeda149a59ed7954b074c7, type: 3}
   m_Name: DelayedReadyEffect
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.DelayedReadyEffect
-  effectName: Custom Effect
+  effectName: DelayedReady
   description: Custom weapon effect
   handlesDamage: 0
-  initialCooldown: 2
-  readyDamageBonus: 1.2
+  initialCooldown: 3
+  readyDamageBonus: 1
   readyMessage: Weapon is now fully charged!
