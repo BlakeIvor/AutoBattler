@@ -41,7 +41,6 @@ MonoBehaviour:
   - {fileID: -2155340994738334542}
   - {fileID: 1147709454125982245}
   - {fileID: 11400000, guid: 79843fd5eecd05646b64bee14803abfe, type: 2}
-  - {fileID: 11400000, guid: c13bda870b682ef45b2b662c3fafea2e, type: 2}
   totalDuration: 1
   useModuleTiming: 1
   debugMode: 0

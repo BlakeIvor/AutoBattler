@@ -277,6 +277,29 @@ public class UserDatabaseManager : IDisposable
         }
     }
     
+    /// <summary>
+    /// Get leaderboard data sorted by level and experience
+    /// </summary>
+    public List<LeaderboardEntry> GetLeaderboard(int maxEntries = 10)
+    {
+        try
+        {
+            if (isOnlineMode)
+            {
+                return GetLeaderboardOnline(maxEntries);
+            }
+            else
+            {
+                return GetLeaderboardLocal(maxEntries);
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[UserDatabaseManager] Failed to get leaderboard: {ex.Message}");
+            return new List<LeaderboardEntry>();
+        }
+    }
+    
     #endregion
     
     #region Player Data Management
@@ -520,6 +543,14 @@ public class UserDatabaseManager : IDisposable
         return 0;
     }
     
+    private List<LeaderboardEntry> GetLeaderboardOnline(int maxEntries)
+    {
+        // TODO: Implement online leaderboard retrieval
+        // Example: GET /api/leaderboard?limit={maxEntries}
+        Debug.LogWarning("[UserDatabaseManager] Online GetLeaderboard not implemented yet");
+        return new List<LeaderboardEntry>();
+    }
+    
     private PlayerData GetPlayerDataOnline(int userId)
     {
         // Example implementation for online player data retrieval
@@ -719,6 +750,60 @@ public class UserDatabaseManager : IDisposable
     {
         var userData = LoadLocalUserData();
         return userData.Count;
+    }
+    
+    private List<LeaderboardEntry> GetLeaderboardLocal(int maxEntries)
+    {
+        var userData = LoadLocalUserData();
+        var playerDataDict = LoadLocalPlayerData();
+        var leaderboardEntries = new List<LeaderboardEntry>();
+        
+        foreach (var userAccount in userData.Values)
+        {
+            var playerData = playerDataDict.ContainsKey(userAccount.userId) 
+                ? playerDataDict[userAccount.userId] 
+                : null;
+            
+            if (playerData != null)
+            {
+                leaderboardEntries.Add(new LeaderboardEntry
+                {
+                    userId = userAccount.userId,
+                    username = userAccount.username,
+                    level = playerData.level,
+                    experience = playerData.experience,
+                    className = playerData.selectedClassId,
+                    itemsCollected = playerData.itemsCollected,
+                    enemiesDefeated = playerData.enemiesDefeated,
+                    boothsVisited = playerData.boothsVisited
+                });
+            }
+            else
+            {
+                // Add entry with default values if player data doesn't exist
+                leaderboardEntries.Add(new LeaderboardEntry
+                {
+                    userId = userAccount.userId,
+                    username = userAccount.username,
+                    level = 1,
+                    experience = 0,
+                    className = "None",
+                    itemsCollected = 0,
+                    enemiesDefeated = 0,
+                    boothsVisited = 0
+                });
+            }
+        }
+        
+        // Sort by level descending, then by experience descending
+        leaderboardEntries = leaderboardEntries
+            .OrderByDescending(e => e.level)
+            .ThenByDescending(e => e.experience)
+            .Take(maxEntries)
+            .ToList();
+        
+        Debug.Log($"[UserDatabaseManager] Retrieved {leaderboardEntries.Count} leaderboard entries");
+        return leaderboardEntries;
     }
     
     private PlayerData GetPlayerDataLocal(int userId)
@@ -1027,6 +1112,22 @@ public class LoginResponse
 public class UserExistsResponse
 {
     public bool exists;
+}
+
+/// <summary>
+/// Data structure for leaderboard entries
+/// </summary>
+[System.Serializable]
+public class LeaderboardEntry
+{
+    public int userId;
+    public string username;
+    public int level;
+    public int experience;
+    public string className;
+    public int itemsCollected;
+    public int enemiesDefeated;
+    public int boothsVisited;
 }
 
 #endregion

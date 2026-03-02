@@ -22,18 +22,13 @@ MonoBehaviour:
       m_Sprite: {fileID: 0}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 0}
-    - m_Name: RedHelmet
-      m_Hash: 295432516
-      m_Sprite: {fileID: 1421568965197938974, guid: db6025c639bb0984da2ac3650588f75d, type: 3}
+    - m_Name: leather_helmet
+      m_Hash: 1023921985
+      m_Sprite: {fileID: -7995261259951178464, guid: 87ee938fc45f2e84280801c62dea41e1, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 1421568965197938974, guid: db6025c639bb0984da2ac3650588f75d, type: 3}
-    - m_Name: GreyHelmet
-      m_Hash: 747040488
-      m_Sprite: {fileID: 4265433047492253176, guid: b3c80046bbd5e2547a7e64d095cc0877, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: 4265433047492253176, guid: b3c80046bbd5e2547a7e64d095cc0877, type: 3}
+      m_SpriteOverride: {fileID: -7995261259951178464, guid: 87ee938fc45f2e84280801c62dea41e1, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 3
+    m_EntryOverrideCount: 2
   - m_Name: Head
     m_Hash: 130111906
     m_CategoryList: []
@@ -275,5 +270,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 1
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639079090502992756
+  m_ModificationHash: 639080284125330964
   m_Version: 1

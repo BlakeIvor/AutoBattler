@@ -13597,7 +13597,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: enemyActionInterval
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: primaryAttackButton

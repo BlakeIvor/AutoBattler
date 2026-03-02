@@ -278,6 +278,15 @@ public class PlayerData
     [Header("Inventory")]
     public string[] ownedItems;
     public string[] equippedItems;
+    
+    [Header("Progression")]
+    public int level = 1;
+    public int experience = 0;
+    
+    [Header("Statistics")]
+    public int itemsCollected = 0;
+    public int enemiesDefeated = 0;
+    public int boothsVisited = 0;
 
     public PlayerData()
     {
@@ -285,6 +294,11 @@ public class PlayerData
         ownedItems = new string[0];
         equippedItems = new string[0];
         selectedClassId = "";
+        level = 1;
+        experience = 0;
+        itemsCollected = 0;
+        enemiesDefeated = 0;
+        boothsVisited = 0;
     }
 
     public PlayerData(string name, string[] items, string[] equipped)

@@ -19,10 +19,10 @@ MonoBehaviour:
   condition: 0
   conditionValue: 0
   movementType: 1
-  movementDistance: 10
-  movementSpeed: 10
+  movementDistance: 1.5
+  movementSpeed: 5
   movementDuration: 1
-  stopDistance: 20
+  stopDistance: 0
   directionOffset: {x: 0, y: 0}
   movementCurve:
     serializedVersion: 2
@@ -30,17 +30,26 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
+      time: 0.7161362
+      value: 0.086259946
+      inSlope: 0.41227233
+      outSlope: 0.41227233
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0
-      outSlope: 0
+      inSlope: 2
+      outSlope: 2
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -49,7 +58,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   returnToOriginalPosition: 1
-  returnDelay: 1
+  returnDelay: 0.2
   returnSpeedMultiplier: 1
   startEffect: {fileID: 0}
   endEffect: {fileID: 0}
