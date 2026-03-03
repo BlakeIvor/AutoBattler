@@ -8,7 +8,7 @@ public class EnemyWave
     public List<GameObject> enemies;
 }
 
-public class lists : MonoBehaviour 
+public class Encounter :MonoBehaviour 
 {
     public List<EnemyWave> allWaves;
 }

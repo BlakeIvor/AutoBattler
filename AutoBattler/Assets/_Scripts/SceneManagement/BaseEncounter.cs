@@ -144,7 +144,7 @@ public class BaseEncounter : MonoBehaviour
     /// </summary>
     private void InitializeWavePool()   
     {
-        lists wavesList = GetComponent<lists>();
+        Encounter wavesList = GetComponent<Encounter>();
         if (wavesList != null && wavesList.allWaves != null)
         {
             remainingWaves = new List<EnemyWave>(wavesList.allWaves);

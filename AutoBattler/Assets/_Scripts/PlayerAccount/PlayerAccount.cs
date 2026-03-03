@@ -288,6 +288,9 @@ public class PlayerData
     public int enemiesDefeated = 0;
     public int boothsVisited = 0;
 
+    [Header("Booth Unlocks")]
+    public string[] unlockedBooths;
+
     public PlayerData()
     {
         playerName = "NewPlayer";
@@ -299,6 +302,7 @@ public class PlayerData
         itemsCollected = 0;
         enemiesDefeated = 0;
         boothsVisited = 0;
+        unlockedBooths = new string[0];
     }
 
     public PlayerData(string name, string[] items, string[] equipped)
