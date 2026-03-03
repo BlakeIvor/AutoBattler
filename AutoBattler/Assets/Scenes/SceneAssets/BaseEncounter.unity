@@ -614,7 +614,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6077307947685011611, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_Name
-      value: PrimaryImage
+      value: SecondaryImage
       objectReference: {fileID: 0}
     - target: {fileID: 6409952808183953196, guid: d126008bd04e5994b815f231d953e0db, type: 3}
       propertyPath: m_Name
@@ -2934,29 +2934,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f8b27888ad10e4a43880599400d3de5d, type: 3}
---- !u!1 &1691938016 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2591601101515459754, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-  m_PrefabInstance: {fileID: 8860197473402534677}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1691938019
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1691938016}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5ef44a3de7ee4b42bf35c826d97fcfb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::lists
-  allWaves:
-  - enemies:
-    - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
-    - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
-  - enemies:
-    - {fileID: 6141642892547769415, guid: e560f037fd33b50439a75f02c243ab69, type: 3}
 --- !u!1 &1758410657
 GameObject:
   m_ObjectHideFlags: 0
@@ -13555,98 +13532,54 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2591601101515459754, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: m_Name
-      value: BaseEncounter
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 5679254930021816903}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: spawnPoint
       value: 
       objectReference: {fileID: 718306263}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: actionTimer
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: turnInfoText
-      value: 
-      objectReference: {fileID: 51217747}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: combatLogText
-      value: 
-      objectReference: {fileID: 641317393}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: autoInitialize
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: combatStatusText
-      value: 
-      objectReference: {fileID: 51217747}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: primaryWeaponIcon
       value: 
       objectReference: {fileID: 1072198110}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: enemies.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: enemyActionInterval
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: primaryAttackButton
       value: 
       objectReference: {fileID: 243923142}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: primaryCooldownText
       value: 
       objectReference: {fileID: 1411552042}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: secondaryWeaponIcon
       value: 
       objectReference: {fileID: 2107601477}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: playerActionInterval
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: 'enemies.Array.data[0]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: 'enemies.Array.data[1]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      propertyPath: 'enemies.Array.data[2]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: secondaryAttackButton
       value: 
       objectReference: {fileID: 1989580578}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: secondaryCooldownText
       value: 
       objectReference: {fileID: 183553847}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: 'playerTimeIndicators.Array.data[0]'
       value: 
       objectReference: {fileID: 1824884316}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: 'playerTimeIndicators.Array.data[1]'
       value: 
       objectReference: {fileID: 138709336}
-    - target: {fileID: 2743368473938173219, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+    - target: {fileID: -6560332468459214679, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: 'playerTimeIndicators.Array.data[2]'
       value: 
       objectReference: {fileID: 1269021581}
+    - target: {fileID: 2591601101515459754, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
+      propertyPath: m_Name
+      value: CombatManager
+      objectReference: {fileID: 0}
     - target: {fileID: 6377346757004942080, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1147.54
@@ -13690,10 +13623,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2591601101515459754, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1691938019}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6b19aa3f628ed647be89ce68375af6d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

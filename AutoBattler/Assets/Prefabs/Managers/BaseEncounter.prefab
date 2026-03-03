@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6377346757004942080}
-  - component: {fileID: 2743368473938173219}
+  - component: {fileID: -6560332468459214679}
   m_Layer: 0
   m_Name: BaseEncounter
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2743368473938173219
+--- !u!114 &-6560332468459214679
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,9 +41,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2591601101515459754}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46d491207644d7945892b3a736325853, type: 3}
+  m_Script: {fileID: 11500000, guid: b38abe13a8cba274eb57ccbae4778232, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseEncounter
+  m_EditorClassIdentifier: Assembly-CSharp::CombatManager
   player: {fileID: 0}
   enemies: []
   primaryAttackButton: {fileID: 0}
@@ -52,7 +52,14 @@ MonoBehaviour:
   secondaryWeaponIcon: {fileID: 0}
   primaryCooldownText: {fileID: 0}
   secondaryCooldownText: {fileID: 0}
-  turnInfoText: {fileID: 0}
-  combatLogText: {fileID: 0}
+  combatStatusText: {fileID: 0}
+  playerActionInterval: 3
+  enemyActionInterval: 3
+  playerTimeIndicators:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  spawnPoint: {fileID: 0}
+  fallbackEncounter: {fileID: 11400000, guid: 9263e0881962ea241b992bf2d2162895, type: 2}
   autoInitialize: 1
-  enemyTurnDelay: 1.5
+  victorySceneName: Rewards

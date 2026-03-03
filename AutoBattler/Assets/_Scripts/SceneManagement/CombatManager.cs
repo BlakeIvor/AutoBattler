@@ -35,6 +35,10 @@ public class CombatManager : MonoBehaviour
     
     [Header("Wave System")]
     public Transform spawnPoint;
+    
+    [Tooltip("Fallback encounter to use if no encounter is provided by BoothSelection")]
+    public Encounter fallbackEncounter;
+    
     private List<EnemyWave> remainingWaves = new List<EnemyWave>();
     
     [Header("Settings")]
@@ -141,7 +145,7 @@ public class CombatManager : MonoBehaviour
     }
     
     /// <summary>
-    /// Initialize the wave pool from the lists component or from BoothSelection
+    /// Initialize the wave pool from BoothSelection or fallback encounter
     /// </summary>
     private void InitializeWavePool()   
     {
@@ -149,24 +153,27 @@ public class CombatManager : MonoBehaviour
         if (BoothSelection.Instance != null)
         {
             Encounter selectedEncounter = BoothSelection.Instance.GetEncounterFromSelectedBooth();
-            if (selectedEncounter != null && selectedEncounter.allWaves != null)
+            if (selectedEncounter != null && selectedEncounter.wavesList != null && selectedEncounter.wavesList.Count > 0)
             {
-                remainingWaves = new List<EnemyWave>(selectedEncounter.allWaves);
+                remainingWaves = new List<EnemyWave>(selectedEncounter.wavesList);
                 Debug.Log($"[CombatManager] Loaded {remainingWaves.Count} waves from BoothSelection");
                 return;
             }
+            else
+            {
+                Debug.Log("[CombatManager] BoothSelection encounter is null or has no waves, trying fallback...");
+            }
         }
         
-        // Fallback to local Encounter component
-        Encounter wavesList = GetComponent<Encounter>();
-        if (wavesList != null && wavesList.allWaves != null)
+        // Fallback to assigned encounter ScriptableObject
+        if (fallbackEncounter != null && fallbackEncounter.wavesList != null && fallbackEncounter.wavesList.Count > 0)
         {
-            remainingWaves = new List<EnemyWave>(wavesList.allWaves);
-            Debug.Log($"[CombatManager] Loaded {remainingWaves.Count} waves from local Encounter component");
+            remainingWaves = new List<EnemyWave>(fallbackEncounter.wavesList);
+            Debug.Log($"[CombatManager] Loaded {remainingWaves.Count} waves from fallback encounter");
         }
         else
         {
-            Debug.LogWarning("[CombatManager] No waves list found or waves are empty!");
+            Debug.LogWarning("[CombatManager] No waves available! Assign a fallback encounter in the inspector or select a booth.");
         }
     }
 

@@ -8,7 +8,8 @@ public class EnemyWave
     public List<GameObject> enemies;
 }
 
-public class Encounter :MonoBehaviour 
+[CreateAssetMenu(fileName = "New Encounter", menuName = "ScriptableObjects/Encounter")]
+public class Encounter : ScriptableObject
 {
-    public List<EnemyWave> allWaves;
+    public List<EnemyWave> wavesList;
 }

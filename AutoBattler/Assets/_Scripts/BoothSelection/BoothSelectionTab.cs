@@ -579,7 +579,7 @@ public class BoothSelectionTab : MonoBehaviour
         // Apply visual styles
         if (!isUnlocked)
         {
-            // Grey out locked booths
+            // Grey out locked booths background only
             if (backgroundImage != null)
             {
                 if (isRecommended)
@@ -593,13 +593,7 @@ public class BoothSelectionTab : MonoBehaviour
                 }
             }
             
-            // Dim all text for locked booths
-            if (boothNameText != null)
-                boothNameText.color = new Color(0.7f, 0.7f, 0.7f);
-            if (descriptionText != null)
-                descriptionText.color = new Color(0.7f, 0.7f, 0.7f);
-            if (recommendedLevelText != null)
-                recommendedLevelText.color = new Color(0.7f, 0.7f, 0.7f);
+            // Text remains at full brightness for locked booths
         }
         
         Debug.Log($"[BoothSelectionTab] Entry setup complete for {boothData.boothName}");
