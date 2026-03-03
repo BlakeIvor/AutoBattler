@@ -214,7 +214,7 @@ GameObject:
   - component: {fileID: 3055812056684876223}
   - component: {fileID: 8760551012038785183}
   m_Layer: 5
-  m_Name: EnemyIcon
+  m_Name: EnemyIcon3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -410,7 +410,7 @@ GameObject:
   - component: {fileID: 373046326646876350}
   - component: {fileID: 7619396662903356335}
   m_Layer: 5
-  m_Name: GearIcon (2)
+  m_Name: GearIcon3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -485,7 +485,7 @@ GameObject:
   - component: {fileID: 8644022184346857440}
   - component: {fileID: 5687467266937615069}
   m_Layer: 5
-  m_Name: EnemyIcon
+  m_Name: EnemyIcon1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -560,7 +560,7 @@ GameObject:
   - component: {fileID: 591056190513171481}
   - component: {fileID: 6754872346260251816}
   m_Layer: 5
-  m_Name: GearIcon
+  m_Name: GearIcon1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -635,7 +635,7 @@ GameObject:
   - component: {fileID: 6458307902967646592}
   - component: {fileID: 5057482619071076058}
   m_Layer: 5
-  m_Name: GearIcon (1)
+  m_Name: GearIcon2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -732,8 +732,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.20832151}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -458, y: 34.648}
-  m_SizeDelta: {x: 477.2138, y: 166.34}
+  m_AnchoredPosition: {x: -461.993, y: 34.645}
+  m_SizeDelta: {x: 477.2279, y: 166.35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &181793036574344631
 CanvasRenderer:
@@ -880,7 +880,7 @@ GameObject:
   - component: {fileID: 608522213513816351}
   - component: {fileID: 1945868804157790599}
   m_Layer: 5
-  m_Name: EnemyIcon
+  m_Name: EnemyIcon2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1194,10 +1194,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: START!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1227,7 +1227,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 19
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535

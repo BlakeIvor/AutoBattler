@@ -29,14 +29,30 @@ MonoBehaviour:
     - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
     - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
     - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}
-  - boothName: DoubleBossfight
+  - boothName: DoubleBossBattle
     description: GOOD LUCK
-    boothImage: {fileID: 7921784482228590446, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
-    gameplayImage: {fileID: 5849415238401697530, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
+    boothImage: {fileID: 612213415641063491, guid: 218579478a83f8e44a1251b7fca6f20d, type: 3}
+    gameplayImage: {fileID: 612213415641063491, guid: 218579478a83f8e44a1251b7fca6f20d, type: 3}
     encounters:
     - {fileID: 11400000, guid: 817609a167bdcd14199d3af8d10a0064, type: 2}
     sceneToLoad: BaseEncounter
     recommendedLevel: 3
+    enemyIcons:
+    - {fileID: 3067605843849061347, guid: 13d98acad9d025d4fb90193a4bbcb793, type: 3}
+    - {fileID: -88347386277330300, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
+    - {fileID: 7182659185441343069, guid: 0ff3415838ad2ab41a59b9ae3a0f4124, type: 3}
+    rareGearIcons:
+    - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
+    - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+    - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}
+  - boothName: TripleBossBattle
+    description: Rest in peace....
+    boothImage: {fileID: 612213415641063491, guid: 218579478a83f8e44a1251b7fca6f20d, type: 3}
+    gameplayImage: {fileID: 612213415641063491, guid: 218579478a83f8e44a1251b7fca6f20d, type: 3}
+    encounters:
+    - {fileID: 11400000, guid: 75a310cea127ca5458efcb22d452a30e, type: 2}
+    sceneToLoad: BaseEncounter
+    recommendedLevel: 500
     enemyIcons:
     - {fileID: 3067605843849061347, guid: 13d98acad9d025d4fb90193a4bbcb793, type: 3}
     - {fileID: -88347386277330300, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
