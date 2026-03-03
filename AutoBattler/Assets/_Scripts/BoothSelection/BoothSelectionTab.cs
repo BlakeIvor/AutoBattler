@@ -567,12 +567,12 @@ public class BoothSelectionTab : MonoBehaviour
             }
             else
             {
-                // Locked booth - Unlock button (does nothing for now)
+                // Locked booth - Unlock button (for now, also plays the booth)
                 if (buttonText != null)
                     buttonText.text = "UNLOCK";
                 
-                actionButton.onClick.AddListener(() => OnUnlockBoothClicked(boothData.boothName));
-                actionButton.interactable = false; // Disabled for now
+                actionButton.onClick.AddListener(() => OnPlayBoothClicked(boothData.boothName));
+                actionButton.interactable = true; // Enabled to allow playing locked booths for testing
             }
         }
         
