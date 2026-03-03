@@ -9,8 +9,9 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// Modern combat encounter system using the new equipment instance architecture.
 /// Removed all legacy compatibility code and combat log system for cleaner implementation.
+/// Renamed from BaseEncounter to CombatManager.
 /// </summary>
-public class BaseEncounter : MonoBehaviour
+public class CombatManager : MonoBehaviour
 {
     [Header("Combat Actors")]
     public CombatActor player;
@@ -104,7 +105,7 @@ public class BaseEncounter : MonoBehaviour
     {
         if (isInitialized)
         {
-            Debug.LogWarning("[BaseEncounter] Already initialized!");
+            Debug.LogWarning("[CombatManager] Already initialized!");
             return;
         }
         
@@ -140,18 +141,32 @@ public class BaseEncounter : MonoBehaviour
     }
     
     /// <summary>
-    /// Initialize the wave pool from the lists component
+    /// Initialize the wave pool from the lists component or from BoothSelection
     /// </summary>
     private void InitializeWavePool()   
     {
+        // First, check if BoothSelection has a selected encounter
+        if (BoothSelection.Instance != null)
+        {
+            Encounter selectedEncounter = BoothSelection.Instance.GetEncounterFromSelectedBooth();
+            if (selectedEncounter != null && selectedEncounter.allWaves != null)
+            {
+                remainingWaves = new List<EnemyWave>(selectedEncounter.allWaves);
+                Debug.Log($"[CombatManager] Loaded {remainingWaves.Count} waves from BoothSelection");
+                return;
+            }
+        }
+        
+        // Fallback to local Encounter component
         Encounter wavesList = GetComponent<Encounter>();
         if (wavesList != null && wavesList.allWaves != null)
         {
             remainingWaves = new List<EnemyWave>(wavesList.allWaves);
+            Debug.Log($"[CombatManager] Loaded {remainingWaves.Count} waves from local Encounter component");
         }
         else
         {
-            Debug.LogWarning("[BaseEncounter] No waves list found or waves are empty!");
+            Debug.LogWarning("[CombatManager] No waves list found or waves are empty!");
         }
     }
 
@@ -162,14 +177,14 @@ public class BaseEncounter : MonoBehaviour
     {
         if (remainingWaves.Count == 0)
         {
-            Debug.LogWarning("[BaseEncounter] No waves left!");
+            Debug.LogWarning("[CombatManager] No waves left!");
             return;
         }
         
         int randomIndex = Random.Range(0, remainingWaves.Count);
         EnemyWave wave = remainingWaves[randomIndex];
         
-        Debug.Log($"[BaseEncounter] Spawning wave with {wave.enemies.Count} enemies");
+        Debug.Log($"[CombatManager] Spawning wave with {wave.enemies.Count} enemies");
         
         foreach (GameObject enemyPrefab in wave.enemies)
         {
@@ -202,7 +217,7 @@ public class BaseEncounter : MonoBehaviour
     {
         if (player == null)
         {
-            Debug.LogError("[BaseEncounter] Player actor not assigned!");
+            Debug.LogError("[CombatManager] Player actor not assigned!");
             return;
         }
         
@@ -215,18 +230,18 @@ public class BaseEncounter : MonoBehaviour
             var primary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Primary);
             var secondary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Secondary);
             
-            Debug.Log($"[BaseEncounter] Player equipment - Primary: {primary?.itemID ?? "NONE"}, Secondary: {secondary?.itemID ?? "NONE"}");
+            Debug.Log($"[CombatManager] Player equipment - Primary: {primary?.itemID ?? "NONE"}, Secondary: {secondary?.itemID ?? "NONE"}");
             
             // Try to reload equipment if nothing is equipped
             if (primary == null && secondary == null && GameManager.Instance != null)
             {
-                Debug.LogWarning("[BaseEncounter] No weapons equipped, attempting reload...");
+                Debug.LogWarning("[CombatManager] No weapons equipped, attempting reload...");
                 GameManager.Instance.ReloadPlayerEquipment();
             }
         }
         else
         {
-            Debug.LogError("[BaseEncounter] PlayerEquipmentManager not available!");
+            Debug.LogError("[CombatManager] PlayerEquipmentManager not available!");
         }
     }
     
@@ -430,7 +445,7 @@ public class BaseEncounter : MonoBehaviour
     
     private void ProcessPlayerAction(CombatAction action)
     {
-        Debug.Log($"[BaseEncounter] Processing player action: {action.attacker.actorName} -> {action.target.actorName}");
+        Debug.Log($"[CombatManager] Processing player action: {action.attacker.actorName} -> {action.target.actorName}");
         action.Execute();
     }
     
@@ -484,20 +499,20 @@ public class BaseEncounter : MonoBehaviour
             if (action != null)
             {
                 enemyPendingActions[enemy] = action;
-                Debug.Log($"[BaseEncounter] {enemy.actorName} queued {(usePrimary ? "primary" : "secondary")} attack");
+                Debug.Log($"[CombatManager] {enemy.actorName} queued {(usePrimary ? "primary" : "secondary")} attack");
             }
         }
         else
         {
             // No weapons available
-            Debug.Log($"[BaseEncounter] {enemy.actorName} has no available weapons");
+            Debug.Log($"[CombatManager] {enemy.actorName} has no available weapons");
             OnEnemyActionComplete(enemy);
         }
     }
     
     private void ProcessEnemyAction(CombatActor enemy, CombatAction action)
     {
-        Debug.Log($"[BaseEncounter] Processing {enemy.actorName} action");
+        Debug.Log($"[CombatManager] Processing {enemy.actorName} action");
         action.Execute();
     }
     
@@ -534,7 +549,7 @@ public class BaseEncounter : MonoBehaviour
         var primaryWeapon = player.GetWeaponInstance(true);
         if (primaryWeapon == null || !primaryWeapon.IsReady)
         {
-            Debug.Log("[BaseEncounter] Primary weapon not ready");
+            Debug.Log("[CombatManager] Primary weapon not ready");
             return;
         }
         
@@ -551,7 +566,7 @@ public class BaseEncounter : MonoBehaviour
             if (action != null)
             {
                 playerPendingAction = action;
-                Debug.Log($"[BaseEncounter] Primary attack queued against {selectedTarget.actorName}");
+                Debug.Log($"[CombatManager] Primary attack queued against {selectedTarget.actorName}");
             }
         }
     }
@@ -567,7 +582,7 @@ public class BaseEncounter : MonoBehaviour
         var secondaryWeapon = player.GetWeaponInstance(false);
         if (secondaryWeapon == null || !secondaryWeapon.IsReady)
         {
-            Debug.Log("[BaseEncounter] Secondary weapon not ready");
+            Debug.Log("[CombatManager] Secondary weapon not ready");
             return;
         }
         
@@ -584,7 +599,7 @@ public class BaseEncounter : MonoBehaviour
             if (action != null)
             {
                 playerPendingAction = action;
-                Debug.Log($"[BaseEncounter] Secondary attack queued against {selectedTarget.actorName}");
+                Debug.Log($"[CombatManager] Secondary attack queued against {selectedTarget.actorName}");
             }
         }
     }
@@ -609,7 +624,7 @@ public class BaseEncounter : MonoBehaviour
         if (selectedTarget != null)
         {
             selectedTarget.SetSelected(true);
-            Debug.Log($"[BaseEncounter] Targeting: {selectedTarget.actorName}");
+            Debug.Log($"[CombatManager] Targeting: {selectedTarget.actorName}");
         }
     }
     
@@ -625,7 +640,7 @@ public class BaseEncounter : MonoBehaviour
     
     private void OnVictory()
     {
-        Debug.Log("[BaseEncounter] Wave cleared!");
+        Debug.Log("[CombatManager] Wave cleared!");
 
         // Destroy existing enemies
         foreach (var e in enemies)
@@ -640,7 +655,7 @@ public class BaseEncounter : MonoBehaviour
         // Spawn next wave if available
         if (remainingWaves.Count > 0)
         {
-            Debug.Log($"[BaseEncounter] Spawning next wave ({remainingWaves.Count} waves remaining)");
+            Debug.Log($"[CombatManager] Spawning next wave ({remainingWaves.Count} waves remaining)");
             SpawnRandomWave();
             
             // Initialize new enemies
@@ -667,7 +682,7 @@ public class BaseEncounter : MonoBehaviour
             // No more waves - true victory
             isVictory = true;
             combatActive = false;
-            Debug.Log("[BaseEncounter] === VICTORY - ALL WAVES CLEARED ===");
+            Debug.Log("[CombatManager] === VICTORY - ALL WAVES CLEARED ===");
             UpdateCombatStatusUI();
             StopAllTimers();
             
@@ -683,7 +698,7 @@ public class BaseEncounter : MonoBehaviour
         isDefeat = true;
         combatActive = false;
         
-        Debug.Log("[BaseEncounter] === DEFEAT ===");
+        Debug.Log("[CombatManager] === DEFEAT ===");
         UpdateCombatStatusUI();
         
         // Stop all timers
@@ -749,7 +764,7 @@ public class BaseEncounter : MonoBehaviour
         var cooldownManager = player.CooldownManager;
         if (cooldownManager == null)
         {
-            Debug.LogWarning("[BaseEncounter] Player has no CooldownManager!");
+            Debug.LogWarning("[CombatManager] Player has no CooldownManager!");
             return;
         }
         
@@ -832,12 +847,12 @@ public class BaseEncounter : MonoBehaviour
         
         if (!string.IsNullOrEmpty(victorySceneName))
         {
-            Debug.Log($"[BaseEncounter] Loading reward scene: {victorySceneName}");
+            Debug.Log($"[CombatManager] Loading reward scene: {victorySceneName}");
             SceneManager.LoadScene(victorySceneName);
         }
         else
         {
-            Debug.LogWarning("[BaseEncounter] No victory scene configured");
+            Debug.LogWarning("[CombatManager] No victory scene configured");
         }
     }
     

@@ -18,6 +18,7 @@ public class MenusManager : MonoBehaviour
     public Button equipmentTabButton;
     public Button leaderboardTabButton;
     public Button codexTabButton;
+    public Button boothSelectButton;
     
     [Header("Tab Content Panels")]
     [Tooltip("Content panels that show/hide based on active tab")]
@@ -25,6 +26,7 @@ public class MenusManager : MonoBehaviour
     public GameObject equipmentPanel;
     public GameObject leaderboardPanel;
     public GameObject codexPanel;
+    public GameObject boothSelectPanel;
     
     [Header("References")]
     [Tooltip("Equipment scene handler (should be on equipmentPanel)")]
@@ -156,7 +158,10 @@ public class MenusManager : MonoBehaviour
         
         if (codexTabButton != null)
             codexTabButton.onClick.AddListener(() => SwitchToTab(3));
-        
+
+        if (boothSelectButton != null)
+            boothSelectButton.onClick.AddListener(() => SwitchToTab(4));
+
         // Auto-find CharacterEquipmentScene if not assigned
         if (characterEquipmentScene == null && equipmentPanel != null)
         {
@@ -210,6 +215,9 @@ public class MenusManager : MonoBehaviour
             case 3: // Codex
                 ShowCodexTab();
                 break;
+            case 4:
+                ShowBoothSelectTab();
+                break;
             default:
                 Debug.LogWarning($"[MenusManager] Unknown tab index: {tabIndex}");
                 return;
@@ -228,6 +236,7 @@ public class MenusManager : MonoBehaviour
         if (equipmentPanel != null) equipmentPanel.SetActive(false);
         if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
         if (codexPanel != null) codexPanel.SetActive(false);
+        if (boothSelectPanel != null) boothSelectPanel.SetActive(false);
     }
     
     /// <summary>
@@ -245,6 +254,8 @@ public class MenusManager : MonoBehaviour
             leaderboardTabButton.interactable = (activeTabIndex != 2);
         if (codexTabButton != null) 
             codexTabButton.interactable = (activeTabIndex != 3);
+        if (boothSelectButton != null)
+            boothSelectButton.interactable = (activeTabIndex != 4);
     }
     
     /// <summary>
@@ -327,7 +338,29 @@ public class MenusManager : MonoBehaviour
             // - Show discovery progress
         }
     }
-    
+
+    private void ShowBoothSelectTab()
+    {
+        Debug.Log("[MenusManager] Showing Booth Select tab");
+
+        if (boothSelectPanel != null)
+        {
+            boothSelectPanel.SetActive(true);
+            
+            // Initialize the booth selection tab if it hasn't been initialized yet
+            var boothSelectionTab = boothSelectPanel.GetComponent<BoothSelectionTab>();
+            if (boothSelectionTab != null)
+            {
+                Debug.Log("[MenusManager] Initializing BoothSelectionTab for tab usage");
+                boothSelectionTab.InitializeAsTab();
+            }
+            else
+            {
+                Debug.LogWarning("[MenusManager] BoothSelectionTab component not found on booth select panel!");
+            }
+        }
+    }
+
     /// <summary>
     /// Public method to refresh data (can be called when returning from other scenes)
     /// </summary>

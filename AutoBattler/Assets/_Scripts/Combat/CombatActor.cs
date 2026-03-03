@@ -57,7 +57,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     private Color originalCharacterColor;
     
     // Reference to encounter manager
-    private BaseEncounter encounterManager;
+    private CombatManager encounterManager;
     
     // Equipment instance management
     private Dictionary<ItemTypes, EquipmentInstance> equipmentInstances = new Dictionary<ItemTypes, EquipmentInstance>();
@@ -323,7 +323,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         }
         
         // Find encounter manager
-        encounterManager = FindFirstObjectByType<BaseEncounter>();
+        encounterManager = FindFirstObjectByType<CombatManager>();
         
         // Store initial health bar scale
         if (healthBarFill != null)

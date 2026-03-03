@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7e6af43492328945964aa8704a925ff, type: 3}
+  m_Name: BoothsDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::BoothsDatabase
+  booths:
+  - boothName: ExampleBooth
+    description: This is a game about confronting your fears of waiting in lines
+    boothImage: {fileID: 612213415641063491, guid: 218579478a83f8e44a1251b7fca6f20d, type: 3}
+    gameplayImage: {fileID: 612213415641063491, guid: 218579478a83f8e44a1251b7fca6f20d, type: 3}
+    encounters:
+    - {fileID: 0}
+    sceneToLoad: BaseEncounter
+    recommendedLevel: 3
+    enemyIcons:
+    - {fileID: 3067605843849061347, guid: 13d98acad9d025d4fb90193a4bbcb793, type: 3}
+    - {fileID: -88347386277330300, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
+    - {fileID: 7182659185441343069, guid: 0ff3415838ad2ab41a59b9ae3a0f4124, type: 3}
+    rareGearIcons:
+    - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
+    - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+    - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}

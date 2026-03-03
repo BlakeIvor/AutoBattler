@@ -130,10 +130,10 @@ namespace AutoBattlerCombat
                 return;
             }
 
-            BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
+            CombatManager encounter = Object.FindFirstObjectByType<CombatManager>();
             if (encounter == null)
             {
-                Debug.LogWarning($"[{effectName}] No BaseEncounter found!");
+                Debug.LogWarning($"[{effectName}] No CombatManager found!");
                 return;
             }
 

@@ -88,7 +88,7 @@ namespace AutoBattlerCombat
         /// </summary>
         protected CombatActor[] GetAOETargets(ModularWeaponContext context, float radius = 5f)
         {
-            BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
+            CombatManager encounter = Object.FindFirstObjectByType<CombatManager>();
             if (encounter == null) return new CombatActor[0];
             
             // Simple AOE: hit all enemies if attacker is player, hit player if attacker is enemy

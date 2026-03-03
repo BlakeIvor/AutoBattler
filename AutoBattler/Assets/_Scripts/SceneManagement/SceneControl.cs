@@ -6,7 +6,7 @@ public class SceneControl : MonoBehaviour
     public enum SceneName
     {
         Menus,
-        BaseEncounter,
+        CombatManager,
         Login,
         ClassSelect,
     }

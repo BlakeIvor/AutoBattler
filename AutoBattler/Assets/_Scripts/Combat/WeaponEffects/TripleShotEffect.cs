@@ -73,7 +73,7 @@ namespace AutoBattlerCombat
             GameObject projectile = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
             
             // Get a MonoBehaviour to run the coroutine (use the encounter or create a temporary one)
-            BaseEncounter encounter = Object.FindFirstObjectByType<BaseEncounter>();
+            CombatManager encounter = Object.FindFirstObjectByType<CombatManager>();
             if (encounter != null)
             {
                 encounter.StartCoroutine(MoveProjectileToTarget(projectile, spawnPos, targetPos));

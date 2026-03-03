@@ -3,11 +3,41 @@ using UnityEngine.SceneManagement;
 
 public class BoothSelection : MonoBehaviour
 {
+    public static BoothSelection Instance;
+    
     [SerializeField] BoothsDatabase boothsDatabase;
     public string selectedBoothName;
+    private Encounter selectedEncounter;
     public BoothSelectionTab boothUIVisual;
 
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(this.gameObject);
+        
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
     
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+    
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Clear selection after booth scene loads so it can be reused
+        if (!string.IsNullOrEmpty(selectedBoothName))
+        {
+            Debug.Log($"[BoothSelection] Booth scene loaded, clearing selection: {selectedBoothName}");
+            selectedBoothName = null;
+            selectedEncounter = null;
+        }
+    }
 
     public bool SelectBooth(string boothName)
     {
@@ -15,32 +45,46 @@ public class BoothSelection : MonoBehaviour
         if (booth != null)
         {
             selectedBoothName = booth.boothName;
-            Debug.Log($"Selected booth: {selectedBoothName}");
+            
+            // Select random encounter
+            selectedEncounter = GetRandomEncounterFromBooth(booth);
+            
+            Debug.Log($"[BoothSelection] Selected booth: {selectedBoothName}");
             SceneManager.LoadScene(booth.sceneToLoad);
             return true;
         }
         else
         {
-            Debug.LogWarning($"Booth '{boothName}' not found in database.");
+            Debug.LogWarning($"[BoothSelection] Booth '{boothName}' not found in database.");
             return false;
         }
+    }
+    
+    private Encounter GetRandomEncounterFromBooth(BoothData booth)
+    {
+        if (booth.encounters == null || booth.encounters.Length == 0)
+        {
+            Debug.LogWarning($"[BoothSelection] Booth '{booth.boothName}' has no encounters.");
+            return null;
+        }
+        
+        int randomIndex = Random.Range(0, booth.encounters.Length);
+        return booth.encounters[randomIndex];
     }
 
     public Encounter GetEncounterFromSelectedBooth()
     {
-        if ( selectedBoothName == null )
+        if (selectedEncounter == null)
         {
-            Debug.LogWarning("No booth selected. Cannot retrieve encounter.");
+            Debug.LogWarning("[BoothSelection] No encounter selected.");
             return null;
         }
-        int possibleEncounters = boothsDatabase.GetBoothData(selectedBoothName).encounters.Length;
-        if (possibleEncounters == 0)
-        {
-            Debug.LogWarning($"Selected booth '{selectedBoothName}' has no encounters defined.");
-            return null;
-        }
-        int randomIndex = Random.Range(0, possibleEncounters);
-        Encounter encounter = boothsDatabase.GetBoothData(selectedBoothName).encounters[randomIndex];
-        return encounter;
+        
+        return selectedEncounter;
+    }
+    
+    public BoothsDatabase GetBoothsDatabase()
+    {
+        return boothsDatabase;
     }
 }
