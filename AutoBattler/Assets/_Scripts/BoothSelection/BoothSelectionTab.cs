@@ -1,44 +1,53 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Video;
+using TMPro;
 using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
 /// Booth Selection tab component that displays available booths (levels).
-/// Designed to work as a tab within the MenusManager.
-/// Shows unlocked booths and locked booths separately.
+/// Redesigned with a list on the right and detailed info panel on the left.
 /// </summary>
 public class BoothSelectionTab : MonoBehaviour
 {
-    [Header("Sub-Tab Buttons")]
-    [Tooltip("Button to show unlocked booths")]
-    public Button unlockedTabButton;
+    [Header("UI Layout")]
+    [Tooltip("Container for booth list entries on the right")]
+    public Transform boothListContainer;
     
-    [Tooltip("Button to show locked booths")]
-    public Button lockedTabButton;
+    [Tooltip("Prefab for individual booth list entry (small horizontal row)")]
+    public GameObject boothListEntryPrefab;
     
-    [Header("Sub-Tab Panels")]
-    [Tooltip("Panel containing unlocked booths content")]
-    public GameObject unlockedPanel;
+    [Header("Detail Panel - Left Side")]
+    [Tooltip("Panel that shows detailed booth information")]
+    public GameObject detailPanel;
     
-    [Tooltip("Panel containing locked booths content")]
-    public GameObject lockedPanel;
+    [Tooltip("Text to show when no booth is selected")]
+    public TextMeshProUGUI emptyDetailText;
     
-    [Header("UI References")]
-    [Tooltip("Container for unlocked booth entries (should be inside unlockedPanel)")]
-    public Transform unlockedBoothsContainer;
+    [Tooltip("Booth name in detail panel")]
+    public TextMeshProUGUI detailBoothName;
     
-    [Tooltip("Container for locked booth entries (should be inside lockedPanel)")]
-    public Transform lockedBoothsContainer;
+    [Tooltip("Booth description in detail panel")]
+    public TextMeshProUGUI detailDescription;
     
-    [Tooltip("Prefab for individual booth entry")]
-    public GameObject boothEntryPrefab;
+    [Tooltip("Recommended level text")]
+    public TextMeshProUGUI detailRecommendedLevel;
     
-    [Tooltip("Text to show when no booths are available")]
-    public UnityEngine.UI.Text emptyBoothsText;
+    [Tooltip("Video player for booth trailer")]
+    public VideoPlayer detailVideoPlayer;
+
+    [Tooltip("Gameplay image placeholder in detail panel // use if no video available")]
+    public Image detailGameplayImage;
+
+    [Tooltip("Enemy icons container")]
+    public Transform detailEnemyIconsContainer;
     
-    [Tooltip("Button to refresh booth list")]
-    public Button refreshButton;
+    [Tooltip("Gear icons container")]
+    public Transform detailGearIconsContainer;
+    
+    [Tooltip("Play button in detail panel")]
+    public Button detailPlayButton;
     
     [Header("Booth Selection Reference")]
     [Tooltip("Reference to the BoothSelection manager")]
@@ -46,22 +55,24 @@ public class BoothSelectionTab : MonoBehaviour
     
     [Header("Display Settings")]
     [Tooltip("Color for locked booth entries")]
-    public Color lockedBoothColor = new Color(0.5f, 0.5f, 0.5f, 0.5f);
+    public Color lockedBoothColor = new Color(0.5f, 0.5f, 0.5f, 0.8f);
     
-    [Tooltip("Color for recommended booth highlight")]
-    public Color recommendedBoothColor = new Color(0.2f, 0.8f, 1f, 0.4f);
+    [Tooltip("Highlight color for selected booth")]
+    public Color selectedHighlightColor = new Color(1f, 0.8f, 0.2f, 1f);
     
-    // Initialization state
+    [Tooltip("Highlight glow intensity")]
+    public float glowIntensity = 2f;
+    
+    // State
     private bool isInitialized = false;
-    private List<GameObject> spawnedEntries = new List<GameObject>();
-    private string recommendedBoothName = null;
-    private int currentSubTab = 0; // 0 = unlocked, 1 = locked
+    private List<GameObject> spawnedListEntries = new List<GameObject>();
+    private BoothData currentlySelectedBooth = null;
+    private GameObject currentlySelectedEntry = null;
 
     #region Unity Lifecycle
 
     private void OnEnable()
     {
-        // Refresh booth list when tab becomes active
         if (isInitialized)
         {
             RefreshBoothList();
@@ -76,9 +87,6 @@ public class BoothSelectionTab : MonoBehaviour
 
     #region Initialization
 
-    /// <summary>
-    /// Initialize as a tab within MenusManager
-    /// </summary>
     public void InitializeAsTab()
     {
         if (isInitialized)
@@ -98,13 +106,8 @@ public class BoothSelectionTab : MonoBehaviour
         Debug.Log("[BoothSelectionTab] Setting up booth selection tab");
         
         ValidateUISetup();
-        SetupSubTabButtons();
-        SetupRefreshButton();
-        
-        // Show unlocked tab by default BEFORE loading data
-        SwitchSubTab(0);
-        
         RefreshBoothList();
+        ShowEmptyDetail();
         
         Debug.Log("[BoothSelectionTab] Booth selection tab setup complete!");
     }
@@ -113,68 +116,26 @@ public class BoothSelectionTab : MonoBehaviour
     {
         bool hasRequiredComponents = true;
         
-        if (unlockedPanel == null)
+        if (boothListContainer == null)
         {
-            Debug.LogError("[BoothSelectionTab] unlockedPanel not assigned!");
+            Debug.LogError("[BoothSelectionTab] boothListContainer not assigned!");
             hasRequiredComponents = false;
         }
         
-        if (lockedPanel == null)
+        if (boothListEntryPrefab == null)
         {
-            Debug.LogError("[BoothSelectionTab] lockedPanel not assigned!");
+            Debug.LogError("[BoothSelectionTab] boothListEntryPrefab not assigned!");
             hasRequiredComponents = false;
         }
         
-        if (unlockedBoothsContainer == null)
+        if (detailPanel == null)
         {
-            Debug.LogError("[BoothSelectionTab] unlockedBoothsContainer not assigned!");
+            Debug.LogError("[BoothSelectionTab] detailPanel not assigned!");
             hasRequiredComponents = false;
-        }
-        else
-        {
-            // Validate that the container is the Content object of a scroll view
-            ValidateScrollViewContainer(unlockedBoothsContainer, "unlockedBoothsContainer");
-        }
-        
-        if (lockedBoothsContainer == null)
-        {
-            Debug.LogError("[BoothSelectionTab] lockedBoothsContainer not assigned!");
-            hasRequiredComponents = false;
-        }
-        else
-        {
-            // Validate that the container is the Content object of a scroll view
-            ValidateScrollViewContainer(lockedBoothsContainer, "lockedBoothsContainer");
-        }
-        
-        if (boothEntryPrefab == null)
-        {
-            Debug.LogError("[BoothSelectionTab] boothEntryPrefab not assigned!");
-            hasRequiredComponents = false;
-        }
-        else
-        {
-            // Validate that the prefab has a RectTransform
-            if (boothEntryPrefab.GetComponent<RectTransform>() == null)
-            {
-                Debug.LogError("[BoothSelectionTab] boothEntryPrefab must have a RectTransform component (UI element)!");
-                hasRequiredComponents = false;
-            }
-        }
-        
-        if (unlockedTabButton == null)
-        {
-            Debug.LogWarning("[BoothSelectionTab] unlockedTabButton not assigned - sub-tab switching disabled!");
-        }
-        
-        if (lockedTabButton == null)
-        {
-            Debug.LogWarning("[BoothSelectionTab] lockedTabButton not assigned - sub-tab switching disabled!");
         }
         
         if (boothSelection == null)
         {
-            // Try to find it
             boothSelection = FindFirstObjectByType<BoothSelection>();
             if (boothSelection == null)
             {
@@ -188,110 +149,11 @@ public class BoothSelectionTab : MonoBehaviour
             Debug.LogError("[BoothSelectionTab] Missing required UI components - please assign in inspector!");
         }
     }
-    
-    private void ValidateScrollViewContainer(Transform container, string containerName)
-    {
-        // Check if this is actually a Content object (should have RectTransform and likely a layout component)
-        RectTransform rectTransform = container.GetComponent<RectTransform>();
-        if (rectTransform == null)
-        {
-            Debug.LogError($"[BoothSelectionTab] {containerName} must be a UI element with RectTransform! Assign the 'Content' object from your ScrollView.");
-            return;
-        }
-        
-        // Check for layout components
-        var verticalLayout = container.GetComponent<VerticalLayoutGroup>();
-        var horizontalLayout = container.GetComponent<HorizontalLayoutGroup>();
-        var gridLayout = container.GetComponent<GridLayoutGroup>();
-        
-        if (verticalLayout == null && horizontalLayout == null && gridLayout == null)
-        {
-            Debug.LogWarning($"[BoothSelectionTab] {containerName} ({container.name}) doesn't have a Layout Group component! " +
-                           "For proper scrolling, add a Vertical Layout Group to the Content object.");
-        }
-        else
-        {
-            Debug.Log($"[BoothSelectionTab] {containerName} validation passed - using {container.name}");
-        }
-        
-        // Check if parent has ScrollRect (typical hierarchy)
-        var scrollRect = container.GetComponentInParent<ScrollRect>();
-        if (scrollRect == null)
-        {
-            Debug.LogWarning($"[BoothSelectionTab] {containerName} ({container.name}) is not inside a ScrollRect! " +
-                           "Make sure you've assigned the 'Content' object from your ScrollView.");
-        }
-        else
-        {
-            Debug.Log($"[BoothSelectionTab] {containerName} is correctly inside a ScrollRect ({scrollRect.name})");
-        }
-    }
-    
-    private void SetupSubTabButtons()
-    {
-        if (unlockedTabButton != null)
-        {
-            unlockedTabButton.onClick.AddListener(() => SwitchSubTab(0));
-        }
-        
-        if (lockedTabButton != null)
-        {
-            lockedTabButton.onClick.AddListener(() => SwitchSubTab(1));
-        }
-    }
-    
-    private void SetupRefreshButton()
-    {
-        if (refreshButton != null)
-        {
-            refreshButton.onClick.AddListener(RefreshBoothList);
-        }
-    }
-
-    #endregion
-
-    #region Sub-Tab Management
-
-    /// <summary>
-    /// Switch between unlocked and locked booth sub-tabs
-    /// </summary>
-    public void SwitchSubTab(int subTabIndex)
-    {
-        Debug.Log($"[BoothSelectionTab] Switching to sub-tab {subTabIndex}");
-        currentSubTab = subTabIndex;
-        
-        // Show/hide panels
-        if (unlockedPanel != null)
-            unlockedPanel.SetActive(subTabIndex == 0);
-        
-        if (lockedPanel != null)
-            lockedPanel.SetActive(subTabIndex == 1);
-        
-        // Update button states
-        UpdateSubTabButtonStates();
-        
-        Debug.Log($"[BoothSelectionTab] Sub-tab switched to {(subTabIndex == 0 ? "Unlocked" : "Locked")}");
-    }
-    
-    /// <summary>
-    /// Update visual state of sub-tab buttons
-    /// </summary>
-    private void UpdateSubTabButtonStates()
-    {
-        if (unlockedTabButton != null)
-            unlockedTabButton.interactable = (currentSubTab != 0);
-        
-        if (lockedTabButton != null)
-            lockedTabButton.interactable = (currentSubTab != 1);
-    }
 
     #endregion
 
     #region Booth List Display
 
-    /// <summary>
-    /// Refresh the booth list display with latest data
-    /// </summary>
     public void RefreshBoothList()
     {
         Debug.Log("[BoothSelectionTab] Refreshing booth list");
@@ -302,15 +164,16 @@ public class BoothSelectionTab : MonoBehaviour
     
     private void ClearBoothList()
     {
-        // Destroy all spawned entries
-        foreach (var entry in spawnedEntries)
+        foreach (var entry in spawnedListEntries)
         {
             if (entry != null)
             {
                 Destroy(entry);
             }
         }
-        spawnedEntries.Clear();
+        spawnedListEntries.Clear();
+        currentlySelectedBooth = null;
+        currentlySelectedEntry = null;
     }
     
     private void LoadBoothData()
@@ -320,7 +183,6 @@ public class BoothSelectionTab : MonoBehaviour
             if (boothSelection == null || boothSelection.GetBoothsDatabase() == null)
             {
                 Debug.LogError("[BoothSelectionTab] BoothSelection or BoothsDatabase is null!");
-                ShowEmptyBooths();
                 return;
             }
             
@@ -329,41 +191,37 @@ public class BoothSelectionTab : MonoBehaviour
             
             if (allBooths == null || allBooths.Length == 0)
             {
-                ShowEmptyBooths();
+                Debug.LogWarning("[BoothSelectionTab] No booths in database!");
                 return;
             }
             
-            // Get player's unlocked booths
             List<string> unlockedBooths = GetPlayerUnlockedBooths();
             
-            // Separate booths into unlocked and locked
-            List<BoothData> unlocked = new List<BoothData>();
-            List<BoothData> locked = new List<BoothData>();
-            
+            // Create list entries for all booths
             foreach (var booth in allBooths)
             {
-                if (IsBoothUnlocked(booth.boothName, unlockedBooths))
-                {
-                    unlocked.Add(booth);
-                }
-                else
-                {
-                    locked.Add(booth);
-                }
+                bool isUnlocked = IsBoothUnlocked(booth.boothName, unlockedBooths);
+                CreateBoothListEntry(booth, isUnlocked);
             }
             
-            // Sort unlocked by recommended level descending (highest first)
-            unlocked = unlocked.OrderByDescending(b => b.recommendedLevel).ToList();
+            // Auto-select first booth
+            if (spawnedListEntries.Count > 0)
+            {
+                SelectBoothEntry(allBooths[0], spawnedListEntries[0]);
+            }
             
-            // Select a random locked booth as recommended
-            SelectRandomRecommendedBooth(locked);
+            // Force layout rebuild
+            Canvas.ForceUpdateCanvases();
+            if (boothListContainer != null)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(boothListContainer.GetComponent<RectTransform>());
+            }
             
-            DisplayBoothEntries(unlocked, locked);
+            Debug.Log($"[BoothSelectionTab] Created {spawnedListEntries.Count} booth list entries");
         }
         catch (System.Exception ex)
         {
             Debug.LogError($"[BoothSelectionTab] Error loading booth data: {ex.Message}");
-            ShowEmptyBooths();
         }
     }
     
@@ -381,84 +239,17 @@ public class BoothSelectionTab : MonoBehaviour
         return unlockedBooths.Contains(boothName);
     }
     
-    private void SelectRandomRecommendedBooth(List<BoothData> lockedBooths)
+    private void CreateBoothListEntry(BoothData boothData, bool isUnlocked)
     {
-        if (lockedBooths.Count > 0)
+        if (boothListEntryPrefab == null || boothListContainer == null)
         {
-            int randomIndex = Random.Range(0, lockedBooths.Count);
-            recommendedBoothName = lockedBooths[randomIndex].boothName;
-            Debug.Log($"[BoothSelectionTab] Recommended booth: {recommendedBoothName}");
-        }
-        else
-        {
-            recommendedBoothName = null;
-        }
-    }
-    
-    private void ShowEmptyBooths()
-    {
-        if (emptyBoothsText != null)
-        {
-            emptyBoothsText.gameObject.SetActive(true);
-            emptyBoothsText.text = "No booths available";
-        }
-    }
-    
-    private void DisplayBoothEntries(List<BoothData> unlockedBooths, List<BoothData> lockedBooths)
-    {
-        if (emptyBoothsText != null)
-        {
-            emptyBoothsText.gameObject.SetActive(false);
-        }
-        
-        Debug.Log($"[BoothSelectionTab] Displaying {unlockedBooths.Count} unlocked and {lockedBooths.Count} locked booths");
-        
-        // Display unlocked booths
-        foreach (var booth in unlockedBooths)
-        {
-            CreateBoothEntry(booth, true, false);
-        }
-        
-        // Display locked booths
-        foreach (var booth in lockedBooths)
-        {
-            bool isRecommended = booth.boothName == recommendedBoothName;
-            CreateBoothEntry(booth, false, isRecommended);
-        }
-        
-        Debug.Log($"[BoothSelectionTab] Successfully spawned {spawnedEntries.Count} booth entry GameObjects");
-        
-        // Force canvas and layout update to ensure proper positioning
-        Canvas.ForceUpdateCanvases();
-        if (unlockedBoothsContainer != null)
-        {
-            LayoutRebuilder.ForceRebuildLayoutImmediate(unlockedBoothsContainer.GetComponent<RectTransform>());
-        }
-        if (lockedBoothsContainer != null)
-        {
-            LayoutRebuilder.ForceRebuildLayoutImmediate(lockedBoothsContainer.GetComponent<RectTransform>());
-        }
-    }
-    
-    private void CreateBoothEntry(BoothData boothData, bool isUnlocked, bool isRecommended)
-    {
-        if (boothEntryPrefab == null)
-        {
-            Debug.LogError("[BoothSelectionTab] Cannot create entry - prefab is null!");
+            Debug.LogError("[BoothSelectionTab] Cannot create entry - prefab or container is null!");
             return;
         }
         
-        Transform container = isUnlocked ? unlockedBoothsContainer : lockedBoothsContainer;
-        if (container == null)
-        {
-            Debug.LogError($"[BoothSelectionTab] Container is null for {(isUnlocked ? "unlocked" : "locked")} booth!");
-            return;
-        }
-        
-        // Instantiate with false for worldPositionStays to ensure proper UI positioning
-        GameObject entryObj = Instantiate(boothEntryPrefab, container, false);
-        entryObj.name = $"BoothEntry_{boothData.boothName}";
-        spawnedEntries.Add(entryObj);
+        GameObject entryObj = Instantiate(boothListEntryPrefab, boothListContainer, false);
+        entryObj.name = $"BoothListEntry_{boothData.boothName}";
+        spawnedListEntries.Add(entryObj);
         
         // Ensure proper RectTransform setup
         RectTransform rectTransform = entryObj.GetComponent<RectTransform>();
@@ -469,43 +260,16 @@ public class BoothSelectionTab : MonoBehaviour
             rectTransform.anchoredPosition = Vector2.zero;
         }
         
-        Debug.Log($"[BoothSelectionTab] Created entry for {boothData.boothName} (Unlocked: {isUnlocked}, Recommended: {isRecommended}) in container {container.name}");
-        
-        // Get UI components from entry prefab
-        var backgroundImage = entryObj.GetComponent<Image>();
-        var boothNameText = entryObj.transform.Find("BoothNameText")?.GetComponent<UnityEngine.UI.Text>();
+        // Get UI components from prefab
+        var nameText = entryObj.transform.Find("BoothNameText")?.GetComponent<UnityEngine.UI.Text>();
         var thumbnailImage = entryObj.transform.Find("ThumbnailImage")?.GetComponent<Image>();
-        var gameplayImage = entryObj.transform.Find("GameplayImage")?.GetComponent<Image>();
-        var descriptionText = entryObj.transform.Find("DescriptionText")?.GetComponent<UnityEngine.UI.Text>();
-        var recommendedLevelText = entryObj.transform.Find("RecommendedLevelText")?.GetComponent<UnityEngine.UI.Text>();
-        var actionButton = entryObj.transform.Find("ActionButton")?.GetComponent<Button>();
-        var buttonText = actionButton?.transform.Find("ButtonText")?.GetComponent<UnityEngine.UI.Text>();
-        
-        // Enemy icons
-        var enemyIconsContainer = entryObj.transform.Find("EnemyIconsContainer");
-        Image[] enemyIcons = new Image[3];
-        if (enemyIconsContainer != null)
-        {
-            for (int i = 0; i < 3; i++)
-            {
-                enemyIcons[i] = enemyIconsContainer.transform.Find($"EnemyIcon{i + 1}")?.GetComponent<Image>();
-            }
-        }
-        
-        // Gear icons
-        var gearIconsContainer = entryObj.transform.Find("GearIconsContainer");
-        Image[] gearIcons = new Image[3];
-        if (gearIconsContainer != null)
-        {
-            for (int i = 0; i < 3; i++)
-            {
-                gearIcons[i] = gearIconsContainer.transform.Find($"GearIcon{i + 1}")?.GetComponent<Image>();
-            }
-        }
+        var backgroundImage = entryObj.GetComponent<Image>();
+        var button = entryObj.GetComponent<Button>();
+        var outline = entryObj.GetComponent<Outline>();
         
         // Set booth data
-        if (boothNameText != null)
-            boothNameText.text = boothData.boothName;
+        if (nameText != null)
+            nameText.text = boothData.boothName;
         
         if (thumbnailImage != null && boothData.boothImage != null)
         {
@@ -513,90 +277,159 @@ public class BoothSelectionTab : MonoBehaviour
             thumbnailImage.enabled = true;
         }
         
-        if (gameplayImage != null && boothData.gameplayImage != null)
+        // Apply locked visual if not unlocked
+        if (!isUnlocked && backgroundImage != null)
         {
-            gameplayImage.sprite = boothData.gameplayImage;
-            gameplayImage.enabled = true;
+            backgroundImage.color = lockedBoothColor;
         }
         
-        if (descriptionText != null)
-            descriptionText.text = boothData.description;
-        
-        if (recommendedLevelText != null)
-            recommendedLevelText.text = $"Lv. {boothData.recommendedLevel}";
-        
-        // Set enemy icons
-        for (int i = 0; i < 3; i++)
+        // Setup click handler
+        if (button != null)
         {
-            if (enemyIcons[i] != null && boothData.enemyIcons != null && i < boothData.enemyIcons.Length && boothData.enemyIcons[i] != null)
-            {
-                enemyIcons[i].sprite = boothData.enemyIcons[i];
-                enemyIcons[i].enabled = true;
-            }
-            else if (enemyIcons[i] != null)
-            {
-                enemyIcons[i].enabled = false;
-            }
+            button.onClick.AddListener(() => SelectBoothEntry(boothData, entryObj));
         }
         
-        // Set gear icons
-        for (int i = 0; i < 3; i++)
+        Debug.Log($"[BoothSelectionTab] Created list entry for {boothData.boothName} (Unlocked: {isUnlocked})");
+    }
+
+    #endregion
+
+    #region Booth Selection
+
+    private void SelectBoothEntry(BoothData boothData, GameObject entryObj)
+    {
+        Debug.Log($"[BoothSelectionTab] Booth selected: {boothData.boothName}");
+        
+        // Deselect previous entry
+        if (currentlySelectedEntry != null)
         {
-            if (gearIcons[i] != null && boothData.rareGearIcons != null && i < boothData.rareGearIcons.Length && boothData.rareGearIcons[i] != null)
+            var prevOutline = currentlySelectedEntry.GetComponent<Outline>();
+            if (prevOutline != null)
             {
-                gearIcons[i].sprite = boothData.rareGearIcons[i];
-                gearIcons[i].enabled = true;
-            }
-            else if (gearIcons[i] != null)
-            {
-                gearIcons[i].enabled = false;
+                prevOutline.enabled = false;
             }
         }
         
-        // Setup action button
-        if (actionButton != null)
+        // Highlight new selection
+        currentlySelectedEntry = entryObj;
+        currentlySelectedBooth = boothData;
+        
+        var outline = entryObj.GetComponent<Outline>();
+        if (outline != null)
         {
-            if (isUnlocked)
-            {
-                // Unlocked booth - Play button
-                if (buttonText != null)
-                    buttonText.text = "PLAY";
-                
-                actionButton.onClick.AddListener(() => OnPlayBoothClicked(boothData.boothName));
-                actionButton.interactable = true;
-            }
-            else
-            {
-                // Locked booth - Unlock button (for now, also plays the booth)
-                if (buttonText != null)
-                    buttonText.text = "UNLOCK";
-                
-                actionButton.onClick.AddListener(() => OnPlayBoothClicked(boothData.boothName));
-                actionButton.interactable = true; // Enabled to allow playing locked booths for testing
-            }
+            outline.enabled = true;
+            outline.effectColor = selectedHighlightColor;
+            outline.effectDistance = new Vector2(2, 2);
+        }
+        else
+        {
+            // Add outline if it doesn't exist
+            outline = entryObj.AddComponent<Outline>();
+            outline.effectColor = selectedHighlightColor;
+            outline.effectDistance = new Vector2(2, 2);
         }
         
-        // Apply visual styles
-        if (!isUnlocked)
+        // Update detail panel
+        ShowBoothDetails(boothData);
+    }
+
+    #endregion
+
+    #region Detail Panel
+
+    private void ShowEmptyDetail()
+    {
+        if (detailPanel != null)
+            detailPanel.SetActive(false);
+        
+        if (emptyDetailText != null)
         {
-            // Grey out locked booths background only
-            if (backgroundImage != null)
-            {
-                if (isRecommended)
-                {
-                    // Highlight recommended booth
-                    backgroundImage.color = recommendedBoothColor;
-                }
-                else
-                {
-                    backgroundImage.color = lockedBoothColor;
-                }
-            }
+            emptyDetailText.gameObject.SetActive(true);
+            emptyDetailText.text = "Select a booth!";
+        }
+    }
+    
+    private void ShowBoothDetails(BoothData booth)
+    {
+        if (emptyDetailText != null)
+            emptyDetailText.gameObject.SetActive(false);
+        
+        if (detailPanel != null)
+            detailPanel.SetActive(true);
+        
+        // Set booth name
+        if (detailBoothName != null)
+            detailBoothName.text = booth.boothName;
+        
+        // Set description
+        if (detailDescription != null)
+            detailDescription.text = booth.description;
+        
+        // Set recommended level
+        if (detailRecommendedLevel != null)
+            detailRecommendedLevel.text = $"Recommended Level: {booth.recommendedLevel}";
+
+        // Uses image if no video available or no video player available
+        if (detailVideoPlayer != null && booth.previewVideo != null)
+        {
+            detailVideoPlayer.clip = booth.previewVideo;
+            detailVideoPlayer.gameObject.SetActive(true);
+            if (detailGameplayImage != null)
+                detailGameplayImage.gameObject.SetActive(false);
+        }
+        else
+        {
+            if (detailVideoPlayer != null)
+                detailVideoPlayer.gameObject.SetActive(false);
             
-            // Text remains at full brightness for locked booths
+            if (detailGameplayImage != null && booth.gameplayImage != null)
+            {
+                detailGameplayImage.sprite = booth.gameplayImage;
+                detailGameplayImage.gameObject.SetActive(true);
+            }
+        }
+
+        // Setup enemy icons
+        SetupIconContainer(detailEnemyIconsContainer, booth.enemyIcons);
+        
+        // Setup gear icons
+        SetupIconContainer(detailGearIconsContainer, booth.rareGearIcons);
+        
+        // Setup play button
+        if (detailPlayButton != null)
+        {
+            detailPlayButton.onClick.RemoveAllListeners();
+            detailPlayButton.onClick.AddListener(() => OnPlayBoothClicked(booth.boothName));
         }
         
-        Debug.Log($"[BoothSelectionTab] Entry setup complete for {boothData.boothName}");
+        Debug.Log($"[BoothSelectionTab] Detail panel updated for {booth.boothName}");
+    }
+    
+    private void SetupIconContainer(Transform container, Sprite[] icons)
+    {
+        if (container == null) return;
+        
+        // Assume container has child Image objects named Icon1, Icon2, Icon3
+        for (int i = 0; i < 3; i++)
+        {
+            var iconObj = container.Find($"Icon{i + 1}");
+            if (iconObj != null)
+            {
+                var image = iconObj.GetComponent<Image>();
+                if (image != null)
+                {
+                    if (icons != null && i < icons.Length && icons[i] != null)
+                    {
+                        image.sprite = icons[i];
+                        image.enabled = true;
+                    }
+                    else
+                    {
+                        image.enabled = false;
+                    }
+                }
+            }
+        }
     }
 
     #endregion
@@ -615,12 +448,6 @@ public class BoothSelectionTab : MonoBehaviour
         {
             Debug.LogError("[BoothSelectionTab] BoothSelection is null, cannot play booth!");
         }
-    }
-    
-    private void OnUnlockBoothClicked(string boothName)
-    {
-        Debug.Log($"[BoothSelectionTab] Unlock button clicked for booth: {boothName} (does nothing for now)");
-        // TODO: Implement unlock logic
     }
 
     #endregion
