@@ -61,7 +61,16 @@ public class Login : MonoBehaviour
         
         Debug.Log($"[Login] Authentication system initialized - Mode: {(isOnlineMode ? "Online" : "Offline")}");
     }
-    
+
+    private void Update()
+    {
+        // Handle Tab key for field navigation
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            HandleTabNavigation();
+        }
+    }
+
     private void SetupUI()
     {
         // Setup button listeners
@@ -83,6 +92,9 @@ public class Login : MonoBehaviour
         
         // Clear status text
         UpdateStatusText("Please login or create an account", false);
+        
+        // Setup Enter key submission for input fields
+        SetupInputFieldSubmission();
     }
     
     /// <summary>
@@ -435,6 +447,64 @@ public class Login : MonoBehaviour
         if (IsLoggedIn)
         {
             SavePlayerDataToDatabase();
+        }
+    }
+
+    /// <summary>
+    /// Handle Tab key press to navigate between username and password fields
+    /// Should be removed when mobile only, but useful for testing on PC with keyboard input
+    /// </summary>
+    private void HandleTabNavigation()
+    {
+        if (usernameInput == null || passwordInput == null)
+            return;
+    
+        // Check which field is currently focused
+        if (usernameInput.isFocused)
+        {
+            // Tab from username to password
+            passwordInput.Select();
+            passwordInput.ActivateInputField();
+        }
+        else if (passwordInput.isFocused)
+        {
+            // Tab from password back to username
+            usernameInput.Select();
+            usernameInput.ActivateInputField();
+        }
+        else
+        {
+            // Nothing focused, focus username
+            usernameInput.Select();
+            usernameInput.ActivateInputField();
+        }
+    }
+
+    /// <summary>
+    /// Setup Enter key submission for input fields
+    /// </summary>
+    private void SetupInputFieldSubmission()
+    {
+        // When Enter is pressed on username field, move to password
+        if (usernameInput != null)
+        {
+            usernameInput.onSubmit.AddListener((text) =>
+            {
+                if (passwordInput != null)
+                {
+                    passwordInput.Select();
+                    passwordInput.ActivateInputField();
+                }
+            });
+        }
+        
+        // When Enter is pressed on password field, attempt login
+        if (passwordInput != null)
+        {
+            passwordInput.onSubmit.AddListener((text) =>
+            {
+                OnLoginClicked();
+            });
         }
     }
 }
