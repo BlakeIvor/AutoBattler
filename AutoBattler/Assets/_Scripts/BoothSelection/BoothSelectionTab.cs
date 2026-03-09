@@ -36,7 +36,10 @@ public class BoothSelectionTab : MonoBehaviour
     
     [Tooltip("Video player for booth trailer")]
     public VideoPlayer detailVideoPlayer;
-    
+
+    [Tooltip("Gameplay image placeholder in detail panel // use if no video available")]
+    public Image detailGameplayImage;
+
     [Tooltip("Enemy icons container")]
     public Transform detailEnemyIconsContainer;
     
@@ -365,15 +368,27 @@ public class BoothSelectionTab : MonoBehaviour
         // Set recommended level
         if (detailRecommendedLevel != null)
             detailRecommendedLevel.text = $"Recommended Level: {booth.recommendedLevel}";
-        
-        // Setup video player
-        if (detailVideoPlayer != null && booth.gameplayImage != null)
+
+        // Uses image if no video available or no video player available
+        if (detailVideoPlayer != null && booth.previewVideo != null)
         {
-            // For now, we'll use the gameplay image as a placeholder
-            // You can set up video clips later
+            detailVideoPlayer.clip = booth.previewVideo;
             detailVideoPlayer.gameObject.SetActive(true);
+            if (detailGameplayImage != null)
+                detailGameplayImage.gameObject.SetActive(false);
         }
-        
+        else
+        {
+            if (detailVideoPlayer != null)
+                detailVideoPlayer.gameObject.SetActive(false);
+            
+            if (detailGameplayImage != null && booth.gameplayImage != null)
+            {
+                detailGameplayImage.sprite = booth.gameplayImage;
+                detailGameplayImage.gameObject.SetActive(true);
+            }
+        }
+
         // Setup enemy icons
         SetupIconContainer(detailEnemyIconsContainer, booth.enemyIcons);
         

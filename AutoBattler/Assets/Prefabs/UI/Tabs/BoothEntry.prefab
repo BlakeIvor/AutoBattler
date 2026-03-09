@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 181793036574344631}
   - component: {fileID: 5401785902014358186}
   m_Layer: 5
-  m_Name: Thumbnail
+  m_Name: ThumbnailImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -160,7 +160,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6111015171196568957, guid: 0d891b9c430d094428a6c40783750f67, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

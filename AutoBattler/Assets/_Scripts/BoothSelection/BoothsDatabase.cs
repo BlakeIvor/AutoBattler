@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Video;
 
 [CreateAssetMenu(fileName = "BoothsDatabase", menuName = "ScriptableObjects/BoothsDatabase", order = 1)]
 public class BoothsDatabase : ScriptableObject
@@ -32,6 +33,7 @@ public class BoothData
     public string description;
     public Sprite boothImage;
     public Sprite gameplayImage;
+    public VideoClip previewVideo;
     public Encounter[] encounters;
     public string sceneToLoad;
     public int recommendedLevel;
@@ -40,7 +42,7 @@ public class BoothData
     public Sprite[] enemyIcons = new Sprite[3];
     public Sprite[] rareGearIcons = new Sprite[3];
     
-    public BoothData(string name, string desc, Sprite image, string sceneToLoad)
+    public BoothData(string name, string desc, Sprite image, string sceneToLoad, VideoClip previewVideo)
     {
         boothName = name;
         description = desc;
@@ -49,5 +51,6 @@ public class BoothData
         recommendedLevel = 1;
         enemyIcons = new Sprite[3];
         rareGearIcons = new Sprite[3];
+        this.previewVideo = previewVideo;
     }
 }
