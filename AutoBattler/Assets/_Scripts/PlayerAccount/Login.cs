@@ -34,6 +34,9 @@ public class Login : MonoBehaviour
     
     [Tooltip("Button to submit login")]
     public Button submitLoginButton;
+    
+    [Tooltip("Button to go back to initial choice")]
+    public Button backButtonLogin;
 
     [Header("UI References - Create Account Panel")]
     [Tooltip("Panel for creating a new account")]
@@ -50,6 +53,9 @@ public class Login : MonoBehaviour
     
     [Tooltip("Button to submit account creation")]
     public Button submitCreateAccountButton;
+    
+    [Tooltip("Button to go back to initial choice")]
+    public Button backButtonCreate;
     
     [Header("UI References - Shared")]
     [Tooltip("Text to display login status/errors")]
@@ -114,6 +120,17 @@ public class Login : MonoBehaviour
         if (submitCreateAccountButton != null)
         {
             submitCreateAccountButton.onClick.AddListener(OnSubmitCreateAccount);
+        }
+        
+        // Setup back buttons
+        if (backButtonLogin != null)
+        {
+            backButtonLogin.onClick.AddListener(OnBackToInitialChoice);
+        }
+        
+        if (backButtonCreate != null)
+        {
+            backButtonCreate.onClick.AddListener(OnBackToInitialChoice);
         }
         
         // Setup password fields as password type
@@ -616,6 +633,32 @@ public class Login : MonoBehaviour
         {
             panel.SetActive(true);
         }
+    }
+    
+    /// <summary>
+    /// Show initial choice buttons
+    /// </summary>
+    private void ShowInitialButtons()
+    {
+        if (showLoginButton != null)
+        {
+            showLoginButton.gameObject.SetActive(true);
+        }
+        
+        if (showCreateAccountButton != null)
+        {
+            showCreateAccountButton.gameObject.SetActive(true);
+        }
+    }
+    
+    /// <summary>
+    /// Handle back button click - return to initial choice screen
+    /// </summary>
+    private void OnBackToInitialChoice()
+    {
+        HideAllPanels();
+        ShowInitialButtons();
+        UpdateStatusText("Please login or create an account", false);
     }
     
     /// <summary>
