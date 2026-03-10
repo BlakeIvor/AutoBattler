@@ -7,27 +7,51 @@ using System.Text;
 
 /// <summary>
 /// Handles user authentication, account creation, and login management.
-/// Supports both offline (local SQLite) and online modes.
+/// Supports both offline and online modes.
 /// </summary>
 public class Login : MonoBehaviour
 {
     [Header("Online/Offline Mode")]
-    [Tooltip("Set to true for online server authentication (not implemented yet). False for local SQLite authentication.")]
+    [Tooltip("Set to true for online server authentication (not implemented yet). False for local JSON authentication.")]
     public bool isOnlineMode = false;
     
-    [Header("UI References")]
-    [Tooltip("Input field for username")]
-    public TMP_InputField usernameInput;
+    [Header("UI References - Initial Choice")]
+    [Tooltip("Button to show login panel")]
+    public Button showLoginButton;
     
-    [Tooltip("Input field for password")]
-    public TMP_InputField passwordInput;
+    [Tooltip("Button to show create account panel")]
+    public Button showCreateAccountButton;
     
-    [Tooltip("Button to create new account")]
-    public Button createAccountButton;
+    [Header("UI References - Login Panel")]
+    [Tooltip("Panel for logging into existing account")]
+    public GameObject loginPanel;
     
-    [Tooltip("Button to login to existing account")]
-    public Button loginButton;
+    [Tooltip("Input field for username on login panel")]
+    public TMP_InputField usernameInputLogin;
     
+    [Tooltip("Input field for password on login panel")]
+    public TMP_InputField passwordInputLogin;
+    
+    [Tooltip("Button to submit login")]
+    public Button submitLoginButton;
+
+    [Header("UI References - Create Account Panel")]
+    [Tooltip("Panel for creating a new account")]
+    public GameObject createAccountPanel;
+    
+    [Tooltip("Input field for username on create account panel")]
+    public TMP_InputField usernameInputCreate;
+
+    [Tooltip("Input field for password on create account panel")]
+    public TMP_InputField passwordInputCreate;
+    
+    [Tooltip("Input field for password confirmation on create account panel")]
+    public TMP_InputField passwordConfirmInputCreate;
+    
+    [Tooltip("Button to submit account creation")]
+    public Button submitCreateAccountButton;
+    
+    [Header("UI References - Shared")]
     [Tooltip("Text to display login status/errors")]
     public TextMeshProUGUI statusText;
     
@@ -37,9 +61,6 @@ public class Login : MonoBehaviour
     
     [Tooltip("Scene to load after account creation (new account)")]
     public string createAccountSceneName = "ClassPicker";
-    
-    [Tooltip("GameObject to activate after successful login (if staying in same scene)")]
-    public GameObject nextUIPanel;
     
     // Current user information
     public static string CurrentUsername { get; private set; }
@@ -73,22 +94,46 @@ public class Login : MonoBehaviour
 
     private void SetupUI()
     {
-        // Setup button listeners
-        if (createAccountButton != null)
+        // Setup initial choice buttons
+        if (showLoginButton != null)
         {
-            createAccountButton.onClick.AddListener(OnCreateAccountClicked);
+            showLoginButton.onClick.AddListener(OnShowLoginPanel);
         }
         
-        if (loginButton != null)
+        if (showCreateAccountButton != null)
         {
-            loginButton.onClick.AddListener(OnLoginClicked);
+            showCreateAccountButton.onClick.AddListener(OnShowCreateAccountPanel);
         }
         
-        // Setup password field
-        if (passwordInput != null)
+        // Setup submit buttons
+        if (submitLoginButton != null)
         {
-            passwordInput.contentType = TMP_InputField.ContentType.Password;
+            submitLoginButton.onClick.AddListener(OnSubmitLogin);
         }
+        
+        if (submitCreateAccountButton != null)
+        {
+            submitCreateAccountButton.onClick.AddListener(OnSubmitCreateAccount);
+        }
+        
+        // Setup password fields as password type
+        if (passwordInputLogin != null)
+        {
+            passwordInputLogin.contentType = TMP_InputField.ContentType.Password;
+        }
+        
+        if (passwordInputCreate != null)
+        {
+            passwordInputCreate.contentType = TMP_InputField.ContentType.Password;
+        }
+        
+        if (passwordConfirmInputCreate != null)
+        {
+            passwordConfirmInputCreate.contentType = TMP_InputField.ContentType.Password;
+        }
+        
+        // Initialize panels - hide both initially
+        HideAllPanels();
         
         // Clear status text
         UpdateStatusText("Please login or create an account", false);
@@ -98,38 +143,64 @@ public class Login : MonoBehaviour
     }
     
     /// <summary>
-    /// Handle create account button click
+    /// Show the login panel and hide initial buttons
     /// </summary>
-    private void OnCreateAccountClicked()
+    private void OnShowLoginPanel()
     {
-        if (!ValidateInputs())
-            return;
-            
-        string username = usernameInput.text.Trim();
-        string password = passwordInput.text;
+        HideInitialButtons();
+        ShowPanel(loginPanel);
+        UpdateStatusText("", false);
         
-        Debug.Log($"[Login] Creating account for user: {username}");
-        
-        if (isOnlineMode)
+        if (usernameInputLogin != null)
         {
-            CreateAccountOnline(username, password);
+            usernameInputLogin.text = "";
+            usernameInputLogin.Select();
+            usernameInputLogin.ActivateInputField();
         }
-        else
+        
+        if (passwordInputLogin != null)
         {
-            CreateAccountOffline(username, password);
+            passwordInputLogin.text = "";
         }
     }
     
     /// <summary>
-    /// Handle login button click
+    /// Show the create account panel and hide initial buttons
     /// </summary>
-    private void OnLoginClicked()
+    private void OnShowCreateAccountPanel()
     {
-        if (!ValidateInputs())
+        HideInitialButtons();
+        ShowPanel(createAccountPanel);
+        UpdateStatusText("", false);
+        
+        if (usernameInputCreate != null)
+        {
+            usernameInputCreate.text = "";
+            usernameInputCreate.Select();
+            usernameInputCreate.ActivateInputField();
+        }
+        
+        if (passwordInputCreate != null)
+        {
+            passwordInputCreate.text = "";
+        }
+        
+        if (passwordConfirmInputCreate != null)
+        {
+            passwordConfirmInputCreate.text = "";
+        }
+    }
+    
+    /// <summary>
+    /// Handle submit login button click
+    /// </summary>
+    private void OnSubmitLogin()
+    {
+        if (!ValidateLoginInputs())
             return;
             
-        string username = usernameInput.text.Trim();
-        string password = passwordInput.text;
+        string username = usernameInputLogin.text.Trim();
+        string password = passwordInputLogin.text;
         
         Debug.Log($"[Login] Attempting login for user: {username}");
         
@@ -144,18 +215,76 @@ public class Login : MonoBehaviour
     }
     
     /// <summary>
-    /// Validate username and password inputs
+    /// Handle submit create account button click
     /// </summary>
-    private bool ValidateInputs()
+    private void OnSubmitCreateAccount()
     {
-        if (usernameInput == null || passwordInput == null)
+        if (!ValidateCreateAccountInputs())
+            return;
+            
+        string username = usernameInputCreate.text.Trim();
+        string password = passwordInputCreate.text;
+        
+        Debug.Log($"[Login] Creating account for user: {username}");
+        
+        if (isOnlineMode)
+        {
+            CreateAccountOnline(username, password);
+        }
+        else
+        {
+            CreateAccountOffline(username, password);
+        }
+    }
+    
+    /// <summary>
+    /// Validate login inputs
+    /// </summary>
+    private bool ValidateLoginInputs()
+    {
+        if (usernameInputLogin == null || passwordInputLogin == null)
         {
             UpdateStatusText("UI components not properly assigned", true);
             return false;
         }
         
-        string username = usernameInput.text.Trim();
-        string password = passwordInput.text;
+        return ValidateCredentials(usernameInputLogin.text, passwordInputLogin.text);
+    }
+    
+    /// <summary>
+    /// Validate create account inputs including password confirmation
+    /// </summary>
+    private bool ValidateCreateAccountInputs()
+    {
+        if (usernameInputCreate == null || passwordInputCreate == null || passwordConfirmInputCreate == null)
+        {
+            UpdateStatusText("UI components not properly assigned", true);
+            return false;
+        }
+        
+        string password = passwordInputCreate.text;
+        string passwordConfirm = passwordConfirmInputCreate.text;
+        
+        if (!ValidateCredentials(usernameInputCreate.text, password))
+        {
+            return false;
+        }
+        
+        if (password != passwordConfirm)
+        {
+            UpdateStatusText("Passwords do not match", true);
+            return false;
+        }
+        
+        return true;
+    }
+    
+    /// <summary>
+    /// Validate username and password meet requirements
+    /// </summary>
+    private bool ValidateCredentials(string username, string password)
+    {
+        username = username?.Trim() ?? "";
         
         if (string.IsNullOrEmpty(username))
         {
@@ -318,12 +447,6 @@ public class Login : MonoBehaviour
             Debug.Log($"[Login] Loading scene: {targetScene} (New Account: {isNewAccount})");
             UnityEngine.SceneManagement.SceneManager.LoadScene(targetScene);
         }
-        else if (nextUIPanel != null)
-        {
-            Debug.Log("[Login] Activating next UI panel");
-            nextUIPanel.SetActive(true);
-            gameObject.SetActive(false);
-        }
         else
         {
             Debug.LogWarning("[Login] No navigation target configured");
@@ -451,32 +574,120 @@ public class Login : MonoBehaviour
     }
 
     /// <summary>
+    /// Hide all panels
+    /// </summary>
+    private void HideAllPanels()
+    {
+        if (loginPanel != null)
+        {
+            loginPanel.SetActive(false);
+        }
+        
+        if (createAccountPanel != null)
+        {
+            createAccountPanel.SetActive(false);
+        }
+    }
+    
+    /// <summary>
+    /// Hide initial choice buttons
+    /// </summary>
+    private void HideInitialButtons()
+    {
+        if (showLoginButton != null)
+        {
+            showLoginButton.gameObject.SetActive(false);
+        }
+        
+        if (showCreateAccountButton != null)
+        {
+            showCreateAccountButton.gameObject.SetActive(false);
+        }
+    }
+    
+    /// <summary>
+    /// Show a specific panel
+    /// </summary>
+    private void ShowPanel(GameObject panel)
+    {
+        HideAllPanels();
+        
+        if (panel != null)
+        {
+            panel.SetActive(true);
+        }
+    }
+    
+    /// <summary>
     /// Handle Tab key press to navigate between username and password fields
     /// Should be removed when mobile only, but useful for testing on PC with keyboard input
     /// </summary>
     private void HandleTabNavigation()
     {
-        if (usernameInput == null || passwordInput == null)
+        // Handle login panel navigation
+        if (loginPanel != null && loginPanel.activeSelf)
+        {
+            HandleTabNavigationForPanel(usernameInputLogin, passwordInputLogin);
+        }
+        // Handle create account panel navigation
+        else if (createAccountPanel != null && createAccountPanel.activeSelf)
+        {
+            HandleTabNavigationForCreatePanel();
+        }
+    }
+    
+    /// <summary>
+    /// Handle Tab navigation for a two-field panel (username and password)
+    /// </summary>
+    private void HandleTabNavigationForPanel(TMP_InputField usernameField, TMP_InputField passwordField)
+    {
+        if (usernameField == null || passwordField == null)
             return;
     
-        // Check which field is currently focused
-        if (usernameInput.isFocused)
+        if (usernameField.isFocused)
         {
-            // Tab from username to password
-            passwordInput.Select();
-            passwordInput.ActivateInputField();
+            passwordField.Select();
+            passwordField.ActivateInputField();
         }
-        else if (passwordInput.isFocused)
+        else if (passwordField.isFocused)
         {
-            // Tab from password back to username
-            usernameInput.Select();
-            usernameInput.ActivateInputField();
+            usernameField.Select();
+            usernameField.ActivateInputField();
         }
         else
         {
-            // Nothing focused, focus username
-            usernameInput.Select();
-            usernameInput.ActivateInputField();
+            usernameField.Select();
+            usernameField.ActivateInputField();
+        }
+    }
+    
+    /// <summary>
+    /// Handle Tab navigation for create account panel (username, password, confirm)
+    /// </summary>
+    private void HandleTabNavigationForCreatePanel()
+    {
+        if (usernameInputCreate == null || passwordInputCreate == null || passwordConfirmInputCreate == null)
+            return;
+    
+        if (usernameInputCreate.isFocused)
+        {
+            passwordInputCreate.Select();
+            passwordInputCreate.ActivateInputField();
+        }
+        else if (passwordInputCreate.isFocused)
+        {
+            passwordConfirmInputCreate.Select();
+            passwordConfirmInputCreate.ActivateInputField();
+        }
+        else if (passwordConfirmInputCreate.isFocused)
+        {
+            usernameInputCreate.Select();
+            usernameInputCreate.ActivateInputField();
+        }
+        else
+        {
+            usernameInputCreate.Select();
+            usernameInputCreate.ActivateInputField();
         }
     }
 
@@ -485,25 +696,60 @@ public class Login : MonoBehaviour
     /// </summary>
     private void SetupInputFieldSubmission()
     {
-        // When Enter is pressed on username field, move to password
-        if (usernameInput != null)
+        // Login panel - username to password
+        if (usernameInputLogin != null)
         {
-            usernameInput.onSubmit.AddListener((text) =>
+            usernameInputLogin.onSubmit.AddListener((text) =>
             {
-                if (passwordInput != null)
+                if (passwordInputLogin != null)
                 {
-                    passwordInput.Select();
-                    passwordInput.ActivateInputField();
+                    passwordInputLogin.Select();
+                    passwordInputLogin.ActivateInputField();
                 }
             });
         }
         
-        // When Enter is pressed on password field, attempt login
-        if (passwordInput != null)
+        // Login panel - password submits login
+        if (passwordInputLogin != null)
         {
-            passwordInput.onSubmit.AddListener((text) =>
+            passwordInputLogin.onSubmit.AddListener((text) =>
             {
-                OnLoginClicked();
+                OnSubmitLogin();
+            });
+        }
+        
+        // Create account panel - username to password
+        if (usernameInputCreate != null)
+        {
+            usernameInputCreate.onSubmit.AddListener((text) =>
+            {
+                if (passwordInputCreate != null)
+                {
+                    passwordInputCreate.Select();
+                    passwordInputCreate.ActivateInputField();
+                }
+            });
+        }
+        
+        // Create account panel - password to confirm
+        if (passwordInputCreate != null)
+        {
+            passwordInputCreate.onSubmit.AddListener((text) =>
+            {
+                if (passwordConfirmInputCreate != null)
+                {
+                    passwordConfirmInputCreate.Select();
+                    passwordConfirmInputCreate.ActivateInputField();
+                }
+            });
+        }
+        
+        // Create account panel - confirm submits account creation
+        if (passwordConfirmInputCreate != null)
+        {
+            passwordConfirmInputCreate.onSubmit.AddListener((text) =>
+            {
+                OnSubmitCreateAccount();
             });
         }
     }
