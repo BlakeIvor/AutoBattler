@@ -262,7 +262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
-  m_EffectDistance: {x: 20, y: -10}
+  m_EffectDistance: {x: 10, y: -6}
   m_UseGraphicAlpha: 1
 --- !u!114 &-7709597548477513048
 MonoBehaviour:

@@ -157,6 +157,9 @@ public class CombatManager : MonoBehaviour
             {
                 remainingWaves = new List<EnemyWave>(selectedEncounter.wavesList);
                 Debug.Log($"[CombatManager] Loaded {remainingWaves.Count} waves from BoothSelection");
+                // Consume and clear the booth selection so menus can be reused
+                BoothSelection.Instance.ClearSelection();
+                Debug.Log("[CombatManager] BoothSelection consumed and cleared");
                 return;
             }
             else
@@ -199,7 +202,7 @@ public class CombatManager : MonoBehaviour
             
             // Create random spawn offset around spawn point
             Vector2 offset2D = Random.insideUnitCircle * 1.5f;
-            Vector3 offset = new Vector3(offset2D.x, 0f, offset2D.y);
+            Vector3 offset = new Vector3(offset2D.x, 0f, Mathf.Clamp(offset2D.y, -1f, 1f));
             
             Vector3 basePos = spawnPoint != null ? spawnPoint.position : Vector3.zero;
             Vector3 pos = basePos + offset;

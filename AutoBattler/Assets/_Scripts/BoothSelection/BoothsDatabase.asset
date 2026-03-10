@@ -17,6 +17,7 @@ MonoBehaviour:
     description: This is a game about confronting your fears of waiting in lines
     boothImage: {fileID: 713582625708101248, guid: fa97e26f0ce377d48b9d1e3e5450ea6f, type: 3}
     gameplayImage: {fileID: 713582625708101248, guid: fa97e26f0ce377d48b9d1e3e5450ea6f, type: 3}
+    previewVideo: {fileID: 0}
     encounters:
     - {fileID: 11400000, guid: 9263e0881962ea241b992bf2d2162895, type: 2}
     sceneToLoad: BaseEncounter
@@ -33,6 +34,7 @@ MonoBehaviour:
     description: GOOD LUCK
     boothImage: {fileID: 6111015171196568957, guid: 0d891b9c430d094428a6c40783750f67, type: 3}
     gameplayImage: {fileID: 6111015171196568957, guid: 0d891b9c430d094428a6c40783750f67, type: 3}
+    previewVideo: {fileID: 0}
     encounters:
     - {fileID: 11400000, guid: 817609a167bdcd14199d3af8d10a0064, type: 2}
     sceneToLoad: BaseEncounter
@@ -49,6 +51,7 @@ MonoBehaviour:
     description: Rest in peace....
     boothImage: {fileID: 6111015171196568957, guid: 0d891b9c430d094428a6c40783750f67, type: 3}
     gameplayImage: {fileID: 6111015171196568957, guid: 0d891b9c430d094428a6c40783750f67, type: 3}
+    previewVideo: {fileID: 0}
     encounters:
     - {fileID: 11400000, guid: 75a310cea127ca5458efcb22d452a30e, type: 2}
     sceneToLoad: BaseEncounter
@@ -57,6 +60,22 @@ MonoBehaviour:
     - {fileID: 3067605843849061347, guid: 13d98acad9d025d4fb90193a4bbcb793, type: 3}
     - {fileID: -88347386277330300, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
     - {fileID: 7182659185441343069, guid: 0ff3415838ad2ab41a59b9ae3a0f4124, type: 3}
+    rareGearIcons:
+    - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
+    - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+    - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}
+  - boothName: Bellicose
+    description: Bellicose Ultimate Fighting!
+    boothImage: {fileID: 3075022854822114701, guid: 111f507e00af31a4b8aed16e96e5c627, type: 3}
+    gameplayImage: {fileID: -1273859110797988499, guid: 22a084fc230a54d4f8211b5bba715998, type: 3}
+    previewVideo: {fileID: 0}
+    encounters:
+    - {fileID: 11400000, guid: 013da1554425a4e49ab1794430d08bf7, type: 2}
+    sceneToLoad: BaseEncounter
+    recommendedLevel: 500
+    enemyIcons:
+    - {fileID: 3325057398698826545, guid: b6725f928f797c345badc28369990acd, type: 3}
+    - {fileID: 6423512113054575896, guid: eec4d19309ca9334399f30ee5105bb23, type: 3}
     rareGearIcons:
     - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
     - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}

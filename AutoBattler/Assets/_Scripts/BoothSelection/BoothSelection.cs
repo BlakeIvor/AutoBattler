@@ -30,13 +30,22 @@ public class BoothSelection : MonoBehaviour
     
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // Clear selection after booth scene loads so it can be reused
-        if (!string.IsNullOrEmpty(selectedBoothName))
+        // Keep selection until explicitly cleared by consumer (e.g., CombatManager)
+        Debug.Log($"[BoothSelection] Scene loaded: {scene.name} - keeping current selection: {selectedBoothName}");
+    }
+
+    /// <summary>
+    /// Clear the currently selected booth/encounter so the manager can reuse selection later.
+    /// Call this after the selected encounter has been consumed (e.g., by CombatManager).
+    /// </summary>
+    public void ClearSelection()
+    {
+        if (!string.IsNullOrEmpty(selectedBoothName) || selectedEncounter != null)
         {
-            Debug.Log($"[BoothSelection] Booth scene loaded, clearing selection: {selectedBoothName}");
-            selectedBoothName = null;
-            selectedEncounter = null;
+            Debug.Log($"[BoothSelection] Clearing selection: {selectedBoothName}");
         }
+        selectedBoothName = null;
+        selectedEncounter = null;
     }
 
     public bool SelectBooth(string boothName)
