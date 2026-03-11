@@ -22,14 +22,14 @@ MonoBehaviour:
   movementDistance: 2
   movementSpeed: 8
   movementDuration: 0
-  stopDistance: 1
-  directionOffset: {x: 0, y: 0}
+  stopDistance: 2
+  directionOffset: {x: 0, y: -10}
   movementCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 0
+      time: 0.38750076
+      value: -0.004760742
       inSlope: 0
       outSlope: 0
       tangentMode: 0
