@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: fcfc0ed0b9e8f4c56959167fed7d1548
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3047400840849379534
+    second: bigbighands_0
+  - first:
+      213: 6426857041780654034
+    second: bigbighands_1
+  - first:
+      213: 7994247378272305539
+    second: bigbighands_2
+  - first:
+      213: -3338913333871172989
+    second: bigbighands_3
+  - first:
+      213: -6717986166784140182
+    second: bigbighands_4
+  - first:
+      213: 3904997596090849436
+    second: bigbighands_5
+  - first:
+      213: 6932714030851022633
+    second: bigbighands_6
+  - first:
+      213: 334655878733846992
+    second: bigbighands_7
+  - first:
+      213: 5555757212412063557
+    second: bigbighands_8
+  - first:
+      213: 5564353043261231205
+    second: bigbighands_9
+  - first:
+      213: -3826213560045742073
+    second: bigbighands_10
+  - first:
+      213: -9044410416632980728
+    second: bigbighands_11
+  - first:
+      213: 4408386198261155503
+    second: bigbighands_12
+  - first:
+      213: 6427938615895765665
+    second: bigbighands_13
+  - first:
+      213: -9191787364687590837
+    second: bigbighands_14
+  - first:
+      213: -8333584492451866252
+    second: bigbighands_15
+  - first:
+      213: -2124834608648476739
+    second: bigbighands_16
+  - first:
+      213: -651240703890518183
+    second: bigbighands_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bigbighands_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 702
+        height: 1501
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f22f0c41575b5d0800000000000000
+      internalID: -3047400840849379534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_1
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 0
+        width: 802
+        height: 1126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dfbd85bd68c03950800000000000000
+      internalID: 6426857041780654034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_2
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 0
+        width: 802
+        height: 1600
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381c48c92a541fe60800000000000000
+      internalID: 7994247378272305539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_3
+      rect:
+        serializedVersion: 2
+        x: 2399
+        y: 0
+        width: 802
+        height: 1051
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3822bce530cc9a1d0800000000000000
+      internalID: -3338913333871172989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_4
+      rect:
+        serializedVersion: 2
+        x: 3199
+        y: 0
+        width: 802
+        height: 1501
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cd7dabc2be4c2a0800000000000000
+      internalID: -6717986166784140182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_5
+      rect:
+        serializedVersion: 2
+        x: 4074
+        y: 0
+        width: 727
+        height: 976
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98dfb3cf96513630800000000000000
+      internalID: 3904997596090849436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_6
+      rect:
+        serializedVersion: 2
+        x: 4799
+        y: 0
+        width: 802
+        height: 1401
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92fdd321ea2f53060800000000000000
+      internalID: 6932714030851022633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_7
+      rect:
+        serializedVersion: 2
+        x: 5649
+        y: 0
+        width: 727
+        height: 1276
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d95de5afbfe4a400800000000000000
+      internalID: 334655878733846992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_8
+      rect:
+        serializedVersion: 2
+        x: 6399
+        y: 0
+        width: 802
+        height: 1276
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54fa220cfb30a1d40800000000000000
+      internalID: 5555757212412063557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_9
+      rect:
+        serializedVersion: 2
+        x: 7249
+        y: 0
+        width: 727
+        height: 1526
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56013749c9d883d40800000000000000
+      internalID: 5564353043261231205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_10
+      rect:
+        serializedVersion: 2
+        x: 7999
+        y: 0
+        width: 802
+        height: 1276
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 708d0be0a0f86eac0800000000000000
+      internalID: -3826213560045742073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_11
+      rect:
+        serializedVersion: 2
+        x: 8799
+        y: 0
+        width: 802
+        height: 1600
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b9fb935accb7280800000000000000
+      internalID: -9044410416632980728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_12
+      rect:
+        serializedVersion: 2
+        x: 9599
+        y: 0
+        width: 802
+        height: 1101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6471404ebbd2d30800000000000000
+      internalID: 4408386198261155503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_13
+      rect:
+        serializedVersion: 2
+        x: 10399
+        y: 0
+        width: 802
+        height: 1501
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2bb7e4d10a43950800000000000000
+      internalID: 6427938615895765665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_14
+      rect:
+        serializedVersion: 2
+        x: 11224
+        y: 0
+        width: 702
+        height: 1001
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a4fdc8716307080800000000000000
+      internalID: -9191787364687590837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_15
+      rect:
+        serializedVersion: 2
+        x: 11999
+        y: 0
+        width: 802
+        height: 1401
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479d3bdae09295c80800000000000000
+      internalID: -8333584492451866252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_16
+      rect:
+        serializedVersion: 2
+        x: 12824
+        y: 0
+        width: 702
+        height: 1301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db72d096e221382e0800000000000000
+      internalID: -2124834608648476739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bigbighands_17
+      rect:
+        serializedVersion: 2
+        x: 13574
+        y: 0
+        width: 802
+        height: 1251
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f845db70456f6f0800000000000000
+      internalID: -651240703890518183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bigbighands_0: -3047400840849379534
+      bigbighands_1: 6426857041780654034
+      bigbighands_10: -3826213560045742073
+      bigbighands_11: -9044410416632980728
+      bigbighands_12: 4408386198261155503
+      bigbighands_13: 6427938615895765665
+      bigbighands_14: -9191787364687590837
+      bigbighands_15: -8333584492451866252
+      bigbighands_16: -2124834608648476739
+      bigbighands_17: -651240703890518183
+      bigbighands_2: 7994247378272305539
+      bigbighands_3: -3338913333871172989
+      bigbighands_4: -6717986166784140182
+      bigbighands_5: 3904997596090849436
+      bigbighands_6: 6932714030851022633
+      bigbighands_7: 334655878733846992
+      bigbighands_8: 5555757212412063557
+      bigbighands_9: 5564353043261231205
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

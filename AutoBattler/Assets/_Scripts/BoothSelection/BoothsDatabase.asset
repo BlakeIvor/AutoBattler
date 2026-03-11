@@ -80,3 +80,18 @@ MonoBehaviour:
     - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
     - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
     - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}
+  - boothName: Menticide
+    description: Protect This Man From Himself
+    boothImage: {fileID: 3075022854822114701, guid: 111f507e00af31a4b8aed16e96e5c627, type: 3}
+    gameplayImage: {fileID: -1273859110797988499, guid: 22a084fc230a54d4f8211b5bba715998, type: 3}
+    previewVideo: {fileID: 0}
+    encounters:
+    - {fileID: 11400000, guid: 7bbcc92c872664fefa7cd34765e0cf03, type: 2}
+    sceneToLoad: BaseEncounter
+    recommendedLevel: 500
+    enemyIcons:
+    - {fileID: -963487690827363621, guid: 1f9321527173748708362088dbaff811, type: 3}
+    rareGearIcons:
+    - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
+    - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+    - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}
