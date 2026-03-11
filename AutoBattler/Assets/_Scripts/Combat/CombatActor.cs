@@ -31,6 +31,10 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     public CharacterVisual characterVisual;
     [Tooltip("Main character sprite for hover effects")]
     public SpriteRenderer characterSprite;
+
+    [Header("Animation")]
+    [Tooltip("Animator used for character rig animations. Assign an Animator to route animation triggers directly.")]
+    public Animator characterAnimator;
     
     [Header("Combat Stats")]
     public int currentHealth = 100;
@@ -80,6 +84,12 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         if (actorConfig != null)
         {
             actorConfig.ApplyToActor(this);
+        }
+
+        // Ensure animator fallback: if no animator was assigned in inspector, try to find one on the same GameObject
+        if (characterAnimator == null)
+        {
+            characterAnimator = GetComponent<Animator>();
         }
 
         // Initialize cooldown manager

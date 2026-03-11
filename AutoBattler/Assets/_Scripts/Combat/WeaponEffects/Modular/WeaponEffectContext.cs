@@ -41,8 +41,7 @@ namespace AutoBattlerCombat
         public int finalDamage;
         public bool damageWasApplied;
         
-        // Weapon type information for animations
-        public string weaponType;
+        // Animation action type (variation)
         public string actionType;
         
         // Movement tracking for multiple movement modules
@@ -67,8 +66,8 @@ namespace AutoBattlerCombat
             // Setup visual components
             SetupVisualComponents();
             
-            // Determine weapon and action types for animations
-            DetermineAnimationTypes();
+            // Default action type
+            actionType = "Swing1";
         }
         
         /// <summary>
@@ -88,10 +87,19 @@ namespace AutoBattlerCombat
         /// </summary>
         private void SetupVisualComponents()
         {
-            // Get character visual system
-            characterVisual = attacker.characterVisual;
-            characterAnimator = attacker.GetComponent<Animator>();
-            
+            // Prefer explicit CharacterVisual assigned on CombatActor, otherwise try to find in children
+            characterVisual = attacker.characterVisual != null ? attacker.characterVisual : attacker.GetComponentInChildren<CharacterVisual>();
+
+            // Prefer explicit animator assigned on CombatActor, otherwise try children then root
+            if (attacker.characterAnimator != null)
+            {
+                characterAnimator = attacker.characterAnimator;
+            }
+            else
+            {
+                characterAnimator = attacker.GetComponentInChildren<Animator>() ?? attacker.GetComponent<Animator>();
+            }
+
             Debug.Log($"[ModularWeaponContext] Setting up visuals for {attacker.actorName}:");
             Debug.Log($"  CharacterVisual: {(characterVisual != null ? "Found" : "NULL")}");
             Debug.Log($"  CharacterAnimator: {(characterAnimator != null ? "Found" : "NULL")}");
@@ -105,7 +113,9 @@ namespace AutoBattlerCombat
                 
                 if (weaponResolver != null)
                 {
-                    weaponRenderer = weaponResolver.GetComponent<SpriteRenderer>();
+                    // SpriteResolver may sit on a child; try to get SpriteRenderer safely
+                    var resolverGO = weaponResolver.gameObject;
+                    weaponRenderer = resolverGO.GetComponent<SpriteRenderer>();
                     weaponTransform = weaponResolver.transform;
                     
                     Debug.Log($"  WeaponRenderer: {(weaponRenderer != null ? "Found" : "NULL")}");
@@ -129,46 +139,6 @@ namespace AutoBattlerCombat
             {
                 Debug.Log($"[ModularWeaponContext] No CharacterVisual component found on {attacker.actorName}!");
             }
-        }
-        
-        /// <summary>
-        /// Determine weapon type and action type for animation triggers
-        /// </summary>
-        private void DetermineAnimationTypes()
-        {
-            string weaponName = "";
-            
-            if (weaponData is WeaponInstance weapon && weapon.ItemData != null)
-            {
-                weaponName = weapon.ItemData.displayName.ToLower();
-            }
-            
-            // Determine weapon type
-            if (weaponName.Contains("sword"))
-                weaponType = "Sword";
-            else if (weaponName.Contains("bow"))
-                weaponType = "Bow";
-            else if (weaponName.Contains("axe"))
-                weaponType = "Axe";
-            else if (weaponName.Contains("staff") || weaponName.Contains("wand"))
-                weaponType = "Staff";
-            else if (weaponName.Contains("dagger"))
-                weaponType = "Dagger";
-            else if (weaponName.Contains("mace"))
-                weaponType = "Mace";
-            else if (weaponName.Contains("spear"))
-                weaponType = "Spear";
-            else if (weaponName.Contains("hammer"))
-                weaponType = "Hammer";
-            else if (weaponName.Contains("crossbow"))
-                weaponType = "Crossbow";
-            else if (weaponName.Contains("lurch") || weaponName.Contains("ram") || weaponName.Contains("physical"))
-                weaponType = "Physical";
-            else
-                weaponType = "Generic";
-                
-            // Default action type (can be varied later)
-            actionType = "Swing1";
         }
         
         /// <summary>
@@ -220,7 +190,7 @@ namespace AutoBattlerCombat
         public string GetCharacterAnimationTrigger(string variation = null)
         {
             string variationSuffix = !string.IsNullOrEmpty(variation) ? variation : actionType;
-            return $"Attack_{weaponType}_{variationSuffix}";
+            return $"Attack_{variationSuffix}";
         }
         
         /// <summary>

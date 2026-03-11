@@ -16,9 +16,6 @@ namespace AutoBattlerCombat
         [Tooltip("Name of this animation set")]
         public string animationSetName;
         
-        [Tooltip("Type of weapon this animation is for")]
-        public WeaponType weaponType = WeaponType.Sword;
-        
         [Header("Character Animation")]
         [Tooltip("Animation clip for the character's body/rig")]
         public AnimationClip characterAnimation;
@@ -164,19 +161,6 @@ namespace AutoBattlerCombat
         
         [Tooltip("Should this sound play even if other sounds are playing?")]
         public bool allowOverlap = true;
-    }
-    
-    public enum WeaponType
-    {
-        Sword,
-        Bow,
-        Staff,
-        Axe,
-        Dagger,
-        Mace,
-        Spear,
-        Crossbow,
-        Wand
     }
     
     public enum AnimationEventType
