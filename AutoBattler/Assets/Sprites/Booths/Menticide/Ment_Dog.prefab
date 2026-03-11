@@ -281,6 +281,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5387030195496734586}
+  - {fileID: 7352586041527368552}
   m_Father: {fileID: 4727616532825827188}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1366889187926042597
@@ -777,7 +778,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7352586041527368552
 Transform:
   m_ObjectHideFlags: 0
@@ -786,12 +787,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4437130487468490975}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.027, y: 1.4518, z: 0}
-  m_LocalScale: {x: -0.1541, y: 0.945, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.473, y: 0.853, z: 0}
+  m_LocalScale: {x: -0.1541, y: 0.94500005, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4727616532825827188}
+  m_Father: {fileID: 858760356645594079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3665417131588507786
 SpriteRenderer:
@@ -1187,7 +1188,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3799403245066356103}
-  - {fileID: 7352586041527368552}
   - {fileID: 749410854618347996}
   - {fileID: 858760356645594079}
   m_Father: {fileID: 0}
