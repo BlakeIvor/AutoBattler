@@ -298,15 +298,25 @@ public class CharacterEquipmentScene : MonoBehaviour
         
         try
         {
-            UnequipItemWithUI(item.itemType);
+            // Get the currently tracked UI instance for this slot
+            var currentEquipped = GetEquippedItemInstance(item.itemType);
+            
+            // If it's a different instance, clean up the old one
+            if (currentEquipped != null && currentEquipped != item)
+            {
+                Destroy(currentEquipped.gameObject);
+            }
+            
+            // Update data and track THIS instance as the equipped item
             PlayerEquipmentManager.Instance.SetEquippedItem(item.itemType, item.ItemData);
             SetEquippedItemInstance(item.itemType, item);
             
+            // Update the equipment image from the item's icon
             var targetImage = GetEquipmentImage(item.itemType);
             if (targetImage != null)
             {
                 targetImage.sprite = item.GetIcon();
-                targetImage.enabled = true;
+                targetImage.enabled = targetImage.sprite != null;
             }
         }
         finally
