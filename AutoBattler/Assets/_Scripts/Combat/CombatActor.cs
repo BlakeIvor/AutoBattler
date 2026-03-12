@@ -477,17 +477,9 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // Trigger actor death event
         GameEvents.TriggerActorDied(this);
         
-        // Visual feedback
-        if (characterSprite != null)
-        {
-            var color = characterSprite.color;
-            color.a = 0.5f;
-            characterSprite.color = color;
-            originalCharacterColor = color; // Update stored color
-        }
-        
-        // Remove hover effect
-        isHovered = false;
+        // Optionally do a brief visual change here if needed, then destroy
+        // For now, immediately destroy the GameObject so the visual is removed
+        Destroy(gameObject);
     }
     
     /// <summary>

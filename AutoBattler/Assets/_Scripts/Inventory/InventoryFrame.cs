@@ -140,23 +140,17 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         Debug.Log("OnItemDropFail");
         
-        // Return the dragged item to its original position
+        // Return the dragged item to its original position without changing equipment data
         if (ItemInstance.selected != null && ItemInstance.selected.oldParentItem != null)
         {
             ItemInstance draggedItem = ItemInstance.selected;
             InventoryFrame originalSlot = draggedItem.oldParentItem;
             
-            // Return the item to its original slot
             originalSlot.storedItem = draggedItem;
             draggedItem.transform.SetParent(originalSlot.transform);
             draggedItem.parentItem = originalSlot;
             draggedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
             
-            // For equipment slots, we don't need to call EquipItemWithUI because:
-            // 1. The item never actually left the equipment system (drop failed)
-            // 2. The equipment data in PlayerEquipmentManager is still valid
-            // 3. Calling EquipItemWithUI would destroy and recreate the instance unnecessarily
-            // The item is already tracked in the equipment system, just restore the UI position
             Debug.Log($"OnItemDropFail: Item {draggedItem.itemType} returned to original slot {originalSlot.name}");
         }
         
@@ -168,7 +162,6 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         // Clear the item from its old parent if it exists (unless we're doing a swap)
         if (!skipClearOldParent && item.oldParentItem != null && item.oldParentItem != this)
         {
-            // Check if we're moving FROM an equipment slot TO an inventory slot
             bool movingFromEquipmentToInventory = (item.oldParentItem.acceptedItemType != ItemTypes.Any) && (this.acceptedItemType == ItemTypes.Any);
             
             if (movingFromEquipmentToInventory)
@@ -178,17 +171,14 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
                 // Clear the old parent's stored item reference
                 item.oldParentItem.ClearStoredItemReference();
                 
-                // Unequip from data and visuals but don't destroy the ItemInstance
                 var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
                 if (equipmentScene != null)
                 {
                     equipmentScene.UnequipItemWithoutDestroy(item.itemType);
                     
-                    // Also clear the equipment slot's internal UI reference to prevent duplicates
                     var oldEquipmentSlot = equipmentScene.GetEquipmentSlot(item.itemType);
                     if (oldEquipmentSlot != null && oldEquipmentSlot == item.oldParentItem)
                     {
-                        // Make sure the slot doesn't retain any reference to this item
                         oldEquipmentSlot.ClearStoredItemReference();
                     }
                 }
@@ -196,7 +186,6 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             else
             {
                 // Normal flow for inventory-to-inventory or equipment-to-equipment moves
-                // Just clear the reference without any special unequipping logic
                 item.oldParentItem.ClearStoredItemReference();
                 
                 // Only do full unequip logic if moving FROM an equipment slot TO a different equipment slot
@@ -211,7 +200,12 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         item.transform.SetParent(this.transform);
         item.parentItem = this;
         item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-        TryEquip(item);
+        
+        // IMPORTANT: if this is an equipment slot, always equip the item so PlayerEquipmentManager stays in sync
+        if (acceptedItemType != ItemTypes.Any)
+        {
+            EquipItem(item);
+        }
     }
 
     public void ClearStoredItem()
@@ -309,12 +303,8 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     private void TryEquip(ItemInstance item)
     {
-        Debug.Log("Trying to equip " + item.itemType.ToString() + " (oldParent: " + (item.oldParentItem != null ? item.oldParentItem.name : "null") + ")");
-        // Only equip if this is an equipment slot (not Any type) AND the item was dragged from somewhere else
-        if(acceptedItemType != ItemTypes.Any && item.oldParentItem != null) 
-        {
-            EquipItem(item);
-        }
+        // No longer used – equipping is handled directly in SetStoredItem for equipment slots
+        Debug.LogWarning("TryEquip called but equipping is now handled in SetStoredItem.");
     }
 
     /// <summary>

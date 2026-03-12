@@ -699,7 +699,7 @@ public class CombatManager : MonoBehaviour
         
         SetSelectedTarget(enemy);
     }
-
+    
     private IEnumerator HandleVictory()
     {
         yield return new WaitForSeconds(2f);
