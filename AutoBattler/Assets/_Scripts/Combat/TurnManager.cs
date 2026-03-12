@@ -23,13 +23,13 @@ public class TurnManager : MonoBehaviour
 
     [Header("Turn Settings")]
     [Tooltip("Delay before enemy acts (simulates thinking)")]
-    public float enemyThinkingDelay = 1.5f;
+    public float enemyThinkingDelay = 0.5f;
     
     [Tooltip("Delay before moving to next turn after action completes")]
     public float turnTransitionDelay = 0.5f;
     
     [Tooltip("Delay after turn ends to allow animations to complete")]
-    public float postTurnDelay = 2.0f;
+    public float postTurnDelay = 1.0f;
     
     [Header("Wave Settings")]
     [Tooltip("Duration to show wave announcement")]

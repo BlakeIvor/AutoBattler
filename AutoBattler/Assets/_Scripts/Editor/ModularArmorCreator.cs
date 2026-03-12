@@ -307,15 +307,17 @@ namespace AutoBattlerEditor
         
         private void SaveArmorData(ItemData itemData)
         {
-            string basePath = "Assets/Data/Production/Armor/";
+            string basePath = "Assets/Items/Armor/";
             
             // Create directory if it doesn't exist
-            CreateDirectoryIfNeeded("Assets/Data");
-            CreateDirectoryIfNeeded("Assets/Data/Production");
+            CreateDirectoryIfNeeded("Assets/Items");
+            CreateDirectoryIfNeeded("Assets/Items/Armor");
+            CreateDirectoryIfNeeded($"Assets/Items/Armor/{itemData.itemType}");
             CreateDirectoryIfNeeded(basePath);
-            
+            CreateDirectoryIfNeeded($"{basePath}/{armorName}");
+
             // Save the armor ItemData
-            string armorPath = $"{basePath}{armorName}_Armor.asset";
+            string armorPath = $"{basePath}/{itemData.itemType}/{armorName}/{armorName}_Armor.asset";
             AssetDatabase.CreateAsset(itemData, armorPath);
             
             // Save armor effect if it exists

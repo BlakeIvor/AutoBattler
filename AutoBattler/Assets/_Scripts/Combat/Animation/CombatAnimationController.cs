@@ -10,6 +10,8 @@ namespace AutoBattlerCombat
     /// <summary>
     /// Advanced animation controller that manages both character and item animations.
     /// Provides precise timing control and event coordination for production-quality combat.
+    /// Note: weapon-specific animation logic is now handled by the modular weapon effect system.
+    /// This controller only uses generic default animations and responds to events.
     /// </summary>
     [RequireComponent(typeof(Animator))]
     public class CombatAnimationController : MonoBehaviour
@@ -88,11 +90,12 @@ namespace AutoBattlerCombat
         #region Public Animation API
         
         /// <summary>
-        /// Play a weapon attack animation with full timing coordination
+        /// Play a weapon attack animation with full timing coordination.
+        /// Uses generic default melee/ranged animations. Specific animation timing is handled by modular weapon modules.
         /// </summary>
         public void PlayWeaponAttack(CombatActor target, bool isPrimary, Action<string> onComplete = null)
         {
-            // Get weapon data to determine animation
+            // Get weapon data to determine generic animation (melee vs ranged)
             ItemData weaponData = combatActor.GetEquippedItem(isPrimary ? ItemTypes.Primary : ItemTypes.Secondary);
             WeaponAnimationData animData = GetAnimationDataForWeapon(weaponData);
             
@@ -160,7 +163,7 @@ namespace AutoBattlerCombat
             StartCharacterAnimation(animData);
             StartItemAnimations(animData);
             
-            // Phase 2: Execute timed events
+            // Phase 2: Execute timed events (legacy timing data in WeaponAnimationData)
             yield return StartCoroutine(ExecuteTimedEvents(animData, target, actionName));
             
             // Phase 3: Cleanup and completion
@@ -354,21 +357,10 @@ namespace AutoBattlerCombat
         
         private WeaponAnimationData GetAnimationDataForWeapon(ItemData weaponData)
         {
-            if (weaponData?.weaponEffects != null)
-            {
-                foreach (var effect in weaponData.weaponEffects)
-                {
-                    // Check if this is an EnhancedWeaponEffect that might have animation data
-                    if (effect is EnhancedWeaponEffect enhancedEffect)
-                    {
-                        // For now, we'll use default animations
-                        // Later you could add animationData property to EnhancedWeaponEffect
-                        continue;
-                    }
-                }
-            }
+            // Legacy EnhancedWeaponEffect-based animation selection removed.
+            // ModularWeaponEffect modules now control weapon-specific animation behavior.
+            // This method only picks a generic melee vs ranged default.
             
-            // Fallback to default animations based on weapon type
             if (weaponData?.itemType == ItemTypes.Primary)
             {
                 // Determine if it's melee or ranged based on name or other properties

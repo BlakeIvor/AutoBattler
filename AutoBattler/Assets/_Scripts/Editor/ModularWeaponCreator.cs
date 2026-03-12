@@ -532,15 +532,15 @@ namespace AutoBattlerEditor
         
         private void SaveWeaponEffect(ModularWeaponEffect weaponEffect)
         {
-            string basePath = "Assets/Data/Production/Weapons/";
+            string basePath = "Assets/Items/Weapons/";
             
             // Create directory if it doesn't exist
-            EditorUtilities.CreateDirectoryIfNeeded("Assets/Data");
-            EditorUtilities.CreateDirectoryIfNeeded("Assets/Data/Production");
+            EditorUtilities.CreateDirectoryIfNeeded("Assets/Items");
+            EditorUtilities.CreateDirectoryIfNeeded("Assets/Items/Weapons");
             EditorUtilities.CreateDirectoryIfNeeded(basePath);
             
             // Save the main weapon effect
-            string weaponPath = $"{basePath}{weaponName}_Effect.asset";
+            string weaponPath = $"{basePath}/{weaponName}/{weaponName}_Effect.asset";
             AssetDatabase.CreateAsset(weaponEffect, weaponPath);
             
             // Save all modules as sub-assets
@@ -571,7 +571,7 @@ namespace AutoBattlerEditor
             itemData.cooldown = cooldown;
             itemData.weaponEffects = new CustomWeaponEffect[] { weaponEffect };
             
-            string itemPath = $"Assets/Data/Production/Weapons/{weaponName}_Item.asset";
+            string itemPath = $"Assets/Items/Weapons/{weaponName}/{weaponName}_Item.asset";
             AssetDatabase.CreateAsset(itemData, itemPath);
             AssetDatabase.SaveAssets();
             
