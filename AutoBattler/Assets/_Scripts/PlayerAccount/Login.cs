@@ -21,6 +21,9 @@ public class Login : MonoBehaviour
     
     [Tooltip("Button to show create account panel")]
     public Button showCreateAccountButton;
+
+    [Tooltip("Button to play as guest immediately (no additional input required)")]
+    public Button playAsGuestButton;
     
     [Header("UI References - Login Panel")]
     [Tooltip("Panel for logging into existing account")]
@@ -109,6 +112,11 @@ public class Login : MonoBehaviour
         if (showCreateAccountButton != null)
         {
             showCreateAccountButton.onClick.AddListener(OnShowCreateAccountPanel);
+        }
+
+        if (playAsGuestButton != null)
+        {
+            playAsGuestButton.onClick.AddListener(OnPlayAsGuest);
         }
         
         // Setup submit buttons
@@ -207,7 +215,31 @@ public class Login : MonoBehaviour
             passwordConfirmInputCreate.text = "";
         }
     }
-    
+
+    /// <summary>
+    /// Play as guest - create a temporary guest account with random credentials
+    /// Saved the same way as a normal created account by reusing CreateAccountOffline
+    /// </summary>
+    private void OnPlayAsGuest()
+    {
+        // Online guest creation not supported yet
+        if (isOnlineMode)
+        {
+            UpdateStatusText("Online guest login not supported", true);
+            Debug.LogWarning("[Login] Online guest login not implemented");
+            return;
+        }
+
+        // Generate random credentials
+        string guestName = $"Guest_{GenerateRandomDigits(8)}";
+        string guestPassword = GenerateRandomString(16);
+
+        Debug.Log($"[Login] Generating guest account: {guestName}");
+
+        // Reuse existing offline account creation to ensure the guest is saved identically
+        CreateAccountOffline(guestName, guestPassword);
+    }
+
     /// <summary>
     /// Handle submit login button click
     /// </summary>
@@ -620,6 +652,11 @@ public class Login : MonoBehaviour
         {
             showCreateAccountButton.gameObject.SetActive(false);
         }
+
+        if (playAsGuestButton != null)
+        {
+            playAsGuestButton.gameObject.SetActive(false);
+        }
     }
     
     /// <summary>
@@ -648,6 +685,11 @@ public class Login : MonoBehaviour
         if (showCreateAccountButton != null)
         {
             showCreateAccountButton.gameObject.SetActive(true);
+        }
+
+        if (playAsGuestButton != null)
+        {
+            playAsGuestButton.gameObject.SetActive(true);
         }
     }
     
@@ -795,5 +837,42 @@ public class Login : MonoBehaviour
                 OnSubmitCreateAccount();
             });
         }
+    }
+
+    /// <summary>
+    /// Generate a random numeric string of given length using a cryptographically secure RNG
+    /// </summary>
+    private string GenerateRandomDigits(int length)
+    {
+        const string digits = "0123456789";
+        return GenerateRandomFromCharset(digits, length);
+    }
+
+    /// <summary>
+    /// Generate a random alphanumeric string of given length using a cryptographically secure RNG
+    /// </summary>
+    private string GenerateRandomString(int length)
+    {
+        const string charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        return GenerateRandomFromCharset(charset, length);
+    }
+
+    private string GenerateRandomFromCharset(string charset, int length)
+    {
+        if (length <= 0) return "";
+        var result = new char[length];
+        var buffer = new byte[length * 4];
+        using (var rng = RandomNumberGenerator.Create())
+        {
+            rng.GetBytes(buffer);
+        }
+
+        for (int i = 0; i < length; i++)
+        {
+            uint value = BitConverter.ToUInt32(buffer, i * 4);
+            result[i] = charset[(int)(value % (uint)charset.Length)];
+        }
+
+        return new string(result);
     }
 }

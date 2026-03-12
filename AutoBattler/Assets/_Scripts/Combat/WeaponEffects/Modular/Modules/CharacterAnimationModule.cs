@@ -21,6 +21,25 @@ namespace AutoBattlerCombat
         
         [Tooltip("Should this reset other ongoing animations")]
         public bool interruptOtherAnimations = true;
+
+        [Header("Editor Preview")]
+        [Tooltip("Preview of the animation trigger that will be used. If Custom Trigger is set, that value is shown. Otherwise shows the pattern: Attack_<Variation> (e.g. Attack_Swing1).")]
+        [SerializeField]
+        private string previewTrigger = "";
+        
+        private void OnValidate()
+        {
+            // Update preview trigger shown in inspector
+            if (!string.IsNullOrEmpty(customAnimationTrigger))
+            {
+                previewTrigger = customAnimationTrigger;
+            }
+            else
+            {
+                // Show the actual trigger pattern used by the system: Attack_<Variation>
+                previewTrigger = $"Attack_{animationVariation}";
+            }
+        }
         
         public override void Execute(ModularWeaponContext context)
         {
@@ -31,6 +50,9 @@ namespace AutoBattlerCombat
             }
             
             string triggerName = GetAnimationTrigger(context);
+            
+            // Log the trigger to console for debugging (explicit message)
+            Debug.Log($"[CharacterAnimation] {moduleName} -> Attacker: {context.attacker.actorName} | Trigger: {triggerName} | UsingCustom: {!string.IsNullOrEmpty(customAnimationTrigger)}");
             
             // Stop other animations if requested
             if (interruptOtherAnimations)
@@ -45,7 +67,7 @@ namespace AutoBattlerCombat
         }
         
         /// <summary>
-        /// Get the animation trigger name using the standard convention
+        /// Get the animation trigger name using the standard naming convention
         /// </summary>
         private string GetAnimationTrigger(ModularWeaponContext context)
         {
@@ -54,7 +76,7 @@ namespace AutoBattlerCombat
                 return customAnimationTrigger;
             }
             
-            // Use the context's standard naming: Attack_WeaponType_Variation
+            // Use the context's standard naming: Attack_<Variation>
             return context.GetCharacterAnimationTrigger(animationVariation);
         }
         

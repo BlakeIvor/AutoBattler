@@ -78,7 +78,6 @@ namespace AutoBattlerEditor
     {
         [Header("Basic Weapon Info")]
         public string weaponName = "New Weapon";
-        public WeaponCategory weaponCategory = WeaponCategory.Sword;
         public ItemTypes weaponSlot = ItemTypes.Primary;
         public int attackPower = 10;
         public int cooldown = 1;
@@ -94,6 +93,7 @@ namespace AutoBattlerEditor
         
         [Header("Character Animation")]
         public string animationVariation = "Swing1"; // Swing1, Swing2, Thrust, Cast, Draw, etc.
+        public string customAnimationTrigger = ""; // New: explicit custom trigger string
         public float animationTime = 0f; // When to trigger character animation (0 = start)
         
         [Header("Weapon Sprite Animation")]
@@ -166,7 +166,6 @@ namespace AutoBattlerEditor
         {
             EditorGUILayout.LabelField("Basic Settings", EditorStyles.boldLabel);
             weaponName = EditorGUILayout.TextField("Weapon Name", weaponName);
-            weaponCategory = (WeaponCategory)EditorGUILayout.EnumPopup("Weapon Category", weaponCategory);
             weaponSlot = (ItemTypes)EditorGUILayout.EnumPopup("Equipment Slot", weaponSlot);
             attackPower = EditorGUILayout.IntField("Attack Power", attackPower);
             cooldown = EditorGUILayout.IntField("Cooldown (turns)", cooldown);
@@ -183,9 +182,10 @@ namespace AutoBattlerEditor
         {
             EditorGUILayout.LabelField("Character Animation", EditorStyles.boldLabel);
             animationVariation = EditorGUILayout.TextField("Animation Variation", animationVariation);
+            customAnimationTrigger = EditorGUILayout.TextField("Custom Animation Trigger", customAnimationTrigger);
             animationTime = EditorGUILayout.Slider("Trigger Time", animationTime, 0f, 1f);
             
-            string expectedTrigger = $"Attack_{weaponCategory}_{animationVariation}";
+            string expectedTrigger = !string.IsNullOrEmpty(customAnimationTrigger) ? customAnimationTrigger : $"Attack_{animationVariation}";
             EditorGUILayout.HelpBox($"Will trigger: {expectedTrigger}", MessageType.Info);
             EditorGUILayout.Space();
         }
@@ -393,7 +393,7 @@ namespace AutoBattlerEditor
         {
             ModularWeaponEffect weaponEffect = ScriptableObject.CreateInstance<ModularWeaponEffect>();
             weaponEffect.effectName = weaponName;
-            weaponEffect.description = string.IsNullOrEmpty(description) ? $"Modular {weaponCategory} weapon" : description;
+            weaponEffect.description = string.IsNullOrEmpty(description) ? $"A modular weapon" : description;
             weaponEffect.totalDuration = totalDuration;
             weaponEffect.useModuleTiming = true;
             
@@ -439,11 +439,14 @@ namespace AutoBattlerEditor
         {
             CharacterAnimationModule module = ScriptableObject.CreateInstance<CharacterAnimationModule>();
             module.moduleName = $"{weaponName} Character Animation";
-            module.description = $"Triggers {weaponCategory} character animation";
+            module.description = $"Triggers character animation";
             module.activationTime = animationTime;
             module.priority = 0;
             module.animationVariation = animationVariation;
             module.interruptOtherAnimations = true;
+            
+            // Use explicit custom trigger if provided, otherwise default to Attack_<variation>
+            module.customAnimationTrigger = !string.IsNullOrEmpty(customAnimationTrigger) ? customAnimationTrigger : $"Attack_{animationVariation}";
             
             // Apply conditions if specified
             if (useConditionalExecution)
@@ -485,7 +488,7 @@ namespace AutoBattlerEditor
         {
             ProjectileModule module = ScriptableObject.CreateInstance<ProjectileModule>();
             module.moduleName = $"{weaponName} Projectile";
-            module.description = $"Spawns {weaponCategory} projectile";
+            module.description = "Spawns projectile";
             module.activationTime = projectileSpawnTime;
             module.priority = 15;
             module.projectilePrefab = projectilePrefab;
@@ -563,7 +566,7 @@ namespace AutoBattlerEditor
             itemData.itemType = weaponSlot;
             itemData.icon = weaponIcon;
             itemData.description = string.IsNullOrEmpty(description) ? 
-                $"A {weaponCategory} with modular effects" : description;
+                $"A modular weapon" : description;
             itemData.effectValue = attackPower;
             itemData.cooldown = cooldown;
             itemData.weaponEffects = new CustomWeaponEffect[] { weaponEffect };
@@ -574,13 +577,5 @@ namespace AutoBattlerEditor
             
             Debug.Log($"? Created ItemData: {weaponName}");
         }
-    }
-    
-    /// <summary>
-    /// Weapon categories for animation naming
-    /// </summary>
-    public enum WeaponCategory
-    {
-        Sword, Bow, Axe, Staff, Dagger, Mace, Spear, Wand, Hammer, Crossbow, Physical
     }
 }
