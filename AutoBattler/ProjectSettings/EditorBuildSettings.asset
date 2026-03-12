@@ -6,25 +6,25 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Menus/Login.unity
+    path: Assets/_Scenes/Menus/Login.unity
     guid: 0b44af567e61b7d488c494693e6fb923
   - enabled: 1
-    path: Assets/Scenes/Menus/ClassSelection.unity
+    path: Assets/_Scenes/Menus/ClassSelection.unity
     guid: 50c392185bc63402cac6bb5709e8206f
   - enabled: 1
-    path: Assets/Scenes/Menus/Menus.unity
+    path: Assets/_Scenes/Menus/Menus.unity
     guid: 99ce4b5f5b26fd14caa93794ba2442d5
   - enabled: 1
-    path: Assets/Scenes/SceneAssets/BaseEncounter.unity
+    path: Assets/_Scenes/SceneAssets/BaseEncounter.unity
     guid: 9c2d86048d08cdd4fb07bbacf0db841a
   - enabled: 1
-    path: Assets/Scenes/Menus/Rewards.unity
+    path: Assets/_Scenes/Menus/Rewards.unity
     guid: 7f650b8415e8c7949aa6f05284d1b05a
   - enabled: 0
     path: Assets/Scenes/SceneAssets/BaseUIScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 0
-    path: Assets/Scenes/SceneAssets/CharacterEquipment.unity
+    path: Assets/_Scenes/SceneAssets/CharacterEquipment.unity
     guid: 8ce5f9919cb1cee4096714d7b8a30772
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
