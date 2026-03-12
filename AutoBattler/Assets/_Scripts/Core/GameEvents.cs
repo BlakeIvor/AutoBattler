@@ -6,6 +6,7 @@ public interface ICombatActor
     string actorName { get; }
     int currentHealth { get; }
     int maxHealth { get; }
+    Sprite icon { get; }
 }
 
 /// <summary>
