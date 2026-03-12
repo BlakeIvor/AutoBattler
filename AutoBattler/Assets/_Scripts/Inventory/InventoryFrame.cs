@@ -152,18 +152,12 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             draggedItem.parentItem = originalSlot;
             draggedItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
             
-            // Special handling for equipment slots - restore equipment tracking
-            if (originalSlot.acceptedItemType != ItemTypes.Any)
-            {
-                Debug.Log($"OnItemDropFail: Restoring equipment slot for {draggedItem.itemType}");
-                
-                var equipmentScene = FindFirstObjectByType<CharacterEquipmentScene>();
-                if (equipmentScene != null)
-                {
-                    // Re-equip the item to restore all tracking and visuals
-                    equipmentScene.EquipItemWithUI(draggedItem);
-                }
-            }
+            // For equipment slots, we don't need to call EquipItemWithUI because:
+            // 1. The item never actually left the equipment system (drop failed)
+            // 2. The equipment data in PlayerEquipmentManager is still valid
+            // 3. Calling EquipItemWithUI would destroy and recreate the instance unnecessarily
+            // The item is already tracked in the equipment system, just restore the UI position
+            Debug.Log($"OnItemDropFail: Item {draggedItem.itemType} returned to original slot {originalSlot.name}");
         }
         
         ItemInstance.selected = null;

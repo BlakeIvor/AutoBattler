@@ -7,9 +7,8 @@ using TMPro;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Modern combat encounter system using the new equipment instance architecture.
-/// Removed all legacy compatibility code and combat log system for cleaner implementation.
-/// Renamed from BaseEncounter to CombatManager.
+/// Turn-based combat encounter system.
+/// Manages combat flow using TurnManager and TurnQueue.
 /// </summary>
 public class CombatManager : MonoBehaviour
 {
@@ -27,11 +26,7 @@ public class CombatManager : MonoBehaviour
     
     [Header("UI - Combat Info")]
     public TextMeshProUGUI combatStatusText;
-    
-    [Header("Independent Timer Settings")]
-    public float playerActionInterval = 3f;
-    public float enemyActionInterval = 5f;
-    public GameObject[] playerTimeIndicators = new GameObject[3];
+    public TurnQueueUI turnQueueUI;
     
     [Header("Wave System")]
     public Transform spawnPoint;
@@ -40,6 +35,7 @@ public class CombatManager : MonoBehaviour
     public Encounter fallbackEncounter;
     
     private List<EnemyWave> remainingWaves = new List<EnemyWave>();
+    private int currentWaveNumber = 1;
     
     [Header("Settings")]
     public bool autoInitialize = true;
@@ -47,15 +43,8 @@ public class CombatManager : MonoBehaviour
     [Tooltip("Scene to load after victory (all waves defeated)")]
     public string victorySceneName = "Rewards";
     
-    // Independent timer state
-    private float playerTimer;
-    private bool playerTimerActive = false;
-    private CombatAction playerPendingAction = null;
-    private Dictionary<CombatActor, float> enemyTimers = new Dictionary<CombatActor, float>();
-    private Dictionary<CombatActor, bool> enemyTimersActive = new Dictionary<CombatActor, bool>();
-    private Dictionary<CombatActor, CombatAction> enemyPendingActions = new Dictionary<CombatActor, CombatAction>();
-    
     // Systems
+    private TurnManager turnManager;
     private CombatActor selectedTarget;
     
     // State
@@ -64,8 +53,18 @@ public class CombatManager : MonoBehaviour
     private bool isVictory = false;
     private bool isDefeat = false;
     
+    
     private void Start()
     {
+        // Create turn manager
+        turnManager = gameObject.AddComponent<TurnManager>();
+        
+        // Subscribe to turn manager events
+        turnManager.OnWaitingForPlayerAction += OnPlayerTurnStarted;
+        turnManager.OnActionExecutionStarted += OnActionStarted;
+        turnManager.OnActionExecutionCompleted += OnActionCompleted;
+        turnManager.OnStateChanged += OnTurnStateChanged;
+        
         // Check if GameManager is ready
         if (GameManager.Instance != null && GameManager.Instance.IsReady)
         {
@@ -86,6 +85,15 @@ public class CombatManager : MonoBehaviour
         {
             player.CooldownManager.OnCooldownsChanged -= UpdateCooldownUI;
             player.CooldownManager.OnCooldownsChanged -= UpdateButtonStates;
+        }
+        
+        // Unsubscribe from turn manager events
+        if (turnManager != null)
+        {
+            turnManager.OnWaitingForPlayerAction -= OnPlayerTurnStarted;
+            turnManager.OnActionExecutionStarted -= OnActionStarted;
+            turnManager.OnActionExecutionCompleted -= OnActionCompleted;
+            turnManager.OnStateChanged -= OnTurnStateChanged;
         }
     }
     
@@ -297,54 +305,32 @@ public class CombatManager : MonoBehaviour
         UpdateCombatStatusUI();
     }
     
+    
     private void StartCombat()
     {
         AutoSelectFirstEnemy();
         combatActive = true;
+        
+        // Initialize turn-based combat
+        turnManager.Initialize(player, enemies);
+        
+        // Initialize turn queue UI
+        if (turnQueueUI != null)
+        {
+            turnQueueUI.Initialize(turnManager.Queue);
+        }
+        
         UpdateCombatStatusUI();
-        
-        // Start player timer
-        StartPlayerTimer();
-        
-        // Start enemy timers for all alive enemies
-        InitializeEnemyTimers();
-    }
-    
-    private void StartPlayerTimer()
-    {
-        if (player != null && player.IsAlive)
-        {
-            playerTimer = playerActionInterval;
-            playerTimerActive = true;
-            playerPendingAction = null;
-        }
-    }
-    
-    private void InitializeEnemyTimers()
-    {
-        foreach (var enemy in enemies)
-        {
-            if (enemy != null && enemy.IsAlive)
-            {
-                enemyTimers[enemy] = enemyActionInterval;
-                enemyTimersActive[enemy] = true;
-            }
-        }
     }
     
     private void Update()
     {
         if (!isInitialized || !combatActive) return;
         
-        // Process player timer
-        ProcessPlayerTimer();
-        
-        // Process enemy timers
-        ProcessEnemyTimers();
-        
         // Update UI
         UpdateCooldownUI();
         UpdateButtonStates();
+        UpdateCombatStatusUI();
         
         // Check combat end conditions
         CheckCombatEndConditions();
@@ -353,186 +339,6 @@ public class CombatManager : MonoBehaviour
         if (selectedTarget != null && !selectedTarget.IsAlive)
         {
             AutoSelectFirstEnemy();
-        }
-    }
-    
-    private void ProcessPlayerTimer()
-    {
-        if (!playerTimerActive || player == null || !player.IsAlive) return;
-        
-        playerTimer -= Time.deltaTime;
-        UpdatePlayerIndicators();
-        
-        if (playerTimer <= 0f)
-        {
-            // Player turn completion - process weapon cooldowns
-            player.ProcessTurn();
-            
-            if (playerPendingAction == null)
-            {
-                // No action queued - timer expires with no action
-                OnPlayerActionComplete();
-            }
-            else
-            {
-                // Action was queued - execute it now
-                ProcessPlayerAction(playerPendingAction);
-                playerPendingAction = null;
-                OnPlayerActionComplete();
-            }
-        }
-    }
-    
-    private void ProcessEnemyTimers()
-    {
-        foreach (var enemy in enemies.ToList())
-        {
-            if (enemy == null || !enemy.IsAlive) continue;
-            if (!enemyTimersActive.ContainsKey(enemy) || !enemyTimersActive[enemy]) continue;
-            
-            if (enemyTimers.ContainsKey(enemy))
-            {
-                enemyTimers[enemy] -= Time.deltaTime;
-                
-                if (enemyTimers[enemy] <= 0f)
-                {
-                    // Enemy turn completion - process weapon cooldowns
-                    enemy.ProcessTurn();
-                    
-                    if (!enemyPendingActions.ContainsKey(enemy))
-                    {
-                        // Enemy timer expired - make decision
-                        MakeEnemyDecision(enemy);
-                    }
-                    else
-                    {
-                        // Enemy has action ready - execute it
-                        ProcessEnemyAction(enemy, enemyPendingActions[enemy]);
-                        enemyPendingActions.Remove(enemy);
-                        OnEnemyActionComplete(enemy);
-                    }
-                }
-            }
-        }
-    }
-    
-    private void UpdatePlayerIndicators()
-    {
-        if (playerTimeIndicators == null || playerTimeIndicators.Length == 0) return;
-        
-        float timeRatio = Mathf.Clamp01(playerTimer / playerActionInterval);
-        int activeIndicators = Mathf.CeilToInt(timeRatio * playerTimeIndicators.Length);
-        
-        // Show indicators based on remaining time
-        for (int i = 0; i < playerTimeIndicators.Length; i++)
-        {
-            if (playerTimeIndicators[i] != null)
-            {
-                bool shouldBeActive = i < activeIndicators;
-                playerTimeIndicators[i].SetActive(shouldBeActive);
-            }
-        }
-        
-        // Flash effect for queued action
-        if (playerPendingAction != null)
-        {
-            bool flashOn = (Time.time % 0.4f) < 0.2f;
-            foreach (var indicator in playerTimeIndicators)
-            {
-                if (indicator != null && indicator.activeInHierarchy)
-                {
-                    var renderer = indicator.GetComponent<SpriteRenderer>();
-                    if (renderer != null)
-                    {
-                        var color = renderer.color;
-                        color.a = flashOn ? 1f : 0.5f;
-                        renderer.color = color;
-                    }
-                }
-            }
-        }
-    }
-    
-    private void ProcessPlayerAction(CombatAction action)
-    {
-        Debug.Log($"[CombatManager] Processing player action: {action.attacker.actorName} -> {action.target.actorName}");
-        action.Execute();
-    }
-    
-    private void OnPlayerActionComplete()
-    {   
-        // Reset visual indicators to normal state
-        foreach (var indicator in playerTimeIndicators)
-        {
-            if (indicator != null)
-            {
-                var renderer = indicator.GetComponent<SpriteRenderer>();
-                if (renderer != null)
-                {
-                    var color = renderer.color;
-                    color.a = 1f; // Reset alpha to normal
-                    renderer.color = color;
-                }
-            }
-        }
-        
-        // Restart the player timer for next action
-        StartPlayerTimer();
-    }
-    
-    private void MakeEnemyDecision(CombatActor enemy)
-    {
-        if (enemy == null || player == null || !player.IsAlive) return;
-        
-        // Use new weapon instance system
-        var primaryWeapon = enemy.GetWeaponInstance(true);
-        var secondaryWeapon = enemy.GetWeaponInstance(false);
-        
-        bool usePrimary = false;
-        bool useSecondary = false;
-
-        // Prioritize secondary weapon, then primary, based on readiness
-        if (secondaryWeapon != null && secondaryWeapon.IsReady)
-        {
-            useSecondary = true;
-        }
-        else if (primaryWeapon != null && primaryWeapon.IsReady)
-        {
-            usePrimary = true;
-        }
-        
-        if (useSecondary || usePrimary)
-        {
-            // Create action using new weapon instance system
-            var weapon = usePrimary ? primaryWeapon : secondaryWeapon;
-            var action = weapon.CreateCombatAction(player);
-            if (action != null)
-            {
-                enemyPendingActions[enemy] = action;
-                Debug.Log($"[CombatManager] {enemy.actorName} queued {(usePrimary ? "primary" : "secondary")} attack");
-            }
-        }
-        else
-        {
-            // No weapons available
-            Debug.Log($"[CombatManager] {enemy.actorName} has no available weapons");
-            OnEnemyActionComplete(enemy);
-        }
-    }
-    
-    private void ProcessEnemyAction(CombatActor enemy, CombatAction action)
-    {
-        Debug.Log($"[CombatManager] Processing {enemy.actorName} action");
-        action.Execute();
-    }
-    
-    private void OnEnemyActionComplete(CombatActor enemy)
-    {
-        if (enemy != null && enemy.IsAlive)
-        {
-            // Restart the enemy timer for next action
-            enemyTimers[enemy] = enemyActionInterval;
-            enemyTimersActive[enemy] = true;
         }
     }
     
@@ -548,14 +354,16 @@ public class CombatManager : MonoBehaviour
         }
     }
     
+    
     private void OnPrimaryAttackClicked()
     {
-        if (!combatActive || isVictory || isDefeat || player == null || !player.IsAlive)
+        if (!turnManager.CanPlayerAct() || player == null || !player.IsAlive)
         {
+            Debug.Log("[CombatManager] Cannot act - not player's turn or player is dead");
             return;
         }
         
-        // Check weapon readiness using new system
+        // Check weapon readiness
         var primaryWeapon = player.GetWeaponInstance(true);
         if (primaryWeapon == null || !primaryWeapon.IsReady)
         {
@@ -569,26 +377,24 @@ public class CombatManager : MonoBehaviour
             if (selectedTarget == null) return;
         }
         
-        // Queue action for next player timer cycle
-        if (playerPendingAction == null)
+        // Create and queue action
+        var action = primaryWeapon.CreateCombatAction(selectedTarget);
+        if (action != null)
         {
-            var action = primaryWeapon.CreateCombatAction(selectedTarget);
-            if (action != null)
-            {
-                playerPendingAction = action;
-                Debug.Log($"[CombatManager] Primary attack queued against {selectedTarget.actorName}");
-            }
+            turnManager.QueueAction(action);
+            Debug.Log($"[CombatManager] Primary attack queued against {selectedTarget.actorName}");
         }
     }
     
     private void OnSecondaryAttackClicked()
     {
-        if (!combatActive || isVictory || isDefeat || player == null || !player.IsAlive)
+        if (!turnManager.CanPlayerAct() || player == null || !player.IsAlive)
         {
+            Debug.Log("[CombatManager] Cannot act - not player's turn or player is dead");
             return;
         }
         
-        // Check weapon readiness using new system
+        // Check weapon readiness
         var secondaryWeapon = player.GetWeaponInstance(false);
         if (secondaryWeapon == null || !secondaryWeapon.IsReady)
         {
@@ -602,15 +408,12 @@ public class CombatManager : MonoBehaviour
             if (selectedTarget == null) return;
         }
         
-        // Queue action for next player timer cycle
-        if (playerPendingAction == null)
+        // Create and queue action
+        var action = secondaryWeapon.CreateCombatAction(selectedTarget);
+        if (action != null)
         {
-            var action = secondaryWeapon.CreateCombatAction(selectedTarget);
-            if (action != null)
-            {
-                playerPendingAction = action;
-                Debug.Log($"[CombatManager] Secondary attack queued against {selectedTarget.actorName}");
-            }
+            turnManager.QueueAction(action);
+            Debug.Log($"[CombatManager] Secondary attack queued against {selectedTarget.actorName}");
         }
     }
     
@@ -648,6 +451,7 @@ public class CombatManager : MonoBehaviour
         return player == null || !player.IsAlive;
     }
     
+    
     private void OnVictory()
     {
         Debug.Log("[CombatManager] Wave cleared!");
@@ -665,6 +469,7 @@ public class CombatManager : MonoBehaviour
         // Spawn next wave if available
         if (remainingWaves.Count > 0)
         {
+            currentWaveNumber++;
             Debug.Log($"[CombatManager] Spawning next wave ({remainingWaves.Count} waves remaining)");
             SpawnRandomWave();
             
@@ -678,12 +483,20 @@ public class CombatManager : MonoBehaviour
             }
             
             AutoSelectFirstEnemy();
-            InitializeEnemyTimers();
 
-            // Reset combat state for next wave
+            // Reset combat state for next wave with turn-based reset
             combatActive = true;
             isVictory = false;
             isDefeat = false;
+            
+            // Reset turn queue with wave announcement
+            turnManager.ResetForNewWave(player, enemies, currentWaveNumber);
+            
+            // Refresh turn queue UI
+            if (turnQueueUI != null)
+            {
+                turnQueueUI.RefreshDisplay();
+            }
             
             UpdateCombatStatusUI();
         }
@@ -694,7 +507,6 @@ public class CombatManager : MonoBehaviour
             combatActive = false;
             Debug.Log("[CombatManager] === VICTORY - ALL WAVES CLEARED ===");
             UpdateCombatStatusUI();
-            StopAllTimers();
             
             // Navigate to reward scene
             StartCoroutine(HandleVictory());
@@ -711,25 +523,9 @@ public class CombatManager : MonoBehaviour
         Debug.Log("[CombatManager] === DEFEAT ===");
         UpdateCombatStatusUI();
         
-        // Stop all timers
-        StopAllTimers();
         StartCoroutine(HandleDefeat());
     }
     
-    private void StopAllTimers()
-    {
-        playerTimerActive = false;
-        playerPendingAction = null;
-        enemyTimersActive.Clear();
-        enemyPendingActions.Clear();
-        
-        // Hide player indicators
-        foreach (var indicator in playerTimeIndicators)
-        {
-            if (indicator != null)
-                indicator.SetActive(false);
-        }
-    }
     
     private void UpdateCombatStatusUI()
     {
@@ -745,20 +541,38 @@ public class CombatManager : MonoBehaviour
             combatStatusText.text = "DEFEAT";
             combatStatusText.color = Color.red;
         }
-        else if (combatActive)
+        else if (combatActive && turnManager != null)
         {
-            string timerInfo = "";
-            if (playerTimerActive)
+            var currentActor = turnManager.CurrentActor;
+            string actorInfo = currentActor != null ? currentActor.actorName : "Unknown";
+            string stateInfo = "";
+            
+            switch (turnManager.CurrentState)
             {
-                timerInfo = $" | Player: {playerTimer:F1}s";
-                if (playerPendingAction != null)
-                    timerInfo += " [QUEUED]";
+                case TurnManager.TurnState.WaitingForPlayerAction:
+                    stateInfo = "YOUR TURN - Choose Action";
+                    combatStatusText.color = Color.cyan;
+                    break;
+                case TurnManager.TurnState.EnemyThinking:
+                    stateInfo = $"{actorInfo} is thinking...";
+                    combatStatusText.color = Color.yellow;
+                    break;
+                case TurnManager.TurnState.ExecutingAction:
+                    stateInfo = $"{actorInfo} attacking!";
+                    combatStatusText.color = Color.red;
+                    break;
+                case TurnManager.TurnState.ProcessingTurn:
+                    stateInfo = "Processing...";
+                    combatStatusText.color = Color.white;
+                    break;
+                case TurnManager.TurnState.WaveTransition:
+                    stateInfo = $"WAVE {currentWaveNumber}!";
+                    combatStatusText.color = Color.magenta;
+                    break;
             }
             
-            string waveInfo = remainingWaves.Count > 0 ? $" | Waves: {remainingWaves.Count}" : "";
-            
-            combatStatusText.text = "COMBAT" + timerInfo + waveInfo;
-            combatStatusText.color = Color.green;
+            string waveInfo = remainingWaves.Count > 0 ? $" | Waves Left: {remainingWaves.Count}" : "";
+            combatStatusText.text = stateInfo + waveInfo;
         }
         else
         {
@@ -813,24 +627,67 @@ public class CombatManager : MonoBehaviour
     
     private void UpdateButtonStates()
     {
-        if (player == null) return;
+        if (player == null || turnManager == null) return;
         
-        bool combatIsActive = combatActive && !isVictory && !isDefeat && player.IsAlive;
-        bool noActionQueued = playerPendingAction == null;
+        bool canAct = turnManager.CanPlayerAct() && combatActive && !isVictory && !isDefeat && player.IsAlive;
         
         var cooldownManager = player.CooldownManager;
         
         if (primaryAttackButton != null)
         {
             bool weaponReady = cooldownManager?.CanUseWeapon(true) ?? false;
-            primaryAttackButton.interactable = combatIsActive && weaponReady && noActionQueued;
+            primaryAttackButton.interactable = canAct && weaponReady;
         }
         
         if (secondaryAttackButton != null)
         {
             bool weaponReady = cooldownManager?.CanUseWeapon(false) ?? false;
-            secondaryAttackButton.interactable = combatIsActive && weaponReady && noActionQueued;
+            secondaryAttackButton.interactable = canAct && weaponReady;
         }
+    }
+    
+    /// <summary>
+    /// Called when player's turn starts
+    /// </summary>
+    private void OnPlayerTurnStarted()
+    {
+        Debug.Log("[CombatManager] Player's turn started");
+        UpdateButtonStates();
+        UpdateCombatStatusUI();
+    }
+    
+    /// <summary>
+    /// Called when action execution starts
+    /// </summary>
+    private void OnActionStarted(CombatAction action)
+    {
+        Debug.Log($"[CombatManager] Action started: {action.attacker.actorName} -> {action.target.actorName}");
+        UpdateCombatStatusUI();
+    }
+    
+    /// <summary>
+    /// Called when action execution completes
+    /// </summary>
+    private void OnActionCompleted(CombatAction action)
+    {
+        Debug.Log($"[CombatManager] Action completed");
+        
+        // Rebuild queue if any actors died
+        if (turnManager != null)
+        {
+            turnManager.RebuildQueue(player, enemies);
+        }
+        
+        UpdateCombatStatusUI();
+    }
+    
+    /// <summary>
+    /// Called when turn state changes
+    /// </summary>
+    private void OnTurnStateChanged(TurnManager.TurnState newState)
+    {
+        UpdateButtonStates();
+        UpdateCombatStatusUI();
     }
 
     public void OnEnemyClicked(CombatActor enemy)

@@ -17,10 +17,14 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     public bool isPlayer = false;
     public bool isEnemy = false;
     
+    [Tooltip("Icon sprite for turn queue UI display")]
+    public Sprite icon;
+    
     // ICombatActor interface implementation  
     string ICombatActor.actorName => actorName;
     int ICombatActor.currentHealth => currentHealth;
     int ICombatActor.maxHealth => maxHealth;
+    Sprite ICombatActor.icon => icon;
 
     [Header("Equipment Configuration")]
     [Tooltip("Equipment setup for this combat actor. For players, this may be overridden by EquipmentManager.")]
@@ -39,6 +43,9 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     [Header("Combat Stats")]
     public int currentHealth = 100;
     public int maxHealth = 100;
+    
+    [Tooltip("Speed determines turn order (higher = acts sooner). Player always goes first.")]
+    public int speed = 10;
     
     [Header("UI References")]
     public SpriteRenderer healthBarFill;

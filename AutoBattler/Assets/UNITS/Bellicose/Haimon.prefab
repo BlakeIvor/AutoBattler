@@ -1192,6 +1192,7 @@ MonoBehaviour:
   actorName: Enemy2
   isPlayer: 0
   isEnemy: 1
+  icon: {fileID: 4740784701146940882, guid: eec4d19309ca9334399f30ee5105bb23, type: 3}
   equipment:
     useDirectReferences: 0
     helmetID: 
@@ -1206,8 +1207,10 @@ MonoBehaviour:
     bootsData: {fileID: 0}
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 196120386926276115}
+  characterAnimator: {fileID: 0}
   currentHealth: 100
   maxHealth: 100
+  speed: 10
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
   selectionIndicator: {fileID: 4437130487468490975}
