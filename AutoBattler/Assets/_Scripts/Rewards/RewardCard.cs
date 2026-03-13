@@ -5,7 +5,8 @@ using System;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Represents a single reward card in the reward selection UI with flip mechanic
+/// Represents a single reward card in the reward selection UI with flip mechanic.
+/// Can show either an item reward or an experience reward.
 /// </summary>
 public class RewardCard : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class RewardCard : MonoBehaviour
     [Tooltip("GameObject containing the back of the card")]
     public GameObject cardBack;
     
-    [Tooltip("GameObject containing the front of the card (item details)")]
+    [Tooltip("GameObject containing the front of the card (item or exp details)")]
     public GameObject cardFront;
     
     [Header("Card Back UI")]
@@ -34,23 +35,28 @@ public class RewardCard : MonoBehaviour
     public string menuSceneName = "Menus";
     
     private ItemData itemData;
+    private bool isExpReward;
+    private int expAmount;
+    private int expBefore;
+    private int expAfter;
+    private int levelBefore;
+    private int levelAfter;
     private Action<ItemData> onItemSelected;
+    private Action<int,int,int,int> onExpSelected;
     private bool isFlipped = false;
     
     private void Awake()
     {
-        // Set up button listeners
         if (backButton != null)
         {
             backButton.onClick.AddListener(OnBackClicked);
         }
         
-        // Start with back showing, front hidden
         ShowBack();
     }
     
     /// <summary>
-    /// Initialize the card with item data
+    /// Initialize the card with item data (item reward mode).
     /// </summary>
     public void Initialize(ItemData item, Action<ItemData> selectionCallback)
     {
@@ -60,56 +66,94 @@ public class RewardCard : MonoBehaviour
             return;
         }
         
+        isExpReward = false;
         itemData = item;
         onItemSelected = selectionCallback;
+        onExpSelected = null;
         
-        // Reset to back side
         ShowBack();
-        
-        // Update the front UI (but keep it hidden until flipped)
         UpdateFrontUI();
         
         Debug.Log($"[RewardCard] Initialized with item: {itemData.displayName} ({itemData.itemID})");
     }
     
     /// <summary>
-    /// Update the front card's UI elements with item data
+    /// Initialize the card as an EXP reward card.
+    /// </summary>
+    public void InitializeExp(int expGain, int levelBeforeValue, int levelAfterValue, int expBeforeValue, int expAfterValue, Action<int,int,int,int> selectionCallback)
+    {
+        isExpReward = true;
+        itemData = null;
+        onItemSelected = null;
+        onExpSelected = selectionCallback;
+        
+        expAmount = expGain;
+        levelBefore = levelBeforeValue;
+        levelAfter = levelAfterValue;
+        expBefore = expBeforeValue;
+        expAfter = expAfterValue;
+        
+        ShowBack();
+        UpdateFrontUI();
+        
+        Debug.Log($"[RewardCard] Initialized with EXP reward: +{expGain} EXP (Level {levelBefore}->{levelAfter})");
+    }
+    
+    /// <summary>
+    /// Update the front card's UI elements with reward data.
     /// </summary>
     private void UpdateFrontUI()
     {
-        if (itemData == null) return;
-        
-        // Set item icon
-        if (itemIcon != null)
+        if (!isExpReward)
         {
-            if (itemData.icon != null)
+            if (itemData == null) return;
+            
+            if (itemIcon != null)
             {
-                itemIcon.sprite = itemData.icon;
-                itemIcon.enabled = true;
+                if (itemData.icon != null)
+                {
+                    itemIcon.sprite = itemData.icon;
+                    itemIcon.enabled = true;
+                }
+                else
+                {
+                    itemIcon.enabled = false;
+                    Debug.LogWarning($"[RewardCard] Item '{itemData.displayName}' has no icon");
+                }
             }
-            else
+            
+            if (itemNameText != null)
             {
-                // If no icon, disable the image component
+                itemNameText.text = itemData.displayName;
+            }
+            
+            if (itemDescriptionText != null)
+            {
+                itemDescriptionText.text = itemData.description;
+            }
+        }
+        else
+        {
+            // EXP reward display
+            if (itemIcon != null)
+            {
                 itemIcon.enabled = false;
-                Debug.LogWarning($"[RewardCard] Item '{itemData.displayName}' has no icon");
             }
-        }
-        
-        // Set item name
-        if (itemNameText != null)
-        {
-            itemNameText.text = itemData.displayName;
-        }
-        
-        // Set item description
-        if (itemDescriptionText != null)
-        {
-            itemDescriptionText.text = itemData.description;
+            
+            if (itemNameText != null)
+            {
+                itemNameText.text = "EXP Reward";
+            }
+            
+            if (itemDescriptionText != null)
+            {
+                itemDescriptionText.text = $"+{expAmount} EXP\nLevel {levelBefore} -> {levelAfter}";
+            }
         }
     }
     
     /// <summary>
-    /// Called when the back of the card is clicked
+    /// Called when the back of the card is clicked.
     /// </summary>
     private void OnBackClicked()
     {
@@ -119,20 +163,22 @@ public class RewardCard : MonoBehaviour
             return;
         }
         
-        Debug.Log($"[RewardCard] Flipping card to reveal: {itemData?.displayName ?? "Unknown"}");
+        Debug.Log($"[RewardCard] Flipping card to reveal: {(isExpReward ? "EXP" : itemData?.displayName ?? "Unknown")}");
         
-        // Flip to front
         FlipCard();
         
-        // Notify that this item was selected
-        if (itemData != null)
+        if (!isExpReward && itemData != null)
         {
             onItemSelected?.Invoke(itemData);
+        }
+        else if (isExpReward)
+        {
+            onExpSelected?.Invoke(expAmount, levelBefore, levelAfter, expAfter);
         }
     }
     
     /// <summary>
-    /// Flip the card from back to front
+    /// Flip the card from back to front.
     /// </summary>
     private void FlipCard()
     {
@@ -141,45 +187,32 @@ public class RewardCard : MonoBehaviour
     }
     
     /// <summary>
-    /// Show the back of the card
+    /// Show the back of the card.
     /// </summary>
     private void ShowBack()
     {
-        if (cardBack != null)
-        {
-            cardBack.SetActive(true);
-        }
-        
-        if (cardFront != null)
-        {
-            cardFront.SetActive(false);
-        }
-        
+        if (cardBack != null) cardBack.SetActive(true);
+        if (cardFront != null) cardFront.SetActive(false);
         isFlipped = false;
     }
     
     /// <summary>
-    /// Show the front of the card (item details)
+    /// Show the front of the card (reward details).
     /// </summary>
     private void ShowFront()
     {
-        if (cardBack != null)
-        {
-            cardBack.SetActive(false);
-        }
-        
+        if (cardBack != null) cardBack.SetActive(false);
         if (cardFront != null)
         {
             cardFront.SetActive(true);
-            itemIcon.gameObject.SetActive(true);
-            itemNameText.gameObject.SetActive(true);
+            if (itemIcon != null) itemIcon.gameObject.SetActive(true);
+            if (itemNameText != null) itemNameText.gameObject.SetActive(true);
         }
-        
         isFlipped = true;
     }
     
     /// <summary>
-    /// Enable or disable the card's interactivity
+    /// Enable or disable the card's interactivity.
     /// </summary>
     public void SetInteractable(bool interactable)
     {
@@ -190,7 +223,7 @@ public class RewardCard : MonoBehaviour
     }
     
     /// <summary>
-    /// Reset the card to its initial state (back side showing)
+    /// Reset the card to its initial state (back side showing).
     /// </summary>
     public void ResetCard()
     {
@@ -199,7 +232,7 @@ public class RewardCard : MonoBehaviour
     }
     
     /// <summary>
-    /// Get the item data associated with this card
+    /// Get the item data associated with this card.
     /// </summary>
     public ItemData GetItemData()
     {
@@ -207,7 +240,7 @@ public class RewardCard : MonoBehaviour
     }
     
     /// <summary>
-    /// Check if the card is currently flipped
+    /// Check if the card is currently flipped.
     /// </summary>
     public bool IsFlipped()
     {

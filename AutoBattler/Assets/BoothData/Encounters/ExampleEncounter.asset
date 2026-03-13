@@ -18,3 +18,6 @@ MonoBehaviour:
     - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
   - enemies:
     - {fileID: 6141642892547769415, guid: e560f037fd33b50439a75f02c243ab69, type: 3}
+  itemRewardChanceOverride: 0.5
+  lootTable: {fileID: 11400000, guid: fd68bfd8965337d44995a0636a82ddb1, type: 2}
+  expRewardTable: {fileID: 11400000, guid: bc4ac3bea8f8e5340818d2a40d64478f, type: 2}

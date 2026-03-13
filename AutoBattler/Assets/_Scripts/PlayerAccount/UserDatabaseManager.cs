@@ -1005,7 +1005,6 @@ public class UserDatabaseManager : IDisposable
             httpClient.Dispose();
             httpClient = null;
         }
-        Debug.Log("[UserDatabaseManager] Resources disposed");
     }
     
     #endregion

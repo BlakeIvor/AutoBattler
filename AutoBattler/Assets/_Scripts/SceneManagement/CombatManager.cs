@@ -710,6 +710,23 @@ public class CombatManager : MonoBehaviour
             PlayerAccount.Instance.SavePlayerData();
         }
         
+        // Pass the completed encounter context to the reward scene via RewardManager
+        Encounter encounterForRewards = null;
+        
+        // Prefer the encounter actually used by BoothSelection if available
+        if (BoothSelection.Instance != null)
+        {
+            encounterForRewards = BoothSelection.Instance.GetEncounterFromSelectedBooth();
+        }
+        
+        // Fallback to CombatManager's fallbackEncounter if no booth encounter
+        if (encounterForRewards == null && fallbackEncounter != null)
+        {
+            encounterForRewards = fallbackEncounter;
+        }
+        
+        RewardManager.LastCompletedEncounter = encounterForRewards;
+        
         yield return new WaitForSeconds(1f);
         
         if (!string.IsNullOrEmpty(victorySceneName))

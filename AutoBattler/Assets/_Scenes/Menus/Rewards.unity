@@ -267,6 +267,12 @@ MonoBehaviour:
     selectedClassId: 
     ownedItems: []
     equippedItems: []
+    level: 1
+    experience: 0
+    itemsCollected: 0
+    enemiesDefeated: 0
+    boothsVisited: 0
+    unlockedBooths: []
 --- !u!4 &182913859
 Transform:
   m_ObjectHideFlags: 0
@@ -1109,7 +1115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e59318ce9dd3f534298957b5e82e98d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RewardManager
-  rewardPanel: {fileID: 0}
+  rewardPanel: {fileID: 1350136064}
   rewardCards:
   - {fileID: 2392970282427361091}
   - {fileID: 994104113}
@@ -1119,6 +1125,7 @@ MonoBehaviour:
   showOnStart: 1
   uniqueItemsOnly: 1
   menuSceneName: Menus
+  globalExpChance: 0.3
 --- !u!1 &1687479689
 GameObject:
   m_ObjectHideFlags: 0

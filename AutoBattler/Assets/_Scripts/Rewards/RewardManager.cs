@@ -3,10 +3,12 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.SceneManagement;
+using System;
+using AutoBattlerCombat; // for LootTable, ExpRewardTable, ItemData
 
 /// <summary>
 /// Manages the reward selection system. Shows 3 random items for the player to choose from.
-/// Players must flip all cards to reveal items, then click Continue to receive all items.
+/// Players must flip all cards to reveal rewards, then click Continue.
 /// </summary>
 public class RewardManager : MonoBehaviour
 {
@@ -33,8 +35,20 @@ public class RewardManager : MonoBehaviour
     [Tooltip("Scene to load when continue is clicked")]
     public string menuSceneName = "Menus";
     
+    [Header("Defaults")]
+    [Range(0f, 1f)]
+    [Tooltip("Global default chance to award EXP instead of item if encounter doesn't override.")]
+    public float globalExpChance = 0.3f; // 30% exp, 70% item
+    
+    /// <summary>
+    /// Encounter that was just completed. Set by CombatManager before loading the Rewards scene.
+    /// </summary>
+    public static Encounter LastCompletedEncounter;
+    
     private List<ItemData> currentRewardOptions;
     private HashSet<int> flippedCardIndices = new HashSet<int>();
+    private Encounter currentEncounter;
+    private int flippedCount = 0; // number of cards that have been flipped/selected
     
     void Start()
     {
@@ -48,6 +62,7 @@ public class RewardManager : MonoBehaviour
         if (continueButton != null)
         {
             continueButton.gameObject.SetActive(false);
+            continueButton.interactable = false;
             continueButton.onClick.AddListener(OnContinueClicked);
         }
         
@@ -55,6 +70,9 @@ public class RewardManager : MonoBehaviour
         {
             ShowRewards();
         }
+        
+        LoadEncounterFromCombatManager();
+        GenerateRewards();
     }
     
     /// <summary>
@@ -78,6 +96,7 @@ public class RewardManager : MonoBehaviour
         
         // Reset state
         flippedCardIndices.Clear();
+        flippedCount = 0;
         
         // Generate 3 random items
         currentRewardOptions = GenerateRandomItems(3);
@@ -103,6 +122,7 @@ public class RewardManager : MonoBehaviour
         if (continueButton != null)
         {
             continueButton.gameObject.SetActive(false);
+            continueButton.interactable = false;
         }
         
         // Show the reward panel
@@ -133,7 +153,7 @@ public class RewardManager : MonoBehaviour
             
             for (int i = 0; i < count && availableItems.Count > 0; i++)
             {
-                int randomIndex = Random.Range(0, availableItems.Count);
+                int randomIndex = UnityEngine.Random.Range(0, availableItems.Count);
                 ItemData selectedItem = availableItems[randomIndex];
                 
                 if (selectedItem != null)
@@ -165,30 +185,8 @@ public class RewardManager : MonoBehaviour
     /// </summary>
     private void OnCardFlipped(int cardIndex, ItemData flippedItem)
     {
-        if (flippedItem == null)
-        {
-            Debug.LogError("[RewardManager] Cannot process null item flip");
-            return;
-        }
-        
-        // Mark this card as flipped
-        if (!flippedCardIndices.Contains(cardIndex))
-        {
-            flippedCardIndices.Add(cardIndex);
-            Debug.Log($"[RewardManager] Card {cardIndex} flipped: {flippedItem.displayName} ({flippedCardIndices.Count}/3 revealed)");
-        }
-        
-        // Disable this card's back button
-        if (rewardCards[cardIndex] != null)
-        {
-            rewardCards[cardIndex].SetInteractable(false);
-        }
-        
-        // Check if all 3 cards have been flipped
-        if (flippedCardIndices.Count >= 3)
-        {
-            ShowContinueButton();
-        }
+        // Legacy OnCardFlipped is no longer used for gating the continue button
+        // Kept for backward compatibility; no-op for new EXP/item system
     }
     
     /// <summary>
@@ -201,11 +199,24 @@ public class RewardManager : MonoBehaviour
         if (continueButton != null)
         {
             continueButton.gameObject.SetActive(true);
+            continueButton.interactable = true;
             
             if (continueButtonText != null)
             {
                 continueButtonText.text = "Continue";
             }
+        }
+    }
+    
+    private void RegisterCardFlipped()
+    {
+        flippedCount++;
+        Debug.Log($"[RewardManager] RegisterCardFlipped: {flippedCount}/{rewardCards.Length}");
+        
+        if (flippedCount >= rewardCards.Length)
+        {
+            Debug.Log("[RewardManager] All reward cards flipped/selected - enabling continue button");
+            ShowContinueButton();
         }
     }
     
@@ -248,17 +259,13 @@ public class RewardManager : MonoBehaviour
             return;
         }
         
-        // Get current owned items
         List<string> ownedItems = new List<string>();
         if (PlayerAccount.Instance.playerData.ownedItems != null)
         {
             ownedItems.AddRange(PlayerAccount.Instance.playerData.ownedItems);
         }
         
-        // Add the new item
         ownedItems.Add(item.itemID);
-        
-        // Update player data
         PlayerAccount.Instance.playerData.ownedItems = ownedItems.ToArray();
         
         Debug.Log($"[RewardManager] Item '{item.displayName}' added to player inventory");
@@ -284,5 +291,145 @@ public class RewardManager : MonoBehaviour
     public void TriggerRewards()
     {
         ShowRewards();
+    }
+    
+    private void LoadEncounterFromCombatManager()
+    {
+        currentEncounter = LastCompletedEncounter;
+        if (currentEncounter == null)
+        {
+            Debug.LogWarning("[RewardManager] No LastCompletedEncounter set. Using global defaults only.");
+        }
+    }
+    
+    private void GenerateRewards()
+    {
+        if (rewardCards == null || rewardCards.Length == 0)
+        {
+            Debug.LogWarning("[RewardManager] No reward cards assigned.");
+            return;
+        }
+        
+        foreach (var card in rewardCards)
+        {
+            GenerateRewardForCard(card);
+        }
+    }
+    
+    private void GenerateRewardForCard(RewardCard card)
+    {
+        if (card == null) return;
+        
+        var pd = PlayerAccount.Instance?.playerData;
+        if (pd == null)
+        {
+            Debug.LogWarning("[RewardManager] Cannot generate reward - missing PlayerData.");
+            return;
+        }
+        
+        float expChance = globalExpChance;
+        LootTable lootTable = null;
+        ExpRewardTable expTable = null;
+        
+        if (currentEncounter != null)
+        {
+            if (currentEncounter.itemRewardChanceOverride >= 0f)
+            {
+                expChance = 1f - Mathf.Clamp01(currentEncounter.itemRewardChanceOverride);
+            }
+            lootTable = currentEncounter.lootTable;
+            expTable = currentEncounter.expRewardTable;
+        }
+        
+        bool giveExp = UnityEngine.Random.value < expChance;
+        
+        if (giveExp)
+        {
+            int rarity = lootTable != null ? lootTable.RollRarity() : 1;
+            float percent = expTable != null ? expTable.GetPercentForRarity(rarity) : 0.3f;
+            
+            int currentLevel = Mathf.Max(1, pd.level);
+            int currentExp = Mathf.Max(0, pd.experience);
+            int expToNext = CalculateExpToNext(currentLevel);
+            int gainedExp = Mathf.FloorToInt(expToNext * percent);
+            if (gainedExp <= 0) gainedExp = 1;
+            
+            int newExp = currentExp + gainedExp;
+            int newLevel = currentLevel;
+            
+            while (true)
+            {
+                int needed = CalculateExpToNext(newLevel);
+                if (newExp >= needed)
+                {
+                    newExp -= needed;
+                    newLevel++;
+                }
+                else break;
+            }
+            
+            card.InitializeExp(gainedExp, currentLevel, newLevel, currentExp, newExp, OnExpCardSelected);
+        }
+        else
+        {
+            if (lootTable == null)
+            {
+                Debug.LogWarning("[RewardManager] No LootTable configured; falling back to EXP reward.");
+                GenerateRewardForCard(card);
+                return;
+            }
+            
+            int rarity = lootTable.RollRarity();
+            ItemData rewardItem = lootTable.GetRandomItemForRarity(rarity);
+            if (rewardItem == null)
+            {
+                Debug.LogWarning("[RewardManager] LootTable returned null item; falling back to EXP reward.");
+                GenerateRewardForCard(card);
+                return;
+            }
+            
+            card.Initialize(rewardItem, OnItemCardSelected);
+        }
+    }
+    
+    private int CalculateExpToNext(int currentLevel)
+    {
+        float l = currentLevel;
+        float value = l * (l - 1f) / 30f * 100f;
+        return Mathf.FloorToInt(value) + 100;
+    }
+    
+    private void OnItemCardSelected(ItemData item)
+    {
+        Debug.Log($"[RewardManager] Item selected: {item.displayName}");
+        
+        RegisterCardFlipped();
+        
+        var pd = PlayerAccount.Instance?.playerData;
+        if (pd != null)
+        {
+            var owned = new System.Collections.Generic.List<string>(pd.ownedItems ?? new string[0]);
+            owned.Add(item.itemID);
+            pd.ownedItems = owned.ToArray();
+            pd.itemsCollected++;
+            
+            PlayerAccount.Instance.SavePlayerData();
+        }
+    }
+    
+    private void OnExpCardSelected(int gainedExp, int levelBefore, int levelAfter, int newExp)
+    {
+        Debug.Log($"[RewardManager] EXP selected: +{gainedExp} (Level {levelBefore}->{levelAfter})");
+        
+        RegisterCardFlipped();
+        
+        var pd = PlayerAccount.Instance?.playerData;
+        if (pd != null)
+        {
+            pd.level = levelAfter;
+            pd.experience = newExp;
+            
+            PlayerAccount.Instance.SavePlayerData();
+        }
     }
 }
