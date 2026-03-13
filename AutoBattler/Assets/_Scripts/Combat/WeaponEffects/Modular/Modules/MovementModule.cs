@@ -28,6 +28,9 @@ namespace AutoBattlerCombat
         [Tooltip("Stop this distance from target (for LungeToward)")]
         public float stopDistance = 1f;
         
+        [Tooltip("Per-axis blend between attacker (0) and target/move result (1). X=0,Y=0 => stay in place; X=1,Y=0 => use target X, keep attacker Y.")]
+        public Vector2 axisMultiplier = new Vector2(1f, 1f);
+        
         [Tooltip("Movement direction offset (for directional moves) - XY only")]
         public Vector2 directionOffset = Vector2.zero;
         
@@ -168,6 +171,13 @@ namespace AutoBattlerCombat
                     resultPos2D = startPos2D;
                     break;
             }
+            
+            // Blend per-axis between attacker start and computed result using axisMultiplier
+            // axisMultiplier.x/y: 0 = keep attacker axis, 1 = use result axis, values in between = interpolate
+            resultPos2D = new Vector2(
+                Mathf.Lerp(startPos2D.x, resultPos2D.x, axisMultiplier.x),
+                Mathf.Lerp(startPos2D.y, resultPos2D.y, axisMultiplier.y)
+            );
             
             // Return 3D position with preserved Z coordinate
             return new Vector3(resultPos2D.x, resultPos2D.y, startPosition.z);
