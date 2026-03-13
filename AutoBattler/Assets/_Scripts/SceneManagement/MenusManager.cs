@@ -9,6 +9,8 @@ using System.Collections;
 /// - Equipment tab (CharacterEquipmentScene)
 /// - Leaderboard tab
 /// - Codex tab
+/// - Booth Select tab
+/// - Settings tab
 /// </summary>
 public class MenusManager : MonoBehaviour
 {
@@ -19,6 +21,7 @@ public class MenusManager : MonoBehaviour
     public Button leaderboardTabButton;
     public Button codexTabButton;
     public Button boothSelectButton;
+    public Button settingsTabButton; // New Settings tab button
     
     [Header("Tab Content Panels")]
     [Tooltip("Content panels that show/hide based on active tab")]
@@ -27,13 +30,14 @@ public class MenusManager : MonoBehaviour
     public GameObject leaderboardPanel;
     public GameObject codexPanel;
     public GameObject boothSelectPanel;
+    public GameObject settingsPanel; // New Settings panel
     
     [Header("References")]
     [Tooltip("Equipment scene handler (should be on equipmentPanel)")]
     public CharacterEquipmentScene characterEquipmentScene;
     
     [Header("Settings")]
-    public int defaultTab = 1; // 0=PlayerInfo, 1=Equipment, 2=Leaderboard, 3=Codex
+    public int defaultTab = 1; // 0=PlayerInfo, 1=Equipment, 2=Leaderboard, 3=Codex, 4=BoothSelect, 5=Settings
     
     // Current state
     private int currentActiveTab = -1;
@@ -162,6 +166,9 @@ public class MenusManager : MonoBehaviour
         if (boothSelectButton != null)
             boothSelectButton.onClick.AddListener(() => SwitchToTab(4));
 
+        if (settingsTabButton != null)
+            settingsTabButton.onClick.AddListener(() => SwitchToTab(5));
+
         // Auto-find CharacterEquipmentScene if not assigned
         if (characterEquipmentScene == null && equipmentPanel != null)
         {
@@ -215,8 +222,11 @@ public class MenusManager : MonoBehaviour
             case 3: // Codex
                 ShowCodexTab();
                 break;
-            case 4:
+            case 4: // Booth Select
                 ShowBoothSelectTab();
+                break;
+            case 5: // Settings
+                ShowSettingsTab();
                 break;
             default:
                 Debug.LogWarning($"[MenusManager] Unknown tab index: {tabIndex}");
@@ -237,6 +247,7 @@ public class MenusManager : MonoBehaviour
         if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
         if (codexPanel != null) codexPanel.SetActive(false);
         if (boothSelectPanel != null) boothSelectPanel.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(false);
     }
     
     /// <summary>
@@ -256,6 +267,8 @@ public class MenusManager : MonoBehaviour
             codexTabButton.interactable = (activeTabIndex != 3);
         if (boothSelectButton != null)
             boothSelectButton.interactable = (activeTabIndex != 4);
+        if (settingsTabButton != null)
+            settingsTabButton.interactable = (activeTabIndex != 5);
     }
     
     /// <summary>
@@ -357,6 +370,27 @@ public class MenusManager : MonoBehaviour
             else
             {
                 Debug.LogWarning("[MenusManager] BoothSelectionTab component not found on booth select panel!");
+            }
+        }
+    }
+
+    /// <summary>
+    /// Show and initialize Settings tab
+    /// </summary>
+    private void ShowSettingsTab()
+    {
+        Debug.Log("[MenusManager] Showing Settings tab");
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(true);
+            var settingsTab = settingsPanel.GetComponent<SettingsTab>();
+            if (settingsTab != null)
+            {
+                settingsTab.InitializeAsTab();
+            }
+            else
+            {
+                Debug.LogWarning("[MenusManager] SettingsTab component not found on settings panel!");
             }
         }
     }

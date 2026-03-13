@@ -153,11 +153,13 @@ MonoBehaviour:
   leaderboardTabButton: {fileID: 1855964924}
   codexTabButton: {fileID: 1459994906}
   boothSelectButton: {fileID: 723646600}
+  settingsTabButton: {fileID: 8110923921456458336}
   playerInfoPanel: {fileID: 1229647109}
   equipmentPanel: {fileID: 749222863}
   leaderboardPanel: {fileID: 1879074911}
   codexPanel: {fileID: 255150478}
   boothSelectPanel: {fileID: 154817678}
+  settingsPanel: {fileID: 8110923921456458337}
   characterEquipmentScene: {fileID: 1027202875}
   defaultTab: 0
 --- !u!4 &12702280
@@ -1399,6 +1401,18 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5880960863258017838, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5880960863258017838, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5880960863258017838, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6013061625538991123, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1495,6 +1509,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6927791186265014984, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927791186265014984, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927791186265014984, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927791186265014984, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927791186265014984, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927791186265014984, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7806439821710059964, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1555,6 +1593,22 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1670712302}
   m_SourcePrefab: {fileID: 100100000, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+--- !u!114 &8110923921456458336 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4766869214564948394, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+  m_PrefabInstance: {fileID: 8110923921456458335}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &8110923921456458337 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1485739912330641110, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+  m_PrefabInstance: {fileID: 8110923921456458335}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

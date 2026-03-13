@@ -12,7 +12,7 @@ public class PlayerInfoText : MonoBehaviour
 
     public PlayerInfo playerInfo;
 
-    private void Start()
+    private void Awake()
     {
         textComponent = GetComponent<TextMeshProUGUI>();
         StartCoroutine(GetPlayerInfo());
