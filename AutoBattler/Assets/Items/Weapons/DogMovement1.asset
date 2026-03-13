@@ -23,6 +23,7 @@ MonoBehaviour:
   movementSpeed: 8
   movementDuration: 0
   stopDistance: 2
+  axisMultiplier: {x: 1, y: 0}
   directionOffset: {x: 0, y: -10}
   movementCurve:
     serializedVersion: 2
