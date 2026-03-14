@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 858760356645594079}
   - component: {fileID: 1366889187926042597}
+  - component: {fileID: 4947093008448817722}
   m_Layer: 0
   m_Name: EnemyBody
   m_TagString: Untagged
@@ -93,6 +94,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &4947093008448817722
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581414584493608876}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a4487e518d45c874ca16f37205c70c3e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4437130487468490975
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,14 +351,14 @@ MonoBehaviour:
   isEnemy: 1
   icon: {fileID: 3637387081374760720, guid: b6725f928f797c345badc28369990acd, type: 3}
   equipment:
-    useDirectReferences: 0
+    useDirectReferences: 1
     helmetID: 
     primaryWeaponID: 
     secondaryWeaponID: 
     armorID: 
     bootsID: 
     helmetData: {fileID: 0}
-    primaryWeaponData: {fileID: 0}
+    primaryWeaponData: {fileID: 11400000, guid: 0307d4f4dd2f8c34faa40ae59e6bde4a, type: 2}
     secondaryWeaponData: {fileID: 0}
     armorData: {fileID: 0}
     bootsData: {fileID: 0}
