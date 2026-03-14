@@ -28,7 +28,6 @@ public static class GameEvents
     /// <summary>
     /// Fired when a specific item is equipped (detailed listeners)
     /// Subscribe to this for specific item tracking or effects
-    /// Uses object instead of ItemData to avoid circular dependency
     /// </summary>
     public static event System.Action<ItemTypes, object> OnItemEquipped; // itemType, itemData
     

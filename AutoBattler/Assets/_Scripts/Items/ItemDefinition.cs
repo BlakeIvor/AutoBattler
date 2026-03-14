@@ -37,15 +37,5 @@ public class ItemData : ScriptableObject
         {
             itemID = name;
         }
-        
-        // Set default cooldowns based on item type
-        if (itemType == ItemTypes.Primary && cooldown == 0)
-        {
-            cooldown = 0;
-        }
-        else if (itemType == ItemTypes.Secondary && cooldown == 0)
-        {
-            cooldown = 1;
-        }
     }
 }

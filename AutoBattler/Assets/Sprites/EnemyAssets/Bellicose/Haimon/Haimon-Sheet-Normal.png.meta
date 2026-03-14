@@ -243,20 +243,33 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_0
+      name: Haimon0
       rect:
         serializedVersion: 2
-        x: 9
-        y: 454
-        width: 75
-        height: 78
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 0
+        y: 453
+        width: 111
+        height: 107
+      alignment: 9
+      pivot: {x: 0.57355464, y: 0.0633582}
+      border: {x: 0, y: 2, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -269,16 +282,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_1
+      name: Haimon2
       rect:
         serializedVersion: 2
-        x: 154
-        y: 454
-        width: 75
-        height: 78
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 295
+        y: 451
+        width: 85
+        height: 109
+      alignment: 9
+      pivot: {x: 0.7098708, y: 0.08103173}
+      border: {x: 0, y: 4, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -291,15 +304,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_2
+      name: Haimon3
       rect:
         serializedVersion: 2
-        x: 299
-        y: 454
-        width: 75
-        height: 77
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 414
+        y: 455
+        width: 160
+        height: 105
+      alignment: 9
+      pivot: {x: 0.51337945, y: 0.044682674}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,16 +326,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_3
+      name: Haimon4
       rect:
         serializedVersion: 2
-        x: 434
-        y: 454
-        width: 85
-        height: 79
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 562
+        y: 450
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.50445974, y: 0.071866125}
+      border: {x: 0, y: 3, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -335,15 +348,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_4
+      name: Haimon5
       rect:
         serializedVersion: 2
-        x: 584
-        y: 454
-        width: 80
-        height: 79
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 709
+        y: 450
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.48216134, y: 0.071866125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,16 +370,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_5
+      name: Haimon6
       rect:
         serializedVersion: 2
-        x: 731
-        y: 454
-        width: 139
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 0
+        y: 340
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.38404688, y: 0.045918692}
+      border: {x: 0, y: 3, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -379,16 +392,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_6
+      name: Haimon8
       rect:
         serializedVersion: 2
-        x: 43
-        y: 342
-        width: 103
-        height: 79
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 291
+        y: 338
+        width: 139
+        height: 111
+      alignment: 9
+      pivot: {x: 0.43682358, y: 0.060364045}
+      border: {x: 0, y: 4, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -401,16 +414,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_7
+      name: Haimon9
       rect:
         serializedVersion: 2
-        x: 188
-        y: 342
-        width: 94
-        height: 78
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 418
+        y: 340
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.50299436, y: 0.055744797}
+      border: {x: 0, y: 3, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -423,16 +436,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_8
+      name: Haimon10
       rect:
         serializedVersion: 2
-        x: 333
-        y: 342
-        width: 73
-        height: 78
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 562
+        y: 339
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.50898325, y: 0.060100485}
+      border: {x: 0, y: 4, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -445,16 +458,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_9
+      name: Haimon11
       rect:
         serializedVersion: 2
-        x: 439
-        y: 342
-        width: 83
-        height: 69
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 726
+        y: 339
+        width: 144
+        height: 113
+      alignment: 9
+      pivot: {x: 0.4305153, y: 0.059629727}
+      border: {x: 0, y: 4, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -467,15 +480,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_10
+      name: Haimon12
       rect:
         serializedVersion: 2
-        x: 583
-        y: 342
-        width: 85
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 231
+        width: 134
+        height: 111
+      alignment: 9
+      pivot: {x: 0.48069093, y: 0.024647068}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,15 +502,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_11
+      name: Haimon14
       rect:
         serializedVersion: 2
-        x: 728
-        y: 342
-        width: 91
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 231
+        width: 139
+        height: 105
+      alignment: 9
+      pivot: {x: 0.4761256, y: 0.034764316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,16 +524,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_12
+      name: Haimon15
       rect:
         serializedVersion: 2
-        x: 3
-        y: 230
-        width: 94
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 421
+        y: 229
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.485215, y: 0.049579967}
+      border: {x: 0, y: 2, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -533,15 +546,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_13
+      name: Haimon16
       rect:
         serializedVersion: 2
-        x: 97
+        x: 564
         y: 230
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.50365984, y: 0.039590456}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,16 +568,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_14
+      name: Haimon17
       rect:
         serializedVersion: 2
-        x: 108
+        x: 709
         y: 230
-        width: 132
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.5008022, y: 0.04075692}
+      border: {x: 0, y: 1, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -577,16 +590,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_15
+      name: Haimon18
       rect:
         serializedVersion: 2
-        x: 241
-        y: 230
-        width: 9
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 0
+        y: 116
+        width: 104
+        height: 114
+      alignment: 9
+      pivot: {x: 0.5991434, y: 0.043073285}
+      border: {x: 0, y: 2, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -599,15 +612,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_16
+      name: Haimon19
       rect:
         serializedVersion: 2
-        x: 248
-        y: 230
-        width: 8
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 149
+        y: 119
+        width: 94
+        height: 111
+      alignment: 9
+      pivot: {x: 0.64881164, y: 0.026878357}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,15 +634,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_17
+      name: Haimon20
       rect:
         serializedVersion: 2
-        x: 255
-        y: 230
-        width: 15
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 269
+        y: 119
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.524844, y: 0.014156101}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,15 +656,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_18
+      name: Haimon21
       rect:
         serializedVersion: 2
-        x: 266
-        y: 230
-        width: 8
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 414
+        y: 119
+        width: 160
+        height: 109
+      alignment: 9
+      pivot: {x: 0.5138422, y: 0.017972473}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,15 +678,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_19
+      name: Haimon22
       rect:
         serializedVersion: 2
-        x: 293
-        y: 230
-        width: 92
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 561
+        y: 119
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.47724763, y: 0.011155196}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,15 +700,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_20
+      name: Haimon24
       rect:
         serializedVersion: 2
-        x: 375
-        y: 230
-        width: 48
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 5
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.38404697, y: 0.07186508}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,15 +722,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_21
+      name: Haimon26
       rect:
         serializedVersion: 2
-        x: 438
-        y: 230
-        width: 96
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 271
+        y: 6
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.48216134, y: 0.06537889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,15 +744,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_22
+      name: Haimon27
       rect:
         serializedVersion: 2
-        x: 534
-        y: 230
-        width: 30
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 423
+        y: 4
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.46878242, y: 0.03943154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,15 +766,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_23
+      name: Haimon28
       rect:
         serializedVersion: 2
         x: 583
-        y: 230
-        width: 85
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 0
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.52675897, y: 0.20809014}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,22 +788,22 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_24
+      name: Haimon29
       rect:
         serializedVersion: 2
-        x: 728
-        y: 230
-        width: 85
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 703
+        y: 34
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.51783943, y: 0.0134833595}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9ad4b3752868e42a0800000000000000
+      spriteID: 5d54d468a1e1039478d5e79fc55e2d20
       internalID: -6751310897014420055
       vertices: []
       indices: 
@@ -800,19 +813,19 @@ TextureImporter:
       name: Haimon-Sheet-Normal_25
       rect:
         serializedVersion: 2
-        x: 3
-        y: 118
-        width: 85
-        height: 62
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 450
+        width: 160
+        height: 110
+      alignment: 9
+      pivot: {x: 0.38404688, y: 0.46107927}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 16a2fbe821d93c020800000000000000
+      spriteID: 13a4e3be72138a44c8fe859ec0d02b0b
       internalID: 2360903332702136929
       vertices: []
       indices: 
@@ -822,240 +835,130 @@ TextureImporter:
       name: Haimon-Sheet-Normal_26
       rect:
         serializedVersion: 2
-        x: 148
-        y: 118
-        width: 85
-        height: 62
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c19d189270c37cb50800000000000000
-      internalID: 6613320579275675932
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Haimon-Sheet-Normal_27
-      rect:
-        serializedVersion: 2
-        x: 299
-        y: 118
-        width: 75
-        height: 77
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fcbb6886b5e0c5340800000000000000
-      internalID: 4853770284157025231
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Haimon-Sheet-Normal_28
-      rect:
-        serializedVersion: 2
-        x: 444
-        y: 118
-        width: 69
-        height: 78
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a780a94f150e786a0800000000000000
-      internalID: -6446937698956867462
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Haimon-Sheet-Normal_29
-      rect:
-        serializedVersion: 2
-        x: 589
-        y: 118
-        width: 68
-        height: 77
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 49c896bddf6fd0770800000000000000
-      internalID: 8578784435378949268
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Haimon-Sheet-Normal_30
-      rect:
-        serializedVersion: 2
-        x: 734
-        y: 118
-        width: 69
-        height: 77
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 355a7dad41d3738b0800000000000000
-      internalID: -5172598487231519405
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Haimon-Sheet-Normal_31
-      rect:
-        serializedVersion: 2
-        x: 9
+        x: 271
         y: 6
-        width: 75
-        height: 78
+        width: 160
+        height: 110
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d1b9d47a6c53e6af0800000000000000
-      internalID: -401324189462717667
+      spriteID: 1b2e6af1f87f36d40a3ccc9dfdf37acf
+      internalID: 480797757
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_32
+      name: Haimon25
       rect:
         serializedVersion: 2
-        x: 154
+        x: 151
         y: 6
-        width: 69
-        height: 79
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 98
+        height: 100
+      alignment: 9
+      pivot: {x: 0.58686006, y: 0.03618826}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fa946058ce2d8d080800000000000000
-      internalID: -9162341528599377489
+      spriteID: 7b27e289c208921488cbc98e3c570c09
+      internalID: -22322860
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_33
+      name: Haimon23
       rect:
         serializedVersion: 2
-        x: 299
-        y: 6
-        width: 68
-        height: 78
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 718
+        y: 119
+        width: 136
+        height: 100
+      alignment: 9
+      pivot: {x: 0.51539344, y: 0.010038147}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1c8eedb31e480fef0800000000000000
-      internalID: -76415090758326079
+      spriteID: 5ccf90217aae27544ab020bb8956952d
+      internalID: 1967779162
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_34
+      name: Haimon13
       rect:
         serializedVersion: 2
-        x: 444
-        y: 6
-        width: 69
-        height: 77
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 149
+        y: 231
+        width: 125
+        height: 107
+      alignment: 9
+      pivot: {x: 0.48210058, y: 0.029800272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ced3d2baa2cf1ea0800000000000000
-      internalID: -5899782948431601982
+      spriteID: 159e0f111212563418224c3ebd64b151
+      internalID: -2109256974
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_35
+      name: Haimon7
       rect:
         serializedVersion: 2
-        x: 610
-        y: 0
-        width: 80
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 167
+        y: 343
+        width: 118
+        height: 105
+      alignment: 9
+      pivot: {x: 0.35486978, y: 0.054845966}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e42cf9a80a75f5540800000000000000
-      internalID: 4998810458436649550
+      spriteID: a45db710490b7154c8e8762396061787
+      internalID: 211947459
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Haimon-Sheet-Normal_36
+      name: Haimon1
       rect:
         serializedVersion: 2
-        x: 740
-        y: 33
-        width: 78
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+        x: 150
+        y: 448
+        width: 127
+        height: 109
+      alignment: 9
+      pivot: {x: 0.4498929, y: 0.11743808}
+      border: {x: 0, y: 7, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0cee9f1a8790a7800800000000000000
-      internalID: 610811113180360384
+      spriteID: ed4a79709df1bc24e96d71505ae9130a
+      internalID: 1788915084
       vertices: []
       indices: 
       edges: []
@@ -1064,7 +967,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4c48777324d4f1042a93f10dfcaabd38
     internalID: 0
     vertices: []
     indices: 
@@ -1072,45 +975,42 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":6.0},"gridSpriteSize":{"x":160.0,"y":110.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Haimon-Sheet-Normal_0: 4740784701146940882
-      Haimon-Sheet-Normal_1: -8233822648428109296
-      Haimon-Sheet-Normal_10: 5489505143069981655
-      Haimon-Sheet-Normal_11: -750777518898256243
-      Haimon-Sheet-Normal_12: -8975604576897770110
-      Haimon-Sheet-Normal_13: -3317720991384264936
-      Haimon-Sheet-Normal_14: -8790691757505339126
-      Haimon-Sheet-Normal_15: -7206219612310722763
-      Haimon-Sheet-Normal_16: 5059094477895160925
-      Haimon-Sheet-Normal_17: 1033338815592156598
-      Haimon-Sheet-Normal_18: 4462890302599899415
-      Haimon-Sheet-Normal_19: -2351544183726675722
-      Haimon-Sheet-Normal_2: -2520689881111729898
-      Haimon-Sheet-Normal_20: 308193442117826970
-      Haimon-Sheet-Normal_21: 7383763708205070642
-      Haimon-Sheet-Normal_22: 7492611811407324684
-      Haimon-Sheet-Normal_23: 6423512113054575896
-      Haimon-Sheet-Normal_24: -6751310897014420055
       Haimon-Sheet-Normal_25: 2360903332702136929
-      Haimon-Sheet-Normal_26: 6613320579275675932
-      Haimon-Sheet-Normal_27: 4853770284157025231
-      Haimon-Sheet-Normal_28: -6446937698956867462
-      Haimon-Sheet-Normal_29: 8578784435378949268
-      Haimon-Sheet-Normal_3: -5902636521832881039
-      Haimon-Sheet-Normal_30: -5172598487231519405
-      Haimon-Sheet-Normal_31: -401324189462717667
-      Haimon-Sheet-Normal_32: -9162341528599377489
-      Haimon-Sheet-Normal_33: -76415090758326079
-      Haimon-Sheet-Normal_34: -5899782948431601982
-      Haimon-Sheet-Normal_35: 4998810458436649550
-      Haimon-Sheet-Normal_36: 610811113180360384
-      Haimon-Sheet-Normal_4: -7870826368866489494
-      Haimon-Sheet-Normal_5: -8276917996173810085
-      Haimon-Sheet-Normal_6: 731624565102415144
-      Haimon-Sheet-Normal_7: 3887169760371992451
-      Haimon-Sheet-Normal_8: -1938334306286289253
-      Haimon-Sheet-Normal_9: -5598449185197198767
+      Haimon-Sheet-Normal_26: 480797757
+      Haimon0: 4740784701146940882
+      Haimon1: 1788915084
+      Haimon10: -1938334306286289253
+      Haimon11: -5598449185197198767
+      Haimon12: 5489505143069981655
+      Haimon13: -2109256974
+      Haimon14: -750777518898256243
+      Haimon15: -8975604576897770110
+      Haimon16: -3317720991384264936
+      Haimon17: -8790691757505339126
+      Haimon18: -7206219612310722763
+      Haimon19: 5059094477895160925
+      Haimon2: -8233822648428109296
+      Haimon20: 1033338815592156598
+      Haimon21: 4462890302599899415
+      Haimon22: -2351544183726675722
+      Haimon23: 1967779162
+      Haimon24: 308193442117826970
+      Haimon25: -22322860
+      Haimon26: 7383763708205070642
+      Haimon27: 7492611811407324684
+      Haimon28: 6423512113054575896
+      Haimon29: -6751310897014420055
+      Haimon3: -2520689881111729898
+      Haimon4: -5902636521832881039
+      Haimon5: -7870826368866489494
+      Haimon6: -8276917996173810085
+      Haimon7: 211947459
+      Haimon8: 731624565102415144
+      Haimon9: 3887169760371992451
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
