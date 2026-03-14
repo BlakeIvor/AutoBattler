@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 858760356645594079}
   - component: {fileID: 1366889187926042597}
+  - component: {fileID: 813147823001590607}
   m_Layer: 0
   m_Name: EnemyBody
   m_TagString: Untagged
@@ -93,6 +94,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &813147823001590607
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581414584493608876}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4c001bcb4e6b54bb1ac77177a960b5f7, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4437130487468490975
 GameObject:
   m_ObjectHideFlags: 0
@@ -119,7 +142,7 @@ Transform:
   m_GameObject: {fileID: 4437130487468490975}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.473, y: 0.853, z: 0}
+  m_LocalPosition: {x: -0.013, y: 1.26, z: 0}
   m_LocalScale: {x: -0.1541, y: 0.94500005, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -210,7 +233,7 @@ Transform:
   m_GameObject: {fileID: 5882978704307045295}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.677, z: 0}
+  m_LocalPosition: {x: -0.013, y: 0.754, z: 0}
   m_LocalScale: {x: 0.7142857, y: 0.14285713, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -342,8 +365,8 @@ MonoBehaviour:
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 0}
   characterAnimator: {fileID: 0}
-  currentHealth: 400
-  maxHealth: 400
+  currentHealth: 200
+  maxHealth: 200
   speed: 10
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
