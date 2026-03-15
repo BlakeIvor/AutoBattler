@@ -18219,6 +18219,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 1026928414579921709, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7e32c62c1fcfc437fbba0faf44aa2339, type: 2}
+    - target: {fileID: 3797704903104025557, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7e32c62c1fcfc437fbba0faf44aa2339, type: 2}
     - target: {fileID: 6089939322831895217, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_LocalScale.x
       value: 3

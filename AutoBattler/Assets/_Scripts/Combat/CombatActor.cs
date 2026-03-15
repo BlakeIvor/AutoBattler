@@ -120,10 +120,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
             var helmet = GetEquippedItem(ItemTypes.Helmet);
             var primary = GetEquippedItem(ItemTypes.Primary);
         }
-        if (deathShaderMaterial != null) { 
-            deathShaderMaterial.SetFloat(fadeParameterName, 0f);
-            deathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
-        }
+        
         
         // Initialize equipment instances
         InitializeEquipmentInstances();
@@ -387,6 +384,12 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // Hide selection indicator
         if (selectionIndicator != null)
             selectionIndicator.SetActive(false);
+
+        if  (deathShaderMaterial)
+        {
+            deathShaderMaterial.SetFloat(fadeParameterName, 0f);
+            deathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
+        }
     }
     
     /// <summary>
