@@ -5295,10 +5295,10 @@ TextureImporter:
       name: fantasy_71
       rect:
         serializedVersion: 2
-        x: 80
-        y: 1497
-        width: 80
-        height: 27
+        x: 107
+        y: 1515
+        width: 52
+        height: 7
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -11213,10 +11213,10 @@ TextureImporter:
       name: fantasy_340
       rect:
         serializedVersion: 2
-        x: 186
-        y: 1388
-        width: 34
-        height: 7
+        x: 188
+        y: 1390
+        width: 20
+        height: 3
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -11983,7 +11983,7 @@ TextureImporter:
       name: fantasy_375
       rect:
         serializedVersion: 2
-        x: 239
+        x: 237
         y: 1371
         width: 49
         height: 8
@@ -12907,9 +12907,9 @@ TextureImporter:
       name: fantasy_417
       rect:
         serializedVersion: 2
-        x: 239
+        x: 241
         y: 1323
-        width: 49
+        width: 46
         height: 8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}

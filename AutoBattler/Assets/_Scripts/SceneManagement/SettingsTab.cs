@@ -17,10 +17,6 @@ public class SettingsTab : MonoBehaviour
     public Slider musicSlider;
     [Tooltip("SFX volume slider (0-1)")]
     public Slider SFXVolumeSlider;
-
-    public AudioMixer mixer;
-
-    public AudioMixerGroup mixer;
     
 
     [Tooltip("Optional text showing the current volume percentage")]
