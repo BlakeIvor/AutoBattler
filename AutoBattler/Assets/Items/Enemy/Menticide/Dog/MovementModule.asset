@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.MovementModule
   moduleName: Weapon Module
   description: A weapon effect module
-  activationTime: 0.6
+  activationTime: 0.693
   priority: 0
   condition: 0
   conditionValue: 0
   movementType: 0
-  movementDistance: 5
+  movementDistance: 2.5
   movementSpeed: 10
   movementDuration: 0
   stopDistance: 1
-  axisMultiplier: {x: 1, y: 1}
+  axisMultiplier: {x: 1, y: 0}
   directionOffset: {x: 0, y: 0}
   movementCurve:
     serializedVersion: 2
@@ -49,10 +49,10 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  returnToOriginalPosition: 0
+  returnToOriginalPosition: 1
   returnDelay: 1
   returnSpeedMultiplier: 2
   startEffect: {fileID: 0}
   endEffect: {fileID: 0}
   movementSound: {fileID: 0}
-  soundVolume: 0.8
+  soundVolume: 0.815

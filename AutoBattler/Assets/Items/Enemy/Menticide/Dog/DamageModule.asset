@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.WeaponDamageModule
   moduleName: Weapon Module
   description: A weapon effect module
-  activationTime: 0.6
-  priority: 20
+  activationTime: 1
+  priority: 30
   condition: 0
   conditionValue: 0
   damageMultiplier: 1
@@ -25,5 +25,5 @@ MonoBehaviour:
   includeMainTargetInAOE: 0
   hitEffect: {fileID: 0}
   aoeEffect: {fileID: 0}
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: b48240c6b6d244cbab539c668e589ffe, type: 3}
   soundVolume: 0.8
