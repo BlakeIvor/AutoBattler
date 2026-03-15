@@ -18247,6 +18247,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7e32c62c1fcfc437fbba0faf44aa2339, type: 2}
+    - target: {fileID: 1094251553185008675, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 3797704903104025557, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -18298,6 +18302,14 @@ PrefabInstance:
     - target: {fileID: 6089939322831895217, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7937150987925428304, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 7937150987925428304, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3.83
       objectReference: {fileID: 0}
     - target: {fileID: 8160018187039969194, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: icon

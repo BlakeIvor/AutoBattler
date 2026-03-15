@@ -3931,10 +3931,10 @@ TextureImporter:
       name: fantasy_9
       rect:
         serializedVersion: 2
-        x: 319
-        y: 1517
-        width: 97
-        height: 38
+        x: 324
+        y: 1521
+        width: 87
+        height: 30
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -30059,6 +30059,28 @@ TextureImporter:
       bones: []
       spriteID: f2d5915b2e87c4850800000000000000
       internalID: 6362593288663948591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasy_1169
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 1153
+        width: 131
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcbcde44f438a4e7a87b1b611126b2a3
+      internalID: 450647543687500474
       vertices: []
       indices: 
       edges: []
