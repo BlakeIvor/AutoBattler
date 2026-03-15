@@ -53,6 +53,7 @@ public class CombatManager : MonoBehaviour
     private bool combatActive = false;
     private bool isVictory = false;
     private bool isDefeat = false;
+    private bool isWaveTransitioning = false;
     
     
     private void Start()
@@ -326,7 +327,10 @@ public class CombatManager : MonoBehaviour
         UpdateCombatStatusUI();
         
         // Check combat end conditions
-        CheckCombatEndConditions();
+        if (!isWaveTransitioning)
+        {
+            CheckCombatEndConditions();
+        }
         
         // Update target if necessary
         if (selectedTarget != null && !selectedTarget.IsAlive)
@@ -441,6 +445,8 @@ public class CombatManager : MonoBehaviour
     
     private void OnVictory()
     {
+        if (isWaveTransitioning) return;
+
         // Destroy existing enemies
         foreach (var e in enemies)
         {
@@ -455,6 +461,8 @@ public class CombatManager : MonoBehaviour
         if (remainingWaves.Count > 0)
         {
             currentWaveNumber++;
+            isWaveTransitioning = true;
+            combatActive = false;
             StartCoroutine(SpawnNextWaveAfterDelay(delayBetweenWaves));
         }
         else
@@ -500,6 +508,7 @@ public class CombatManager : MonoBehaviour
 
         // Reset combat state for next wave with turn-based reset
         combatActive = true;
+        isWaveTransitioning = false;
         isVictory = false;
         isDefeat = false;
         
