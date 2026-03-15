@@ -342,14 +342,21 @@ MonoBehaviour:
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 0}
   characterAnimator: {fileID: 0}
-  currentHealth: 400
-  maxHealth: 400
+  currentHealth: 150
+  maxHealth: 150
   speed: 10
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
   selectionIndicator: {fileID: 4437130487468490975}
   enableHoverFeedback: 1
   hoverTint: {r: 0.8537736, g: 0.8419311, b: 0.6967115, a: 0.30588236}
+  deathShaderMaterial: {fileID: 0}
+  fadeParameterName: _BurnProgress
+  edgeWidthParameterName: _BurnEdgeWidth
+  maxEdgeWidth: 0.12
+  fadeSpeed: 0.1
+  fadeProgress: 0
+  isFading: 0
 --- !u!61 &4423538080704749875
 BoxCollider2D:
   m_ObjectHideFlags: 0
