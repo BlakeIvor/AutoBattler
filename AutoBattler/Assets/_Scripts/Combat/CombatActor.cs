@@ -96,7 +96,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// Get the cooldown manager for this actor
     /// </summary>
     public CooldownManager CooldownManager => cooldownManager;
-    
+
     private void Awake()
     {
         // Apply actor configuration if provided
@@ -113,7 +113,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
 
         // Initialize cooldown manager
         cooldownManager = new CooldownManager(this);
-        
+
         // For player actors, verify equipment is loaded
         if (isPlayer && PlayerEquipmentManager.Instance != null)
         {
@@ -123,8 +123,10 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
             Debug.Log($"  Has helmet: {helmet != null} ({helmet?.itemID ?? "null"})");
             Debug.Log($"  Has primary weapon: {primary != null} ({primary?.itemID ?? "null"})");
         }
-        deathShaderMaterial.SetFloat(fadeParameterName, 0f);
-        deathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
+        if (deathShaderMaterial != null) { 
+            deathShaderMaterial.SetFloat(fadeParameterName, 0f);
+            deathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
+        }
         
         // Initialize equipment instances
         InitializeEquipmentInstances();
