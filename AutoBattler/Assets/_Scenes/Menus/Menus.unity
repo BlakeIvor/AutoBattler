@@ -1125,6 +1125,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TabsParent
       objectReference: {fileID: 0}
+    - target: {fileID: 3145029034709598484, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6013061625538991123, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
