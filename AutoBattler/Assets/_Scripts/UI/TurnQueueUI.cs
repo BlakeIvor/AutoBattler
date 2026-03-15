@@ -14,11 +14,8 @@ public class TurnQueueUI : MonoBehaviour
     [Tooltip("Parent container for turn icons")]
     public Transform iconContainer;
     
-    [Tooltip("Prefab for turn icon")]
-    public GameObject turnIconPrefab;
-    
     [Tooltip("Maximum number of upcoming turns to display")]
-    public int maxIconsToShow = 6;
+    public int maxIconsToShow = 4;
     
     [Header("Icon Settings")]
     [Tooltip("Size of turn icons")]
@@ -41,6 +38,11 @@ public class TurnQueueUI : MonoBehaviour
     
     private List<TurnIcon> turnIcons = new List<TurnIcon>();
     private TurnQueue currentQueue;
+
+    private void Awake()
+    {
+        CacheTurnIcons();
+    }
     
     /// <summary>
     /// Initialize with turn queue
@@ -78,72 +80,64 @@ public class TurnQueueUI : MonoBehaviour
             return;
         }
         
-        ClearIcons();
+        if (turnIcons.Count == 0)
+        {
+            CacheTurnIcons();
+        }
         
         // Get projected turns (wraps around to show future rounds)
         var projectedTurns = currentQueue.GetProjectedTurns(maxIconsToShow);
         
-        // Create icons for projected turns
-        for (int i = 0; i < projectedTurns.Count; i++)
+        int iconCount = Mathf.Min(maxIconsToShow, turnIcons.Count);
+        for (int i = 0; i < iconCount; i++)
         {
-            var actor = projectedTurns[i];
-            
+            var icon = turnIcons[i];
+            var actor = i < projectedTurns.Count ? projectedTurns[i] : null;
+
+            if (icon == null)
+            {
+                continue;
+            }
+
             if (actor != null && actor.IsAlive)
             {
-                CreateTurnIcon(actor, i == 0);
+                icon.gameObject.SetActive(true);
+                icon.Setup(actor, i == 0);
+                icon.SetColors(
+                    i == 0 ? currentActorColor : normalColor,
+                    actor.isPlayer ? playerColor : enemyColor
+                );
+            }
+            else
+            {
+                icon.gameObject.SetActive(false);
             }
         }
     }
     
-    /// <summary>
-    /// Create a turn icon for an actor
-    /// </summary>
-    private void CreateTurnIcon(CombatActor actor, bool isCurrent)
+    private void CacheTurnIcons()
     {
-        if (turnIconPrefab == null || iconContainer == null)
+        turnIcons.Clear();
+
+        if (iconContainer == null)
         {
-            Debug.LogError("[TurnQueueUI] Missing turn icon prefab or container!");
+            Debug.LogError("[TurnQueueUI] Missing icon container!");
             return;
         }
-        
-        var iconObj = Instantiate(turnIconPrefab, iconContainer);
-        var icon = iconObj.GetComponent<TurnIcon>();
-        
-        if (icon == null)
+
+        for (int i = 0; i < iconContainer.childCount; i++)
         {
-            icon = iconObj.AddComponent<TurnIcon>();
-        }
-        
-        // Setup icon
-        icon.Setup(actor, isCurrent);
-        icon.SetColors(
-            isCurrent ? currentActorColor : normalColor,
-            actor.isPlayer ? playerColor : enemyColor
-        );
-        
-        // Set size
-        var rectTransform = iconObj.GetComponent<RectTransform>();
-        if (rectTransform != null)
-        {
-            rectTransform.sizeDelta = new Vector2(iconSize, iconSize);
-        }
-        
-        turnIcons.Add(icon);
-    }
-    
-    /// <summary>
-    /// Clear all icons
-    /// </summary>
-    private void ClearIcons()
-    {
-        foreach (var icon in turnIcons)
-        {
-            if (icon != null && icon.gameObject != null)
+            var icon = iconContainer.GetChild(i).GetComponent<TurnIcon>();
+            if (icon != null)
             {
-                Destroy(icon.gameObject);
+                turnIcons.Add(icon);
             }
         }
-        turnIcons.Clear();
+
+        if (turnIcons.Count < maxIconsToShow)
+        {
+            Debug.LogWarning($"[TurnQueueUI] Expected at least {maxIconsToShow} turn icons under iconContainer, found {turnIcons.Count}.");
+        }
     }
     
     /// <summary>
