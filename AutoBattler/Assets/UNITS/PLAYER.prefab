@@ -82,6 +82,7 @@ MonoBehaviour:
   actorName: Actor
   isPlayer: 1
   isEnemy: 0
+  icon: {fileID: 0}
   equipment:
     useDirectReferences: 0
     helmetID: 
@@ -96,13 +97,19 @@ MonoBehaviour:
     bootsData: {fileID: 0}
   characterVisual: {fileID: 7843427089629540876}
   characterSprite: {fileID: 0}
+  characterAnimator: {fileID: 0}
   currentHealth: 100
   maxHealth: 100
+  speed: 10
   healthBarFill: {fileID: 5278603393508713940}
   healthBarBackground: {fileID: 1094251553185008675}
   selectionIndicator: {fileID: 0}
   enableHoverFeedback: 0
   hoverTint: {r: 1, g: 1, b: 1, a: 1.2}
+  DeathShaderMaterial: {fileID: 2100000, guid: 7317c0552a14d48dd8a60dbb935d66fe, type: 2}
+  fadeParameterName: _BurnProgress
+  fadeSpeed: 0.1
+  isFading: 0
 --- !u!1 &710170503748210150
 GameObject:
   m_ObjectHideFlags: 0

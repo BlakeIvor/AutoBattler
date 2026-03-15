@@ -57,6 +57,18 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     public bool enableHoverFeedback = true;
     [Tooltip("Color tint when hovering over this actor")]
     public Color hoverTint = new Color(1f, 1f, 1f, 1.2f);
+
+    [Header("Death Shader Settings")]
+
+    [SerializeField] public Material DeathShaderMaterial;
+    [SerializeField] private string fadeParameterName = "_BurnProgress";
+    [SerializeField] private string edgeWidthParameterName = "_BurnEdgeWidth";
+    [SerializeField] private float maxEdgeWidth = 0.12f;
+    [SerializeField] private float fadeSpeed = 0.1f;
+    public float fadeProgress = 0f;
+    public bool isFading = false;
+
+    
     
     // Health bar configuration
     private Vector3 healthBarMaxScale;
@@ -111,6 +123,8 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
             Debug.Log($"  Has helmet: {helmet != null} ({helmet?.itemID ?? "null"})");
             Debug.Log($"  Has primary weapon: {primary != null} ({primary?.itemID ?? "null"})");
         }
+        DeathShaderMaterial.SetFloat(fadeParameterName, 0f);
+        DeathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
         
         // Initialize equipment instances
         InitializeEquipmentInstances();
@@ -476,11 +490,56 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         
         // Trigger actor death event
         GameEvents.TriggerActorDied(this);
+
+        DeathShaderMaterial.SetFloat(fadeParameterName, 0f);
+        DeathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
+        
+        StartFading();
+        
         
         // Optionally do a brief visual change here if needed, then destroy
         // For now, immediately destroy the GameObject so the visual is removed
-        Destroy(gameObject);
     }
+  private void StartFading()
+    {
+        if (!isFading && fadeProgress < 1f)
+        {
+            isFading = true;
+            Debug.Log("startedburning");
+        }
+    }
+    private void Update()
+    {
+        if(isFading){
+            Debug.Log("UpdateBurning");
+            UpdateFadeout();
+        }
+    }
+    private void UpdateFadeout()
+{
+    if (isFading && fadeProgress < 1f)
+    {
+        fadeProgress += fadeSpeed * Time.deltaTime;
+        fadeProgress = Mathf.Clamp01(fadeProgress);
+
+        if (DeathShaderMaterial != null)
+        {
+            // Update the main dissolve/burn progress
+            DeathShaderMaterial.SetFloat(fadeParameterName, fadeProgress);
+            
+            // Increment the edge width based on progress
+            // This makes the glow/edge thicker as the character disappears
+            float currentEdgeWidth = fadeProgress * maxEdgeWidth; 
+            DeathShaderMaterial.SetFloat(edgeWidthParameterName, currentEdgeWidth);
+        }
+
+        if (fadeProgress >= 1f)
+        {
+            isFading = false;
+            Destroy(gameObject);
+        }
+    }
+}
     
     /// <summary>
     /// Update health UI display using SpriteRenderer scale
