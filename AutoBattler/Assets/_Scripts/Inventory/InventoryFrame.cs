@@ -157,7 +157,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         ItemInstance.selected = null;
     }
 
-    public void SetStoredItem(ItemInstance item, bool skipClearOldParent = false)
+    public void SetStoredItem(ItemInstance item, bool skipClearOldParent = false, bool suppressEquip = false)
     {
         // Clear the item from its old parent if it exists (unless we're doing a swap)
         if (!skipClearOldParent && item.oldParentItem != null && item.oldParentItem != this)
@@ -202,7 +202,7 @@ public class InventoryFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
         
         // IMPORTANT: if this is an equipment slot, always equip the item so PlayerEquipmentManager stays in sync
-        if (acceptedItemType != ItemTypes.Any)
+        if (acceptedItemType != ItemTypes.Any && !suppressEquip)
         {
             EquipItem(item);
         }

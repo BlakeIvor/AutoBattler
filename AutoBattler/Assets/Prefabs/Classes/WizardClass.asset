@@ -10,16 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfc16b6410c24408783128a0e0009c60, type: 3}
-  m_Name: SlasherClass
+  m_Name: WizardClass
   m_EditorClassIdentifier: Assembly-CSharp::ClassData
-  classId: Slasher
-  displayName: Slasher
-  icon: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
-  description: 'Slasher/Warrior
-
-'
+  classId: Wizard
+  displayName: Wizard
+  icon: {fileID: -5940979126863794824, guid: 2fcb07aac3252d344ba87bded823f2c1, type: 3}
+  description: Wizard Class
   startingItemIDs:
-  - basic_sword
-  - leather_boots
+  - wooden_staff
+  - healing_potion
+  - leather_helmet
   - leather_armor
-  - iron_helmet
+  - leather_boots

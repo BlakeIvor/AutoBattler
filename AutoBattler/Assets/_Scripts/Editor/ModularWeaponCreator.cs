@@ -538,8 +538,9 @@ namespace AutoBattlerEditor
             EditorUtilities.CreateDirectoryIfNeeded("Assets/Items");
             EditorUtilities.CreateDirectoryIfNeeded("Assets/Items/Weapons");
             EditorUtilities.CreateDirectoryIfNeeded(basePath);
-            
-            // Save the main weapon effect
+
+            // Save the main weapon effect'
+            EditorUtilities.CreateDirectoryIfNeeded($"Assets/Items/Weapons/{weaponName}");
             string weaponPath = $"{basePath}/{weaponName}/{weaponName}_Effect.asset";
             AssetDatabase.CreateAsset(weaponEffect, weaponPath);
             

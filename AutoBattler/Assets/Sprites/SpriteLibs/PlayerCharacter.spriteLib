@@ -82,8 +82,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 0}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 0}
-    - m_Name: AssaultRifle
-      m_Hash: 630683136
+    - m_Name: assault_rifle
+      m_Hash: 861486429
       m_Sprite: {fileID: 8333481726314500824, guid: da13c43624a1a894ca337704163db775, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 8333481726314500824, guid: da13c43624a1a894ca337704163db775, type: 3}
@@ -102,8 +102,13 @@ MonoBehaviour:
       m_Sprite: {fileID: -4854829337826818713, guid: 77822e80011c2d2419066cecd5e08d65, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -4854829337826818713, guid: 77822e80011c2d2419066cecd5e08d65, type: 3}
+    - m_Name: dagger
+      m_Hash: 186462207
+      m_Sprite: {fileID: 965480760818029395, guid: 68d0f2a3d1280704584346232961748c, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 965480760818029395, guid: 68d0f2a3d1280704584346232961748c, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 5
+    m_EntryOverrideCount: 6
   - m_Name: SecondaryWeapon
     m_Hash: 819504564
     m_CategoryList: []
@@ -270,5 +275,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 1
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639080284125330964
+  m_ModificationHash: 639091289517340279
   m_Version: 1

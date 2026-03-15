@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfc16b6410c24408783128a0e0009c60, type: 3}
-  m_Name: ShooterClass
+  m_Name: ArcherClass
   m_EditorClassIdentifier: Assembly-CSharp::ClassData
-  classId: Shooter
-  displayName: Shooter
+  classId: Archer
+  displayName: Archer
   icon: {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
   description: 'Shooter
 
@@ -23,3 +23,4 @@ MonoBehaviour:
   - leather_armor
   - leather_boots
   - red_helmet
+  - healing_potion

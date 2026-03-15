@@ -481,6 +481,24 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     }
     
     /// <summary>
+    /// Heal the actor and trigger event notification
+    /// </summary>
+    public int Heal(int healAmount)
+    {
+        if (!IsAlive) return 0; // Can't heal dead actors
+        
+        int actualHeal = Mathf.Min(healAmount, maxHealth - currentHealth);
+        currentHealth += actualHeal;
+        
+        // Trigger health change event for automatic UI updates
+        GameEvents.TriggerHealthChanged(this);
+        
+        Debug.Log($"[CombatActor] {actorName} healed for {actualHeal} (Current HP: {currentHealth}/{maxHealth})");
+        
+        return actualHeal;
+    }
+    
+    /// <summary>
     /// Handle actor death with event notification
     /// </summary>
     public void Die()
