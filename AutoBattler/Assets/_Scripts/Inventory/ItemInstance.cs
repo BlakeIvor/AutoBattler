@@ -24,6 +24,8 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
     public InventoryFrame parentItem;
     public InventoryFrame oldParentItem;
     private bool wasDropHandled = false;
+    private Transform originalParent;
+    private int originalSiblingIndex;
     
     // Cached item data
     private ItemData itemData;
@@ -126,6 +128,15 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
         selected = this;
         oldParentItem = parentItem;
         wasDropHandled = false;
+        originalParent = transform.parent;
+        originalSiblingIndex = transform.GetSiblingIndex();
+
+        var rootCanvas = GetComponentInParent<Canvas>()?.rootCanvas;
+        if (rootCanvas != null)
+        {
+            transform.SetParent(rootCanvas.transform, true);
+            transform.SetAsLastSibling();
+        }
         
         // Notify CharacterEquipmentScene that a drag operation has started
         CharacterEquipmentScene.SetDragOperationActive(true);
@@ -153,6 +164,11 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
         if (!wasDropHandled && oldParentItem != null)
         {
             oldParentItem.OnItemDropFail();
+        }
+        else if (!wasDropHandled && oldParentItem == null && originalParent != null)
+        {
+            transform.SetParent(originalParent, true);
+            transform.SetSiblingIndex(originalSiblingIndex);
         }
         
         selected = null;

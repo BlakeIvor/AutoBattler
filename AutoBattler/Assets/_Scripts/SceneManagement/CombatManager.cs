@@ -124,7 +124,7 @@ public class CombatManager : MonoBehaviour
         // Initialize wave pool and spawn first wave
         InitializeWavePool();
         enemies.Clear();
-        SpawnRandomWave();
+        SpawnNextWave();
         
         // Setup player
         SetupPlayer();
@@ -191,7 +191,7 @@ public class CombatManager : MonoBehaviour
     /// <summary>
     /// Spawn a random wave of enemies from the wave pool
     /// </summary>
-    private void SpawnRandomWave()
+    private void SpawnNextWave()
     {
         if (remainingWaves.Count == 0)
         {
@@ -199,8 +199,8 @@ public class CombatManager : MonoBehaviour
             return;
         }
         
-        int randomIndex = Random.Range(0, remainingWaves.Count);
-        EnemyWave wave = remainingWaves[randomIndex];
+        int waveIndex = 0;
+        EnemyWave wave = remainingWaves[waveIndex];
         
         Debug.Log($"[CombatManager] Spawning wave with {wave.enemies.Count} enemies");
         
@@ -225,7 +225,7 @@ public class CombatManager : MonoBehaviour
         }
         
         // Remove this wave from the pool (no repeat for now)
-        remainingWaves.RemoveAt(randomIndex);
+        remainingWaves.RemoveAt(waveIndex);
     }
     
     /// <summary>
@@ -471,7 +471,7 @@ public class CombatManager : MonoBehaviour
         {
             currentWaveNumber++;
             Debug.Log($"[CombatManager] Spawning next wave ({remainingWaves.Count} waves remaining)");
-            SpawnRandomWave();
+            SpawnNextWave();
             
             // Initialize new enemies
             foreach (var enemy in enemies)
