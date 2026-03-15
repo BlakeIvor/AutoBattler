@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d0c050a54caa44faf66406a269372f, type: 3}
+  m_Name: DogBite
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.ModularWeaponEffect
+  effectName: Custom Effect
+  description: Custom weapon effect
+  handlesDamage: 0
+  modules:
+  - {fileID: 11400000, guid: 5d65438811ec44ec38409efc7a8578a2, type: 2}
+  - {fileID: 11400000, guid: 469094402094e48b98453f1ce36c943d, type: 2}
+  - {fileID: 11400000, guid: b4deca6771d3b40d58fb007f7770e7e7, type: 2}
+  totalDuration: 1
+  useModuleTiming: 1
+  debugMode: 0
+  previewTiming: 0
+  validateSetup: 0

@@ -84,7 +84,7 @@ MonoBehaviour:
     description: Protect This Man From Himself
     boothImage: {fileID: 7614527394791692445, guid: af5e63b95532947d0aa56da95b587e9c, type: 3}
     gameplayImage: {fileID: 7614527394791692445, guid: af5e63b95532947d0aa56da95b587e9c, type: 3}
-    previewVideo: {fileID: 0}
+    previewVideo: {fileID: 32900000, guid: c87d673b2c6f24b0683e2016e2eee94a, type: 3}
     encounters:
     - {fileID: 11400000, guid: 7bbcc92c872664fefa7cd34765e0cf03, type: 2}
     sceneToLoad: BaseEncounter
