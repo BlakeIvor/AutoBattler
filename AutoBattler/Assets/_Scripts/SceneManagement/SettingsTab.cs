@@ -13,6 +13,15 @@ public class SettingsTab : MonoBehaviour
     [Header("Audio Settings")]
     [Tooltip("Master volume slider (0-1)")]
     public Slider masterVolumeSlider;
+    [Tooltip("Music volume slider (0-1)")]
+    public Slider musicSlider;
+    [Tooltip("SFX volume slider (0-1)")]
+    public Slider SFXVolumeSlider;
+
+    public AudioMixer mixer;
+
+    public AudioMixerGroup mixer;
+    
 
     [Tooltip("Optional text showing the current volume percentage")]
     public TextMeshProUGUI volumeValueText;
@@ -66,6 +75,8 @@ public class SettingsTab : MonoBehaviour
 
         ValidateUI();
         SetupVolumeSlider();
+        SetupSFXSlider();
+        SetupmusicSlider();
         SetupLogoutButton();
         SetupToggles();
         RefreshUI();
@@ -97,6 +108,32 @@ public class SettingsTab : MonoBehaviour
         // Initialize from current AudioListener volume
         masterVolumeSlider.value = AudioListener.volume;
         UpdateVolumeText(masterVolumeSlider.value);
+    }
+    private void SetupSFXSlider()
+    {
+        if ( SFXVolumeSlider== null)
+            return;
+
+        SFXVolumeSlider.minValue = 0f;
+        SFXVolumeSlider.maxValue = 1f;
+        SFXVolumeSlider.onValueChanged.AddListener(OnVolumeChanged);
+
+        // Initialize from current AudioListener volume
+        SFXVolumeSlider.value = AudioListener.volume;
+        UpdateVolumeText(SFXVolumeSlider.value);
+    }
+    private void SetupmusicSlider()
+    {
+        if ( musicSlider == null)
+            return;
+
+        musicSlider.minValue = 0f;
+        musicSlider.maxValue = 1f;
+        musicSlider.onValueChanged.AddListener(OnVolumeChanged);
+
+        // Initialize from current AudioListener volume
+        musicSlider.value = AudioListener.volume;
+        UpdateVolumeText(musicSlider.value);
     }
 
     private void SetupLogoutButton()
