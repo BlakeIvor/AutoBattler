@@ -19,6 +19,6 @@ MonoBehaviour:
   startingItemIDs:
   - dagger
   - leather_armor
-  - leather_boot
+  - leather_boots
   - leather_helmet
   - healing_potion

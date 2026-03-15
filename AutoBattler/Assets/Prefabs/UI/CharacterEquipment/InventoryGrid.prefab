@@ -116,3 +116,5 @@ MonoBehaviour:
   inventorySlots: []
   slotCount: 20
   inventoryFramePrefab: {fileID: 0}
+  AutoPopulateOnAwake: 0
+  itemInstancePrefab: {fileID: 0}

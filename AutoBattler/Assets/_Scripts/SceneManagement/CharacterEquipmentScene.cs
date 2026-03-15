@@ -274,7 +274,7 @@ public class CharacterEquipmentScene : MonoBehaviour
         
         var itemInstance = Instantiate(itemInstancePrefab, targetSlot.transform);
         itemInstance.Initialize(itemData.itemID);
-        targetSlot.SetStoredItem(itemInstance);
+        targetSlot.SetStoredItem(itemInstance, true, true);
         SetEquippedItemInstance(itemType, itemInstance);
         
         var targetImage = GetEquipmentImage(itemType);
