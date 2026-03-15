@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 858760356645594079}
   - component: {fileID: 1366889187926042597}
+  - component: {fileID: 2970117001580238835}
   m_Layer: 0
   m_Name: EnemyBody
   m_TagString: Untagged
@@ -26,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 1581414584493608876}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 1, z: -2}
-  m_LocalScale: {x: 1, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 0.912, z: -2}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5387030195496734586}
@@ -60,7 +61,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 76325fddd2db245faaf6313042795ad7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -81,18 +82,40 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 40
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -963487690827363621, guid: 1f9321527173748708362088dbaff811, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 3.2, y: 2.2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &2970117001580238835
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581414584493608876}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1c828a05fc5da451fa90e1b67d67d565, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4437130487468490975
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,9 +141,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4437130487468490975}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.473, y: 0.853, z: 0}
-  m_LocalScale: {x: -0.1541, y: 0.94500005, z: 0}
+  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.102, y: 1.1964285, z: 0}
+  m_LocalScale: {x: 0.1541, y: 0.94499993, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 858760356645594079}
@@ -210,7 +233,7 @@ Transform:
   m_GameObject: {fileID: 5882978704307045295}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.677, z: 0}
+  m_LocalPosition: {x: -0.085999995, y: 0.715, z: 0}
   m_LocalScale: {x: 0.7142857, y: 0.14285713, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -287,8 +310,9 @@ GameObject:
   - component: {fileID: 4727616532825827188}
   - component: {fileID: 5156638973896639898}
   - component: {fileID: 4423538080704749875}
+  - component: {fileID: 4866706203069033126}
   m_Layer: 0
-  m_Name: Ment_Dog
+  m_Name: Menticide Dog
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -304,7 +328,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 858760356645594079}
@@ -326,7 +350,7 @@ MonoBehaviour:
   actorName: Enemy2
   isPlayer: 0
   isEnemy: 1
-  icon: {fileID: 2560416366408260192, guid: 596c1221b034840aa88247376527a88a, type: 3}
+  icon: {fileID: 8525955587834905437, guid: c2c25369486a94a208357b434a3c335f, type: 3}
   equipment:
     useDirectReferences: 1
     helmetID: 
@@ -335,26 +359,26 @@ MonoBehaviour:
     armorID: 
     bootsID: 
     helmetData: {fileID: 0}
-    primaryWeaponData: {fileID: 11400000, guid: 3e937dc6261404e8bbe894a29fea77a8, type: 2}
-    secondaryWeaponData: {fileID: 11400000, guid: 3e937dc6261404e8bbe894a29fea77a8, type: 2}
+    primaryWeaponData: {fileID: 11400000, guid: f8719ccfdbe8ea142ad15c632959ed07, type: 2}
+    secondaryWeaponData: {fileID: 0}
     armorData: {fileID: 0}
     bootsData: {fileID: 0}
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 0}
-  characterAnimator: {fileID: 0}
-  currentHealth: 150
-  maxHealth: 150
+  characterAnimator: {fileID: 2970117001580238835}
+  currentHealth: 400
+  maxHealth: 400
   speed: 10
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
   selectionIndicator: {fileID: 4437130487468490975}
   enableHoverFeedback: 1
   hoverTint: {r: 0.8537736, g: 0.8419311, b: 0.6967115, a: 0.30588236}
-  deathShaderMaterial: {fileID: 0}
+  deathShaderMaterial: {fileID: 2100000, guid: 76325fddd2db245faaf6313042795ad7, type: 2}
   fadeParameterName: _BurnProgress
   edgeWidthParameterName: _BurnEdgeWidth
-  maxEdgeWidth: 0.12
-  fadeSpeed: 0.1
+  maxEdgeWidth: 0.1
+  fadeSpeed: 0.3
   fadeProgress: 0
   isFading: 0
 --- !u!61 &4423538080704749875
@@ -403,6 +427,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.0054069, y: 1.2894611}
   m_EdgeRadius: 0
+--- !u!95 &4866706203069033126
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6141642892547769415}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4c5c7b40eb20f49688cc22654c30ecbc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8222264711871775255
 GameObject:
   m_ObjectHideFlags: 0
