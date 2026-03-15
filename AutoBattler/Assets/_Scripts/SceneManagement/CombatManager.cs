@@ -30,7 +30,8 @@ public class CombatManager : MonoBehaviour
     
     [Header("Wave System")]
     public Transform spawnPoint;
-    
+    public float delayBetweenWaves = 3f;
+
     [Tooltip("Fallback encounter to use if no encounter is provided by BoothSelection")]
     public Encounter fallbackEncounter;
     
@@ -471,7 +472,7 @@ public class CombatManager : MonoBehaviour
         {
             currentWaveNumber++;
             Debug.Log($"[CombatManager] Spawning next wave ({remainingWaves.Count} waves remaining)");
-            StartCoroutine(SpawnNextWaveAfterDelay(1.5f));
+            StartCoroutine(SpawnNextWaveAfterDelay(delayBetweenWaves));
         }
         else
         {
