@@ -34,8 +34,8 @@ Material:
     m_Ints: []
     m_Floats:
     - PixelSnap: 0
-    - _BurnEdgeWidth: 0.12
-    - _BurnProgress: 1
+    - _BurnEdgeWidth: 0.085649006
+    - _BurnProgress: 0.7137417
     - _ColorMask: 15
     - _DitherScale: 0.1
     - _EmberIntensity: 1.5
@@ -46,7 +46,7 @@ Material:
     - _StencilWriteMask: 255
     - _VertexSnap: 0
     m_Colors:
-    - _BurnColor: {r: 1, g: 0, b: 0.1253066, a: 1}
+    - _BurnColor: {r: 1, g: 0, b: 0.25063038, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmberColor: {r: 1, g: 0.19999996, b: 0, a: 1}
   m_BuildTextureStacks: []

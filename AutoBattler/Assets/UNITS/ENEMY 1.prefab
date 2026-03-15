@@ -59,7 +59,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7317c0552a14d48dd8a60dbb935d66fe, type: 2}
+  - {fileID: 2100000, guid: a101c00fa78864568aa3d7af56c64746, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -258,7 +258,7 @@ MonoBehaviour:
   selectionIndicator: {fileID: 0}
   enableHoverFeedback: 1
   hoverTint: {r: 0.8537736, g: 0.8419311, b: 0.6967115, a: 0.30588236}
-  DeathShaderMaterial: {fileID: 2100000, guid: 7317c0552a14d48dd8a60dbb935d66fe, type: 2}
+  deathShaderMaterial: {fileID: 2100000, guid: a101c00fa78864568aa3d7af56c64746, type: 2}
   fadeParameterName: _BurnProgress
   edgeWidthParameterName: _BurnEdgeWidth
   maxEdgeWidth: 0.12

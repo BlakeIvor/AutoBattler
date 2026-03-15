@@ -60,7 +60,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
 
     [Header("Death Shader Settings")]
 
-    [SerializeField] public Material DeathShaderMaterial;
+    [SerializeField] public Material deathShaderMaterial;
     [SerializeField] private string fadeParameterName = "_BurnProgress";
     [SerializeField] private string edgeWidthParameterName = "_BurnEdgeWidth";
     [SerializeField] private float maxEdgeWidth = 0.12f;
@@ -123,8 +123,8 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
             Debug.Log($"  Has helmet: {helmet != null} ({helmet?.itemID ?? "null"})");
             Debug.Log($"  Has primary weapon: {primary != null} ({primary?.itemID ?? "null"})");
         }
-        DeathShaderMaterial.SetFloat(fadeParameterName, 0f);
-        DeathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
+        deathShaderMaterial.SetFloat(fadeParameterName, 0f);
+        deathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
         
         // Initialize equipment instances
         InitializeEquipmentInstances();
@@ -371,7 +371,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
                 Debug.LogWarning($"[CombatActor] No CharacterVisual component found on {actorName}!");
             }
         }
-        
+
         // For player actors, verify equipment is loaded
         if (isPlayer && PlayerEquipmentManager.Instance != null)
         {
@@ -483,7 +483,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// <summary>
     /// Handle actor death with event notification
     /// </summary>
-    private void Die()
+    public void Die()
     {
         isAlive = false;
         Debug.Log($"[CombatActor] {actorName} has been defeated!");
@@ -491,9 +491,8 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // Trigger actor death event
         GameEvents.TriggerActorDied(this);
 
-        DeathShaderMaterial.SetFloat(fadeParameterName, 0f);
-        DeathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
-        
+        deathShaderMaterial.SetFloat(fadeParameterName, 0f);
+        deathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
         StartFading();
         
         
@@ -522,15 +521,15 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         fadeProgress += fadeSpeed * Time.deltaTime;
         fadeProgress = Mathf.Clamp01(fadeProgress);
 
-        if (DeathShaderMaterial != null)
+        if (deathShaderMaterial != null)
         {
             // Update the main dissolve/burn progress
-            DeathShaderMaterial.SetFloat(fadeParameterName, fadeProgress);
+            deathShaderMaterial.SetFloat(fadeParameterName, fadeProgress);
             
             // Increment the edge width based on progress
             // This makes the glow/edge thicker as the character disappears
             float currentEdgeWidth = fadeProgress * maxEdgeWidth; 
-            DeathShaderMaterial.SetFloat(edgeWidthParameterName, currentEdgeWidth);
+            deathShaderMaterial.SetFloat(edgeWidthParameterName, currentEdgeWidth);
         }
 
         if (fadeProgress >= 1f)
