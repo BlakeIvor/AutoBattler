@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'Vintage Deco';
+    src: local('Vintage Deco Regular'), local('Vintage-Deco-Regular'),
+        url('VintageDeco.woff2') format('woff2'),
+        url('VintageDeco.woff') format('woff'),
+        url('VintageDeco.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
