@@ -15,7 +15,7 @@ MonoBehaviour:
   classId: Warrior
   displayName: Warrior
   icon: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
-  description: Warrior
+  description: Me big strong
   startingItemIDs:
   - basic_sword
   - leather_boots

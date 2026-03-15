@@ -471,34 +471,7 @@ public class CombatManager : MonoBehaviour
         {
             currentWaveNumber++;
             Debug.Log($"[CombatManager] Spawning next wave ({remainingWaves.Count} waves remaining)");
-            SpawnNextWave();
-            
-            // Initialize new enemies
-            foreach (var enemy in enemies)
-            {
-                if (enemy != null)
-                {
-                    enemy.Initialize();
-                }
-            }
-            
-            AutoSelectFirstEnemy();
-
-            // Reset combat state for next wave with turn-based reset
-            combatActive = true;
-            isVictory = false;
-            isDefeat = false;
-            
-            // Reset turn queue with wave announcement
-            turnManager.ResetForNewWave(player, enemies, currentWaveNumber);
-            
-            // Refresh turn queue UI
-            if (turnQueueUI != null)
-            {
-                turnQueueUI.RefreshDisplay();
-            }
-            
-            UpdateCombatStatusUI();
+            StartCoroutine(SpawnNextWaveAfterDelay(1.5f));
         }
         else
         {
@@ -524,6 +497,40 @@ public class CombatManager : MonoBehaviour
         UpdateCombatStatusUI();
         
         StartCoroutine(HandleDefeat());
+    }
+
+    private IEnumerator SpawnNextWaveAfterDelay(float delaySeconds)
+    {
+        yield return new WaitForSeconds(delaySeconds);
+
+        SpawnNextWave();
+        
+        // Initialize new enemies
+        foreach (var enemy in enemies)
+        {
+            if (enemy != null)
+            {
+                enemy.Initialize();
+            }
+        }
+        
+        AutoSelectFirstEnemy();
+
+        // Reset combat state for next wave with turn-based reset
+        combatActive = true;
+        isVictory = false;
+        isDefeat = false;
+        
+        // Reset turn queue with wave announcement
+        turnManager.ResetForNewWave(player, enemies, currentWaveNumber);
+        
+        // Refresh turn queue UI
+        if (turnQueueUI != null)
+        {
+            turnQueueUI.RefreshDisplay();
+        }
+        
+        UpdateCombatStatusUI();
     }
     
     

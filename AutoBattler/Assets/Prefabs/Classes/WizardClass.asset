@@ -15,7 +15,7 @@ MonoBehaviour:
   classId: Wizard
   displayName: Wizard
   icon: {fileID: -5940979126863794824, guid: 2fcb07aac3252d344ba87bded823f2c1, type: 3}
-  description: Wizard Class
+  description: Kablam
   startingItemIDs:
   - wooden_staff
   - healing_potion

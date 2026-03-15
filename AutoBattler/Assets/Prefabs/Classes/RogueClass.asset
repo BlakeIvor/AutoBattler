@@ -15,7 +15,7 @@ MonoBehaviour:
   classId: Rogue
   displayName: Rogue
   icon: {fileID: 965480760818029395, guid: 68d0f2a3d1280704584346232961748c, type: 3}
-  description: Rogue Class
+  description: Sneaky Sneaky...
   startingItemIDs:
   - dagger
   - leather_armor
