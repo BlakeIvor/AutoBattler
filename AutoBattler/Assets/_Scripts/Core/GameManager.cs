@@ -43,7 +43,6 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private IEnumerator InitializeGameSystems()
     {
-        Debug.Log("[GameManager] Starting game initialization sequence");
         
         // Step 1: Initialize ItemDatabase
         if (!InitializeItemDatabase())
@@ -74,10 +73,8 @@ public class GameManager : MonoBehaviour
             Debug.LogError("[GameManager] ItemDatabase not assigned!");
             return false;
         }
-        
-        Debug.Log("[GameManager] Initializing ItemDatabase");
+
         itemDatabase.Initialize();
-        Debug.Log($"[GameManager] ItemDatabase initialized with {itemDatabase.Count} items");
         return true;
     }
     
@@ -86,14 +83,11 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private IEnumerator WaitForPlayerEquipmentManager()
     {
-        Debug.Log("[GameManager] Waiting for PlayerEquipmentManager...");
-        
         while (PlayerEquipmentManager.Instance == null)
         {
             yield return null;
         }
         
-        Debug.Log("[GameManager] PlayerEquipmentManager ready");
     }
     
     /// <summary>
@@ -101,12 +95,10 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void LoadPlayerEquipmentData()
     {
-        Debug.Log($"[GameManager] LoadPlayerEquipmentData called");
-        
         // Check if user is logged in
         if (!Login.IsLoggedIn)
         {
-            Debug.Log("[GameManager] No user logged in - skipping equipment data loading");
+            //No user logged in - skipping equipment data loading
             return;
         }
         

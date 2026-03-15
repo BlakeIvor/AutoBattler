@@ -117,8 +117,6 @@ public class InventoryHolder : MonoBehaviour
 
     public void LoadOwnedItems(string[] ownedItemIDs)
     {
-        Debug.Log($"[InventoryHolder] LoadOwnedItems called with {(ownedItemIDs != null ? ownedItemIDs.Length.ToString() : "null")} items");
-
         ClearInventory();
         int slotIndex = 0;
         foreach (string itemID in ownedItemIDs)
@@ -135,7 +133,7 @@ public class InventoryHolder : MonoBehaviour
                 ItemInstance spawned = SpawnItemInSlot(itemID, inventorySlots[slotIndex]);
                 if (spawned != null)
                 {
-                    Debug.Log($"[InventoryHolder] Spawned item in slot {slotIndex}: {itemID}");
+                    //Debug.Log($"[InventoryHolder] Spawned item in slot {slotIndex}: {itemID}");
                 }
                 else
                 {

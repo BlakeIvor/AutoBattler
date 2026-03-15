@@ -23,7 +23,6 @@ public class CooldownHandler
     public void StartCooldown()
     {
         remainingCooldown = baseCooldown;
-        Debug.Log($"[CooldownHandler] Started cooldown: {remainingCooldown} turns");
     }
 
     public void ProcessTurn()
@@ -31,7 +30,6 @@ public class CooldownHandler
         if (remainingCooldown > 0)
         {
             remainingCooldown--;
-            Debug.Log($"[CooldownHandler] Cooldown reduced to {remainingCooldown} turns");
         }
     }
 
@@ -70,6 +68,5 @@ public class CooldownHandler
     public void StartWith(int turns)
     {
         SetRemaining(turns);
-        Debug.Log($"[CooldownHandler] Initialized with {remainingCooldown} remaining turns");
     }
 }

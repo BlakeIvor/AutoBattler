@@ -117,11 +117,8 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // For player actors, verify equipment is loaded
         if (isPlayer && PlayerEquipmentManager.Instance != null)
         {
-            Debug.Log($"[CombatActor] Player equipment verification:");
             var helmet = GetEquippedItem(ItemTypes.Helmet);
             var primary = GetEquippedItem(ItemTypes.Primary);
-            Debug.Log($"  Has helmet: {helmet != null} ({helmet?.itemID ?? "null"})");
-            Debug.Log($"  Has primary weapon: {primary != null} ({primary?.itemID ?? "null"})");
         }
         if (deathShaderMaterial != null) { 
             deathShaderMaterial.SetFloat(fadeParameterName, 0f);
@@ -275,8 +272,6 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         
         // Refresh cooldown manager with new weapon references
         cooldownManager?.RefreshWeaponReferences();
-        
-        Debug.Log($"[CombatActor] Equipment instances initialized for {actorName}");
     }
     
     public WeaponInstance GetWeaponInstance(bool primary)
@@ -330,8 +325,6 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     {
         // Use the cooldown manager to handle weapon cooldowns
         cooldownManager?.DecrementCooldowns();
-        
-        Debug.Log($"[CombatActor] {actorName} processed turn - cooldown manager status: {cooldownManager?.GetDebugInfo() ?? "No cooldown manager"}");
     }
     
     #endregion
@@ -341,8 +334,6 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// </summary>
     public void Initialize()
     {
-        Debug.Log($"[CombatActor] Initializing {actorName}... (Player: {isPlayer})");
-        
         if (GameManager.Instance == null || GameManager.Instance.itemDatabase == null)
         {
             Debug.LogError("[CombatActor] GameManager or ItemDatabase not available!");
@@ -377,11 +368,8 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // For player actors, verify equipment is loaded
         if (isPlayer && PlayerEquipmentManager.Instance != null)
         {
-            Debug.Log($"[CombatActor] Player equipment verification:");
             var helmet = GetEquippedItem(ItemTypes.Helmet);
             var primary = GetEquippedItem(ItemTypes.Primary);
-            Debug.Log($"  Has helmet: {helmet != null} ({helmet?.itemID ?? "null"})");
-            Debug.Log($"  Has primary weapon: {primary != null} ({primary?.itemID ?? "null"})");
         }
         
         // Refresh equipment instances in case equipment changed
@@ -390,7 +378,6 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // Update visuals through CharacterVisual system
         if (characterVisual != null)
         {
-            Debug.Log($"[CombatActor] Updating visuals for {actorName}");
             characterVisual.UpdateAllVisuals();
         }
         
@@ -400,8 +387,6 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // Hide selection indicator
         if (selectionIndicator != null)
             selectionIndicator.SetActive(false);
-            
-        Debug.Log($"[CombatActor] Initialization complete for {actorName}. Cooldown status: {cooldownManager?.GetDebugInfo() ?? "No cooldown manager"}");
     }
     
     /// <summary>
@@ -495,8 +480,6 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // Trigger health change event for automatic UI updates
         GameEvents.TriggerHealthChanged(this);
         
-        Debug.Log($"[CombatActor] {actorName} healed for {actualHeal} (Current HP: {currentHealth}/{maxHealth})");
-        
         return actualHeal;
     }
     
@@ -506,7 +489,6 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     public void Die()
     {
         isAlive = false;
-        Debug.Log($"[CombatActor] {actorName} has been defeated!");
         
         // Trigger actor death event
         GameEvents.TriggerActorDied(this);
@@ -524,13 +506,12 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         if (!isFading && fadeProgress < 1f)
         {
             isFading = true;
-            Debug.Log("startedburning");
+            //Debug.Log("startedburning");
         }
     }
     private void Update()
     {
         if(isFading){
-            Debug.Log("UpdateBurning");
             UpdateFadeout();
         }
     }

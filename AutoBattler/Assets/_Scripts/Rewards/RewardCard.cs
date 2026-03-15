@@ -163,8 +163,6 @@ public class RewardCard : MonoBehaviour
             return;
         }
         
-        Debug.Log($"[RewardCard] Flipping card to reveal: {(isExpReward ? "EXP" : itemData?.displayName ?? "Unknown")}");
-        
         FlipCard();
         
         if (!isExpReward && itemData != null)

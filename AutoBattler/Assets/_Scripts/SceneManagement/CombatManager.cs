@@ -165,10 +165,8 @@ public class CombatManager : MonoBehaviour
             if (selectedEncounter != null && selectedEncounter.wavesList != null && selectedEncounter.wavesList.Count > 0)
             {
                 remainingWaves = new List<EnemyWave>(selectedEncounter.wavesList);
-                Debug.Log($"[CombatManager] Loaded {remainingWaves.Count} waves from BoothSelection");
                 // Consume and clear the booth selection so menus can be reused
                 BoothSelection.Instance.ClearSelection();
-                Debug.Log("[CombatManager] BoothSelection consumed and cleared");
                 return;
             }
             else
@@ -181,7 +179,6 @@ public class CombatManager : MonoBehaviour
         if (fallbackEncounter != null && fallbackEncounter.wavesList != null && fallbackEncounter.wavesList.Count > 0)
         {
             remainingWaves = new List<EnemyWave>(fallbackEncounter.wavesList);
-            Debug.Log($"[CombatManager] Loaded {remainingWaves.Count} waves from fallback encounter");
         }
         else
         {
@@ -196,14 +193,11 @@ public class CombatManager : MonoBehaviour
     {
         if (remainingWaves.Count == 0)
         {
-            Debug.LogWarning("[CombatManager] No waves left!");
             return;
         }
         
         int waveIndex = 0;
         EnemyWave wave = remainingWaves[waveIndex];
-        
-        Debug.Log($"[CombatManager] Spawning wave with {wave.enemies.Count} enemies");
         
         foreach (GameObject enemyPrefab in wave.enemies)
         {
@@ -248,8 +242,6 @@ public class CombatManager : MonoBehaviour
         {
             var primary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Primary);
             var secondary = PlayerEquipmentManager.Instance.GetEquippedItem(ItemTypes.Secondary);
-            
-            Debug.Log($"[CombatManager] Player equipment - Primary: {primary?.itemID ?? "NONE"}, Secondary: {secondary?.itemID ?? "NONE"}");
             
             // Try to reload equipment if nothing is equipped
             if (primary == null && secondary == null && GameManager.Instance != null)
@@ -368,7 +360,6 @@ public class CombatManager : MonoBehaviour
         var primaryWeapon = player.GetWeaponInstance(true);
         if (primaryWeapon == null || !primaryWeapon.IsReady)
         {
-            Debug.Log("[CombatManager] Primary weapon not ready");
             return;
         }
         
@@ -383,7 +374,6 @@ public class CombatManager : MonoBehaviour
         if (action != null)
         {
             turnManager.QueueAction(action);
-            Debug.Log($"[CombatManager] Primary attack queued against {selectedTarget.actorName}");
         }
     }
     
@@ -391,7 +381,6 @@ public class CombatManager : MonoBehaviour
     {
         if (!turnManager.CanPlayerAct() || player == null || !player.IsAlive)
         {
-            Debug.Log("[CombatManager] Cannot act - not player's turn or player is dead");
             return;
         }
         
@@ -399,7 +388,6 @@ public class CombatManager : MonoBehaviour
         var secondaryWeapon = player.GetWeaponInstance(false);
         if (secondaryWeapon == null || !secondaryWeapon.IsReady)
         {
-            Debug.Log("[CombatManager] Secondary weapon not ready");
             return;
         }
         
@@ -414,7 +402,6 @@ public class CombatManager : MonoBehaviour
         if (action != null)
         {
             turnManager.QueueAction(action);
-            Debug.Log($"[CombatManager] Secondary attack queued against {selectedTarget.actorName}");
         }
     }
     
@@ -438,7 +425,6 @@ public class CombatManager : MonoBehaviour
         if (selectedTarget != null)
         {
             selectedTarget.SetSelected(true);
-            Debug.Log($"[CombatManager] Targeting: {selectedTarget.actorName}");
         }
     }
     
@@ -455,8 +441,6 @@ public class CombatManager : MonoBehaviour
     
     private void OnVictory()
     {
-        Debug.Log("[CombatManager] Wave cleared!");
-
         // Destroy existing enemies
         foreach (var e in enemies)
         {
@@ -471,7 +455,6 @@ public class CombatManager : MonoBehaviour
         if (remainingWaves.Count > 0)
         {
             currentWaveNumber++;
-            Debug.Log($"[CombatManager] Spawning next wave ({remainingWaves.Count} waves remaining)");
             StartCoroutine(SpawnNextWaveAfterDelay(delayBetweenWaves));
         }
         else
@@ -479,7 +462,6 @@ public class CombatManager : MonoBehaviour
             // No more waves - true victory
             isVictory = true;
             combatActive = false;
-            Debug.Log("[CombatManager] === VICTORY - ALL WAVES CLEARED ===");
             UpdateCombatStatusUI();
             
             // Navigate to reward scene
@@ -493,8 +475,7 @@ public class CombatManager : MonoBehaviour
         
         isDefeat = true;
         combatActive = false;
-        
-        Debug.Log("[CombatManager] === DEFEAT ===");
+
         UpdateCombatStatusUI();
         
         StartCoroutine(HandleDefeat());
@@ -659,7 +640,6 @@ public class CombatManager : MonoBehaviour
     /// </summary>
     private void OnPlayerTurnStarted()
     {
-        Debug.Log("[CombatManager] Player's turn started");
         UpdateButtonStates();
         UpdateCombatStatusUI();
     }
@@ -669,7 +649,6 @@ public class CombatManager : MonoBehaviour
     /// </summary>
     private void OnActionStarted(CombatAction action)
     {
-        Debug.Log($"[CombatManager] Action started: {action.attacker.actorName} -> {action.target.actorName}");
         UpdateCombatStatusUI();
     }
     
@@ -678,8 +657,6 @@ public class CombatManager : MonoBehaviour
     /// </summary>
     private void OnActionCompleted(CombatAction action)
     {
-        Debug.Log($"[CombatManager] Action completed");
-        
         // Rebuild queue if any actors died
         if (turnManager != null)
         {
@@ -739,7 +716,6 @@ public class CombatManager : MonoBehaviour
         
         if (!string.IsNullOrEmpty(victorySceneName))
         {
-            Debug.Log($"[CombatManager] Loading reward scene: {victorySceneName}");
             SceneManager.LoadScene(victorySceneName);
         }
         else

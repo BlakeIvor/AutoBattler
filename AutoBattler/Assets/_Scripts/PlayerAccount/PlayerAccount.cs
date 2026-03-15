@@ -25,7 +25,7 @@ public class PlayerAccount : MonoBehaviour
         }
         else
         {
-            Debug.Log("[PlayerAccount] No user logged in - waiting for authentication");
+            //Debug.Log("[PlayerAccount] No user logged in - waiting for authentication");
             // PlayerData will be loaded after login in Login.cs
         }
     }
@@ -112,7 +112,6 @@ public class PlayerAccount : MonoBehaviour
         }
         
         Login.SavePlayerDataToDatabase();
-        Debug.Log("[PlayerAccount] Player data saved to database for logged-in user.");
     }
 
     /// <summary>
@@ -120,8 +119,6 @@ public class PlayerAccount : MonoBehaviour
     /// </summary>
     public void ReloadPlayerData()
     {
-        Debug.Log("[PlayerAccount] Reloading player data from database");
-        
         if (!Login.IsLoggedIn)
         {
             Debug.LogError("[PlayerAccount] Cannot reload data - no user logged in!");
@@ -142,7 +139,6 @@ public class PlayerAccount : MonoBehaviour
                 if (reloadedData != null)
                 {
                     playerData = reloadedData;
-                    Debug.Log($"[PlayerAccount] User-specific data reloaded from database for: {Login.CurrentUsername}");
                 }
                 else
                 {
@@ -152,8 +148,6 @@ public class PlayerAccount : MonoBehaviour
                     Debug.Log($"[PlayerAccount] Created new player data for: {Login.CurrentUsername}");
                 }
             }
-            
-            Debug.Log($"[PlayerAccount] Player data reloaded: {playerData.ToString()}");
         }
         catch(Exception e)
         {

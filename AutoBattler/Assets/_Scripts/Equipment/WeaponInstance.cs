@@ -50,8 +50,6 @@ public class WeaponInstance : EquipmentInstance
             }
         }
         modularEffects = modularList.ToArray();
-        
-        Debug.Log($"[WeaponInstance] Cached {modularEffects.Length} modular effects for {DisplayName}");
     }
     
     /// <summary>
@@ -82,7 +80,6 @@ public class WeaponInstance : EquipmentInstance
     {
         if (!IsReady)
         {
-            Debug.LogWarning($"[WeaponInstance] {ItemID} is not ready (cooldown: {RemainingCooldown:F1}s)");
             return null;
         }
         
@@ -96,8 +93,6 @@ public class WeaponInstance : EquipmentInstance
     /// </summary>
     public void OnCast(CombatActor target)
     {
-        Debug.Log($"[WeaponInstance] {DisplayName} casting on {target.actorName}");
-        
         // Trigger cast-related events
         CombatEvents.TriggerCombatPhaseChanged(owner, CombatPhase.Casting);
         
@@ -110,11 +105,6 @@ public class WeaponInstance : EquipmentInstance
                 // Check if this effect has any immediate cast modules (activationTime = 0)
                 var immediateModules = System.Array.FindAll(effect.modules, 
                     m => m != null && m.activationTime <= 0.1f);
-                
-                if (immediateModules.Length > 0)
-                {
-                    Debug.Log($"[WeaponInstance] Executing {immediateModules.Length} immediate cast modules");
-                }
             }
         }
     }
@@ -124,8 +114,6 @@ public class WeaponInstance : EquipmentInstance
     /// </summary>
     public int OnHit(CombatActor target, int baseDamage)
     {
-        Debug.Log($"[WeaponInstance] {DisplayName} hitting {target.actorName} for {baseDamage} base damage");
-        
         // Apply damage modifications from modular effects
         int modifiedDamage = ModifyDamage(target, baseDamage);
         
@@ -146,8 +134,6 @@ public class WeaponInstance : EquipmentInstance
     /// </summary>
     public void OnComplete(CombatActor target, int damageDealt)
     {
-        Debug.Log($"[WeaponInstance] {DisplayName} completing attack - {damageDealt} damage dealt");
-        
         // Increment hit count for combo tracking
         hitCount++;
         
@@ -166,8 +152,6 @@ public class WeaponInstance : EquipmentInstance
                 effect.OnAttackComplete(owner, target, this, true, damageDealt);
             }
         }
-        
-        Debug.Log($"[WeaponInstance] {DisplayName} attack sequence complete. Hit count: {hitCount}");
     }
     
     #endregion
@@ -201,8 +185,6 @@ public class WeaponInstance : EquipmentInstance
         // Start cooldown
         cooldownHandler.StartCooldown();
         hitCount++;
-        
-        Debug.Log($"[WeaponInstance] {DisplayName} executed attack on {target.actorName} for {modifiedDamage} damage");
     }
     
     /// <summary>
@@ -268,8 +250,6 @@ public class WeaponInstance : EquipmentInstance
                 effect.OnEquipped(cooldownHandler, true);
             }
         }
-        
-        Debug.Log($"[WeaponInstance] {DisplayName} equipped with {modularEffects.Length} modular effects");
     }
     
     /// <summary>
@@ -279,8 +259,6 @@ public class WeaponInstance : EquipmentInstance
     {
         base.OnUnequipped();
         hitCount = 0;
-        
-        Debug.Log($"[WeaponInstance] {DisplayName} unequipped");
     }
     
     /// <summary>

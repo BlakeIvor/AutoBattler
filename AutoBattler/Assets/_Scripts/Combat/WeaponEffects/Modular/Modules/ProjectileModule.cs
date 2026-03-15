@@ -75,8 +75,6 @@ namespace AutoBattlerCombat
                     yield return new WaitForSeconds(projectileDelay);
                 }
             }
-            
-            Debug.Log($"[{moduleName}] Spawned {projectileCount} projectile(s) from {context.attacker.actorName}");
         }
         
         private void SpawnProjectile(ModularWeaponContext context, int index)
@@ -167,8 +165,6 @@ namespace AutoBattlerCombat
             
             // Destroy projectile
             Object.Destroy(projectile);
-            
-            Debug.Log($"?? {moduleName} projectile hits {context.target.actorName}!");
         }
         
         public override bool CanExecute(ModularWeaponContext context)

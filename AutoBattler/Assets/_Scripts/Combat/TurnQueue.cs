@@ -56,8 +56,6 @@ public class TurnQueue
                 .ToList();
             
             allActors.AddRange(aliveEnemies);
-            
-            Debug.Log($"[TurnQueue] Initialized with {allActors.Count} actors (Player + {aliveEnemies.Count} enemies)");
             LogTurnOrder();
             
             // Notify listeners of first turn
@@ -99,8 +97,6 @@ public class TurnQueue
                 // Current actor died, move to next available actor
                 currentTurnIndex = Mathf.Min(currentTurnIndex, allActors.Count - 1);
             }
-            
-            Debug.Log($"[TurnQueue] Rebuilt queue - {allActors.Count} actors remaining");
         }
         
         /// <summary>
@@ -123,7 +119,6 @@ public class TurnQueue
                 
             } while (!CurrentActor.IsAlive);
             
-            Debug.Log($"[TurnQueue] Turn {currentTurnIndex + 1}/{allActors.Count} - {CurrentActor.actorName}'s turn");
             OnTurnChanged?.Invoke(CurrentActor);
             
             return true;
@@ -136,8 +131,6 @@ public class TurnQueue
         {
             roundNumber++;
             currentTurnIndex = 0;
-            
-            Debug.Log($"[TurnQueue] ===== Round {roundNumber} Started =====");
             OnRoundEnd?.Invoke(roundNumber);
             
             // Remove dead actors from queue
@@ -235,12 +228,10 @@ public class TurnQueue
         /// </summary>
         private void LogTurnOrder()
         {
-            Debug.Log("[TurnQueue] Turn Order:");
             for (int i = 0; i < allActors.Count; i++)
             {
                 var actor = allActors[i];
                 string marker = i == currentTurnIndex ? "? " : "  ";
-                Debug.Log($"{marker}{i + 1}. {actor.actorName} (Speed: {actor.speed})");
             }
         }
         

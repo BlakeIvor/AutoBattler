@@ -43,8 +43,7 @@ public class CharacterVisual : MonoBehaviour
     public bool updateEveryFrame = false;
     
     [Header("Debug")]
-    [Tooltip("Enable detailed debug logging")]
-    public bool enableDebugLogging = false;
+    private bool enableDebugLogging = false;
     
     private Dictionary<BodyPartType, SpriteResolver> bodyPartResolvers;
     private IEquipmentProvider equipmentProviderInterface;
@@ -64,18 +63,12 @@ public class CharacterVisual : MonoBehaviour
     {
         // Subscribe to equipment events for automatic updates
         GameEvents.OnEquipmentChanged += UpdateAllVisuals;
-        
-        if (enableDebugLogging)
-            Debug.Log("[CharacterVisual] Subscribed to equipment change events");
     }
     
     private void OnDisable()
     {
         // Always unsubscribe to prevent memory leaks
         GameEvents.OnEquipmentChanged -= UpdateAllVisuals;
-        
-        if (enableDebugLogging)
-            Debug.Log("[CharacterVisual] Unsubscribed from equipment change events");
     }
 
     private void Start()
@@ -115,8 +108,6 @@ public class CharacterVisual : MonoBehaviour
         if (equipmentProvider != null)
         {
             equipmentProviderInterface = equipmentProvider as IEquipmentProvider;
-            if (enableDebugLogging)
-                Debug.Log($"[CharacterVisual] Using assigned equipment provider: {equipmentProvider.name}");
         }
         else
         {
@@ -193,7 +184,6 @@ public class CharacterVisual : MonoBehaviour
             {
                 if (kvp.Value != null) assignedResolvers++;
             }
-            Debug.Log($"[CharacterVisual] Initialized {assignedResolvers}/{bodyPartResolvers.Count} sprite resolvers");
         }
     }
     
@@ -207,8 +197,6 @@ public class CharacterVisual : MonoBehaviour
     /// </summary>
     public void UpdateAllVisuals()
     {
-        if (enableDebugLogging)
-            Debug.Log($"[CharacterVisual] UpdateAllVisuals called on {gameObject.name}");
         
         if (equipmentProviderInterface == null)
         {
@@ -249,8 +237,6 @@ public class CharacterVisual : MonoBehaviour
             return;
         }
         
-        Debug.Log($"[CharacterVisual] ? Applying {itemType} visuals: {itemData.itemID} ({itemData.displayName})");
-        
         string itemLabel = itemData.itemID;
         int appliedCount = 0;
         int attemptedCount = 0;
@@ -266,13 +252,9 @@ public class CharacterVisual : MonoBehaviour
                 attemptedCount++;
                 string category = bodyPart.ToString();
                 
-                if (enableDebugLogging)
-                    Debug.Log($"[CharacterVisual] ? Attempting to set {category}:{itemLabel}");
-                
                 if (SetSpriteResolverLabel(resolver, category, itemLabel))
                 {
                     appliedCount++;
-                    Debug.Log($"[CharacterVisual] ? Applied {category}:{itemLabel}");
                 }
                 else
                 {
@@ -285,7 +267,7 @@ public class CharacterVisual : MonoBehaviour
         
         if (appliedCount > 0)
         {
-            Debug.Log($"[CharacterVisual] ? Applied {itemType} to {appliedCount}/{attemptedCount} body parts successfully");
+            //Debug.Log($"[CharacterVisual] ? Applied {itemType} to {appliedCount}/{attemptedCount} body parts successfully");
         }
         else if (attemptedCount > 0)
         {
@@ -298,9 +280,6 @@ public class CharacterVisual : MonoBehaviour
     /// </summary>
     private void SetAllToBaseAppearance()
     {
-        if (enableDebugLogging)
-            Debug.Log("[CharacterVisual] Setting all body parts to base appearance");
-        
         foreach (var kvp in bodyPartResolvers)
         {
             BodyPartType bodyPart = kvp.Key;
@@ -330,12 +309,6 @@ public class CharacterVisual : MonoBehaviour
             
             var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
             bool success = spriteRenderer != null && spriteRenderer.sprite != null;
-            
-            if (enableDebugLogging)
-            {
-                string status = success ? "? Set to base" : "? Base not found";
-                Debug.Log($"[CharacterVisual] {category}:Base - {status}");
-            }
             
             return success;
         }
@@ -416,9 +389,6 @@ public class CharacterVisual : MonoBehaviour
     /// </summary>
     public void ClearItemVisuals(ItemTypes itemType)
     {
-        if (enableDebugLogging)
-            Debug.Log($"[CharacterVisual] Clearing {itemType} visuals - setting to base appearance");
-        
         foreach (var kvp in bodyPartResolvers)
         {
             BodyPartType bodyPart = kvp.Key;

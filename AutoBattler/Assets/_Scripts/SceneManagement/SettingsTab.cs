@@ -61,11 +61,8 @@ public class SettingsTab : MonoBehaviour
     {
         if (isInitialized)
         {
-            Debug.Log("[SettingsTab] Already initialized, skipping");
             return;
         }
-
-        Debug.Log("[SettingsTab] Initializing as tab");
 
         ValidateUI();
         SetupVolumeSlider();
@@ -74,7 +71,6 @@ public class SettingsTab : MonoBehaviour
         RefreshUI();
 
         isInitialized = true;
-        Debug.Log("[SettingsTab] Settings tab setup complete!");
     }
 
     private void ValidateUI()

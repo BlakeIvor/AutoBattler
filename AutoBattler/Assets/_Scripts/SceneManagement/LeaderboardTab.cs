@@ -64,8 +64,7 @@ public class LeaderboardTab : MonoBehaviour
             Debug.Log("[LeaderboardTab] Already initialized, skipping");
             return;
         }
-        
-        Debug.Log("[LeaderboardTab] Initializing as tab");
+
         
         SetupLeaderboardTab();
         isInitialized = true;
@@ -73,13 +72,10 @@ public class LeaderboardTab : MonoBehaviour
     
     private void SetupLeaderboardTab()
     {
-        Debug.Log("[LeaderboardTab] Setting up leaderboard tab");
-        
+
         ValidateUISetup();
         SetupRefreshButton();
         RefreshLeaderboard();
-        
-        Debug.Log("[LeaderboardTab] Leaderboard tab setup complete!");
     }
     
     private void ValidateUISetup()
@@ -121,8 +117,6 @@ public class LeaderboardTab : MonoBehaviour
     /// </summary>
     public void RefreshLeaderboard()
     {
-        Debug.Log("[LeaderboardTab] Refreshing leaderboard");
-        
         ClearLeaderboard();
         LoadLeaderboardData();
     }
@@ -185,16 +179,12 @@ public class LeaderboardTab : MonoBehaviour
             emptyLeaderboardText.gameObject.SetActive(false);
         }
         
-        Debug.Log($"[LeaderboardTab] Displaying {entries.Count} leaderboard entries");
-        
         for (int i = 0; i < entries.Count; i++)
         {
             CreateLeaderboardEntry(i + 1, entries[i]);
         }
-        
-        Debug.Log($"[LeaderboardTab] Successfully spawned {spawnedEntries.Count} entry GameObjects");
     }
-    
+
     private void CreateLeaderboardEntry(int rank, LeaderboardEntry data)
     {
         if (leaderboardEntryPrefab == null || leaderboardContainer == null)
@@ -202,13 +192,11 @@ public class LeaderboardTab : MonoBehaviour
             Debug.LogError("[LeaderboardTab] Cannot create entry - prefab or container is null!");
             return;
         }
-        
+
         GameObject entryObj = Instantiate(leaderboardEntryPrefab, leaderboardContainer);
         entryObj.name = $"LeaderboardEntry_{rank}_{data.username}";
         spawnedEntries.Add(entryObj);
-        
-        Debug.Log($"[LeaderboardTab] Created entry #{rank} for {data.username}");
-        
+
         // Get UI components from entry prefab
         var rankText = entryObj.transform.Find("RankText")?.GetComponent<UnityEngine.UI.Text>();
         var nameText = entryObj.transform.Find("NameText")?.GetComponent<UnityEngine.UI.Text>();
@@ -217,7 +205,7 @@ public class LeaderboardTab : MonoBehaviour
         var enemiesText = entryObj.transform.Find("EnemiesText")?.GetComponent<UnityEngine.UI.Text>();
         var boothsText = entryObj.transform.Find("BoothsText")?.GetComponent<UnityEngine.UI.Text>();
         var backgroundImage = entryObj.GetComponent<Image>();
-        
+
         // Debug which components were found
         if (rankText == null) Debug.LogWarning($"[LeaderboardTab] Entry #{rank}: RankText not found!");
         if (nameText == null) Debug.LogWarning($"[LeaderboardTab] Entry #{rank}: NameText not found!");
@@ -225,26 +213,26 @@ public class LeaderboardTab : MonoBehaviour
         if (itemsText == null) Debug.LogWarning($"[LeaderboardTab] Entry #{rank}: ItemsText not found!");
         if (enemiesText == null) Debug.LogWarning($"[LeaderboardTab] Entry #{rank}: EnemiesText not found!");
         if (boothsText == null) Debug.LogWarning($"[LeaderboardTab] Entry #{rank}: BoothsText not found!");
-        
+
         // Set entry data
         if (rankText != null)
             rankText.text = $"#{rank}";
-        
+
         if (nameText != null)
             nameText.text = data.username;
-        
+
         if (levelText != null)
             levelText.text = $"Lv. {data.level}";
-        
+
         if (itemsText != null)
             itemsText.text = $"{data.itemsCollected} Items";
-        
+
         if (enemiesText != null)
             enemiesText.text = $"{data.enemiesDefeated} Enemies";
-        
+
         if (boothsText != null)
             boothsText.text = $"{data.boothsVisited} Booths";
-        
+
         // Highlight current player
         if (highlightCurrentPlayer && Login.IsLoggedIn && data.username == Login.CurrentUsername)
         {
@@ -252,14 +240,12 @@ public class LeaderboardTab : MonoBehaviour
             {
                 backgroundImage.color = currentPlayerColor;
             }
-            
+
             if (nameText != null)
             {
                 nameText.fontStyle = FontStyle.Bold;
             }
         }
-        
-        Debug.Log($"[LeaderboardTab] Entry #{rank} complete: {data.username}, Lv.{data.level}, Active={entryObj.activeSelf}, Position={entryObj.transform.position}");
     }
 
     #endregion

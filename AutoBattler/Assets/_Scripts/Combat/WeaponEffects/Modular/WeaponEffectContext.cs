@@ -99,17 +99,10 @@ namespace AutoBattlerCombat
             {
                 characterAnimator = attacker.GetComponentInChildren<Animator>() ?? attacker.GetComponent<Animator>();
             }
-
-            Debug.Log($"[ModularWeaponContext] Setting up visuals for {attacker.actorName}:");
-            Debug.Log($"  CharacterVisual: {(characterVisual != null ? "Found" : "NULL")}");
-            Debug.Log($"  CharacterAnimator: {(characterAnimator != null ? "Found" : "NULL")}");
-            Debug.Log($"  IsPrimaryWeapon: {isPrimaryWeapon}");
-            
             if (characterVisual != null)
             {
                 // Get weapon resolver based on weapon slot
                 var weaponResolver = isPrimaryWeapon ? characterVisual.primaryWeaponResolver : characterVisual.secondaryWeaponResolver;
-                Debug.Log($"  WeaponResolver: {(weaponResolver != null ? "Found" : "NULL")}");
                 
                 if (weaponResolver != null)
                 {
@@ -117,27 +110,11 @@ namespace AutoBattlerCombat
                     var resolverGO = weaponResolver.gameObject;
                     weaponRenderer = resolverGO.GetComponent<SpriteRenderer>();
                     weaponTransform = weaponResolver.transform;
-                    
-                    Debug.Log($"  WeaponRenderer: {(weaponRenderer != null ? "Found" : "NULL")}");
-                    Debug.Log($"  WeaponTransform: {(weaponTransform != null ? "Found" : "NULL")}");
-                    
-                    if (weaponRenderer != null)
-                    {
-                        Debug.Log($"  Current Sprite: {(weaponRenderer.sprite != null ? weaponRenderer.sprite.name : "NULL")}");
-                        Debug.Log($"  Renderer enabled: {weaponRenderer.enabled}");
-                        Debug.Log($"  GameObject active: {weaponRenderer.gameObject.activeInHierarchy}");
-                    }
                 }
                 else
                 {
                     Debug.LogWarning($"[ModularWeaponContext] No weapon resolver found for {(isPrimaryWeapon ? "primary" : "secondary")} weapon!");
-                    Debug.Log($"  Primary resolver exists: {(characterVisual.primaryWeaponResolver != null)}");
-                    Debug.Log($"  Secondary resolver exists: {(characterVisual.secondaryWeaponResolver != null)}");
                 }
-            }
-            else
-            {
-                Debug.Log($"[ModularWeaponContext] No CharacterVisual component found on {attacker.actorName}!");
             }
         }
         
@@ -164,8 +141,6 @@ namespace AutoBattlerCombat
                 int actualDamage = target.TakeDamage(damage);
                 finalDamage = actualDamage;
                 damageWasApplied = true;
-                
-                Debug.Log($"[ModularWeaponContext] Applied {actualDamage} damage to {target.actorName}");
             }
         }
         
@@ -179,7 +154,6 @@ namespace AutoBattlerCombat
                 if (aoeTarget != null && aoeTarget.IsAlive)
                 {
                     int actualDamage = aoeTarget.TakeDamage(damage);
-                    Debug.Log($"[ModularWeaponContext] AOE: {aoeTarget.actorName} takes {actualDamage} damage");
                 }
             }
         }

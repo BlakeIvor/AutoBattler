@@ -47,8 +47,6 @@ public class CooldownManager
             {
                 OnCooldownsChanged?.Invoke();
             }
-            
-            Debug.Log($"[CooldownManager] Refreshed weapon references for {owner.actorName} - Primary: {primaryWeapon?.DisplayName ?? "None"}, Secondary: {secondaryWeapon?.DisplayName ?? "None"}");
         }
     }
     
@@ -86,7 +84,6 @@ public class CooldownManager
         if (!previousPrimaryReady && IsPrimaryReady || !previousSecondaryReady && IsSecondaryReady)
         {
             OnCooldownsChanged?.Invoke();
-            Debug.Log($"[CooldownManager] Weapon became ready for {owner?.actorName}");
         }
     }
     

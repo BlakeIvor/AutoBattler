@@ -34,8 +34,6 @@ public class ItemDatabase : ScriptableObject
             
             itemLookup.Add(item.itemID, item);
         }
-        
-        Debug.Log($"[ItemDatabase] Initialized with {itemLookup.Count} items.");
     }
     
     /// <summary>

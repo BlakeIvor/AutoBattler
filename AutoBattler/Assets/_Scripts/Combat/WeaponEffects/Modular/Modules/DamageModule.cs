@@ -61,8 +61,6 @@ namespace AutoBattlerCombat
                 SpawnHitEffects(context);
                 PlayHitSound(context);
             }
-            
-            Debug.Log($"[{moduleName}] Applied {damage} damage");
         }
         
         /// <summary>
@@ -83,8 +81,6 @@ namespace AutoBattlerCombat
                 return; // Damage already applied by another module
                 
             context.ApplyDamage(damage);
-            
-            Debug.Log($"[{moduleName}] Single target: {context.target.actorName} takes {damage} damage");
         }
         
         /// <summary>
@@ -118,8 +114,6 @@ namespace AutoBattlerCombat
                     Vector3 aoeCenter = context.target.transform.position;
                     SpawnEffect(aoeCenter, aoeEffect);
                 }
-                
-                Debug.Log($"[{moduleName}] AOE: {finalTargets.Length} targets take {aoeDamage} damage each");
             }
         }
         

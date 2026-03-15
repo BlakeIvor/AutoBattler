@@ -45,8 +45,7 @@ public class MenusManager : MonoBehaviour
     
     private void Start()
     {
-        Debug.Log("[MenusManager] Start called - initializing Menus scene");
-        
+
         // Start initialization process
         StartCoroutine(InitializeMenusScene());
     }
@@ -56,33 +55,32 @@ public class MenusManager : MonoBehaviour
     /// </summary>
     private IEnumerator InitializeMenusScene()
     {
-        Debug.Log("[MenusManager] Starting menus scene initialization");
-        
+
         // Step 1: Ensure user is logged in
-        Debug.Log("[MenusManager] Checking authentication...");
+
         if (!Login.IsLoggedIn)
         {
             Debug.Log("[MenusManager] No user logged in! MenusManager requires authentication. Returning to login scene.");
             UnityEngine.SceneManagement.SceneManager.LoadScene("Login"); // or your login scene name
             yield break;
         }
-        Debug.Log($"[MenusManager] User {Login.CurrentUsername} is authenticated!");
+
         
         // Step 2: Wait for GameManager to be ready
-        Debug.Log("[MenusManager] Waiting for GameManager...");
+
         while (GameManager.Instance == null || !GameManager.Instance.IsReady)
         {
             yield return null;
         }
-        Debug.Log("[MenusManager] GameManager ready!");
+
         
         // Step 3: Wait for PlayerAccount to be available
-        Debug.Log("[MenusManager] Waiting for PlayerAccount...");
+
         while (PlayerAccount.Instance == null || PlayerAccount.Instance.playerData == null)
         {
             yield return null;
         }
-        Debug.Log("[MenusManager] PlayerAccount ready!");
+
         
         // Step 4: Force reload player data to ensure latest data from file
         yield return StartCoroutine(ReloadPlayerData());
@@ -95,8 +93,6 @@ public class MenusManager : MonoBehaviour
         
         // Step 7: Set default active tab (now that we're initialized)
         SwitchToTab(defaultTab);
-        
-        Debug.Log("[MenusManager] Menus scene initialization complete!");
     }
     
     /// <summary>
@@ -104,8 +100,7 @@ public class MenusManager : MonoBehaviour
     /// </summary>
     private IEnumerator ReloadPlayerData()
     {
-        Debug.Log("[MenusManager] Reloading player data to ensure latest data is available");
-        
+
         if (!Login.IsLoggedIn)
         {
             Debug.LogError("[MenusManager] Cannot reload data - no user logged in!");
@@ -130,7 +125,7 @@ public class MenusManager : MonoBehaviour
             var playerData = PlayerAccount.Instance.playerData;
             if (playerData?.equippedItems != null)
             {
-                Debug.Log($"[MenusManager] Reloading {playerData.equippedItems.Length} equipment items with fresh data");
+
                 PlayerEquipmentManager.Instance.LoadEquipmentData(playerData.equippedItems);
             }
             else
@@ -139,8 +134,6 @@ public class MenusManager : MonoBehaviour
                 PlayerEquipmentManager.Instance.LoadEquipmentData(new string[0]);
             }
         }
-        
-        Debug.Log("[MenusManager] Player data reload complete");
     }
     
     /// <summary>
@@ -148,8 +141,7 @@ public class MenusManager : MonoBehaviour
     /// </summary>
     private void SetupTabs()
     {
-        Debug.Log("[MenusManager] Setting up tab system");
-        
+
         // Setup button listeners
         if (playerInfoTabButton != null)
             playerInfoTabButton.onClick.AddListener(() => SwitchToTab(0));
@@ -178,8 +170,6 @@ public class MenusManager : MonoBehaviour
         
         // Initially hide all panels
         HideAllPanels();
-        
-        Debug.Log("[MenusManager] Tab system setup complete");
     }
     
     /// <summary>
@@ -199,8 +189,7 @@ public class MenusManager : MonoBehaviour
             return;
         }
         
-        Debug.Log($"[MenusManager] Switching to tab {tabIndex}");
-        
+
         // Hide all panels first
         HideAllPanels();
         
@@ -234,7 +223,7 @@ public class MenusManager : MonoBehaviour
         }
         
         currentActiveTab = tabIndex;
-        Debug.Log($"[MenusManager] Successfully switched to tab {tabIndex}");
+
     }
     
     /// <summary>
@@ -276,7 +265,6 @@ public class MenusManager : MonoBehaviour
     /// </summary>
     private void ShowPlayerInfoTab()
     {
-        Debug.Log("[MenusManager] Showing Player Info tab");
         
         if (playerInfoPanel != null)
         {
@@ -295,7 +283,7 @@ public class MenusManager : MonoBehaviour
     /// </summary>
     private void ShowEquipmentTab()
     {
-        Debug.Log("[MenusManager] Showing Equipment tab");
+
         
         if (equipmentPanel != null)
         {
@@ -304,7 +292,6 @@ public class MenusManager : MonoBehaviour
             // Initialize the equipment scene if it hasn't been initialized yet
             if (characterEquipmentScene != null)
             {
-                Debug.Log("[MenusManager] Initializing CharacterEquipmentScene for tab usage");
                 characterEquipmentScene.InitializeAsTab();
             }
             else
@@ -319,8 +306,7 @@ public class MenusManager : MonoBehaviour
     /// </summary>
     private void ShowLeaderboardTab()
     {
-        Debug.Log("[MenusManager] Showing Leaderboard tab");
-        
+
         if (leaderboardPanel != null)
         {
             leaderboardPanel.SetActive(true);
@@ -338,8 +324,7 @@ public class MenusManager : MonoBehaviour
     /// </summary>
     private void ShowCodexTab()
     {
-        Debug.Log("[MenusManager] Showing Codex tab");
-        
+
         if (codexPanel != null)
         {
             codexPanel.SetActive(true);
@@ -354,7 +339,6 @@ public class MenusManager : MonoBehaviour
 
     private void ShowBoothSelectTab()
     {
-        Debug.Log("[MenusManager] Showing Booth Select tab");
 
         if (boothSelectPanel != null)
         {
@@ -364,7 +348,7 @@ public class MenusManager : MonoBehaviour
             var boothSelectionTab = boothSelectPanel.GetComponent<BoothSelectionTab>();
             if (boothSelectionTab != null)
             {
-                Debug.Log("[MenusManager] Initializing BoothSelectionTab for tab usage");
+
                 boothSelectionTab.InitializeAsTab();
             }
             else
@@ -379,7 +363,7 @@ public class MenusManager : MonoBehaviour
     /// </summary>
     private void ShowSettingsTab()
     {
-        Debug.Log("[MenusManager] Showing Settings tab");
+
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
@@ -405,8 +389,7 @@ public class MenusManager : MonoBehaviour
             Debug.LogWarning("[MenusManager] Cannot refresh data - not yet initialized");
             return;
         }
-        
-        Debug.Log("[MenusManager] Refreshing data...");
+
         StartCoroutine(ReloadPlayerData());
     }
     

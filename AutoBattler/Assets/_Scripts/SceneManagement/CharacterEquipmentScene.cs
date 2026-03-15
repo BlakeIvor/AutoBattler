@@ -54,16 +54,12 @@ public class CharacterEquipmentScene : MonoBehaviour
     {
         // Subscribe to equipment events for automatic UI updates
         GameEvents.OnEquipmentChanged += OnEquipmentChanged;
-        
-        Debug.Log("[CharacterEquipmentScene] Subscribed to equipment change events");
     }
     
     private void OnDisable()
     {
         // Always unsubscribe to prevent memory leaks
         GameEvents.OnEquipmentChanged -= OnEquipmentChanged;
-        
-        Debug.Log("[CharacterEquipmentScene] Unsubscribed from equipment change events");
     }
     
     /// <summary>
@@ -74,7 +70,6 @@ public class CharacterEquipmentScene : MonoBehaviour
         // Don't auto-refresh UI during drag operations to prevent destroying ItemInstances
         if (suppressEventRefresh || isDragOperationActive)
         {
-            Debug.Log("[CharacterEquipmentScene] Skipping event-driven UI refresh during drag operation");
             return;
         }
         
@@ -100,7 +95,6 @@ public class CharacterEquipmentScene : MonoBehaviour
     public static void SetSuppressEventRefresh(bool suppress)
     {
         suppressEventRefresh = suppress;
-        Debug.Log($"[CharacterEquipmentScene] Event refresh suppression {(suppress ? "enabled" : "disabled")}");
     }
     
     #endregion
@@ -114,12 +108,9 @@ public class CharacterEquipmentScene : MonoBehaviour
     {
         if (isInitialized)
         {
-            Debug.Log("[CharacterEquipmentScene] Already initialized, skipping");
             return;
         }
-        
-        Debug.Log("[CharacterEquipmentScene] Initializing as tab");
-        
+
         if (GameManager.Instance == null || !GameManager.Instance.IsReady)
         {
             Debug.LogWarning("[CharacterEquipmentScene] GameManager not ready - cannot initialize yet");
@@ -138,11 +129,9 @@ public class CharacterEquipmentScene : MonoBehaviour
     
     private void SetupEquipmentTab()
     {
-        Debug.Log("[CharacterEquipmentScene] Setting up equipment tab");
         FindUIReferences();
         ValidateUISetup();
         LoadPlayerData();
-        Debug.Log("[CharacterEquipmentScene] Equipment tab setup complete!");
     }
     
     private void FindUIReferences()

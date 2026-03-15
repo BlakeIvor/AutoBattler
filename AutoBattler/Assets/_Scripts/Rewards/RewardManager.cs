@@ -92,8 +92,6 @@ public class RewardManager : MonoBehaviour
             return;
         }
         
-        Debug.Log("[RewardManager] Showing reward selection");
-        
         // Reset state
         flippedCardIndices.Clear();
         flippedCount = 0;
@@ -175,8 +173,6 @@ public class RewardManager : MonoBehaviour
                 }
             }
         }
-        
-        Debug.Log($"[RewardManager] Generated {randomItems.Count} reward options");
         return randomItems;
     }
     
@@ -194,8 +190,6 @@ public class RewardManager : MonoBehaviour
     /// </summary>
     private void ShowContinueButton()
     {
-        Debug.Log("[RewardManager] All cards flipped - showing continue button");
-        
         if (continueButton != null)
         {
             continueButton.gameObject.SetActive(true);
@@ -211,11 +205,8 @@ public class RewardManager : MonoBehaviour
     private void RegisterCardFlipped()
     {
         flippedCount++;
-        Debug.Log($"[RewardManager] RegisterCardFlipped: {flippedCount}/{rewardCards.Length}");
-        
         if (flippedCount >= rewardCards.Length)
         {
-            Debug.Log("[RewardManager] All reward cards flipped/selected - enabling continue button");
             ShowContinueButton();
         }
     }
@@ -225,8 +216,6 @@ public class RewardManager : MonoBehaviour
     /// </summary>
     private void OnContinueClicked()
     {
-        Debug.Log("[RewardManager] Continue button clicked - giving all items to player");
-        
         // Give all revealed items to the player
         foreach (var item in currentRewardOptions)
         {
@@ -240,11 +229,9 @@ public class RewardManager : MonoBehaviour
         if (PlayerAccount.Instance != null)
         {
             PlayerAccount.Instance.SavePlayerData();
-            Debug.Log($"[RewardManager] All {currentRewardOptions.Count} items saved to player inventory");
         }
         
         // Load the Menus scene
-        Debug.Log($"[RewardManager] Loading scene: {menuSceneName}");
         SceneManager.LoadScene(menuSceneName);
     }
     
@@ -267,8 +254,6 @@ public class RewardManager : MonoBehaviour
         
         ownedItems.Add(item.itemID);
         PlayerAccount.Instance.playerData.ownedItems = ownedItems.ToArray();
-        
-        Debug.Log($"[RewardManager] Item '{item.displayName}' added to player inventory");
     }
     
     /// <summary>
@@ -280,8 +265,6 @@ public class RewardManager : MonoBehaviour
         {
             rewardPanel.SetActive(false);
         }
-        
-        Debug.Log("[RewardManager] Reward panel hidden");
     }
     
     /// <summary>
@@ -401,14 +384,12 @@ public class RewardManager : MonoBehaviour
     
     private void OnItemCardSelected(ItemData item)
     {
-        Debug.Log($"[RewardManager] Item selected: {item.displayName}");
-        
         RegisterCardFlipped();
         
         var pd = PlayerAccount.Instance?.playerData;
         if (pd != null)
         {
-            var owned = new System.Collections.Generic.List<string>(pd.ownedItems ?? new string[0]);
+            var owned = new List<string>(pd.ownedItems ?? new string[0]);
             owned.Add(item.itemID);
             pd.ownedItems = owned.ToArray();
             pd.itemsCollected++;
@@ -419,8 +400,6 @@ public class RewardManager : MonoBehaviour
     
     private void OnExpCardSelected(int gainedExp, int levelBefore, int levelAfter, int newExp)
     {
-        Debug.Log($"[RewardManager] EXP selected: +{gainedExp} (Level {levelBefore}->{levelAfter})");
-        
         RegisterCardFlipped();
         
         var pd = PlayerAccount.Instance?.playerData;

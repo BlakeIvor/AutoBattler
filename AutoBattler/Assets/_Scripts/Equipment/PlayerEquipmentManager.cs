@@ -110,8 +110,6 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     /// </summary>
     public void LoadEquipmentData(string[] equippedItemIDs)
     {
-        Debug.Log($"[PlayerEquipmentManager] Loading equipment data for {(equippedItemIDs?.Length ?? 0)} items");
-        
         // Suppress auto-save and UI updates during loading
         SetSuppressUIUpdates(true);
         
@@ -165,11 +163,8 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
                 if (itemType != ItemTypes.Any)
                 {
                     SetEquippedItemInternal(itemType, itemData);
-                    Debug.Log($"[PlayerEquipmentManager] Loaded {itemType}: {itemData.itemID} ({itemData.displayName})");
                 }
             }
-            
-            Debug.Log("[PlayerEquipmentManager] Equipment data loading completed");
         }
         finally
         {
@@ -186,7 +181,6 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     public void SetEquippedItem(ItemTypes itemType, ItemData itemData)
     {
         SetEquippedItemInternal(itemType, itemData);
-        Debug.Log($"[PlayerEquipmentManager] Equipment data set: {itemType} = {itemData?.itemID ?? "null"}");
         
         // Trigger event-based notifications (replaces all FindObjectsByType calls!)
         if (!suppressUIUpdates)
@@ -209,7 +203,6 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
         // Only auto-save if we're not in the middle of loading data
         if (suppressUIUpdates)
         {
-            Debug.Log("[PlayerEquipmentManager] Auto-save skipped - currently loading data");
             return;
         }
         
@@ -246,7 +239,6 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     public void SetSuppressUIUpdates(bool suppress)
     {
         suppressUIUpdates = suppress;
-        Debug.Log($"[PlayerEquipmentManager] UI updates {(suppress ? "suppressed" : "enabled")}");
     }
 
     /// <summary>
@@ -312,7 +304,6 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
     [ContextMenu("Debug Equipment State")]
     public void DebugEquipmentState()
     {
-        Debug.Log("=== PlayerEquipmentManager Debug State ===");
         
         var items = new[] {
             ("Helmet", helmetData),
@@ -327,8 +318,7 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
             string status = data != null ? $" {data.itemID} ({data.displayName})" : "EMPTY";
             Debug.Log($"  {name}: {status}");
         }
-        
-        Debug.Log($"Total equipped items: {GetEquippedItemNames().Length}");
+
         
         #if UNITY_EDITOR
         Debug.Log(GameEvents.GetDebugInfo());

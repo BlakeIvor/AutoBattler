@@ -78,8 +78,6 @@ public class Login : MonoBehaviour
     
     private void Start()
     {
-        Debug.Log("[Login] Starting authentication system");
-        
         // Note: Database manager is now created as needed with proper disposal
         // No longer keeping a persistent reference
         
@@ -234,8 +232,6 @@ public class Login : MonoBehaviour
         string guestName = $"Guest_{GenerateRandomDigits(8)}";
         string guestPassword = GenerateRandomString(16);
 
-        Debug.Log($"[Login] Generating guest account: {guestName}");
-
         // Reuse existing offline account creation to ensure the guest is saved identically
         CreateAccountOffline(guestName, guestPassword);
     }
@@ -250,8 +246,6 @@ public class Login : MonoBehaviour
             
         string username = usernameInputLogin.text.Trim();
         string password = passwordInputLogin.text;
-        
-        Debug.Log($"[Login] Attempting login for user: {username}");
         
         if (isOnlineMode)
         {
@@ -273,9 +267,7 @@ public class Login : MonoBehaviour
             
         string username = usernameInputCreate.text.Trim();
         string password = passwordInputCreate.text;
-        
-        Debug.Log($"[Login] Creating account for user: {username}");
-        
+
         if (isOnlineMode)
         {
             CreateAccountOnline(username, password);
@@ -415,8 +407,6 @@ public class Login : MonoBehaviour
                 
                 int userId = databaseManager.ValidateUser(username, password);
                 
-                Debug.Log($"[Login] ValidateUser returned userId: {userId}");
-                
                 if (userId > 0)
                 {
                     SetLoginState(userId, username);
@@ -462,8 +452,6 @@ public class Login : MonoBehaviour
         CurrentUserId = userId;
         CurrentUsername = username;
         IsLoggedIn = true;
-        
-        Debug.Log($"[Login] User logged in - ID: {userId}, Username: {username}");
     }
     
     /// <summary>
@@ -474,8 +462,6 @@ public class Login : MonoBehaviour
         CurrentUserId = 0;
         CurrentUsername = null;
         IsLoggedIn = false;
-        
-        Debug.Log("[Login] Login state cleared");
     }
     
     /// <summary>
@@ -493,7 +479,6 @@ public class Login : MonoBehaviour
         // Navigate to appropriate scene or panel
         if (!string.IsNullOrEmpty(targetScene))
         {
-            Debug.Log($"[Login] Loading scene: {targetScene} (New Account: {isNewAccount})");
             UnityEngine.SceneManagement.SceneManager.LoadScene(targetScene);
         }
         else
@@ -520,7 +505,6 @@ public class Login : MonoBehaviour
                     
                     if (playerData != null)
                     {
-                        Debug.Log($"[Login] Loaded player data from database for user: {CurrentUsername}");
                         PlayerAccount.Instance.playerData = playerData;
                     }
                     else
@@ -588,7 +572,7 @@ public class Login : MonoBehaviour
             statusText.color = isError ? Color.red : Color.green;
         }
         
-        Debug.Log($"[Login] Status: {message}");
+        //Debug.Log($"[Login] Status: {message}");
     }
     
     /// <summary>

@@ -81,8 +81,6 @@ namespace AutoBattlerCombat
             
             // Start movement coroutine
             context.attacker.StartCoroutine(ExecuteMovement(context));
-            
-            Debug.Log($"[{moduleName}] Starting {movementType} movement for {context.attacker.actorName}");
         }
         
         private System.Collections.IEnumerator ExecuteMovement(ModularWeaponContext context)
@@ -119,8 +117,6 @@ namespace AutoBattlerCombat
                                             startPosition, 
                                             returnDuration);
             }
-            
-            Debug.Log($"[{moduleName}] Movement complete for {context.attacker.actorName}");
         }
         
         private Vector3 CalculateTargetPosition(ModularWeaponContext context, Vector3 startPosition)

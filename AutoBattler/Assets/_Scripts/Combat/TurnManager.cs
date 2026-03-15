@@ -96,8 +96,6 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     public void Initialize(CombatActor player, List<CombatActor> enemies)
     {
-        Debug.Log("[TurnManager] Initializing turn-based combat");
-        
         turnQueue.Initialize(player, enemies);
         StartCurrentActorTurn();
     }
@@ -115,7 +113,6 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     public void ResetForNewWave(CombatActor player, List<CombatActor> enemies, int waveNumber)
     {
-        Debug.Log($"[TurnManager] Resetting for wave {waveNumber}");
         StartCoroutine(WaveTransitionSequence(player, enemies, waveNumber));
     }
     
@@ -125,9 +122,6 @@ public class TurnManager : MonoBehaviour
     private IEnumerator WaveTransitionSequence(CombatActor player, List<CombatActor> enemies, int waveNumber)
     {
         SetState(TurnState.WaveTransition);
-        
-        // TODO: Trigger wave announcement UI here
-        Debug.Log($"[TurnManager] ===== WAVE {waveNumber} =====");
         
         // Wait for announcement duration
         yield return new WaitForSeconds(waveAnnouncementDuration);
@@ -158,7 +152,6 @@ public class TurnManager : MonoBehaviour
         }
         
         pendingAction = action;
-        Debug.Log("[TurnManager] Player action queued");
         
         // Execute immediately
         ExecuteQueuedAction();
@@ -191,22 +184,17 @@ public class TurnManager : MonoBehaviour
         
         OnActionExecutionStarted?.Invoke(action);
         
-        Debug.Log($"[TurnManager] Executing action: {action.attacker.actorName} -> {action.target.actorName}");
-        
         // Execute the action (this handles cast, hit, complete phases)
         action.Execute();
         
         // For ranged weapons, add extra time for projectile travel
         if (action.weapon != null && action.weapon.IsRanged)
         {
-            Debug.Log("[TurnManager] Ranged weapon - adding projectile travel time");
             yield return new WaitForSeconds(1.0f);
         }
         
         // Wait for combat animations to complete
         // The action execution will trigger CombatEvents.OnCombatActionAnimationsComplete
-        Debug.Log("[TurnManager] Waiting for animations to complete...");
-        
         while (isWaitingForAnimations && animationWaitTimer < MAX_ANIMATION_WAIT)
         {
             animationWaitTimer += Time.deltaTime;
@@ -218,12 +206,8 @@ public class TurnManager : MonoBehaviour
             Debug.LogWarning("[TurnManager] Animation wait timeout - forcing completion");
         }
         else
-        {
-            Debug.Log($"[TurnManager] Animations completed after {animationWaitTimer:F2}s");
-        }
-        
+
         // Additional post-turn delay to ensure everything is settled
-        Debug.Log($"[TurnManager] Applying post-turn delay: {postTurnDelay}s");
         yield return new WaitForSeconds(postTurnDelay);
         
         OnActionExecutionCompleted?.Invoke(action);
@@ -243,7 +227,6 @@ public class TurnManager : MonoBehaviour
         // Only respond if we're currently executing an action and the actor matches
         if (isActionExecuting && CurrentActor == actor)
         {
-            Debug.Log($"[TurnManager] Combat animations complete for {actor.actorName} - {actionName}");
             isWaitingForAnimations = false;
         }
     }
@@ -270,7 +253,6 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     private IEnumerator TransitionToNextTurn()
     {
-        Debug.Log($"[TurnManager] Waiting {turnTransitionDelay}s before next turn...");
         yield return new WaitForSeconds(turnTransitionDelay);
         
         // Move to next turn
@@ -291,8 +273,6 @@ public class TurnManager : MonoBehaviour
             return;
         }
         
-        Debug.Log($"[TurnManager] Starting turn for: {CurrentActor.actorName}");
-        
         if (turnQueue.IsPlayerTurn())
         {
             StartPlayerTurn();
@@ -310,8 +290,6 @@ public class TurnManager : MonoBehaviour
     {
         SetState(TurnState.WaitingForPlayerAction);
         OnWaitingForPlayerAction?.Invoke();
-        
-        Debug.Log("[TurnManager] Player's turn - waiting for action selection");
     }
     
     /// <summary>
@@ -328,9 +306,7 @@ public class TurnManager : MonoBehaviour
     private IEnumerator EnemyTurnSequence()
     {
         SetState(TurnState.EnemyThinking);
-        
-        Debug.Log($"[TurnManager] {CurrentActor.actorName} is thinking...");
-        
+
         // Thinking delay
         yield return new WaitForSeconds(enemyThinkingDelay);
         
@@ -376,8 +352,6 @@ public class TurnManager : MonoBehaviour
         {
             return primaryWeapon.CreateCombatAction(player);
         }
-        
-        Debug.Log($"[TurnManager] {enemy.actorName} has no ready weapons");
         return null;
     }
     
@@ -386,7 +360,7 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     private void OnTurnChanged(CombatActor newActor)
     {
-        Debug.Log($"[TurnManager] Turn changed to: {newActor?.actorName ?? "null"}");
+        //Debug.Log($"[TurnManager] Turn changed to: {newActor?.actorName ?? "null"}");
     }
     
     /// <summary>
@@ -394,7 +368,7 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     private void OnRoundEnd(int roundNumber)
     {
-        Debug.Log($"[TurnManager] Round {roundNumber} ended");
+        //Debug.Log($"[TurnManager] Round {roundNumber} ended");
     }
     
     /// <summary>
@@ -429,7 +403,6 @@ public class TurnManager : MonoBehaviour
     private void SetVictory()
     {
         SetState(TurnState.Victory);
-        Debug.Log("[TurnManager] === VICTORY ===");
     }
     
     /// <summary>
@@ -438,7 +411,6 @@ public class TurnManager : MonoBehaviour
     private void SetDefeat()
     {
         SetState(TurnState.Defeat);
-        Debug.Log("[TurnManager] === DEFEAT ===");
     }
     
     /// <summary>
@@ -450,7 +422,6 @@ public class TurnManager : MonoBehaviour
         {
             currentState = newState;
             OnStateChanged?.Invoke(newState);
-            Debug.Log($"[TurnManager] State changed: {newState}");
         }
     }
     

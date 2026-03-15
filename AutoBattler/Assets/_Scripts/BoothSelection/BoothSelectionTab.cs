@@ -91,11 +91,8 @@ public class BoothSelectionTab : MonoBehaviour
     {
         if (isInitialized)
         {
-            Debug.Log("[BoothSelectionTab] Already initialized, skipping");
             return;
         }
-        
-        Debug.Log("[BoothSelectionTab] Initializing as tab");
         
         SetupBoothSelectionTab();
         isInitialized = true;
@@ -103,13 +100,9 @@ public class BoothSelectionTab : MonoBehaviour
     
     private void SetupBoothSelectionTab()
     {
-        Debug.Log("[BoothSelectionTab] Setting up booth selection tab");
-        
         ValidateUISetup();
         RefreshBoothList();
         ShowEmptyDetail();
-        
-        Debug.Log("[BoothSelectionTab] Booth selection tab setup complete!");
     }
     
     private void ValidateUISetup()
@@ -156,8 +149,6 @@ public class BoothSelectionTab : MonoBehaviour
 
     public void RefreshBoothList()
     {
-        Debug.Log("[BoothSelectionTab] Refreshing booth list");
-        
         ClearBoothList();
         LoadBoothData();
     }
@@ -216,8 +207,6 @@ public class BoothSelectionTab : MonoBehaviour
             {
                 LayoutRebuilder.ForceRebuildLayoutImmediate(boothListContainer.GetComponent<RectTransform>());
             }
-            
-            Debug.Log($"[BoothSelectionTab] Created {spawnedListEntries.Count} booth list entries");
         }
         catch (System.Exception ex)
         {
@@ -288,8 +277,6 @@ public class BoothSelectionTab : MonoBehaviour
         {
             button.onClick.AddListener(() => SelectBoothEntry(boothData, entryObj));
         }
-        
-        Debug.Log($"[BoothSelectionTab] Created list entry for {boothData.boothName} (Unlocked: {isUnlocked})");
     }
 
     #endregion
@@ -298,7 +285,6 @@ public class BoothSelectionTab : MonoBehaviour
 
     private void SelectBoothEntry(BoothData boothData, GameObject entryObj)
     {
-        Debug.Log($"[BoothSelectionTab] Booth selected: {boothData.boothName}");
         
         // Deselect previous entry
         if (currentlySelectedEntry != null)
@@ -401,8 +387,6 @@ public class BoothSelectionTab : MonoBehaviour
             detailPlayButton.onClick.RemoveAllListeners();
             detailPlayButton.onClick.AddListener(() => OnPlayBoothClicked(booth.boothName));
         }
-        
-        Debug.Log($"[BoothSelectionTab] Detail panel updated for {booth.boothName}");
     }
     
     private void SetupIconContainer(Transform container, Sprite[] icons)
@@ -438,8 +422,6 @@ public class BoothSelectionTab : MonoBehaviour
 
     private void OnPlayBoothClicked(string boothName)
     {
-        Debug.Log($"[BoothSelectionTab] Play button clicked for booth: {boothName}");
-        
         if (boothSelection != null)
         {
             boothSelection.SelectBooth(boothName);

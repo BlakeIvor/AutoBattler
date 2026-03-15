@@ -30,8 +30,7 @@ public class BoothSelection : MonoBehaviour
     
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // Keep selection until explicitly cleared by consumer (e.g., CombatManager)
-        Debug.Log($"[BoothSelection] Scene loaded: {scene.name} - keeping current selection: {selectedBoothName}");
+        //pass for now, but could be used to trigger UI updates or other logic when a booth scene is loaded
     }
 
     /// <summary>
@@ -40,10 +39,6 @@ public class BoothSelection : MonoBehaviour
     /// </summary>
     public void ClearSelection()
     {
-        if (!string.IsNullOrEmpty(selectedBoothName) || selectedEncounter != null)
-        {
-            Debug.Log($"[BoothSelection] Clearing selection: {selectedBoothName}");
-        }
         selectedBoothName = null;
         selectedEncounter = null;
     }
@@ -58,7 +53,6 @@ public class BoothSelection : MonoBehaviour
             // Select random encounter
             selectedEncounter = GetRandomEncounterFromBooth(booth);
             
-            Debug.Log($"[BoothSelection] Selected booth: {selectedBoothName}");
             SceneManager.LoadScene(booth.sceneToLoad);
             return true;
         }

@@ -66,7 +66,6 @@ public class ClassPickerUI : MonoBehaviour
         // Apply starting items for the selected class
         if (selectedClass.startingItemIDs != null && selectedClass.startingItemIDs.Length > 0)
         {
-            Debug.Log($"Applying {selectedClass.startingItemIDs.Length} starting items for class: {selectedClass.displayName}");
             ApplyStartingItems(selectedClass.startingItemIDs);
         }
         else
@@ -75,9 +74,6 @@ public class ClassPickerUI : MonoBehaviour
         }
 
         PlayerAccount.Instance.SavePlayerData();
-
-        Debug.Log("Class saved. Loading next scene...");
-
         SceneManager.LoadScene("Menus");  // scene name
     }
 
@@ -126,7 +122,6 @@ public class ClassPickerUI : MonoBehaviour
             if (!currentOwnedItems.Contains(itemID))
             {
                 //currentOwnedItems.Add(itemID);
-                Debug.Log($"Added starting item to inventory: {itemID}");
             }
             else
             {
@@ -143,7 +138,6 @@ public class ClassPickerUI : MonoBehaviour
                 // Add the new item to equipped items
                 string equippedEntry = $"{equipSlot}:{itemID}";
                 currentEquippedItems.Add(equippedEntry);
-                Debug.Log($"Auto-equipped starting item: {itemData.displayName} in slot {equipSlot}");
             }
         }
 
@@ -151,14 +145,10 @@ public class ClassPickerUI : MonoBehaviour
         PlayerAccount.Instance.playerData.ownedItems = currentOwnedItems.ToArray();
         PlayerAccount.Instance.playerData.equippedItems = currentEquippedItems.ToArray();
         
-        Debug.Log($"Total owned items: {currentOwnedItems.Count}");
-        Debug.Log($"Total equipped items: {currentEquippedItems.Count}");
-        
         // Update PlayerEquipmentManager with the equipped items
         if (PlayerEquipmentManager.Instance != null)
         {
             PlayerEquipmentManager.Instance.LoadEquipmentData(currentEquippedItems.ToArray());
-            Debug.Log("Starting items loaded into PlayerEquipmentManager");
         }
         else
         {

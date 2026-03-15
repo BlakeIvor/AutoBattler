@@ -97,7 +97,6 @@ namespace AutoBattlerCombat
             if (targetsToHeal.Count > 0 && context.canShowEffects)
             {
                 PlayHealSound(context);
-                Debug.Log($"[{moduleName}] Applied {healAmount} healing to {targetsToHeal.Count} target(s)");
             }
         }
         

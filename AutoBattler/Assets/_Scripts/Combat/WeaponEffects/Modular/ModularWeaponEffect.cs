@@ -53,11 +53,6 @@ namespace AutoBattlerCombat
             );
             context.finalDamage = finalDamage;
             
-            if (debugMode)
-            {
-                Debug.Log($"[{effectName}] Starting modular weapon effect with {modules.Length} modules");
-            }
-            
             // Execute weapon effect
             if (useModuleTiming)
             {
@@ -98,10 +93,6 @@ namespace AutoBattlerCombat
                     try
                     {
                         module.Execute(context);
-                        if (debugMode)
-                        {
-                            Debug.Log($"[{effectName}] Executed {module.moduleName} at {elapsed:F2}s");
-                        }
                     }
                     catch (System.Exception ex)
                     {
@@ -143,10 +134,6 @@ namespace AutoBattlerCombat
                 try
                 {
                     module.Execute(context);
-                    if (debugMode)
-                    {
-                        Debug.Log($"[{effectName}] Executed {module.moduleName}");
-                    }
                 }
                 catch (System.Exception ex)
                 {
@@ -172,11 +159,6 @@ namespace AutoBattlerCombat
                 {
                     modifiedDamage = module.ModifyDamage(context, modifiedDamage);
                 }
-            }
-            
-            if (debugMode && modifiedDamage != baseDamage)
-            {
-                Debug.Log($"[{effectName}] Damage modified: {baseDamage} ? {modifiedDamage}");
             }
             
             return modifiedDamage;
@@ -207,31 +189,22 @@ namespace AutoBattlerCombat
         
         private void PreviewWeaponTiming()
         {
-            Debug.Log($"=== {effectName} Timing Preview ===");
-            Debug.Log($"Total Duration: {totalDuration}s");
-            Debug.Log($"Module Count: {modules.Length}");
-            Debug.Log($"Timing Mode: {(useModuleTiming ? "Timed" : "Immediate")}");
-            
             if (useModuleTiming && modules != null)
             {
                 var sortedModules = modules
                     .Where(m => m != null)
                     .OrderBy(m => m.activationTime)
                     .ThenBy(m => m.priority);
-                
-                Debug.Log("Module Execution Timeline:");
                 foreach (var module in sortedModules)
                 {
                     float time = module.activationTime * totalDuration;
-                    Debug.Log($"  {time:F2}s - {module.moduleName} (Priority: {module.priority})");
+                    //Debug.Log($"  {time:F2}s - {module.moduleName} (Priority: {module.priority})");
                 }
             }
         }
         
         private void ValidateModuleSetup()
         {
-            Debug.Log($"=== {effectName} Validation ===");
-            
             if (modules == null || modules.Length == 0)
             {
                 Debug.LogWarning("No modules assigned!");
@@ -245,7 +218,6 @@ namespace AutoBattlerCombat
             }
             
             var moduleTypes = modules.Where(m => m != null).Select(m => m.GetType().Name).ToArray();
-            Debug.Log($"Module Types: [{string.Join(", ", moduleTypes)}]");
         }
         #endif
     }

@@ -66,8 +66,6 @@ public class UserDatabaseManager : IDisposable
         {
             InitializeLocalStorage();
         }
-        
-        Debug.Log($"[UserDatabaseManager] Initialized in {(isOnlineMode ? "Online" : "Offline")} mode");
     }
     
     /// <summary>
@@ -99,7 +97,7 @@ public class UserDatabaseManager : IDisposable
         {
             // Ensure local storage directory exists
             Directory.CreateDirectory(localDataPath);
-            Debug.Log($"[UserDatabaseManager] Local storage initialized at: {localDataPath}");
+            //Debug.Log($"[UserDatabaseManager] Local storage initialized at: {localDataPath}");
         }
         catch (Exception ex)
         {
@@ -802,7 +800,6 @@ public class UserDatabaseManager : IDisposable
             .Take(maxEntries)
             .ToList();
         
-        Debug.Log($"[UserDatabaseManager] Retrieved {leaderboardEntries.Count} leaderboard entries");
         return leaderboardEntries;
     }
     
@@ -818,7 +815,6 @@ public class UserDatabaseManager : IDisposable
         playerDataDict[userId] = playerData;
         SaveLocalPlayerData(playerDataDict);
         
-        Debug.Log($"[UserDatabaseManager] Saved local player data for userId {userId}");
         return true;
     }
     
@@ -966,7 +962,6 @@ public class UserDatabaseManager : IDisposable
             if (userId == 0) userId = 1;
         }
         
-        Debug.Log($"[UserDatabaseManager] Generated unique user ID: {userId}");
         return userId;
     }
     

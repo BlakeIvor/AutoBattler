@@ -160,8 +160,6 @@ public class EquipmentConfiguration
         
         // Clear old string IDs to avoid confusion
         helmetID = primaryWeaponID = secondaryWeaponID = armorID = bootsID = string.Empty;
-        
-        Debug.Log("[EquipmentConfiguration] ? Converted to direct references successfully!");
     }
     
     /// <summary>
@@ -181,8 +179,6 @@ public class EquipmentConfiguration
         
         // Clear direct references to avoid confusion
         helmetData = primaryWeaponData = secondaryWeaponData = armorData = bootsData = null;
-        
-        Debug.Log("[EquipmentConfiguration] ? Converted to string IDs successfully!");
     }
     
     /// <summary>
