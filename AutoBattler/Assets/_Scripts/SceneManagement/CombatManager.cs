@@ -460,7 +460,7 @@ public class CombatManager : MonoBehaviour
         foreach (var e in enemies)
         {
             if (e != null)
-                Destroy(e.gameObject);
+                e.Die();
         }
 
         enemies.Clear();
