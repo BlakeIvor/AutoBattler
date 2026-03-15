@@ -291,6 +291,12 @@ MonoBehaviour:
     selectedClassId: 
     ownedItems: []
     equippedItems: []
+    level: 1
+    experience: 0
+    itemsCollected: 0
+    enemiesDefeated: 0
+    boothsVisited: 0
+    unlockedBooths: []
 --- !u!4 &182913859
 Transform:
   m_ObjectHideFlags: 0
@@ -2435,6 +2441,8 @@ MonoBehaviour:
   classes:
   - {fileID: 11400000, guid: 555c9dad48fb3c04bba6bc68f857834d, type: 2}
   - {fileID: 11400000, guid: 969306651d5b20844a7562278b8406ba, type: 2}
+  - {fileID: 11400000, guid: de7eff73b282c49189e1944e30afb78b, type: 2}
+  - {fileID: 11400000, guid: 16723f8cbb9f7453e83065622110b5e8, type: 2}
   classIcon: {fileID: 1143082765}
   classNameText: {fileID: 196531667}
   classDescriptionText: {fileID: 270756952}

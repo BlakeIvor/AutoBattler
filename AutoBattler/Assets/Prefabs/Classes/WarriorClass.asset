@@ -10,9 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfc16b6410c24408783128a0e0009c60, type: 3}
-  m_Name: Class_L
+  m_Name: WarriorClass
   m_EditorClassIdentifier: Assembly-CSharp::ClassData
-  classId: L
-  displayName: L
-  icon: {fileID: 0}
-  description: class_L
+  classId: Warrior
+  displayName: Warrior
+  icon: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
+  description: Warrior
+  startingItemIDs:
+  - basic_sword
+  - leather_boots
+  - leather_armor
+  - iron_helmet
+  - healing_potion
