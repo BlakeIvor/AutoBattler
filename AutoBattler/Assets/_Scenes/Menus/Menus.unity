@@ -1125,8 +1125,28 @@ PrefabInstance:
       propertyPath: m_Name
       value: TabsParent
       objectReference: {fileID: 0}
-    - target: {fileID: 3145029034709598484, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
-      propertyPath: m_IsActive
+    - target: {fileID: 1912975106998208134, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_Spacing
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3396495252400551298, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3396495252400551298, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623730911324954786, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623730911324954786, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623730911324954786, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6013061625538991123, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
@@ -1207,6 +1227,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6013061625538991123, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9151483442796596580, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9151483442796596580, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
