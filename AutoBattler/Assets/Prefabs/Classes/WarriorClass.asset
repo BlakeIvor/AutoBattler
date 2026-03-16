@@ -22,3 +22,10 @@ MonoBehaviour:
   - leather_armor
   - iron_helmet
   - healing_potion
+  maxHealth: 100
+  speed: 10
+  strength: 10
+  intelligence: 5
+  focus: 5
+  dexterity: 5
+  bulk: 5

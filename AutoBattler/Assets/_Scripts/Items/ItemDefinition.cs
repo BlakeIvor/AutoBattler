@@ -22,6 +22,46 @@ public class ItemData : ScriptableObject
     [Header("Combat Stats")]
     [Tooltip("Attack power for weapons, defense for armor")]
     public int effectValue = 10;
+
+    [Header("Stat Multipliers (Weapons)")]
+    [Tooltip("Multiplier for strength when calculating weapon power")]
+    public float strengthMultiplier = 0f;
+
+    [Tooltip("Multiplier for intelligence when calculating weapon power")]
+    public float intelligenceMultiplier = 0f;
+
+    [Tooltip("Multiplier for focus when calculating weapon power")]
+    public float focusMultiplier = 0f;
+
+    [Tooltip("Multiplier for dexterity when calculating weapon power")]
+    public float dexterityMultiplier = 0f;
+
+    [Header("Stat Bonuses (Equipment)")]
+    [Tooltip("Bonus max health granted by this item")]
+    public int healthBonus = 0;
+
+    [Tooltip("Bonus speed granted by this item")]
+    public int speedBonus = 0;
+
+    [Tooltip("Bonus strength granted by this item")]
+    public int strengthBonus = 0;
+
+    [Tooltip("Bonus intelligence granted by this item")]
+    public int intelligenceBonus = 0;
+
+    [Tooltip("Bonus focus granted by this item")]
+    public int focusBonus = 0;
+
+    [Tooltip("Bonus dexterity granted by this item")]
+    public int dexterityBonus = 0;
+
+    [Tooltip("Bonus bulk granted by this item")]
+    public int bulkBonus = 0;
+
+    [Header("Mitigation")]
+    [Tooltip("Percent-based mitigation applied before bulk (0.1 = 10%)")]
+    [Range(0f, 1f)]
+    public float mitigationPercent = 0f;
     
     [Tooltip("Cooldown in turns for weapon attacks")]
     public int cooldown = 1;

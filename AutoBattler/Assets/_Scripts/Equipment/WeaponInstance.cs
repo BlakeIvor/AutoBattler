@@ -14,7 +14,7 @@ public class WeaponInstance : EquipmentInstance
     // Cache for modular weapon effects
     private ModularWeaponEffect[] modularEffects;
     
-    public int AttackPower => itemData?.effectValue ?? 1;
+    public int AttackPower => owner != null ? owner.CalculateWeaponPower(itemData) : (itemData?.effectValue ?? 1);
     public new string DisplayName => itemData?.displayName ?? "Unknown Weapon";
     public int Cooldown => itemData?.cooldown ?? 1;
     public bool IsReady => cooldownHandler?.IsReady ?? true;

@@ -18,6 +18,24 @@ public class ActorConfiguration : ScriptableObject
     [Header("Combat Stats")]
     [Tooltip("Starting health for this actor type")]
     public int maxHealth = 100;
+
+    [Tooltip("Base speed for this actor type")]
+    public int speed = 10;
+
+    [Tooltip("Base strength for this actor type")]
+    public int strength = 5;
+
+    [Tooltip("Base intelligence for this actor type")]
+    public int intelligence = 5;
+
+    [Tooltip("Base focus for this actor type")]
+    public int focus = 5;
+
+    [Tooltip("Base dexterity for this actor type")]
+    public int dexterity = 5;
+
+    [Tooltip("Base bulk for this actor type")]
+    public int bulk = 5;
     
     [Header("Equipment Setup")]
     [Tooltip("Default equipment configuration for this actor type")]
@@ -40,8 +58,13 @@ public class ActorConfiguration : ScriptableObject
         actor.actorName = actorName;
         actor.isEnemy = isEnemy;
         actor.isPlayer = !isEnemy; // Players are not enemies
-        actor.maxHealth = maxHealth;
-        actor.currentHealth = maxHealth; // Start with full health
+        actor.baseMaxHealth = maxHealth;
+        actor.baseSpeed = speed;
+        actor.baseStrength = strength;
+        actor.baseIntelligence = intelligence;
+        actor.baseFocus = focus;
+        actor.baseDexterity = dexterity;
+        actor.baseBulk = bulk;
         actor.equipment = equipment; // Copy equipment configuration
         actor.enableHoverFeedback = enableHoverFeedback;
         actor.hoverTint = hoverTint;

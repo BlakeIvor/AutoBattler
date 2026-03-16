@@ -68,7 +68,7 @@ public class CombatAction
         if (weaponDamage > 0 && !weapon.HandlesDamage())
         {
             // Apply target's armor defensive effects
-            int finalDamage = target.ProcessIncomingDamage(attacker, weaponDamage);
+            int finalDamage = target.ProcessIncomingDamage(attacker, weaponDamage, baseDamage);
             
             // Apply damage to target
             calculatedDamage = target.TakeDamage(finalDamage);

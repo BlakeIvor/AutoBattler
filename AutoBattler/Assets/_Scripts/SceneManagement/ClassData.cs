@@ -15,4 +15,13 @@ public class ClassData : ScriptableObject
     [Header("Starting Equipment")]
     [Tooltip("List of item IDs that the player starts with when selecting this class")]
     public string[] startingItemIDs;
+
+    [Header("Starting Stats")]
+    public int maxHealth = 100;
+    public int speed = 10;
+    public int strength = 5;
+    public int intelligence = 5;
+    public int focus = 5;
+    public int dexterity = 5;
+    public int bulk = 5;
 }

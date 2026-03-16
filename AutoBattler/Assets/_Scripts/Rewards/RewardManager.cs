@@ -405,8 +405,20 @@ public class RewardManager : MonoBehaviour
         var pd = PlayerAccount.Instance?.playerData;
         if (pd != null)
         {
+            int levelGained = Mathf.Max(0, levelAfter - levelBefore);
             pd.level = levelAfter;
             pd.experience = newExp;
+
+            if (levelGained > 0)
+            {
+                pd.maxHealth += levelGained;
+                pd.speed += levelGained;
+                pd.strength += levelGained;
+                pd.intelligence += levelGained;
+                pd.focus += levelGained;
+                pd.dexterity += levelGained;
+                pd.bulk += levelGained;
+            }
             
             PlayerAccount.Instance.SavePlayerData();
         }

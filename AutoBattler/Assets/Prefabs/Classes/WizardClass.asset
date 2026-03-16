@@ -22,3 +22,10 @@ MonoBehaviour:
   - leather_helmet
   - leather_armor
   - leather_boots
+  maxHealth: 100
+  speed: 10
+  strength: 5
+  intelligence: 10
+  focus: 5
+  dexterity: 5
+  bulk: 5

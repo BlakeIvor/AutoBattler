@@ -276,6 +276,15 @@ public class PlayerData
     [Header("Progression")]
     public int level = 1;
     public int experience = 0;
+
+    [Header("Base Stats")]
+    public int maxHealth = 100;
+    public int speed = 10;
+    public int strength = 5;
+    public int intelligence = 5;
+    public int focus = 5;
+    public int dexterity = 5;
+    public int bulk = 5;
     
     [Header("Statistics")]
     public int itemsCollected = 0;
@@ -293,6 +302,13 @@ public class PlayerData
         selectedClassId = "";
         level = 1;
         experience = 0;
+        maxHealth = 100;
+        speed = 10;
+        strength = 5;
+        intelligence = 5;
+        focus = 5;
+        dexterity = 5;
+        bulk = 5;
         itemsCollected = 0;
         enemiesDefeated = 0;
         boothsVisited = 0;
@@ -304,6 +320,13 @@ public class PlayerData
         playerName = name;
         ownedItems = items ?? new string[0];
         equippedItems = equipped ?? new string[0];
+        maxHealth = 100;
+        speed = 10;
+        strength = 5;
+        intelligence = 5;
+        focus = 5;
+        dexterity = 5;
+        bulk = 5;
     }
 
     public override string ToString()

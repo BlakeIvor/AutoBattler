@@ -62,6 +62,13 @@ public class ClassPickerUI : MonoBehaviour
 
         ClassData selectedClass = classes[currentIndex];
         PlayerAccount.Instance.playerData.selectedClassId = selectedClass.classId;
+        PlayerAccount.Instance.playerData.maxHealth = selectedClass.maxHealth;
+        PlayerAccount.Instance.playerData.speed = selectedClass.speed;
+        PlayerAccount.Instance.playerData.strength = selectedClass.strength;
+        PlayerAccount.Instance.playerData.intelligence = selectedClass.intelligence;
+        PlayerAccount.Instance.playerData.focus = selectedClass.focus;
+        PlayerAccount.Instance.playerData.dexterity = selectedClass.dexterity;
+        PlayerAccount.Instance.playerData.bulk = selectedClass.bulk;
 
         // Apply starting items for the selected class
         if (selectedClass.startingItemIDs != null && selectedClass.startingItemIDs.Length > 0)

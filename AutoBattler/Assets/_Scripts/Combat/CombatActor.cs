@@ -43,9 +43,45 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     [Header("Combat Stats")]
     public int currentHealth = 100;
     public int maxHealth = 100;
-    
+
+    [Tooltip("Base max health before equipment bonuses")]
+    public int baseMaxHealth = 100;
+
     [Tooltip("Speed determines turn order (higher = acts sooner). Player always goes first.")]
     public int speed = 10;
+
+    [Tooltip("Base speed before equipment bonuses")]
+    public int baseSpeed = 10;
+
+    [Tooltip("Total strength including equipment bonuses")]
+    public int strength = 5;
+
+    [Tooltip("Base strength before equipment bonuses")]
+    public int baseStrength = 5;
+
+    [Tooltip("Total intelligence including equipment bonuses")]
+    public int intelligence = 5;
+
+    [Tooltip("Base intelligence before equipment bonuses")]
+    public int baseIntelligence = 5;
+
+    [Tooltip("Total focus including equipment bonuses")]
+    public int focus = 5;
+
+    [Tooltip("Base focus before equipment bonuses")]
+    public int baseFocus = 5;
+
+    [Tooltip("Total dexterity including equipment bonuses")]
+    public int dexterity = 5;
+
+    [Tooltip("Base dexterity before equipment bonuses")]
+    public int baseDexterity = 5;
+
+    [Tooltip("Total bulk including equipment bonuses")]
+    public int bulk = 5;
+
+    [Tooltip("Base bulk before equipment bonuses")]
+    public int baseBulk = 5;
     
     [Header("UI References")]
     public SpriteRenderer healthBarFill;
@@ -130,12 +166,22 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     {
         // Subscribe to health change events for automatic UI updates
         GameEvents.OnHealthChanged += OnHealthChangedEvent;
+
+        if (isPlayer)
+        {
+            GameEvents.OnEquipmentChanged += OnEquipmentChangedEvent;
+        }
     }
     
     private void OnDisable()
     {
         // Always unsubscribe to prevent memory leaks
         GameEvents.OnHealthChanged -= OnHealthChangedEvent;
+
+        if (isPlayer)
+        {
+            GameEvents.OnEquipmentChanged -= OnEquipmentChangedEvent;
+        }
     }
     
     /// <summary>
@@ -148,6 +194,14 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         {
             UpdateHealthUI();
         }
+    }
+
+    private void OnEquipmentChangedEvent()
+    {
+        if (!isPlayer)
+            return;
+
+        RefreshDerivedStats();
     }
     
     #region IEquipmentProvider Implementation
@@ -175,7 +229,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     public int GetAttackPower(bool usePrimary)
     {
         ItemData weaponData = usePrimary ? GetEquippedItem(ItemTypes.Primary) : GetEquippedItem(ItemTypes.Secondary);
-        return weaponData?.effectValue ?? 1; // Default attack if no weapon
+        return CalculateWeaponPower(weaponData);
     }
     
     /// <summary>
@@ -183,17 +237,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// </summary>
     public int GetDefense()
     {
-        int defense = 0;
-        
-        var helmetData = GetEquippedItem(ItemTypes.Helmet);
-        var armorData = GetEquippedItem(ItemTypes.Armor);
-        var bootsData = GetEquippedItem(ItemTypes.Boots);
-        
-        if (helmetData != null) defense += helmetData.effectValue;
-        if (armorData != null) defense += armorData.effectValue;
-        if (bootsData != null) defense += bootsData.effectValue;
-        
-        return defense;
+        return bulk;
     }
     
     /// <summary>
@@ -214,6 +258,100 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         return weaponData?.icon;
     }
     
+    #endregion
+
+    #region Stat Calculation
+
+    private IEnumerable<ItemData> GetEquippedItems()
+    {
+        yield return GetEquippedItem(ItemTypes.Primary);
+        yield return GetEquippedItem(ItemTypes.Secondary);
+        yield return GetEquippedItem(ItemTypes.Helmet);
+        yield return GetEquippedItem(ItemTypes.Armor);
+        yield return GetEquippedItem(ItemTypes.Boots);
+    }
+
+    private int GetEquipmentBonus(System.Func<ItemData, int> selector)
+    {
+        int total = 0;
+        foreach (var item in GetEquippedItems())
+        {
+            if (item != null)
+            {
+                total += selector(item);
+            }
+        }
+        return total;
+    }
+
+    private float GetTotalMitigationPercent()
+    {
+        float total = 0f;
+        foreach (var item in GetEquippedItems())
+        {
+            if (item != null)
+            {
+                total += item.mitigationPercent;
+            }
+        }
+        return Mathf.Clamp01(total);
+    }
+
+    public void RefreshDerivedStats()
+    {
+        int bonusHealth = GetEquipmentBonus(item => item.healthBonus);
+        int bonusSpeed = GetEquipmentBonus(item => item.speedBonus);
+        int bonusStrength = GetEquipmentBonus(item => item.strengthBonus);
+        int bonusIntelligence = GetEquipmentBonus(item => item.intelligenceBonus);
+        int bonusFocus = GetEquipmentBonus(item => item.focusBonus);
+        int bonusDexterity = GetEquipmentBonus(item => item.dexterityBonus);
+        int bonusBulk = GetEquipmentBonus(item => item.bulkBonus);
+
+        maxHealth = baseMaxHealth + bonusHealth;
+        speed = baseSpeed + bonusSpeed;
+        strength = baseStrength + bonusStrength;
+        intelligence = baseIntelligence + bonusIntelligence;
+        focus = baseFocus + bonusFocus;
+        dexterity = baseDexterity + bonusDexterity;
+        bulk = baseBulk + bonusBulk;
+
+        if (currentHealth <= 0)
+        {
+            currentHealth = maxHealth;
+        }
+        else
+        {
+            currentHealth = Mathf.Min(currentHealth, maxHealth);
+        }
+    }
+
+    public void ApplyPlayerDataStats(PlayerData data)
+    {
+        if (data == null) return;
+
+        baseMaxHealth = data.maxHealth;
+        baseSpeed = data.speed;
+        baseStrength = data.strength;
+        baseIntelligence = data.intelligence;
+        baseFocus = data.focus;
+        baseDexterity = data.dexterity;
+        baseBulk = data.bulk;
+    }
+
+    public int CalculateWeaponPower(ItemData weaponData)
+    {
+        if (weaponData == null) return 1;
+
+        float weightedPower =
+            (strength * weaponData.strengthMultiplier) +
+            (intelligence * weaponData.intelligenceMultiplier) +
+            (focus * weaponData.focusMultiplier) +
+            (dexterity * weaponData.dexterityMultiplier);
+
+        int totalPower = weaponData.effectValue + Mathf.RoundToInt(weightedPower);
+        return Mathf.Max(1, totalPower);
+    }
+
     #endregion
     
     #region Equipment Instance Management
@@ -285,10 +423,12 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// <summary>
     /// Process incoming damage with all armor effects
     /// </summary>
-    public int ProcessIncomingDamage(CombatActor attacker, int incomingDamage)
+    public int ProcessIncomingDamage(CombatActor attacker, int incomingDamage, int baseDamage)
     {
-        int modifiedDamage = incomingDamage;
-        
+        int percentMitigation = Mathf.RoundToInt(baseDamage * GetTotalMitigationPercent());
+        int bulkMitigation = bulk;
+        int modifiedDamage = Mathf.Max(0, incomingDamage - bulkMitigation - percentMitigation);
+
         // Apply all armor defensive effects
         foreach (var kvp in equipmentInstances)
         {
@@ -297,7 +437,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
                 modifiedDamage = armor.ProcessIncomingDamage(attacker, modifiedDamage);
             }
         }
-        
+
         return modifiedDamage;
     }
     
@@ -336,6 +476,11 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
             Debug.LogError("[CombatActor] GameManager or ItemDatabase not available!");
             return;
         }
+
+        if (isPlayer && PlayerAccount.Instance?.playerData != null)
+        {
+            ApplyPlayerDataStats(PlayerAccount.Instance.playerData);
+        }
         
         // Store original character color for hover effects
         if (characterSprite != null)
@@ -371,6 +516,10 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         
         // Refresh equipment instances in case equipment changed
         InitializeEquipmentInstances();
+
+        RefreshDerivedStats();
+
+        currentHealth = maxHealth;
         
         // Update visuals through CharacterVisual system
         if (characterVisual != null)
@@ -454,8 +603,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// </summary>
     public int TakeDamage(int incomingDamage)
     {
-        int defense = GetDefense();
-        int actualDamage = Mathf.Max(10, incomingDamage - defense); // Minimum 10 damage
+        int actualDamage = Mathf.Max(10, incomingDamage); // Minimum 10 damage
         
         currentHealth = Mathf.Max(0, currentHealth - actualDamage);
         

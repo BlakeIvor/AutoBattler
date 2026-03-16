@@ -138,7 +138,9 @@ namespace AutoBattlerCombat
         {
             if (!damageWasApplied && target.IsAlive)
             {
-                int actualDamage = target.TakeDamage(damage);
+                int mitigatedDamage = target.ProcessIncomingDamage(attacker, damage, baseDamage);
+                int actualDamage = target.TakeDamage(mitigatedDamage);
+                target.OnDamageReceived(attacker, actualDamage);
                 finalDamage = actualDamage;
                 damageWasApplied = true;
             }
@@ -153,7 +155,9 @@ namespace AutoBattlerCombat
             {
                 if (aoeTarget != null && aoeTarget.IsAlive)
                 {
-                    int actualDamage = aoeTarget.TakeDamage(damage);
+                    int mitigatedDamage = aoeTarget.ProcessIncomingDamage(attacker, damage, baseDamage);
+                    int actualDamage = aoeTarget.TakeDamage(mitigatedDamage);
+                    aoeTarget.OnDamageReceived(attacker, actualDamage);
                 }
             }
         }
