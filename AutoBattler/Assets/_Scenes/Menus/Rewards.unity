@@ -131,6 +131,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Card1 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4311968077757127963, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5941046102235165809, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
+      propertyPath: cardBackImage
+      value: 
+      objectReference: {fileID: 89764633}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -248,6 +256,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cb4e8cbe13fe5f4a96a51160ef3b969, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RewardCard
+--- !u!114 &89764633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 335437047905548991, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
+  m_PrefabInstance: {fileID: 89764630}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &182913857
 GameObject:
   m_ObjectHideFlags: 0
@@ -615,6 +634,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Card1 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5941046102235165809, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
+      propertyPath: cardBackImage
+      value: 
+      objectReference: {fileID: 994104114}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -732,6 +755,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cb4e8cbe13fe5f4a96a51160ef3b969, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RewardCard
+--- !u!114 &994104114 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 335437047905548991, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
+  m_PrefabInstance: {fileID: 994104111}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1131385202
 GameObject:
   m_ObjectHideFlags: 0
@@ -1305,6 +1339,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Card1
       objectReference: {fileID: 0}
+    - target: {fileID: 5941046102235165809, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
+      propertyPath: cardBackImage
+      value: 
+      objectReference: {fileID: 2392970282427361092}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1417,6 +1455,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cb4e8cbe13fe5f4a96a51160ef3b969, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RewardCard
+--- !u!114 &2392970282427361092 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 335437047905548991, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
+  m_PrefabInstance: {fileID: 2392970282427361090}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

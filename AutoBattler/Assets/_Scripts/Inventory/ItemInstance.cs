@@ -176,8 +176,6 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
         
         // Notify CharacterEquipmentScene that the drag operation has ended
         CharacterEquipmentScene.SetDragOperationActive(false);
-        
-        Debug.Log($"[ItemInstance] Ended dragging {itemType} - {itemID}");
     }
     
     /// <summary>
