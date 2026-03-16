@@ -97,10 +97,10 @@ namespace AutoBattlerEditor
                 ModularWeaponCreator.ShowWindow();
             }
             
-            if (GUILayout.Button("Open Armor Creator", GUILayout.Height(30)))
-            {
-                ModularArmorCreator.ShowWindow();
-            }
+            //if (GUILayout.Button("Open Armor Creator", GUILayout.Height(30)))
+            //{
+                //ModularArmorCreator.ShowWindow();
+            //}
         }
         
         private void DrawWeaponsGuide()
@@ -218,10 +218,10 @@ namespace AutoBattlerEditor
                 MessageType.Info
             );
             
-            if (GUILayout.Button("Open Armor Creator", GUILayout.Height(30)))
-            {
-                ModularArmorCreator.ShowWindow();
-            }
+            //if (GUILayout.Button("Open Armor Creator", GUILayout.Height(30)))
+            //{
+            //    ModularArmorCreator.ShowWindow();
+            //}
         }
         
         private void DrawExamples()
@@ -467,7 +467,7 @@ namespace AutoBattlerEditor
         
         private void CreateExampleDragonArmor()
         {
-            var window = GetWindow<ModularArmorCreator>();
+            //var window = GetWindow<ModularArmorCreator>();
             // Set up dragon armor parameters and create
             Debug.Log("Opening Armor Creator with Dragon Armor template...");
         }
