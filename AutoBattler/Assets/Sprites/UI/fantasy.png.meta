@@ -18055,10 +18055,10 @@ TextureImporter:
       name: fantasy_651
       rect:
         serializedVersion: 2
-        x: 243
-        y: 810
-        width: 70
-        height: 88
+        x: 244
+        y: 811
+        width: 68
+        height: 86
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -18077,10 +18077,10 @@ TextureImporter:
       name: fantasy_652
       rect:
         serializedVersion: 2
-        x: 330
-        y: 810
-        width: 50
-        height: 88
+        x: 331
+        y: 811
+        width: 48
+        height: 86
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -18099,10 +18099,10 @@ TextureImporter:
       name: fantasy_653
       rect:
         serializedVersion: 2
-        x: 391
-        y: 810
-        width: 50
-        height: 70
+        x: 392
+        y: 811
+        width: 48
+        height: 68
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -18253,10 +18253,10 @@ TextureImporter:
       name: fantasy_660
       rect:
         serializedVersion: 2
-        x: 144
-        y: 758
-        width: 65
-        height: 53
+        x: 146
+        y: 760
+        width: 62
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
