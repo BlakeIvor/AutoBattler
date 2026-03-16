@@ -269,6 +269,13 @@ MonoBehaviour:
     equippedItems: []
     level: 1
     experience: 0
+    maxHealth: 100
+    speed: 10
+    strength: 0
+    intelligence: 0
+    focus: 0
+    dexterity: 0
+    bulk: 0
     itemsCollected: 0
     enemiesDefeated: 0
     boothsVisited: 0
@@ -1126,6 +1133,13 @@ MonoBehaviour:
   uniqueItemsOnly: 1
   menuSceneName: Menus
   globalExpChance: 0.3
+  rarityBackSprites:
+  - {fileID: -1163839680638049906, guid: 8a906ac18f3980940a0fdd6a4941f1a6, type: 3}
+  - {fileID: 5210990260865738810, guid: dff96ffbb8beaf3428e15c6a41e23b9a, type: 3}
+  - {fileID: -7963245099208299938, guid: 8df4e8eb80229b34d9c1d288a3a85437, type: 3}
+  - {fileID: 1835031980532655982, guid: 84fbcce35acd47b47971acaa689ffe72, type: 3}
+  - {fileID: 7459868433207573694, guid: d74c6f8ca7140864c993f6a8619aea79, type: 3}
+  expBackSprite: {fileID: -2896102540465338964, guid: 2f1558f97e8cce345873f493b036155b, type: 3}
 --- !u!1 &1687479689
 GameObject:
   m_ObjectHideFlags: 0

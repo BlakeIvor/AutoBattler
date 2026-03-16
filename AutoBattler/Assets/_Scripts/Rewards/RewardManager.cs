@@ -39,6 +39,13 @@ public class RewardManager : MonoBehaviour
     [Range(0f, 1f)]
     [Tooltip("Global default chance to award EXP instead of item if encounter doesn't override.")]
     public float globalExpChance = 0.3f; // 30% exp, 70% item
+
+    [Header("Card Back Sprites")]
+    [Tooltip("Sprites mapped by rarity index (0-based).")]
+    public List<Sprite> rarityBackSprites = new List<Sprite>();
+
+    [Tooltip("Sprite used for EXP reward cards.")]
+    public Sprite expBackSprite;
     
     /// <summary>
     /// Encounter that was just completed. Set by CombatManager before loading the Rewards scene.
@@ -352,6 +359,7 @@ public class RewardManager : MonoBehaviour
             }
             
             card.InitializeExp(gainedExp, currentLevel, newLevel, currentExp, newExp, OnExpCardSelected);
+            card.SetCardBackSprite(expBackSprite);
         }
         else
         {
@@ -372,7 +380,19 @@ public class RewardManager : MonoBehaviour
             }
             
             card.Initialize(rewardItem, OnItemCardSelected);
+            card.SetCardBackSprite(GetRarityBackSprite(rarity));
         }
+    }
+
+    private Sprite GetRarityBackSprite(int rarity)
+    {
+        if (rarityBackSprites == null || rarityBackSprites.Count == 0)
+        {
+            return null;
+        }
+
+        int index = Mathf.Clamp(rarity - 1, 0, rarityBackSprites.Count - 1);
+        return rarityBackSprites[index];
     }
     
     private int CalculateExpToNext(int currentLevel)

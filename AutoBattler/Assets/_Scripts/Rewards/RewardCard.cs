@@ -20,6 +20,7 @@ public class RewardCard : MonoBehaviour
     [Header("Card Back UI")]
     [Tooltip("Button on the back of the card to flip it")]
     public Button backButton;
+    public Image cardBackImage;
     
     [Header("Card Front UI")]
     public Image cardBackground;
@@ -208,6 +209,15 @@ public class RewardCard : MonoBehaviour
         if (cardBack != null) cardBack.SetActive(true);
         if (cardFront != null) cardFront.SetActive(false);
         isFlipped = false;
+    }
+
+    public void SetCardBackSprite(Sprite sprite)
+    {
+        if (cardBackImage != null)
+        {
+            cardBackImage.sprite = sprite;
+            cardBackImage.enabled = sprite != null;
+        }
     }
     
     /// <summary>
