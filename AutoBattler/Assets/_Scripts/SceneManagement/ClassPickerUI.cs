@@ -14,6 +14,7 @@ public class ClassPickerUI : MonoBehaviour
     public Image classIcon;
     public TMP_Text classNameText;
     public TMP_Text classDescriptionText;
+    public TMP_Text classStatsText;
 
     private int currentIndex = 0;
 
@@ -30,6 +31,17 @@ public class ClassPickerUI : MonoBehaviour
 
         classNameText.text = data.displayName;
         classDescriptionText.text = data.description;
+        if (classStatsText != null)
+        {
+            classStatsText.text =
+                $"Health: {data.maxHealth}\n" +
+                $"Speed: {data.speed}\n" +
+                $"Strength: {data.strength}\n" +
+                $"Intelligence: {data.intelligence}\n" +
+                $"Focus: {data.focus}\n" +
+                $"Dexterity: {data.dexterity}\n" +
+                $"Bulk: {data.bulk}";
+        }
 
         if (classIcon != null)
             classIcon.sprite = data.icon;
