@@ -75,7 +75,8 @@ public class Login : MonoBehaviour
     public static string CurrentUsername { get; private set; }
     public static int CurrentUserId { get; private set; }
     public static bool IsLoggedIn { get; private set; }
-    
+
+
     private void Start()
     {
         // Note: Database manager is now created as needed with proper disposal
