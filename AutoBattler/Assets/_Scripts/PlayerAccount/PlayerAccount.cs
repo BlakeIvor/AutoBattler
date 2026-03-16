@@ -99,10 +99,10 @@ public class PlayerAccount : MonoBehaviour
 
         if (playerData != null && playerData.NeedsClassSelection())
         {
-            if (SceneManager.GetActiveScene().name != "ClassPicker")
+            if (SceneManager.GetActiveScene().name != "ClassSelection")
             {
                 Debug.Log("[PlayerAccount] Player stats missing; redirecting to ClassPicker.");
-                SceneManager.LoadScene("ClassPicker");
+                SceneManager.LoadScene("ClassSelection");
             }
         }
     }

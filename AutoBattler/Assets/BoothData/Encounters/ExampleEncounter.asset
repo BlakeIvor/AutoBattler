@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Encounter
   wavesList:
   - enemies:
-    - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
+    - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
+    - {fileID: 6141642892547769415, guid: 30be6ebe9cb0c4773b1d860d16fa299e, type: 3}
   - enemies:
-    - {fileID: 6141642892547769415, guid: 8534cb3274d384518a8ec9df0df1a783, type: 3}
+    - {fileID: 6141642892547769415, guid: 9b840bbaa78082b40b16dab94c12d9f7, type: 3}
   itemRewardChanceOverride: 0.5
   lootTable: {fileID: 11400000, guid: fd68bfd8965337d44995a0636a82ddb1, type: 2}
   expRewardTable: {fileID: 11400000, guid: bc4ac3bea8f8e5340818d2a40d64478f, type: 2}
