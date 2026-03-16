@@ -17,7 +17,19 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: -4854829337826818713, guid: 77822e80011c2d2419066cecd5e08d65, type: 3}
   description: A Crossbow with modular effects
-  effectValue: 20
+  effectValue: 0
+  strengthMultiplier: 0
+  intelligenceMultiplier: 0
+  focusMultiplier: 2
+  dexterityMultiplier: 2
+  healthBonus: 0
+  speedBonus: 0
+  strengthBonus: 0
+  intelligenceBonus: 0
+  focusBonus: 0
+  dexterityBonus: 0
+  bulkBonus: 0
+  mitigationPercent: 0
   cooldown: 0
   weaponEffects:
   - {fileID: 11400000, guid: 66036976824bd7b4cba5c7098ed5a57b, type: 2}

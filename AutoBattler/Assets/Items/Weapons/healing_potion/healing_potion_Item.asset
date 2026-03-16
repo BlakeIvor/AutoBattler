@@ -18,6 +18,18 @@ MonoBehaviour:
   icon: {fileID: -4764230972989149295, guid: 8aa7691d4094fdb46af259c833c80a4c, type: 3}
   description: A healing potion
   effectValue: 0
+  strengthMultiplier: 0
+  intelligenceMultiplier: 4
+  focusMultiplier: 0
+  dexterityMultiplier: 0
+  healthBonus: 0
+  speedBonus: 0
+  strengthBonus: 0
+  intelligenceBonus: 0
+  focusBonus: 0
+  dexterityBonus: 0
+  bulkBonus: 0
+  mitigationPercent: 0
   cooldown: 2
   weaponEffects:
   - {fileID: 11400000, guid: a4f484b3624b6054cbfb7223d9481bb5, type: 2}

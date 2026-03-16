@@ -19,7 +19,7 @@ MonoBehaviour:
   condition: 3
   conditionValue: 0
   damageMultiplier: 1
-  bonusDamage: 0
+  bonusDamage: 100
   isAOE: 1
   aoeDamagePercent: 0.8
   includeMainTargetInAOE: 0
