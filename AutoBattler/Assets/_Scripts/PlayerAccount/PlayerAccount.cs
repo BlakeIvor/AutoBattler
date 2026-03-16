@@ -383,6 +383,7 @@ public class PlayerData
             || intelligence == 0
             || focus == 0
             || dexterity == 0
-            || bulk == 0;
+            || bulk == 0
+            || (strength == 5 && intelligence == 5 && focus == 5 && dexterity == 5 && bulk == 5); // Default uninitialized stats
     }
 }
