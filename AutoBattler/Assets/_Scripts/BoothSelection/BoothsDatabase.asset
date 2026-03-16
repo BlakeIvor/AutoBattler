@@ -53,13 +53,13 @@ MonoBehaviour:
     gameplayImage: {fileID: 6111015171196568957, guid: 0d891b9c430d094428a6c40783750f67, type: 3}
     previewVideo: {fileID: 0}
     encounters:
-    - {fileID: 11400000, guid: 75a310cea127ca5458efcb22d452a30e, type: 2}
+    - {fileID: 11400000, guid: dd318f04675d4aa4b923aca17f8942cd, type: 2}
     sceneToLoad: BaseEncounter
     recommendedLevel: 500
     enemyIcons:
-    - {fileID: 3067605843849061347, guid: 13d98acad9d025d4fb90193a4bbcb793, type: 3}
-    - {fileID: -88347386277330300, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
-    - {fileID: 7182659185441343069, guid: 0ff3415838ad2ab41a59b9ae3a0f4124, type: 3}
+    - {fileID: 1033338815592156598, guid: eec4d19309ca9334399f30ee5105bb23, type: 3}
+    - {fileID: 8859273575814025313, guid: cd8c834d2f73ffa408b70edf3db16288, type: 3}
+    - {fileID: -963487690827363621, guid: 1f9321527173748708362088dbaff811, type: 3}
     rareGearIcons:
     - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
     - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
