@@ -18,5 +18,17 @@ MonoBehaviour:
   icon: {fileID: 1421568965197938974, guid: db6025c639bb0984da2ac3650588f75d, type: 3}
   description: A Leather helmet providing 15 defense.
   effectValue: 15
+  strengthMultiplier: 0
+  intelligenceMultiplier: 0
+  focusMultiplier: 0
+  dexterityMultiplier: 0
+  healthBonus: 0
+  speedBonus: 0
+  strengthBonus: 0
+  intelligenceBonus: 0
+  focusBonus: 0
+  dexterityBonus: 0
+  bulkBonus: 15
+  mitigationPercent: 0
   cooldown: 0
   weaponEffects: []

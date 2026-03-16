@@ -65,7 +65,7 @@ public class CharacterEquipmentScene : MonoBehaviour
     /// <summary>
     /// Handle equipment change events with drag/drop awareness
     /// </summary>
-    private void OnEquipmentChanged()
+    public void OnEquipmentChanged()
     {
         // Don't auto-refresh UI during drag operations to prevent destroying ItemInstances
         if (suppressEventRefresh || isDragOperationActive)

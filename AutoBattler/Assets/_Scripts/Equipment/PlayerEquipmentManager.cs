@@ -222,7 +222,6 @@ public class PlayerEquipmentManager : MonoBehaviour, IEquipmentProvider
             PlayerAccount.Instance.SaveInventoryAndEquipment(inventoryHolder);
             
             string action = itemData != null ? $"equipped {itemType}: {itemData.itemID}" : $"unequipped {itemType}";
-            Debug.Log($"[PlayerEquipmentManager] Auto-saved player data: {action}");
             
             // Trigger save event for other systems that care about data persistence
             GameEvents.TriggerPlayerDataChanged(action);
