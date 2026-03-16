@@ -25,8 +25,8 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _BurnEdgeWidth: 0.090479694
-    - _BurnProgress: 0.90479696
+    - _BurnEdgeWidth: 0.09029222
+    - _BurnProgress: 0.9029222
     m_Colors:
     - _BurnColor: {r: 1, g: 0.9167996, b: 0, a: 1}
     - _EmberColor: {r: 1, g: 0.9083079, b: 0, a: 1}

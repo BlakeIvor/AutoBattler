@@ -17,11 +17,11 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: -7469883657793320062, guid: 3ad30568edc9dba4193e291f635d5253, type: 3}
   description: A wooden staff
-  effectValue: 75
-  strengthMultiplier: 0
-  intelligenceMultiplier: 0
-  focusMultiplier: 0
-  dexterityMultiplier: 0
+  effectValue: 0
+  strengthMultiplier: 1
+  intelligenceMultiplier: 5
+  focusMultiplier: 1
+  dexterityMultiplier: 1
   healthBonus: 0
   speedBonus: 0
   strengthBonus: 0
