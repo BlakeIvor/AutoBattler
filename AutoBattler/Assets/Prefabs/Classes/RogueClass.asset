@@ -27,5 +27,5 @@ MonoBehaviour:
   strength: 5
   intelligence: 5
   focus: 5
-  dexterity: 5000
+  dexterity: 10
   bulk: 5

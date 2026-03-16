@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClassData
   classId: Wizard
   displayName: Wizard
-  icon: {fileID: -5940979126863794824, guid: 2fcb07aac3252d344ba87bded823f2c1, type: 3}
+  icon: {fileID: -7469883657793320062, guid: 3ad30568edc9dba4193e291f635d5253, type: 3}
   description: Kablam
   startingItemIDs:
   - wooden_staff

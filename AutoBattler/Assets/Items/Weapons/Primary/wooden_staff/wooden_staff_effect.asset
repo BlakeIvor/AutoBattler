@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: wooden_staff_effect
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.ModularWeaponEffect
   effectName: wooden_staff_effect
-  description: A basic bow
+  description: A wooden staff
   handlesDamage: 0
   modules:
   - {fileID: 3338574225096274090}

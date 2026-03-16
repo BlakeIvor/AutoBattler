@@ -26,6 +26,10 @@ public class RewardCard : MonoBehaviour
     public Image itemIcon;
     public TMP_Text itemNameText;
     public TMP_Text itemDescriptionText;
+    public TMP_Text expAmountText;
+
+    [Header("EXP Display")]
+    public Sprite expIcon;
     
     [Header("Visual Settings")]
     public Color normalColor = Color.white;
@@ -131,13 +135,19 @@ public class RewardCard : MonoBehaviour
             {
                 itemDescriptionText.text = itemData.description;
             }
+
+            if (expAmountText != null)
+            {
+                expAmountText.gameObject.SetActive(false);
+            }
         }
         else
         {
             // EXP reward display
             if (itemIcon != null)
             {
-                itemIcon.enabled = false;
+                itemIcon.sprite = expIcon;
+                itemIcon.enabled = expIcon != null;
             }
             
             if (itemNameText != null)
@@ -148,6 +158,12 @@ public class RewardCard : MonoBehaviour
             if (itemDescriptionText != null)
             {
                 itemDescriptionText.text = $"+{expAmount} EXP\nLevel {levelBefore} -> {levelAfter}";
+            }
+
+            if (expAmountText != null)
+            {
+                expAmountText.gameObject.SetActive(true);
+                expAmountText.text = expAmount.ToString();
             }
         }
     }
