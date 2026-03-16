@@ -101,7 +101,7 @@ public class RewardCard : MonoBehaviour
         ShowBack();
         UpdateFrontUI();
         
-        Debug.Log($"[RewardCard] Initialized with EXP reward: +{expGain} EXP (Level {levelBefore}->{levelAfter})");
+
     }
     
     /// <summary>
