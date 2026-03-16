@@ -111,12 +111,9 @@ public class PlayerInfoText : MonoBehaviour
             }
             else
             {
-                textComponent.text = template.Contains("{value}")
-                    ? template.Replace("{value}", formattedValue)
-                    : $"{template} {formattedValue}";
+                textComponent.text = template.Replace("{value}", formattedValue);
             }
             textComponent.ForceMeshUpdate();
-            Debug.Log($"Set player info text: {textComponent.text}");
         }
     }
 }
