@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerAccount : MonoBehaviour
 {
@@ -94,6 +95,15 @@ public class PlayerAccount : MonoBehaviour
             // Create fallback data
             playerData = new PlayerData();
             playerData.playerName = Login.CurrentUsername;
+        }
+
+        if (playerData != null && playerData.NeedsClassSelection())
+        {
+            if (SceneManager.GetActiveScene().name != "ClassPicker")
+            {
+                Debug.Log("[PlayerAccount] Player stats missing; redirecting to ClassPicker.");
+                SceneManager.LoadScene("ClassPicker");
+            }
         }
     }
 
@@ -358,5 +368,16 @@ public class PlayerData
     public static PlayerData FromJson(string json)
     {
         return JsonUtility.FromJson<PlayerData>(json);
+    }
+
+    public bool NeedsClassSelection()
+    {
+        return maxHealth == 0
+            || speed == 0
+            || strength == 0
+            || intelligence == 0
+            || focus == 0
+            || dexterity == 0
+            || bulk == 0;
     }
 }

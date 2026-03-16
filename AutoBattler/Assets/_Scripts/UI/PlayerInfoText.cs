@@ -7,6 +7,8 @@ public class PlayerInfoText : MonoBehaviour
 {
     // TextMeshProUGUI component reference
     TextMeshProUGUI textComponent;
+    private string templateText;
+    private Coroutine updateCoroutine;
     // Stat to set text to (comes from PlayerAccount)
     public enum PlayerInfo
     {
@@ -28,48 +30,93 @@ public class PlayerInfoText : MonoBehaviour
     private void Awake()
     {
         textComponent = GetComponent<TextMeshProUGUI>();
-        StartCoroutine(GetPlayerInfo());
+        templateText = textComponent != null ? textComponent.text : "";
+    }
+
+    private void OnEnable()
+    {
+        if (textComponent == null)
+        {
+            textComponent = GetComponent<TextMeshProUGUI>();
+        }
+
+        templateText = textComponent != null ? textComponent.text : "";
+
+        if (updateCoroutine != null)
+        {
+            StopCoroutine(updateCoroutine);
+        }
+
+        updateCoroutine = StartCoroutine(GetPlayerInfo());
+    }
+
+    private void OnDisable()
+    {
+        if (updateCoroutine != null)
+        {
+            StopCoroutine(updateCoroutine);
+            updateCoroutine = null;
+        }
     }
 
     private IEnumerator GetPlayerInfo()
     {
-        yield return new WaitUntil(() => PlayerAccount.Instance != null);
+        yield return new WaitUntil(() => PlayerAccount.Instance?.playerData != null);
+
+        string formattedValue = null;
 
         switch (playerInfo)
         {
             case PlayerInfo.Name:
-                textComponent.text = textComponent.text.Replace("{value}",  PlayerAccount.Instance.playerData.playerName);
+                formattedValue = PlayerAccount.Instance.playerData.playerName;
                 break;
             case PlayerInfo.Level:
-                textComponent.text = textComponent.text.Replace("{value}", PlayerAccount.Instance.playerData.level.ToString());
+                formattedValue = PlayerAccount.Instance.playerData.level.ToString();
                 break;
             case PlayerInfo.Experience:
-                textComponent.text = textComponent.text.Replace("{value}", PlayerAccount.Instance.playerData.experience.ToString());
+                formattedValue = PlayerAccount.Instance.playerData.experience.ToString();
                 break;
             case PlayerInfo.MaxHealth:
-                textComponent.text = textComponent.text.Replace("{value}", PlayerAccount.Instance.playerData.maxHealth.ToString());
+                formattedValue = PlayerAccount.Instance.playerData.maxHealth.ToString();
                 break;
             case PlayerInfo.Speed:
-                textComponent.text = textComponent.text.Replace("{value}", PlayerAccount.Instance.playerData.speed.ToString());
+                formattedValue = PlayerAccount.Instance.playerData.speed.ToString();
                 break;
             case PlayerInfo.Strength:
-                textComponent.text = textComponent.text.Replace("{value}", PlayerAccount.Instance.playerData.strength.ToString());
+                formattedValue = PlayerAccount.Instance.playerData.strength.ToString();
                 break;
             case PlayerInfo.Intelligence:
-                textComponent.text = textComponent.text.Replace("{value}", PlayerAccount.Instance.playerData.intelligence.ToString());
+                formattedValue = PlayerAccount.Instance.playerData.intelligence.ToString();
                 break;
             case PlayerInfo.Focus:
-                textComponent.text = textComponent.text.Replace("{value}", PlayerAccount.Instance.playerData.focus.ToString());
+                formattedValue = PlayerAccount.Instance.playerData.focus.ToString();
                 break;
             case PlayerInfo.Dexterity:
-                textComponent.text = textComponent.text.Replace("{value}", PlayerAccount.Instance.playerData.dexterity.ToString());
+                formattedValue = PlayerAccount.Instance.playerData.dexterity.ToString();
                 break;
             case PlayerInfo.Bulk:
-                textComponent.text = textComponent.text.Replace("{value}", PlayerAccount.Instance.playerData.bulk.ToString());
+                formattedValue = PlayerAccount.Instance.playerData.bulk.ToString();
                 break;
             default:
                 textComponent.text = "Error: No player info found.";
                 break;
+        }
+
+        if (formattedValue != null)
+        {
+            string template = string.IsNullOrEmpty(templateText) ? textComponent.text : templateText;
+            if (string.IsNullOrEmpty(template))
+            {
+                textComponent.text = formattedValue;
+            }
+            else
+            {
+                textComponent.text = template.Contains("{value}")
+                    ? template.Replace("{value}", formattedValue)
+                    : $"{template} {formattedValue}";
+            }
+            textComponent.ForceMeshUpdate();
+            Debug.Log($"Set player info text: {textComponent.text}");
         }
     }
 }

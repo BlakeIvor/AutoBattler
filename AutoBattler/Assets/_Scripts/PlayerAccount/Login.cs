@@ -475,6 +475,12 @@ public class Login : MonoBehaviour
         
         // Determine which scene to load based on account status
         string targetScene = isNewAccount ? createAccountSceneName : loginSceneName;
+        if (PlayerAccount.Instance?.playerData != null && PlayerAccount.Instance.playerData.NeedsClassSelection())
+        {
+            Debug.Log("[Login] Player stats missing; redirecting to class selection.");
+            PlayerAccount.Instance.playerData.selectedClassId = "";
+            targetScene = createAccountSceneName;
+        }
         
         // Navigate to appropriate scene or panel
         if (!string.IsNullOrEmpty(targetScene))
