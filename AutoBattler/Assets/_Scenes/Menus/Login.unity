@@ -3129,7 +3129,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b739651439b3cd04cb75d66da61f90bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Login
-  isOnlineMode: 0
+  isOnlineMode: 1
+  serverUrlOverride: http://172.19.80.1:4000
   showLoginButton: {fileID: 1873001766}
   showCreateAccountButton: {fileID: 1794513224}
   playAsGuestButton: {fileID: 180221120}
@@ -3299,37 +3300,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1046681776}
   m_CullTransparentMesh: 1
---- !u!1 &1148052032
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1148052034}
-  m_Layer: 0
-  m_Name: AccountManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1148052034
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148052032}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1154753322
 GameObject:
   m_ObjectHideFlags: 0
@@ -5845,7 +5815,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1974667916}
-  - {fileID: 1148052034}
   - {fileID: 354280409}
   - {fileID: 1732143734}
   - {fileID: 14127635}

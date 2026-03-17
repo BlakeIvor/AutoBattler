@@ -14,7 +14,10 @@ public class Login : MonoBehaviour
     [Header("Online/Offline Mode")]
     [Tooltip("Set to true for online server authentication (not implemented yet). False for local JSON authentication.")]
     public bool isOnlineMode = false;
-    
+
+    [Tooltip("Override for the backend server URL when in online mode. Leave empty to use UserDatabaseManager default.")]
+    public string serverUrlOverride;
+
     [Header("UI References - Initial Choice")]
     [Tooltip("Button to show login panel")]
     public Button showLoginButton;
@@ -364,8 +367,11 @@ public class Login : MonoBehaviour
         {
             using (var databaseManager = new UserDatabaseManager())
             {
+                if (!string.IsNullOrWhiteSpace(serverUrlOverride))
+                    databaseManager.onlineServerUrl = serverUrlOverride;
+
                 databaseManager.Initialize(isOnlineMode);
-                
+
                 if (databaseManager.UserExists(username))
                 {
                     UpdateStatusText($"Username '{username}' already exists", true);
@@ -404,8 +410,11 @@ public class Login : MonoBehaviour
         {
             using (var databaseManager = new UserDatabaseManager())
             {
+                if (!string.IsNullOrWhiteSpace(serverUrlOverride))
+                    databaseManager.onlineServerUrl = serverUrlOverride;
+
                 databaseManager.Initialize(isOnlineMode);
-                
+
                 int userId = databaseManager.ValidateUser(username, password);
                 
                 if (userId > 0)
@@ -426,25 +435,96 @@ public class Login : MonoBehaviour
             UpdateStatusText("Error during login", true);
         }
     }
-    
+
     /// <summary>
     /// Create account using online server (placeholder for future implementation)
     /// </summary>
+    /// <summary>
+    /// Create account using online server
+    /// </summary>
     private void CreateAccountOnline(string username, string password)
     {
-        UpdateStatusText("Online account creation not implemented yet", true);
-        Debug.LogWarning("[Login] Online mode not implemented");
+        try
+        {
+            using (var databaseManager = new UserDatabaseManager())
+            {
+                // Force online mode for this operation
+                if (!string.IsNullOrWhiteSpace(serverUrlOverride))
+                    databaseManager.onlineServerUrl = serverUrlOverride;
+
+                databaseManager.Initialize(isOnlineMode);
+
+                // Let the server enforce username uniqueness
+                int userId = databaseManager.CreateUser(username, password);
+
+                if (userId > 0)
+                {
+                    UpdateStatusText($"Account created successfully for '{username}'", false);
+
+                    // Immediately validate/login to obtain JWT and confirm credentials
+                    int validatedId = databaseManager.ValidateUser(username, password);
+                    if (validatedId > 0)
+                    {
+                        SetLoginState(validatedId, username);
+                        OnLoginSuccess(true); // New account
+                    }
+                    else
+                    {
+                        UpdateStatusText("Account created but login failed", true);
+                    }
+                }
+                else
+                {
+                    UpdateStatusText("Failed to create online account (username may already exist)", true);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[Login] Error creating online account: {ex.Message}");
+            UpdateStatusText("Error creating online account", true);
+        }
     }
-    
+
     /// <summary>
     /// Login using online server (placeholder for future implementation)
     /// </summary>
+    /// <summary>
+    /// Login using online server
+    /// </summary>
     private void LoginOnline(string username, string password)
     {
-        UpdateStatusText("Online login not implemented yet", true);
-        Debug.LogWarning("[Login] Online mode not implemented");
+        try
+        {
+            using (var databaseManager = new UserDatabaseManager())
+            {
+                // Force online mode for this operation
+                if (!string.IsNullOrWhiteSpace(serverUrlOverride))
+                    databaseManager.onlineServerUrl = serverUrlOverride;
+
+                databaseManager.Initialize(isOnlineMode);
+
+                int userId = databaseManager.ValidateUser(username, password);
+
+                if (userId > 0)
+                {
+                    SetLoginState(userId, username);
+                    UpdateStatusText($"Login successful! Welcome {username}", false);
+                    OnLoginSuccess(false); // Existing account
+                }
+                else
+                {
+                    UpdateStatusText("Invalid username or password", true);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[Login] Error during online login: {ex.Message}");
+            UpdateStatusText("Error during online login", true);
+        }
     }
-    
+
     /// <summary>
     /// Set the current login state
     /// </summary>
@@ -505,8 +585,11 @@ public class Login : MonoBehaviour
             {
                 using (var databaseManager = new UserDatabaseManager())
                 {
+                    if (!string.IsNullOrWhiteSpace(serverUrlOverride))
+                        databaseManager.onlineServerUrl = serverUrlOverride;
+
                     databaseManager.Initialize(isOnlineMode);
-                    
+
                     // Load player data from database
                     var playerData = databaseManager.GetPlayerData(CurrentUserId);
                     
@@ -547,8 +630,13 @@ public class Login : MonoBehaviour
                 
                 using (var databaseManager = new UserDatabaseManager())
                 {
+                    if (!string.IsNullOrWhiteSpace(loginComponent?.serverUrlOverride))
+                    {
+                        databaseManager.onlineServerUrl = loginComponent.serverUrlOverride;
+                    }
+
                     databaseManager.Initialize(useOnlineMode);
-                    
+
                     bool success = databaseManager.SavePlayerData(CurrentUserId, PlayerAccount.Instance.playerData);
                     
                     if (success)
