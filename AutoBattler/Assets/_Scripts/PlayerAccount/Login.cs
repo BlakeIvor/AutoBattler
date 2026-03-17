@@ -67,6 +67,9 @@ public class Login : MonoBehaviour
     [Tooltip("Text to display login status/errors")]
     public TextMeshProUGUI statusText;
     
+    [Tooltip("Text to display database connection errors gracefully without crashing")]
+    public TextMeshProUGUI connectionErrorsText;
+    
     [Header("Navigation")]
     [Tooltip("Scene to load after successful login (existing account)")]
     public string loginSceneName = "Menus";
@@ -224,20 +227,19 @@ public class Login : MonoBehaviour
     /// </summary>
     private void OnPlayAsGuest()
     {
-        // Online guest creation not supported yet
-        if (isOnlineMode)
-        {
-            UpdateStatusText("Online guest login not supported", true);
-            Debug.LogWarning("[Login] Online guest login not implemented");
-            return;
-        }
-
         // Generate random credentials
         string guestName = $"Guest_{GenerateRandomDigits(8)}";
         string guestPassword = GenerateRandomString(16);
 
-        // Reuse existing offline account creation to ensure the guest is saved identically
-        CreateAccountOffline(guestName, guestPassword);
+        if (isOnlineMode)
+        {
+            CreateAccountOnline(guestName, guestPassword);
+        }
+        else
+        {
+            // Reuse existing offline account creation to ensure the guest is saved identically
+            CreateAccountOffline(guestName, guestPassword);
+        }
     }
 
     /// <summary>
@@ -396,7 +398,7 @@ public class Login : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[Login] Error creating account: {ex.Message}");
+            ShowConnectionError($"Database error: {ex.Message}");
             UpdateStatusText("Error creating account", true);
         }
     }
@@ -431,14 +433,11 @@ public class Login : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[Login] Error during login: {ex.Message}");
+            ShowConnectionError($"Database error: {ex.Message}");
             UpdateStatusText("Error during login", true);
         }
     }
 
-    /// <summary>
-    /// Create account using online server (placeholder for future implementation)
-    /// </summary>
     /// <summary>
     /// Create account using online server
     /// </summary>
@@ -481,14 +480,11 @@ public class Login : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[Login] Error creating online account: {ex.Message}");
+            ShowConnectionError($"Connection error: {ex.Message}");
             UpdateStatusText("Error creating online account", true);
         }
     }
 
-    /// <summary>
-    /// Login using online server (placeholder for future implementation)
-    /// </summary>
     /// <summary>
     /// Login using online server
     /// </summary>
@@ -520,7 +516,7 @@ public class Login : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[Login] Error during online login: {ex.Message}");
+            ShowConnectionError($"Connection error: {ex.Message}");
             UpdateStatusText("Error during online login", true);
         }
     }
@@ -608,7 +604,7 @@ public class Login : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError($"[Login] Failed to load player data from database: {ex.Message}");
+                ShowConnectionError($"Database error: {ex.Message}");
                 // Fallback to empty data
                 PlayerAccount.Instance.playerData = new PlayerData();
                 PlayerAccount.Instance.playerData.playerName = CurrentUsername;
@@ -623,9 +619,9 @@ public class Login : MonoBehaviour
     {
         if (IsLoggedIn && PlayerAccount.Instance?.playerData != null)
         {
+            var loginComponent = FindFirstObjectByType<Login>();
             try
             {
-                var loginComponent = FindFirstObjectByType<Login>();
                 bool useOnlineMode = loginComponent != null ? loginComponent.isOnlineMode : false;
                 
                 using (var databaseManager = new UserDatabaseManager())
@@ -651,7 +647,14 @@ public class Login : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError($"[Login] Exception while saving player data to database: {ex.Message}");
+                if (loginComponent != null)
+                {
+                    loginComponent.ShowConnectionError($"Database error on save: {ex.Message}");
+                }
+                else
+                {
+                    Debug.LogWarning($"[Login/Database Error] Database error on save: {ex.Message}");
+                }
             }
         }
     }
@@ -668,6 +671,35 @@ public class Login : MonoBehaviour
         }
         
         //Debug.Log($"[Login] Status: {message}");
+    }
+    
+    /// <summary>
+    /// Update connection errors text gracefully
+    /// </summary>
+    private void ShowConnectionError(string message)
+    {
+        Debug.LogWarning($"[Login/Database Error] {message}");
+        if (connectionErrorsText != null)
+        {
+            if (!connectionErrorsText.gameObject.activeSelf)
+                connectionErrorsText.gameObject.SetActive(true);
+                
+            connectionErrorsText.text = message;
+            connectionErrorsText.color = Color.red;
+            
+            // Optionally fade or hide after some seconds
+            StartCoroutine(HideConnectionErrorAfterDelay(5f));
+        }
+    }
+    
+    private System.Collections.IEnumerator HideConnectionErrorAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (connectionErrorsText != null)
+        {
+            connectionErrorsText.text = "";
+            connectionErrorsText.gameObject.SetActive(false);
+        }
     }
     
     /// <summary>
