@@ -87,6 +87,7 @@ GameObject:
   - component: {fileID: 9038268000310800388}
   - component: {fileID: 6502228913942197546}
   - component: {fileID: 3660604147813708103}
+  - component: {fileID: 5011666904296433645}
   m_Layer: 5
   m_Name: ItemFrame
   m_TagString: Untagged
