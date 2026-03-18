@@ -332,11 +332,11 @@ public class PlayerData
         equippedItems = equipped ?? new string[0];
         maxHealth = 100;
         speed = 10;
-        strength = 5;
-        intelligence = 5;
-        focus = 5;
-        dexterity = 5;
-        bulk = 5;
+        strength = 0;
+        intelligence = 0;
+        focus = 0;
+        dexterity = 0;
+        bulk = 0;
     }
 
     public override string ToString()
@@ -383,7 +383,6 @@ public class PlayerData
             || intelligence == 0
             || focus == 0
             || dexterity == 0
-            || bulk == 0
-            || (strength == 5 && intelligence == 5 && focus == 5 && dexterity == 5 && bulk == 5); // Default uninitialized stats
+            || bulk == 0;
     }
 }
