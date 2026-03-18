@@ -140,7 +140,7 @@ public class ClassPickerUI : MonoBehaviour
             // Add to owned items if not already owned
             if (!currentOwnedItems.Contains(itemID))
             {
-                currentOwnedItems.Add(itemID);
+                //currentOwnedItems.Add(itemID);
             }
             else
             {
