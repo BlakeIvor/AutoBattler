@@ -1,29 +1,13 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using System.Text;
 
 public class TooltipManager : MonoBehaviour
 {
     public static TooltipManager Instance { get; private set; }
 
-    [Header("UI Refs")]
-    [SerializeField] private RectTransform tooltipPanel;
-    [SerializeField] private TMP_Text tooltipText;
-
-    [Header("Follow Mouse")]
-    [SerializeField] private bool followMouse = true;
-    [SerializeField] private Vector2 offset = new Vector2(16f, -16f);
-
-    [Header("Optional bounds (leave empty to use Canvas/parent)")]
-    [SerializeField] private RectTransform boundsRect;
-
-    [Header("Layout")]
-    [SerializeField] private float padding = 8f;
-    [SerializeField] private float yOffset = 0f;
-
-    private RectTransform panelRect;
-    private RectTransform canvasRect;
-    private RectTransform parentRect;
-    private Canvas canvas;
+    [Header("Tooltip Text Target")]
+    [SerializeField] private TMP_Text tooltipText; // Assign the right-panel text area here
 
     private void Awake()
     {
@@ -35,120 +19,184 @@ public class TooltipManager : MonoBehaviour
 
         Instance = this;
 
-        panelRect = tooltipPanel;
-        parentRect = tooltipPanel != null ? tooltipPanel.parent as RectTransform : null;
-        canvas = tooltipPanel != null ? tooltipPanel.GetComponentInParent<Canvas>() : null;
-        canvasRect = canvas != null ? canvas.GetComponent<RectTransform>() : null;
-
-        if (tooltipPanel != null)
+        // Start with an empty tooltip so the panel can be always-visible if desired.
+        if (tooltipText != null)
         {
-            tooltipPanel.gameObject.SetActive(false);
+            tooltipText.text = string.Empty;
         }
     }
 
-    private void Update()
-    {
-        if (!followMouse || tooltipPanel == null || !tooltipPanel.gameObject.activeSelf) return;
-        SetPositionToMouse();
-    }
-
+    /// <summary>
+    /// Show a tooltip with the given text in the shared text area.
+    /// </summary>
     public void Show(string text)
     {
-        if (tooltipPanel == null || tooltipText == null) return;
+        if (tooltipText == null)
+        {
+            return;
+        }
 
         tooltipText.text = text;
-        tooltipPanel.gameObject.SetActive(true);
 
-        if (followMouse)
+        // Ensure the text object is visible if it was disabled.
+        if (!tooltipText.gameObject.activeSelf)
         {
-            SetPositionToMouse();
+            tooltipText.gameObject.SetActive(true);
         }
     }
 
+    /// <summary>
+    /// Show a tooltip for a specific slot. The slot position is ignored now;
+    /// we always use the shared right-panel text area.
+    /// </summary>
     public void Show(string text, RectTransform slotRect)
     {
-        if (tooltipPanel == null || tooltipText == null) return;
-
-        tooltipText.text = text;
-        tooltipPanel.gameObject.SetActive(true);
-
-        Canvas.ForceUpdateCanvases();
-        PositionRightPrefer(slotRect);
+        Show(text);
     }
 
-    public void Hide()
+    /// <summary>
+    /// Build and show tooltip text based on the item stored in the given InventoryFrame.
+    /// If there is no item in the frame, the tooltip is cleared.
+    /// </summary>
+    public void ShowForInventoryFrame(InventoryFrame frame)
     {
-        if (tooltipPanel != null)
+        if (frame == null)
         {
-            tooltipPanel.gameObject.SetActive(false);
+            Hide();
+            return;
         }
 
+        var instance = frame.GetStoredItem();
+        if (instance == null || instance.ItemData == null)
+        {
+            Hide();
+            return;
+        }
+
+        string text = BuildItemTooltip(instance.ItemData);
+        Show(text);
     }
 
-    private void SetPositionToMouse()
+    /// <summary>
+    /// Clear the tooltip text. The panel itself can remain visible.
+    /// </summary>
+    public void Hide()
     {
-        if (canvasRect == null || panelRect == null) return;
-
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            canvasRect,
-            Input.mousePosition,
-            canvas != null && canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas?.worldCamera,
-            out Vector2 localPoint
-        );
-
-        panelRect.anchoredPosition = localPoint + offset;
-        ClampToCanvas();
+        if (tooltipText != null)
+        {
+            tooltipText.text = string.Empty;
+        }
     }
 
-    private void ClampToCanvas()
+    /// <summary>
+    /// Format an item's stats and description into a human-readable tooltip string.
+    /// </summary>
+    private string BuildItemTooltip(ItemData item)
     {
-        if (canvasRect == null || panelRect == null) return;
+        if (item == null)
+        {
+            return string.Empty;
+        }
 
-        Vector2 pos = panelRect.anchoredPosition;
-        Vector2 size = panelRect.sizeDelta;
+        var sb = new StringBuilder();
 
-        float minX = -canvasRect.rect.width * 0.5f;
-        float maxX = canvasRect.rect.width * 0.5f;
-        float minY = -canvasRect.rect.height * 0.5f;
-        float maxY = canvasRect.rect.height * 0.5f;
+        // Name and type
+        sb.AppendLine(item.displayName);
+        sb.AppendLine(item.itemType.ToString());
+        sb.AppendLine();
 
-        if (pos.x + size.x > maxX) pos.x = maxX - size.x;
-        if (pos.x < minX) pos.x = minX;
-        if (pos.y > maxY) pos.y = maxY;
-        if (pos.y - size.y < minY) pos.y = minY + size.y;
+        // Description
+        if (!string.IsNullOrEmpty(item.description))
+        {
+            sb.AppendLine(item.description);
+            sb.AppendLine();
+        }
 
-        panelRect.anchoredPosition = pos;
-    }
+        // Combat / effect values
+        bool hasAnyStat = false;
 
-    private void PositionRightPrefer(RectTransform slotRect)
-    {
-        if (slotRect == null || tooltipPanel == null || parentRect == null) return;
+        if (item.effectValue != 0)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Effect: {item.effectValue}");
+        }
 
-        RectTransform bounds = boundsRect != null ? boundsRect : parentRect;
+        if (item.strengthMultiplier != 0f)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Strength mult: {item.strengthMultiplier:+0.##;-0.##;0}");
+        }
+        if (item.intelligenceMultiplier != 0f)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Intelligence mult: {item.intelligenceMultiplier:+0.##;-0.##;0}");
+        }
+        if (item.focusMultiplier != 0f)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Focus mult: {item.focusMultiplier:+0.##;-0.##;0}");
+        }
+        if (item.dexterityMultiplier != 0f)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Dexterity mult: {item.dexterityMultiplier:+0.##;-0.##;0}");
+        }
 
-        var slotB = RectTransformUtility.CalculateRelativeRectTransformBounds(parentRect, slotRect);
-        var boundB = RectTransformUtility.CalculateRelativeRectTransformBounds(parentRect, bounds);
+        // Flat stat bonuses
+        if (item.healthBonus != 0)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Health: {item.healthBonus:+#;-#;0}");
+        }
+        if (item.speedBonus != 0)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Speed: {item.speedBonus:+#;-#;0}");
+        }
+        if (item.strengthBonus != 0)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Strength: {item.strengthBonus:+#;-#;0}");
+        }
+        if (item.intelligenceBonus != 0)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Intelligence: {item.intelligenceBonus:+#;-#;0}");
+        }
+        if (item.focusBonus != 0)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Focus: {item.focusBonus:+#;-#;0}");
+        }
+        if (item.dexterityBonus != 0)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Dexterity: {item.dexterityBonus:+#;-#;0}");
+        }
+        if (item.bulkBonus != 0)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Bulk: {item.bulkBonus:+#;-#;0}");
+        }
 
-        float slotLeft = slotB.min.x;
-        float slotRight = slotB.max.x;
-        float slotTop = slotB.max.y;
+        if (item.mitigationPercent > 0f)
+        {
+            hasAnyStat = true;
+            int pct = Mathf.RoundToInt(item.mitigationPercent * 100f);
+            sb.AppendLine($"Mitigation: {pct}%");
+        }
 
-        float boundLeft = boundB.min.x;
-        float boundRight = boundB.max.x;
+        if (item.cooldown > 1)
+        {
+            hasAnyStat = true;
+            sb.AppendLine($"Cooldown: {item.cooldown} turns");
+        }
 
-        Vector2 tipSize = tooltipPanel.sizeDelta;
+        if (!hasAnyStat)
+        {
+            sb.AppendLine("No stat bonuses.");
+        }
 
-        float xRight = slotRight + padding;
-        bool rightFits = (xRight + tipSize.x) <= boundRight;
-
-        float x = rightFits ? xRight : (slotLeft - padding - tipSize.x);
-        x = Mathf.Clamp(x, boundLeft, boundRight - tipSize.x);
-
-        float y = slotTop + yOffset;
-
-        Vector2 parentTopLeftLocal = new Vector2(parentRect.rect.xMin, parentRect.rect.yMax);
-        Vector2 anchored = new Vector2(x, y) - parentTopLeftLocal;
-
-        tooltipPanel.anchoredPosition = anchored;
+        return sb.ToString();
     }
 }
