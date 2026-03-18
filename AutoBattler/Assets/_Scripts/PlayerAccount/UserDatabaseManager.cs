@@ -61,9 +61,10 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
+            // Do not fall back to local JSON when online mode is requested.
+            // We keep isOnlineMode = true so that all subsequent calls use the online code paths
+            // and simply fail with explicit warnings if the backend is unreachable.
             Debug.LogWarning($"[UserDatabaseManager] Failed to initialize online connection: {ex.Message}");
-            isOnlineMode = false;
-            InitializeLocalStorage();
         }
     }
 
