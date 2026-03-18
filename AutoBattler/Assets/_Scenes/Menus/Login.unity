@@ -3130,7 +3130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Login
   isOnlineMode: 1
-  serverUrlOverride: http://192.168.50.59:4000
+  serverUrlOverride: http://192.168.50.59:4000/
   showLoginButton: {fileID: 1873001766}
   showCreateAccountButton: {fileID: 1794513224}
   playAsGuestButton: {fileID: 180221120}
