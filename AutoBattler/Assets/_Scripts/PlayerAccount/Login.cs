@@ -17,6 +17,9 @@ public class Login : MonoBehaviour
 
     [Tooltip("Override for the backend server URL when in online mode. Leave empty to use UserDatabaseManager default.")]
     public string serverUrlOverride;
+    
+    // Store url override for when login component is no longer available in other scenes.
+    public static string StaticServerUrlOverride { get; private set; }
 
     [Header("UI References - Initial Choice")]
     [Tooltip("Button to show login panel")]
@@ -547,6 +550,13 @@ public class Login : MonoBehaviour
     /// <param name="isNewAccount">True if this is a newly created account, false for existing account login</param>
     private void OnLoginSuccess(bool isNewAccount)
     {
+        if (PlayerAccount.Instance != null)
+        {
+            PlayerAccount.Instance.isOnline = isOnlineMode;
+        }
+        
+        StaticServerUrlOverride = serverUrlOverride;
+        
         // Load player data from database
         LoadPlayerDataFromDatabase();
         
@@ -622,13 +632,14 @@ public class Login : MonoBehaviour
             var loginComponent = FindFirstObjectByType<Login>();
             try
             {
-                bool useOnlineMode = loginComponent != null ? loginComponent.isOnlineMode : false;
+                bool useOnlineMode = loginComponent != null ? loginComponent.isOnlineMode : PlayerAccount.Instance.isOnline;
                 
                 using (var databaseManager = new UserDatabaseManager())
                 {
-                    if (!string.IsNullOrWhiteSpace(loginComponent?.serverUrlOverride))
+                    string effectiveServerUrl = loginComponent != null ? loginComponent.serverUrlOverride : StaticServerUrlOverride;
+                    if (!string.IsNullOrWhiteSpace(effectiveServerUrl))
                     {
-                        databaseManager.onlineServerUrl = loginComponent.serverUrlOverride;
+                        databaseManager.onlineServerUrl = effectiveServerUrl;
                     }
 
                     databaseManager.Initialize(useOnlineMode);

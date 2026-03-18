@@ -61,7 +61,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to initialize online connection: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to initialize online connection: {ex.Message}");
             isOnlineMode = false;
             InitializeLocalStorage();
         }
@@ -75,7 +75,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to initialize local storage: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to initialize local storage: {ex.Message}");
             throw;
         }
     }
@@ -97,7 +97,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Error checking if user exists: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Error checking if user exists: {ex.Message}");
             return false;
         }
     }
@@ -123,7 +123,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to create user {username}: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to create user {username}: {ex.Message}");
             return -1;
         }
     }
@@ -143,7 +143,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to validate user {username}: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to validate user {username}: {ex.Message}");
             return -1;
         }
     }
@@ -163,7 +163,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to get user data for {username}: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to get user data for {username}: {ex.Message}");
             return null;
         }
     }
@@ -183,7 +183,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to delete user {username}: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to delete user {username}: {ex.Message}");
             return false;
         }
     }
@@ -203,7 +203,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to get usernames: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to get usernames: {ex.Message}");
             return new string[0];
         }
     }
@@ -223,7 +223,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to get user count: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to get user count: {ex.Message}");
             return 0;
         }
     }
@@ -243,7 +243,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to get leaderboard: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to get leaderboard: {ex.Message}");
             return new List<LeaderboardEntry>();
         }
     }
@@ -267,7 +267,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to get player data for userId {userId}: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to get player data for userId {userId}: {ex.Message}");
             return null;
         }
     }
@@ -293,7 +293,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to save player data for userId {userId}: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to save player data for userId {userId}: {ex.Message}");
             return false;
         }
     }
@@ -314,7 +314,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to create player data with items for userId {userId}: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to create player data with items for userId {userId}: {ex.Message}");
             return false;
         }
     }
@@ -401,20 +401,20 @@ public class UserDatabaseManager : IDisposable
                     return response.id;
                 }
 
-                Debug.LogError($"[UserDatabaseManager] Online CreateUser failed: invalid response {responseJson}");
+                Debug.LogWarning($"[UserDatabaseManager] Online CreateUser failed: invalid response {responseJson}");
                 return -1;
             }
             else
             {
                 long statusCode = request.responseCode;
                 string body = request.downloadHandler != null ? request.downloadHandler.text : string.Empty;
-                Debug.LogError($"[UserDatabaseManager] Online CreateUser HTTP error {statusCode}: {request.error} Body: {body}");
+                Debug.LogWarning($"[UserDatabaseManager] Online CreateUser HTTP error {statusCode}: {request.error} Body: {body}");
                 return -1;
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Online CreateUser exception: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Online CreateUser exception: {ex.Message}");
             return -1;
         }
     }
@@ -456,20 +456,20 @@ public class UserDatabaseManager : IDisposable
                     return response.userId;
                 }
 
-                Debug.LogError($"[UserDatabaseManager] Online ValidateUser failed: {response?.error}");
+                Debug.LogWarning($"[UserDatabaseManager] Online ValidateUser failed: {response?.error}");
                 return -1;
             }
             else
             {
                 long statusCode = request.responseCode;
                 string body = request.downloadHandler != null ? request.downloadHandler.text : string.Empty;
-                Debug.LogError($"[UserDatabaseManager] Online ValidateUser HTTP error {statusCode}: {request.error} Body: {body}");
+                Debug.LogWarning($"[UserDatabaseManager] Online ValidateUser HTTP error {statusCode}: {request.error} Body: {body}");
                 return -1;
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Online ValidateUser exception: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Online ValidateUser exception: {ex.Message}");
             return -1;
         }
     }
@@ -524,13 +524,13 @@ public class UserDatabaseManager : IDisposable
             }
             else
             {
-                Debug.LogError($"[UserDatabaseManager] Online GetLeaderboard failed: {request.error}");
+                Debug.LogWarning($"[UserDatabaseManager] Online GetLeaderboard failed: {request.error}");
                 return new List<LeaderboardEntry>();
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Online GetLeaderboard exception: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Online GetLeaderboard exception: {ex.Message}");
             return new List<LeaderboardEntry>();
         }
     }
@@ -539,7 +539,7 @@ public class UserDatabaseManager : IDisposable
     {
         if (string.IsNullOrEmpty(authToken))
         {
-            Debug.LogError("[UserDatabaseManager] Cannot get player data online - no auth token");
+            Debug.LogWarning("[UserDatabaseManager] Cannot get player data online - no auth token");
             return null;
         }
 
@@ -566,13 +566,13 @@ public class UserDatabaseManager : IDisposable
             {
                 long statusCode = request.responseCode;
                 string body = request.downloadHandler != null ? request.downloadHandler.text : string.Empty;
-                Debug.LogError($"[UserDatabaseManager] Online GetPlayerData HTTP error {statusCode}: {request.error} Body: {body}");
+                Debug.LogWarning($"[UserDatabaseManager] Online GetPlayerData HTTP error {statusCode}: {request.error} Body: {body}");
                 return null;
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Online GetPlayerData exception: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Online GetPlayerData exception: {ex.Message}");
             return null;
         }
     }
@@ -581,7 +581,7 @@ public class UserDatabaseManager : IDisposable
     {
         if (string.IsNullOrEmpty(authToken))
         {
-            Debug.LogError("[UserDatabaseManager] Cannot save player data online - no auth token");
+            Debug.LogWarning("[UserDatabaseManager] Cannot save player data online - no auth token");
             return false;
         }
 
@@ -610,13 +610,13 @@ public class UserDatabaseManager : IDisposable
             {
                 long statusCode = request.responseCode;
                 string body = request.downloadHandler != null ? request.downloadHandler.text : string.Empty;
-                Debug.LogError($"[UserDatabaseManager] Online SavePlayerData HTTP error {statusCode}: {request.error} Body: {body}");
+                Debug.LogWarning($"[UserDatabaseManager] Online SavePlayerData HTTP error {statusCode}: {request.error} Body: {body}");
                 return false;
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Online SavePlayerData exception: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Online SavePlayerData exception: {ex.Message}");
             return false;
         }
     }
@@ -837,7 +837,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to load local user data: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to load local user data: {ex.Message}");
             return new Dictionary<string, UserAccountData>();
         }
     }
@@ -858,7 +858,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to save local user data: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to save local user data: {ex.Message}");
         }
     }
 
@@ -889,7 +889,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to load local player data: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to load local player data: {ex.Message}");
             return new Dictionary<int, PlayerData>();
         }
     }
@@ -920,7 +920,7 @@ public class UserDatabaseManager : IDisposable
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[UserDatabaseManager] Failed to save local player data: {ex.Message}");
+            Debug.LogWarning($"[UserDatabaseManager] Failed to save local player data: {ex.Message}");
         }
     }
 
