@@ -782,6 +782,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1726287946658954336, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
   m_PrefabInstance: {fileID: 8110923921456458335}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1431026716 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5224016365607813609, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+  m_PrefabInstance: {fileID: 8110923921456458335}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f43564cc200cb924b82fbc3e5e55a81a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryHolder
 --- !u!114 &1459994906 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 239680717015755404, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
@@ -1813,6 +1824,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8066700767722177797, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
+      propertyPath: inventoryHolder
+      value: 
+      objectReference: {fileID: 1431026716}
     - target: {fileID: 8489031515925075472, guid: 20edfb3f8e3c4fe428f3889cfc286cd1, type: 3}
       propertyPath: m_Type
       value: 0

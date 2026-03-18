@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 9038268000310800388}
   - component: {fileID: 6502228913942197546}
   - component: {fileID: 3660604147813708103}
-  - component: {fileID: 5011666904296433645}
+  - component: {fileID: 4594945271682063860}
   m_Layer: 5
   m_Name: ItemFrame
   m_TagString: Untagged
@@ -169,6 +169,19 @@ MonoBehaviour:
   highlight: {fileID: 1714498828582988349}
   acceptedItemType: 0
   textUI: {fileID: 3399329132167081151}
+--- !u!114 &4594945271682063860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3278024749680674095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be5debc37e5634e78afcf4a0507f5e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TooltipTrigger
+  tooltipText: Placeholder
 --- !u!1 &4981130009663531734
 GameObject:
   m_ObjectHideFlags: 0
