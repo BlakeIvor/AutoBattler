@@ -95,3 +95,19 @@ MonoBehaviour:
     - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
     - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
     - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}
+  - boothName: Mechageddon
+    description: Mechs go boom
+    boothImage: {fileID: -7019597079866316575, guid: fd9ac10c50007184c814978885dfaded, type: 3}
+    gameplayImage: {fileID: -5742113632988569310, guid: a82468c6cf641e246ae01f8928d338cf, type: 3}
+    previewVideo: {fileID: 32900000, guid: c87d673b2c6f24b0683e2016e2eee94a, type: 3}
+    encounters:
+    - {fileID: 11400000, guid: 42df8e193dc28334ba1c1504a925774f, type: 2}
+    sceneToLoad: BaseEncounter
+    recommendedLevel: 50
+    enemyIcons:
+    - {fileID: -5742113632988569310, guid: a82468c6cf641e246ae01f8928d338cf, type: 3}
+    - {fileID: -7019597079866316575, guid: fd9ac10c50007184c814978885dfaded, type: 3}
+    rareGearIcons:
+    - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
+    - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+    - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}

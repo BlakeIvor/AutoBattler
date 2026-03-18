@@ -116,27 +116,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!1 &2110113245093889187
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1581414584493608876}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ae2809fa2f8454747a9e4d58c79cd4b6, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 1
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4437130487468490975
 GameObject:
   m_ObjectHideFlags: 0
@@ -384,8 +363,8 @@ MonoBehaviour:
     armorData: {fileID: 0}
     bootsData: {fileID: 0}
   characterVisual: {fileID: 0}
-  characterSprite: {fileID: 0}
-  characterAnimator: {fileID: 2970117001580238835}
+  characterSprite: {fileID: 1366889187926042597}
+  characterAnimator: {fileID: 5404136387643914035}
   currentHealth: 400
   maxHealth: 400
   baseMaxHealth: 100

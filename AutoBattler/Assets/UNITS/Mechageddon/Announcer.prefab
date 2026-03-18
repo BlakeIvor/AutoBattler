@@ -1215,6 +1215,7 @@ MonoBehaviour:
   actorName: Enemy2
   isPlayer: 0
   isEnemy: 1
+  icon: {fileID: 0}
   equipment:
     useDirectReferences: 1
     helmetID: 
@@ -1223,19 +1224,40 @@ MonoBehaviour:
     armorID: 
     bootsID: 
     helmetData: {fileID: 0}
-    primaryWeaponData: {fileID: 11400000, guid: 64c1312ca920c954f9ba4b70555c17af, type: 2}
-    secondaryWeaponData: {fileID: 11400000, guid: d75a4ea1cb940a74c811fef8e838a0f0, type: 2}
+    primaryWeaponData: {fileID: 11400000, guid: 3c693be932dfc7a4e88a301c45c2364a, type: 2}
+    secondaryWeaponData: {fileID: 11400000, guid: b6e3e2317539fc2439e0984704ede9ee, type: 2}
     armorData: {fileID: 0}
     bootsData: {fileID: 0}
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 196120386926276115}
+  characterAnimator: {fileID: 0}
   currentHealth: 80
   maxHealth: 80
+  baseMaxHealth: 100
+  speed: 10
+  baseSpeed: 10
+  strength: 5
+  baseStrength: 5
+  intelligence: 5
+  baseIntelligence: 5
+  focus: 5
+  baseFocus: 5
+  dexterity: 5
+  baseDexterity: 5
+  bulk: 5
+  baseBulk: 5
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
   selectionIndicator: {fileID: 4437130487468490975}
   enableHoverFeedback: 1
   hoverTint: {r: 0.8537736, g: 0.8419311, b: 0.6967115, a: 0.30588236}
+  deathShaderMaterial: {fileID: 2100000, guid: 4baa91f1495cb3d4f8026489511fc810, type: 2}
+  fadeParameterName: _BurnProgress
+  edgeWidthParameterName: _BurnEdgeWidth
+  maxEdgeWidth: 0.12
+  fadeSpeed: 0.1
+  fadeProgress: 0
+  isFading: 0
 --- !u!61 &4423538080704749875
 BoxCollider2D:
   m_ObjectHideFlags: 0

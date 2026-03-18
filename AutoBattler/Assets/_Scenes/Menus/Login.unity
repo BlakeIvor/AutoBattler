@@ -3129,7 +3129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b739651439b3cd04cb75d66da61f90bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Login
-  isOnlineMode: 1
+  isOnlineMode: 0
   serverUrlOverride: http://172.19.80.1:4000
   showLoginButton: {fileID: 1873001766}
   showCreateAccountButton: {fileID: 1794513224}
@@ -3146,6 +3146,7 @@ MonoBehaviour:
   submitCreateAccountButton: {fileID: 296422164}
   backButtonCreate: {fileID: 786788902}
   statusText: {fileID: 0}
+  connectionErrorsText: {fileID: 0}
   loginSceneName: Menus
   createAccountSceneName: ClassSelection
 --- !u!4 &1031742075
