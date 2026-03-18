@@ -66,7 +66,8 @@ public class PlayerAccount : MonoBehaviour
         try
         {
             var loginComponent = FindFirstObjectByType<Login>();
-            bool useOnlineMode = loginComponent != null ? loginComponent.isOnlineMode : isOnline;
+            // Always use the session flag so we consistently hit the same backend the user logged in with.
+            bool useOnlineMode = Login.IsOnlineMode();
             
             using (var databaseManager = new UserDatabaseManager())
             {
@@ -143,7 +144,8 @@ public class PlayerAccount : MonoBehaviour
         try
         {
             var loginComponent = FindFirstObjectByType<Login>();
-            bool useOnlineMode = loginComponent != null ? loginComponent.isOnlineMode : isOnline;
+            // Use the same session-based mode here as well.
+            bool useOnlineMode = Login.IsOnlineMode();
             
             using (var databaseManager = new UserDatabaseManager())
             {

@@ -55,18 +55,25 @@ public class PlayerData
         unlockedBooths = new string[0];
     }
 
-    public PlayerData(string name, string[] items, string[] equipped)
+    public PlayerData(string name, string classId, string[] items, string[] equipped, int lvl, int exp, int hp, int spd, int str, int intel, int foc, int dex, int blk, int collected, int defeated, int booths, string[] unlocked)
     {
         playerName = name;
+        selectedClassId = classId;
         ownedItems = items ?? new string[0];
         equippedItems = equipped ?? new string[0];
-        maxHealth = 100;
-        speed = 10;
-        strength = 0;
-        intelligence = 0;
-        focus = 0;
-        dexterity = 0;
-        bulk = 0;
+        level = lvl;
+        experience = exp;
+        maxHealth = hp;
+        speed = spd;
+        strength = str;
+        intelligence = intel;
+        focus = foc;
+        dexterity = dex;
+        bulk = blk;
+        itemsCollected = collected;
+        enemiesDefeated = defeated;
+        boothsVisited = booths;
+        unlockedBooths = unlocked ?? new string[0];
     }
 
     public override string ToString()
@@ -76,11 +83,25 @@ public class PlayerData
         return $"PlayerData(Name: {playerName}, Inventory: [{ownedItemsStr}], Equipped Items: [{equippedItemsStr}])";
     }
 
-    public bool OverwriteData(string name, string[] items, string[] equippedItemsList)
+    public bool OverwriteData(PlayerData other)
     {
-        playerName = name;
-        ownedItems = items ?? new string[0];
-        equippedItems = equippedItemsList ?? new string[0];
+        playerName = other.playerName;
+        selectedClassId = other.selectedClassId;
+        ownedItems = other.ownedItems;
+        equippedItems = other.equippedItems;
+        level = other.level;
+        experience = other.experience;
+        maxHealth = other.maxHealth;
+        speed = other.speed;
+        strength = other.strength;
+        intelligence = other.intelligence;
+        focus = other.focus;
+        dexterity = other.dexterity;
+        bulk = other.bulk;
+        itemsCollected = other.itemsCollected;
+        enemiesDefeated = other.enemiesDefeated;
+        boothsVisited = other.boothsVisited;
+        unlockedBooths = other.unlockedBooths;
         return true;
     }
 

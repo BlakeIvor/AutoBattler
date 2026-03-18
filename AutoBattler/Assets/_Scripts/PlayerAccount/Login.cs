@@ -84,6 +84,8 @@ public class Login : MonoBehaviour
     public static string CurrentUsername { get; private set; }
     public static int CurrentUserId { get; private set; }
     public static bool IsLoggedIn { get; private set; }
+    // Tracks whether the current authenticated session is using the online backend.
+    public static bool IsOnlineSession { get; private set; }
 
 
     private void Start()
@@ -532,6 +534,12 @@ public class Login : MonoBehaviour
         CurrentUserId = userId;
         CurrentUsername = username;
         IsLoggedIn = true;
+        // Remember whether this session is using the online backend so saves are consistent across scenes.
+        IsOnlineSession = isOnlineMode;
+        if (PlayerAccount.Instance != null)
+        {
+            PlayerAccount.Instance.isOnline = isOnlineMode;
+        }
     }
     
     /// <summary>
@@ -542,6 +550,7 @@ public class Login : MonoBehaviour
         CurrentUserId = 0;
         CurrentUsername = null;
         IsLoggedIn = false;
+        IsOnlineSession = false;
     }
     
     /// <summary>
@@ -632,7 +641,8 @@ public class Login : MonoBehaviour
             var loginComponent = FindFirstObjectByType<Login>();
             try
             {
-                bool useOnlineMode = loginComponent != null ? loginComponent.isOnlineMode : PlayerAccount.Instance.isOnline;
+                // Use the session flag rather than trying to infer mode from the current scene.
+                bool useOnlineMode = IsOnlineSession;
                 
                 using (var databaseManager = new UserDatabaseManager())
                 {
@@ -718,6 +728,11 @@ public class Login : MonoBehaviour
     /// </summary>
     public static bool IsOnlineMode()
     {
+        // When logged in, prefer the session flag so mode is consistent across scenes.
+        if (IsLoggedIn)
+        {
+            return IsOnlineSession;
+        }
         var loginComponent = FindFirstObjectByType<Login>();
         return loginComponent != null ? loginComponent.isOnlineMode : false;
     }
