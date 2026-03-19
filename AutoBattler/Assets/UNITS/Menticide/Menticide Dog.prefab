@@ -364,7 +364,7 @@ MonoBehaviour:
     armorData: {fileID: 0}
     bootsData: {fileID: 0}
   characterVisual: {fileID: 0}
-  characterSprite: {fileID: 0}
+  characterSprite: {fileID: 1366889187926042597}
   characterAnimator: {fileID: 2970117001580238835}
   currentHealth: 150
   maxHealth: 150
@@ -427,7 +427,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0027034283, y: 0.59226894}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -437,7 +437,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.0054069, y: 1.2894611}
+  m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 --- !u!95 &4866706203069033126
 Animator:
