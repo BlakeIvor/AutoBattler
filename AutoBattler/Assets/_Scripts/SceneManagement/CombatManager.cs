@@ -27,6 +27,14 @@ public class CombatManager : MonoBehaviour
     [Header("UI - Combat Info")]
     public TextMeshProUGUI combatStatusText;
     public TurnQueueUI turnQueueUI;
+
+    [Header("UI - Defeat Screen")]
+    [Tooltip("Panel shown when the player is defeated")] 
+    public GameObject defeatPanel;
+    [Tooltip("Continue button on the defeat screen")] 
+    public Button defeatContinueButton;
+    [Tooltip("Scene to load when the defeat continue button is pressed")] 
+    public string defeatSceneName = "Menus";
     
     [Header("Wave System")]
     public Transform spawnPoint;
@@ -296,6 +304,17 @@ public class CombatManager : MonoBehaviour
             player.CooldownManager.OnCooldownsChanged += UpdateButtonStates;
         }
         
+        // Initialize defeat screen UI
+        if (defeatPanel != null)
+        {
+            defeatPanel.SetActive(false);
+        }
+        if (defeatContinueButton != null)
+        {
+            defeatContinueButton.onClick.RemoveAllListeners();
+            defeatContinueButton.onClick.AddListener(OnDefeatContinueClicked);
+        }
+        
         UpdateCombatStatusUI();
     }
     
@@ -319,7 +338,9 @@ public class CombatManager : MonoBehaviour
     
     private void Update()
     {
-        if (!isInitialized || !combatActive) return;
+        // Do not process combat logic while paused
+        if (!isInitialized || !combatActive || Pause.IsPaused)
+            return;
         
         // Update UI
         UpdateCooldownUI();
@@ -354,6 +375,12 @@ public class CombatManager : MonoBehaviour
     
     private void OnPrimaryAttackClicked()
     {
+        // Ignore input while paused
+        if (Pause.IsPaused)
+        {
+            return;
+        }
+
         if (!turnManager.CanPlayerAct() || player == null || !player.IsAlive)
         {
             Debug.Log("[CombatManager] Cannot act - not player's turn or player is dead");
@@ -383,6 +410,12 @@ public class CombatManager : MonoBehaviour
     
     private void OnSecondaryAttackClicked()
     {
+        // Ignore input while paused
+        if (Pause.IsPaused)
+        {
+            return;
+        }
+
         if (!turnManager.CanPlayerAct() || player == null || !player.IsAlive)
         {
             return;
@@ -439,7 +472,7 @@ public class CombatManager : MonoBehaviour
     
     private bool CheckDefeat()
     {
-        return player == null || !player.IsAlive;
+        return player == null || !player.IsAlive || player.currentHealth <= 0;
     }
     
     
@@ -479,14 +512,26 @@ public class CombatManager : MonoBehaviour
     
     private void OnDefeat()
     {
-        if (isDefeat) return;
+        //if (isDefeat) return;
         
         isDefeat = true;
         combatActive = false;
 
         UpdateCombatStatusUI();
-        
-        StartCoroutine(HandleDefeat());
+
+        // Show defeat UI instead of immediately loading Menus
+        if (defeatPanel != null)
+        {
+            Debug.Log("Set defeat panel active");
+            defeatPanel.SetActive(true);
+        }
+    }
+
+    private void OnDefeatContinueClicked()
+    {
+        // From defeat screen, go back to Menus (or configured defeatSceneName)
+        string targetScene = string.IsNullOrEmpty(defeatSceneName) ? "Menus" : defeatSceneName;
+        SceneManager.LoadScene(targetScene);
     }
 
     private IEnumerator SpawnNextWaveAfterDelay(float delaySeconds)
@@ -625,7 +670,16 @@ public class CombatManager : MonoBehaviour
     
     private void UpdateButtonStates()
     {
-        if (player == null || turnManager == null) return;
+        if (player == null || turnManager == null)
+            return;
+        
+        // While paused, explicitly disable action buttons
+        if (Pause.IsPaused)
+        {
+            if (primaryAttackButton != null) primaryAttackButton.interactable = false;
+            if (secondaryAttackButton != null) secondaryAttackButton.interactable = false;
+            return;
+        }
         
         bool canAct = turnManager.CanPlayerAct() && combatActive && !isVictory && !isDefeat && player.IsAlive;
         
@@ -733,9 +787,4 @@ public class CombatManager : MonoBehaviour
         }
     }
     
-    private IEnumerator HandleDefeat()
-    {
-        yield return new WaitForSeconds(3f);
-        SceneManager.LoadScene("Menus");
-    }
 }

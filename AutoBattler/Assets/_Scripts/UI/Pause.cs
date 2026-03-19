@@ -25,6 +25,11 @@ public class Pause : MonoBehaviour
     [Tooltip("Scene name for the Menus screen")] 
     public string menusSceneName = "Menus";
 
+    /// <summary>
+    /// Global pause state so gameplay systems can gate their logic.
+    /// </summary>
+    public static bool IsPaused { get; private set; }
+
     private bool isPaused;
 
     private void Start()
@@ -32,6 +37,7 @@ public class Pause : MonoBehaviour
         // Ensure time scale is normal when entering the combat scene
         Time.timeScale = 1f;
         isPaused = false;
+        IsPaused = false;
 
         if (pausePanel != null)
         {
@@ -97,6 +103,7 @@ public class Pause : MonoBehaviour
     private void PauseGame()
     {
         isPaused = true;
+        IsPaused = true;
         Time.timeScale = 0f;
 
         if (pausePanel != null)
@@ -108,6 +115,7 @@ public class Pause : MonoBehaviour
     private void Resume()
     {
         isPaused = false;
+        IsPaused = false;
         Time.timeScale = 1f;
 
         if (pausePanel != null)
@@ -121,6 +129,7 @@ public class Pause : MonoBehaviour
         // Unpause before leaving combat
         Time.timeScale = 1f;
         isPaused = false;
+        IsPaused = false;
 
         // Do not set any victory flags or rewards; simply return to Menus
         if (!string.IsNullOrEmpty(menusSceneName))
@@ -159,6 +168,7 @@ public class Pause : MonoBehaviour
         {
             Time.timeScale = 1f;
             isPaused = false;
+            IsPaused = false;
         }
     }
 }

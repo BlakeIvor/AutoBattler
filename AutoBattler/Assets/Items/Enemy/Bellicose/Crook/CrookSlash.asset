@@ -18,6 +18,18 @@ MonoBehaviour:
   icon: {fileID: -422665221596881645, guid: b6725f928f797c345badc28369990acd, type: 3}
   description: 
   effectValue: 40
+  strengthMultiplier: 4
+  intelligenceMultiplier: 1
+  focusMultiplier: 1
+  dexterityMultiplier: 1
+  healthBonus: 0
+  speedBonus: 0
+  strengthBonus: 0
+  intelligenceBonus: 0
+  focusBonus: 0
+  dexterityBonus: 0
+  bulkBonus: 0
+  mitigationPercent: 0
   cooldown: 1
   weaponEffects:
   - {fileID: 11400000, guid: c81fe107678aa57458bbec8f9fefa787, type: 2}
