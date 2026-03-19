@@ -104,6 +104,9 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     public float fadeProgress = 0f;
     public bool isFading = false;
 
+    // Runtime instance of the death material so that fading is per-actor and does not affect shared assets
+    private Material runtimeDeathMaterial;
+    
     
     
     // Health bar configuration
@@ -521,6 +524,16 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
 
         currentHealth = maxHealth;
         
+        // Setup a per-actor instance of the death material so fading does not affect other actors
+        if (deathShaderMaterial != null && characterSprite != null)
+        {
+            runtimeDeathMaterial = new Material(deathShaderMaterial);
+            characterSprite.material = runtimeDeathMaterial;
+
+            runtimeDeathMaterial.SetFloat(fadeParameterName, 0f);
+            runtimeDeathMaterial.SetFloat(edgeWidthParameterName, 0f);
+        }
+        
         // Update visuals through CharacterVisual system
         if (characterVisual != null)
         {
@@ -534,8 +547,10 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         if (selectionIndicator != null)
             selectionIndicator.SetActive(false);
 
-        if  (deathShaderMaterial)
+        // If no runtime material was created, avoid touching the shared asset
+        if (runtimeDeathMaterial == null && deathShaderMaterial != null)
         {
+            // Ensure base values on the shared asset in case it was edited in editor
             deathShaderMaterial.SetFloat(fadeParameterName, 0f);
             deathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
         }
@@ -644,13 +659,14 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // Trigger actor death event
         GameEvents.TriggerActorDied(this);
 
-        deathShaderMaterial.SetFloat(fadeParameterName, 0f);
-        deathShaderMaterial.SetFloat(edgeWidthParameterName, 0f);
+        // Start fade on the per-actor material instance if available
+        if (runtimeDeathMaterial != null)
+        {
+            runtimeDeathMaterial.SetFloat(fadeParameterName, 0f);
+            runtimeDeathMaterial.SetFloat(edgeWidthParameterName, 0f);
+        }
+        
         StartFading();
-        
-        
-        // Optionally do a brief visual change here if needed, then destroy
-        // For now, immediately destroy the GameObject so the visual is removed
     }
   private void StartFading()
     {
@@ -673,15 +689,17 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         fadeProgress += fadeSpeed * Time.deltaTime;
         fadeProgress = Mathf.Clamp01(fadeProgress);
 
-        if (deathShaderMaterial != null)
+        var mat = runtimeDeathMaterial != null ? runtimeDeathMaterial : deathShaderMaterial;
+
+        if (mat != null)
         {
             // Update the main dissolve/burn progress
-            deathShaderMaterial.SetFloat(fadeParameterName, fadeProgress);
+            mat.SetFloat(fadeParameterName, fadeProgress);
             
             // Increment the edge width based on progress
             // This makes the glow/edge thicker as the character disappears
             float currentEdgeWidth = fadeProgress * maxEdgeWidth; 
-            deathShaderMaterial.SetFloat(edgeWidthParameterName, currentEdgeWidth);
+            mat.SetFloat(edgeWidthParameterName, currentEdgeWidth);
         }
 
         if (fadeProgress >= 1f)
