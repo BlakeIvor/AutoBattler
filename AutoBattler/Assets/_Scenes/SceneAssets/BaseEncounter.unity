@@ -20977,10 +20977,17 @@ PrefabInstance:
       propertyPath: icon
       value: 
       objectReference: {fileID: -3540615500236146643, guid: afd10c16703075244b6c56de35700a13, type: 3}
+    - target: {fileID: 8160018187039969194, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: characterAnimator
+      value: 
+      objectReference: {fileID: 5679254930021816905}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1093497121510345058, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5679254930021816905}
   m_SourcePrefab: {fileID: 100100000, guid: b2ff028f689369645be50333847ed7e9, type: 3}
 --- !u!4 &5679254930021816902 stripped
 Transform:
@@ -20998,6 +21005,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a371820f21b83f24d974299beaaa61ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatActor
+--- !u!1 &5679254930021816904 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1093497121510345058, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+  m_PrefabInstance: {fileID: 5679254930021816901}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &5679254930021816905
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5679254930021816904}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &8860197473402534677
 PrefabInstance:
   m_ObjectHideFlags: 0

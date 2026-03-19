@@ -363,8 +363,8 @@ MonoBehaviour:
     armorData: {fileID: 0}
     bootsData: {fileID: 0}
   characterVisual: {fileID: 0}
-  characterSprite: {fileID: 0}
-  characterAnimator: {fileID: 0}
+  characterSprite: {fileID: 1366889187926042597}
+  characterAnimator: {fileID: 8799973709271059883}
   currentHealth: 100
   maxHealth: 100
   baseMaxHealth: 100

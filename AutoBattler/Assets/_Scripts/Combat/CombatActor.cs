@@ -672,6 +672,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     {
         if (!isFading && fadeProgress < 1f)
         {
+            characterAnimator.speed = 0f; // Stop any animations
             isFading = true;
             //Debug.Log("startedburning");
         }
