@@ -35,7 +35,9 @@ public class CombatManager : MonoBehaviour
     public Button defeatContinueButton;
     [Tooltip("Scene to load when the defeat continue button is pressed")] 
     public string defeatSceneName = "Menus";
-    
+    [Tooltip("Delay in seconds before showing the defeat panel after defeat")]
+    public float delayBeforeDefeatPanel = 2f;
+
     [Header("Wave System")]
     public Transform spawnPoint;
     public float delayBetweenWaves = 3f;
@@ -523,8 +525,14 @@ public class CombatManager : MonoBehaviour
         if (defeatPanel != null)
         {
             Debug.Log("Set defeat panel active");
-            defeatPanel.SetActive(true);
+            StartCoroutine(EnableDefeatPanel());
         }
+    }
+
+    public IEnumerator EnableDefeatPanel()
+    {
+        yield return new WaitForSeconds(delayBeforeDefeatPanel);
+        defeatPanel.SetActive(true);
     }
 
     private void OnDefeatContinueClicked()
