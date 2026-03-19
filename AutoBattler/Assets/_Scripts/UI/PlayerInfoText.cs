@@ -54,9 +54,11 @@ public class PlayerInfoText : MonoBehaviour
             StopCoroutine(updateCoroutine);
         }
 
+        // Ensure we have up-to-date data when this UI element becomes visible.
         updateCoroutine = StartCoroutine(GetPlayerInfo());
 
         GameEvents.OnEquipmentChanged += OnEquipmentChanged;
+        GameEvents.OnPlayerDataChanged += OnPlayerDataChanged;
     }
 
     private void OnDisable()
@@ -68,9 +70,15 @@ public class PlayerInfoText : MonoBehaviour
         }
 
         GameEvents.OnEquipmentChanged -= OnEquipmentChanged;
+        GameEvents.OnPlayerDataChanged -= OnPlayerDataChanged;
     }
 
     private void OnEquipmentChanged()
+    {
+        UpdatePlayerInfoText();
+    }
+
+    private void OnPlayerDataChanged(string changeDescription)
     {
         UpdatePlayerInfoText();
     }

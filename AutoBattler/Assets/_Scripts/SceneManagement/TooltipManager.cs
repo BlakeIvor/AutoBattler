@@ -9,6 +9,10 @@ public class TooltipManager : MonoBehaviour
     [Header("Tooltip Text Target")]
     [SerializeField] private TMP_Text tooltipText; // Assign the right-panel text area here
 
+    [Header("Behavior")]
+    [Tooltip("If true, tooltip text is cleared when hover ends. If false, the last tooltip stays visible until replaced.")]
+    [SerializeField] private bool clearOnHoverExit = true;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -56,7 +60,7 @@ public class TooltipManager : MonoBehaviour
 
     /// <summary>
     /// Build and show tooltip text based on the item stored in the given InventoryFrame.
-    /// If there is no item in the frame, the tooltip is cleared.
+    /// If there is no item in the frame, the tooltip is cleared or left as-is depending on behavior.
     /// </summary>
     public void ShowForInventoryFrame(InventoryFrame frame)
     {
@@ -78,10 +82,16 @@ public class TooltipManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Clear the tooltip text. The panel itself can remain visible.
+    /// Clear the tooltip text when hover ends, if configured to do so.
+    /// The panel itself can remain visible.
     /// </summary>
     public void Hide()
     {
+        if (!clearOnHoverExit)
+        {
+            return; // Keep the last tooltip visible
+        }
+
         if (tooltipText != null)
         {
             tooltipText.text = string.Empty;
@@ -102,7 +112,7 @@ public class TooltipManager : MonoBehaviour
 
         // Name and type
         sb.AppendLine(item.displayName);
-        sb.AppendLine(item.itemType.ToString());
+        sb.AppendLine($"Slot:{item.itemType.ToString()}");
         sb.AppendLine();
 
         // Description
