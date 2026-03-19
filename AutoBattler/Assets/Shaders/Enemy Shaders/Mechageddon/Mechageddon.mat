@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Test
+  m_Name: Mechageddon
   m_Shader: {fileID: 4800000, guid: d5dbb09c2e69648f281929d61b3c6c20, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -34,11 +34,11 @@ Material:
     m_Ints: []
     m_Floats:
     - PixelSnap: 0
-    - _BurnEdgeWidth: 0.2
-    - _BurnProgress: 1
+    - _BurnEdgeWidth: 0.137
+    - _BurnProgress: 0.069
     - _ColorMask: 15
-    - _DitherScale: 0.1
-    - _EmberIntensity: 1.5
+    - _DitherScale: 1.44
+    - _EmberIntensity: 3
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
@@ -46,8 +46,8 @@ Material:
     - _StencilWriteMask: 255
     - _VertexSnap: 0
     m_Colors:
-    - _BurnColor: {r: 1, g: 0, b: 0.939672, a: 1}
+    - _BurnColor: {r: 1, g: 0.6273484, b: 0, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _EmberColor: {r: 1, g: 0, b: 0.9411765, a: 1}
+    - _EmberColor: {r: 1, g: 0.627451, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
