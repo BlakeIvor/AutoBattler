@@ -21,6 +21,8 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
     // Drag & drop
     private CanvasGroup canvasGroup;
     private RectTransform rectTransform;
+    private Canvas dragCanvas;
+    private RectTransform dragCanvasRect;
     public InventoryFrame parentItem;
     public InventoryFrame oldParentItem;
     private bool wasDropHandled = false;
@@ -131,10 +133,15 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
         originalParent = transform.parent;
         originalSiblingIndex = transform.GetSiblingIndex();
 
+        // Cache the canvas we'll be dragging on and reparent to it.
         var rootCanvas = GetComponentInParent<Canvas>()?.rootCanvas;
         if (rootCanvas != null)
         {
-            transform.SetParent(rootCanvas.transform, true);
+            dragCanvas = rootCanvas;
+            dragCanvasRect = dragCanvas.transform as RectTransform;
+
+            // Reparent to the canvas without keeping world position so anchoredPosition works correctly
+            transform.SetParent(dragCanvas.transform, false);
             transform.SetAsLastSibling();
         }
         
@@ -146,13 +153,23 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (dragCanvasRect == null)
+        {
+            // Fallback to parent if we didn't cache a canvas
+            dragCanvasRect = rectTransform.parent as RectTransform;
+        }
+
         Vector2 localPoint;
+        // Prefer the camera provided by the event (works with Device Simulator),
+        // otherwise fall back to the canvas camera when in ScreenSpaceCamera mode.
+        var cam = eventData.pressEventCamera ?? ((dragCanvas != null && dragCanvas.renderMode == RenderMode.ScreenSpaceCamera) ? dragCanvas.worldCamera : null);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            rectTransform.parent as RectTransform,
+            dragCanvasRect,
             eventData.position,
-            eventData.pressEventCamera,
+            cam,
             out localPoint
         );
+
         rectTransform.anchoredPosition = localPoint;
     }
 
@@ -167,12 +184,15 @@ public class ItemInstance : MonoBehaviour, IDragHandler, IBeginDragHandler, IEnd
         }
         else if (!wasDropHandled && oldParentItem == null && originalParent != null)
         {
-            transform.SetParent(originalParent, true);
+            // Restore to original parent; keep local layout consistent by not preserving world position
+            transform.SetParent(originalParent, false);
             transform.SetSiblingIndex(originalSiblingIndex);
         }
         
         selected = null;
         wasDropHandled = false;
+        dragCanvas = null;
+        dragCanvasRect = null;
         
         // Notify CharacterEquipmentScene that the drag operation has ended
         CharacterEquipmentScene.SetDragOperationActive(false);

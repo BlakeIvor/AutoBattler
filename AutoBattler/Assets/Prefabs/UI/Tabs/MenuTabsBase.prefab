@@ -3218,7 +3218,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4988870301295546005
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3826,7 +3826,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: 144.17773}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 612, y: 1000}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5224016365607813609
@@ -3890,14 +3890,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GridLayoutGroup
   m_Padding:
-    m_Left: 2
-    m_Right: 2
+    m_Left: 3
+    m_Right: 3
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 80, y: 80}
+  m_CellSize: {x: 100, y: 100}
   m_Spacing: {x: 10, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 4
@@ -5311,8 +5311,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 19, y: 0}
-  m_SizeDelta: {x: 20, y: -17}
+  m_AnchoredPosition: {x: 25.234985, y: 0}
+  m_SizeDelta: {x: 32.3028, y: 10.0576}
   m_Pivot: {x: 1, y: 0}
 --- !u!222 &7665194971117268623
 CanvasRenderer:
@@ -5395,8 +5395,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8769176533844075569}
   m_HandleRect: {fileID: 2782920168589480183}
   m_Direction: 2
-  m_Value: 0.8000002
-  m_Size: 0.2791107
+  m_Value: 1
+  m_Size: 0.2601129
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -5661,8 +5661,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 331.42236, y: -198.42844}
-  m_SizeDelta: {x: 634.6884, y: 296.1107}
+  m_AnchoredPosition: {x: 333.6576, y: -207.92734}
+  m_SizeDelta: {x: 614.5734, y: 277.1129}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9170129115958178639
 CanvasRenderer:
@@ -10313,7 +10313,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -10497,8 +10497,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7075985274512626585}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5767116}
-  m_AnchorMax: {x: 1, y: 0.8558223}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: -0.000061035156, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
