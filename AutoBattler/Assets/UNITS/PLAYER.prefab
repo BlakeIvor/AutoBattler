@@ -308,7 +308,7 @@ MonoBehaviour:
   rearHandResolver: {fileID: 0}
   rearForearmResolver: {fileID: 0}
   rearFootResolver: {fileID: 0}
-  helmetResolver: {fileID: 4651991682683842760}
+  helmetResolver: {fileID: 0}
   primaryWeaponResolver: {fileID: 8033349400440063348}
   secondaryWeaponResolver: {fileID: 4131208623914225684}
   updateEveryFrame: 0
@@ -700,7 +700,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
