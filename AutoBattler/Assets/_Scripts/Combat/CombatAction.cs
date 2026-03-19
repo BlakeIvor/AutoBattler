@@ -60,27 +60,27 @@ public class CombatAction
     {
         // Calculate base damage from weapon
         int baseDamage = weapon.AttackPower;
-        
+
         // Apply weapon hit effects (can modify damage or handle it completely)
         int weaponDamage = weapon.OnHit(target, baseDamage);
-        
-        // Only apply armor effects if weapon doesn't handle damage completely
-        if (weaponDamage > 0 && !weapon.HandlesDamage())
-        {
-            // Apply target's armor defensive effects
-            int finalDamage = target.ProcessIncomingDamage(attacker, weaponDamage, baseDamage);
-            
-            // Apply damage to target
-            calculatedDamage = target.TakeDamage(finalDamage);
-            
-            // Trigger armor reactive effects (thorns, etc.)
-            target.OnDamageReceived(attacker, calculatedDamage);
-        }
-        else
+
+        // If weapon handles damage itself, use returned value; otherwise use target's ReceiveAttack to apply dodge/mitigation/popups
+        if (weapon.HandlesDamage())
         {
             calculatedDamage = weaponDamage;
         }
-        
+        else
+        {
+            if (weaponDamage > 0)
+            {
+                calculatedDamage = target.ReceiveAttack(attacker, weaponDamage);
+            }
+            else
+            {
+                calculatedDamage = 0;
+            }
+        }
+
         hitPhaseComplete = true;
     }
     

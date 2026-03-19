@@ -1,6 +1,8 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 /// <summary>
 /// Production-ready combat actor optimized for the modular weapon system.
@@ -136,6 +138,16 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// </summary>
     public CooldownManager CooldownManager => cooldownManager;
 
+    // Per-actor popup controller (optional - assign on prefab)
+    [Header("Damage Popup")]
+    [Tooltip("Optional per-actor TextMeshProUGUI placed on a world-space Canvas under the actor prefab.")]
+    public TextMeshProUGUI damagePopupText;
+
+    [Tooltip("How long the popup text remains visible")] 
+    public float damagePopupDuration = 1.2f;
+
+    private Coroutine damagePopupCoroutine;
+
     private void Awake()
     {
         // Apply actor configuration if provided
@@ -153,13 +165,21 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // Initialize cooldown manager
         cooldownManager = new CooldownManager(this);
 
+        // Try to auto-assign damage popup text if present on prefab
+        if (damagePopupText == null)
+        {
+            damagePopupText = GetComponentInChildren<TextMeshProUGUI>(true);
+            if (damagePopupText != null)
+                damagePopupText.gameObject.SetActive(false);
+        }
+
         // For player actors, verify equipment is loaded
         if (isPlayer && PlayerEquipmentManager.Instance != null)
         {
             var helmet = GetEquippedItem(ItemTypes.Helmet);
             var primary = GetEquippedItem(ItemTypes.Primary);
         }
-        
+
         
         // Initialize equipment instances
         InitializeEquipmentInstances();
@@ -619,33 +639,102 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     public int TakeDamage(int incomingDamage)
     {
         int actualDamage = Mathf.Max(10, incomingDamage); // Minimum 10 damage
-        
+
         currentHealth = Mathf.Max(0, currentHealth - actualDamage);
-        
+
         // Trigger health change event for automatic UI updates
         GameEvents.TriggerHealthChanged(this);
-        
+
+        // Show damage popup using per-actor TMP
+        ShowDamagePopup($"{actualDamage} DMG!", Color.red, -1f);
+
         if (currentHealth <= 0)
         {
             Die();
         }
-        
+
         return actualDamage;
     }
-    
-    /// <summary>
-    /// Heal the actor and trigger event notification
-    /// </summary>
+
+    private void ShowDamagePopup(string message, Color color, float fontSize = -1f)
+    {
+        if (damagePopupText == null) return;
+
+        // Cancel any existing popup coroutine
+        if (damagePopupCoroutine != null)
+        {
+            StopCoroutine(damagePopupCoroutine);
+            damagePopupCoroutine = null;
+        }
+
+        damagePopupText.text = message;
+        if (fontSize > 0f) damagePopupText.fontSize = fontSize;
+        var col = color; col.a = 1f; damagePopupText.color = col;
+        damagePopupText.gameObject.SetActive(true);
+
+        damagePopupCoroutine = StartCoroutine(FadeOutDamagePopup(damagePopupDuration));
+    }
+
+    private IEnumerator FadeOutDamagePopup(float duration)
+    {
+        float t = 0f;
+        var startColor = damagePopupText.color;
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float p = Mathf.Clamp01(t / duration);
+            var c = startColor; c.a = Mathf.Lerp(1f, 0f, p);
+            damagePopupText.color = c;
+            yield return null;
+        }
+
+        damagePopupText.gameObject.SetActive(false);
+        damagePopupCoroutine = null;
+    }
+
+    public int ReceiveAttack(CombatActor attacker, int baseDamage)
+    {
+        if (!IsAlive) return 0;
+
+        // Calculate dodge chance from speed (1 speed = 1% dodge), clamped
+        float dodgeChance = Mathf.Clamp01(speed * 0.01f);
+
+        // Slight cap to avoid full immunity
+        dodgeChance = Mathf.Min(dodgeChance, 0.75f);
+
+        float roll = Random.value;
+        if (roll < dodgeChance)
+        {
+            // Missed attack - show miss popup
+            ShowDamagePopup($"Miss! {Mathf.RoundToInt(dodgeChance * 100f)}%", Color.cyan, -1f);
+            return 0;
+        }
+
+        // No dodge - process mitigation
+        int incomingDamage = baseDamage;
+        int modified = ProcessIncomingDamage(attacker, incomingDamage, baseDamage);
+
+        // Apply damage and notify armor/effects
+        int actual = TakeDamage(modified);
+        OnDamageReceived(attacker, actual);
+
+        return actual;
+    }
+
     public int Heal(int healAmount)
     {
         if (!IsAlive) return 0; // Can't heal dead actors
-        
+
         int actualHeal = Mathf.Min(healAmount, maxHealth - currentHealth);
         currentHealth += actualHeal;
-        
+
         // Trigger health change event for automatic UI updates
         GameEvents.TriggerHealthChanged(this);
-        
+
+        // Show heal popup
+        ShowDamagePopup($"+{actualHeal} HP", Color.green, -1f);
+
         return actualHeal;
     }
     
@@ -669,21 +758,21 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         StartFading();
     }
   private void StartFading()
+  {
+    if (!isFading && fadeProgress < 1f)
     {
-        if (!isFading && fadeProgress < 1f)
-        {
-            characterAnimator.speed = 0f; // Stop any animations
-            isFading = true;
-            //Debug.Log("startedburning");
-        }
+        characterAnimator.speed = 0f; // Stop any animations
+        isFading = true;
+        //Debug.Log("startedburning");
     }
-    private void Update()
-    {
-        if(isFading){
-            UpdateFadeout();
-        }
+  }
+  private void Update()
+  {
+    if(isFading){
+        UpdateFadeout();
     }
-    private void UpdateFadeout()
+  }
+  private void UpdateFadeout()
 {
     if (isFading && fadeProgress < 1f)
     {

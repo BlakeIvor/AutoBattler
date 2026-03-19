@@ -138,9 +138,8 @@ namespace AutoBattlerCombat
         {
             if (!damageWasApplied && target.IsAlive)
             {
-                int mitigatedDamage = target.ProcessIncomingDamage(attacker, damage, baseDamage);
-                int actualDamage = target.TakeDamage(mitigatedDamage);
-                target.OnDamageReceived(attacker, actualDamage);
+                // Use CombatActor.ReceiveAttack so dodge checks and popups are handled by the actor
+                int actualDamage = target.ReceiveAttack(attacker, damage);
                 finalDamage = actualDamage;
                 damageWasApplied = true;
             }
@@ -155,9 +154,9 @@ namespace AutoBattlerCombat
             {
                 if (aoeTarget != null && aoeTarget.IsAlive)
                 {
-                    int mitigatedDamage = aoeTarget.ProcessIncomingDamage(attacker, damage, baseDamage);
-                    int actualDamage = aoeTarget.TakeDamage(mitigatedDamage);
-                    aoeTarget.OnDamageReceived(attacker, actualDamage);
+                    // Route through ReceiveAttack to ensure dodge and popups
+                    int actualDamage = aoeTarget.ReceiveAttack(attacker, damage);
+                    // Optionally track or aggregate AOE damage
                 }
             }
         }
