@@ -61,7 +61,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 96d46981b64434ba4b5b240bcbecf528, type: 2}
+  - {fileID: 2100000, guid: 76325fddd2db245faaf6313042795ad7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -310,7 +310,6 @@ GameObject:
   - component: {fileID: 4727616532825827188}
   - component: {fileID: 5156638973896639898}
   - component: {fileID: 4423538080704749875}
-  - component: {fileID: 4866706203069033126}
   m_Layer: 0
   m_Name: Menticide Dog 2
   m_TagString: Untagged
@@ -364,7 +363,7 @@ MonoBehaviour:
     armorData: {fileID: 0}
     bootsData: {fileID: 0}
   characterVisual: {fileID: 0}
-  characterSprite: {fileID: 0}
+  characterSprite: {fileID: 1366889187926042597}
   characterAnimator: {fileID: 2970117001580238835}
   currentHealth: 150
   maxHealth: 150
@@ -386,7 +385,7 @@ MonoBehaviour:
   selectionIndicator: {fileID: 4437130487468490975}
   enableHoverFeedback: 1
   hoverTint: {r: 0.8537736, g: 0.8419311, b: 0.6967115, a: 0.30588236}
-  deathShaderMaterial: {fileID: 2100000, guid: 96d46981b64434ba4b5b240bcbecf528, type: 2}
+  deathShaderMaterial: {fileID: 2100000, guid: 76325fddd2db245faaf6313042795ad7, type: 2}
   fadeParameterName: _BurnProgress
   edgeWidthParameterName: _BurnEdgeWidth
   maxEdgeWidth: 0.1
@@ -439,28 +438,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.0054069, y: 1.2894611}
   m_EdgeRadius: 0
---- !u!95 &4866706203069033126
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6141642892547769415}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 4c5c7b40eb20f49688cc22654c30ecbc, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8222264711871775255
 GameObject:
   m_ObjectHideFlags: 0
