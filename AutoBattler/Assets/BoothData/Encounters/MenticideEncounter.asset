@@ -16,11 +16,11 @@ MonoBehaviour:
   - enemies:
     - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
   - enemies:
-    - {fileID: 6141642892547769415, guid: 046a21cd73f974e599fa5bd7be6c070c, type: 3}
-    - {fileID: 6141642892547769415, guid: 8534cb3274d384518a8ec9df0df1a783, type: 3}
+    - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
+    - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
   - enemies:
-    - {fileID: 6141642892547769415, guid: 046a21cd73f974e599fa5bd7be6c070c, type: 3}
-    - {fileID: 6141642892547769415, guid: 8534cb3274d384518a8ec9df0df1a783, type: 3}
+    - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
+    - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
     - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
   itemRewardChanceOverride: 0.5
   lootTable: {fileID: 11400000, guid: fd68bfd8965337d44995a0636a82ddb1, type: 2}
