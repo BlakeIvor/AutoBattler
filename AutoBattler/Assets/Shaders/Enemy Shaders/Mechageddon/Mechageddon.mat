@@ -34,8 +34,8 @@ Material:
     m_Ints: []
     m_Floats:
     - PixelSnap: 0
-    - _BurnEdgeWidth: 0.137
-    - _BurnProgress: 0.069
+    - _BurnEdgeWidth: 0
+    - _BurnProgress: 0
     - _ColorMask: 15
     - _DitherScale: 1.44
     - _EmberIntensity: 3
