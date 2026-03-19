@@ -15,7 +15,7 @@ MonoBehaviour:
   itemID: leather_helmet
   displayName: leather_helmet
   itemType: 1
-  icon: {fileID: -4709941633501584660, guid: ca5a62a43c5cee34aaac7a643a8c8052, type: 3}
+  icon: {fileID: 21300000, guid: 6efe4d533e7ae3e44b2f01b4ec8f0ddd, type: 3}
   description: A Leather helmet providing 10 defense.
   effectValue: 10
   strengthMultiplier: 0

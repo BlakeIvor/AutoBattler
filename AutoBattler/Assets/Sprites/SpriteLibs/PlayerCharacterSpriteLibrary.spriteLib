@@ -87,8 +87,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 21300000, guid: 5d4884a34134be44380c2544b03c6e24, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: 5d4884a34134be44380c2544b03c6e24, type: 3}
-    - m_Name: HelmetOriginal 14
-      m_Hash: 48867737
+    - m_Name: leather_helmet
+      m_Hash: 1023921985
       m_Sprite: {fileID: 21300000, guid: 6efe4d533e7ae3e44b2f01b4ec8f0ddd, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: 6efe4d533e7ae3e44b2f01b4ec8f0ddd, type: 3}
@@ -122,8 +122,13 @@ MonoBehaviour:
       m_Sprite: {fileID: 21300000, guid: e28489ecd4081b7499a4e3507b6ada31, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: e28489ecd4081b7499a4e3507b6ada31, type: 3}
+    - m_Name: testin_head
+      m_Hash: 597829973
+      m_Sprite: {fileID: 21300000, guid: 9f843f116a3577d499942c8dbdbc0172, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 9f843f116a3577d499942c8dbdbc0172, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 21
+    m_EntryOverrideCount: 22
   - m_Name: Head
     m_Hash: 130111906
     m_CategoryList: []
@@ -218,8 +223,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 5190117787203456751, guid: f33dfd6d3fb17004dae9029c5f06a8ea, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 5190117787203456751, guid: f33dfd6d3fb17004dae9029c5f06a8ea, type: 3}
-    - m_Name: health_potion
-      m_Hash: 828135464
+    - m_Name: healing_potion
+      m_Hash: 424604019
       m_Sprite: {fileID: -4764230972989149295, guid: 8aa7691d4094fdb46af259c833c80a4c, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -4764230972989149295, guid: 8aa7691d4094fdb46af259c833c80a4c, type: 3}
@@ -466,8 +471,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 6237663581172611277, guid: 154174a16c38e72439e57932c1ad648a, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 6237663581172611277, guid: 154174a16c38e72439e57932c1ad648a, type: 3}
-    - m_Name: TorsoOriginal 20_0
-      m_Hash: 291383126
+    - m_Name: leather_armor
+      m_Hash: 95333767
       m_Sprite: {fileID: -6283153048167551309, guid: db40239bf9af0ad4baf10fe5d0cc8f34, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -6283153048167551309, guid: db40239bf9af0ad4baf10fe5d0cc8f34, type: 3}
@@ -585,5 +590,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 21
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639095436070142363
+  m_ModificationHash: 639095456763206415
   m_Version: 1

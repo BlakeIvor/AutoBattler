@@ -15,7 +15,7 @@ MonoBehaviour:
   itemID: leather_armor
   displayName: leather_armor
   itemType: 2
-  icon: {fileID: 3330925726998674930, guid: fd5e41b9a142f2647b183024c7fe75f2, type: 3}
+  icon: {fileID: -6283153048167551309, guid: db40239bf9af0ad4baf10fe5d0cc8f34, type: 3}
   description: A Leather armor providing 10 defense.
   effectValue: 0
   strengthMultiplier: 0
