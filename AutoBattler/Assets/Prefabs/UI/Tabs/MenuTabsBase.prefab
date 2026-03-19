@@ -3612,7 +3612,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -537.61285, y: -61}
+  m_AnchoredPosition: {x: -537.61285, y: -97}
   m_SizeDelta: {x: 23, y: 68}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &40040143672541891
@@ -10688,15 +10688,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSize
-      value: 16
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 07ec3df69a75c4d878172906b6cf7b9f, type: 2}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSizeBase
-      value: 16
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_overflowMode
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_sharedMaterial
@@ -10785,6 +10793,22 @@ PrefabInstance:
     - target: {fileID: 5934005115536463328, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6074488341183878339, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 224.7154
+      objectReference: {fileID: 0}
+    - target: {fileID: 6074488341183878339, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 38.3038
+      objectReference: {fileID: 0}
+    - target: {fileID: 6074488341183878339, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -10.237301
+      objectReference: {fileID: 0}
+    - target: {fileID: 6074488341183878339, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 82.04938
       objectReference: {fileID: 0}
     - target: {fileID: 6502228913942197546, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_Sprite
@@ -11259,15 +11283,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSize
-      value: 16
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 07ec3df69a75c4d878172906b6cf7b9f, type: 2}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSizeBase
-      value: 16
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_overflowMode
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_sharedMaterial
@@ -11419,15 +11451,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSize
-      value: 16
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 07ec3df69a75c4d878172906b6cf7b9f, type: 2}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSizeBase
-      value: 16
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_overflowMode
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_sharedMaterial
@@ -11583,15 +11623,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSize
-      value: 16
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 07ec3df69a75c4d878172906b6cf7b9f, type: 2}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSizeBase
-      value: 16
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_overflowMode
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_sharedMaterial
@@ -11743,15 +11791,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSize
-      value: 16
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 07ec3df69a75c4d878172906b6cf7b9f, type: 2}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_fontSizeBase
-      value: 16
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
+      propertyPath: m_overflowMode
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3399329132167081151, guid: 3282b40aeaa6c9a4d97d88cbcdea0805, type: 3}
       propertyPath: m_sharedMaterial
