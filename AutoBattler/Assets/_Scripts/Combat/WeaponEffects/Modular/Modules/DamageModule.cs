@@ -124,7 +124,7 @@ namespace AutoBattlerCombat
         {
             if (hitEffect != null)
             {
-                Vector3 effectPos = context.target.transform.position + Vector3.up * 0.5f;
+                Vector3 effectPos = context.target.transform.position + Vector3.up * 1.5f;
                 SpawnEffect(effectPos, hitEffect);
             }
         }

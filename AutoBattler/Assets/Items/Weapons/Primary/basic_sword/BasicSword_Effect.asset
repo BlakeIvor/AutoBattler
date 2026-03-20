@@ -23,7 +23,7 @@ MonoBehaviour:
   isAOE: 0
   aoeDamagePercent: 0.8
   includeMainTargetInAOE: 0
-  hitEffect: {fileID: 0}
+  hitEffect: {fileID: 6689574716682643615, guid: 82e43732d6360b24da4ee5b7f12313ad, type: 3}
   aoeEffect: {fileID: 0}
   hitSound: {fileID: 0}
   soundVolume: 0.8
