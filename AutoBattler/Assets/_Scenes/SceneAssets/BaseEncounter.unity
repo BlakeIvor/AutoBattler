@@ -8812,7 +8812,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 790ad1b758536404da094988edaad50c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamagePopupManager
-  popupPrefab: {fileID: 0}
 --- !u!4 &1309335065
 Transform:
   m_ObjectHideFlags: 0
@@ -20668,6 +20667,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7e32c62c1fcfc437fbba0faf44aa2339, type: 2}
+    - target: {fileID: 5770076860812022911, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7e32c62c1fcfc437fbba0faf44aa2339, type: 2}
     - target: {fileID: 6089939322831895217, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.6
@@ -20726,7 +20729,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8033349400440063348, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_labelHash
-      value: 0.00000005058006
+      value: 1.9231492e-38
       objectReference: {fileID: 0}
     - target: {fileID: 8033349400440063348, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_CategoryHash

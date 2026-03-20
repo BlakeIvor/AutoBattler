@@ -1329,6 +1329,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3579615136733170307, guid: d7668b8b08957744dac64969966f4bda, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7e32c62c1fcfc437fbba0faf44aa2339, type: 2}
     - target: {fileID: 5242933119559288082, guid: d7668b8b08957744dac64969966f4bda, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.48805076
