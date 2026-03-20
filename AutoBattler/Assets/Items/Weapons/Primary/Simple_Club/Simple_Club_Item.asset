@@ -16,15 +16,15 @@ MonoBehaviour:
   displayName: Simple_Club
   itemType: 4
   icon: {fileID: -2681248987312602884, guid: e0d51ec5722293743b1f38a721d67aef, type: 3}
-  description: A modular weapon
-  effectValue: 10
-  strengthMultiplier: 0
-  intelligenceMultiplier: 0
-  focusMultiplier: 0
-  dexterityMultiplier: 0
+  description: This blunt weapon scales well with strength
+  effectValue: 2
+  strengthMultiplier: 7
+  intelligenceMultiplier: 1
+  focusMultiplier: 1
+  dexterityMultiplier: 1
   healthBonus: 0
   speedBonus: 0
-  strengthBonus: 0
+  strengthBonus: 5
   intelligenceBonus: 0
   focusBonus: 0
   dexterityBonus: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   itemID: iron_helmet
   displayName: iron_helmet
   itemType: 1
-  icon: {fileID: 1421568965197938974, guid: db6025c639bb0984da2ac3650588f75d, type: 3}
+  icon: {fileID: 332409262876992559, guid: a0a9e4d074b047a4e910ff571e0e6737, type: 3}
   description: A Plate helmet providing 25 defense.
   effectValue: 0
   strengthMultiplier: 0
