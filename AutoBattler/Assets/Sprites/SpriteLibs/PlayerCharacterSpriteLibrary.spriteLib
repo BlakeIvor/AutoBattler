@@ -92,8 +92,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 21300000, guid: 6efe4d533e7ae3e44b2f01b4ec8f0ddd, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: 6efe4d533e7ae3e44b2f01b4ec8f0ddd, type: 3}
-    - m_Name: HelmetOriginal 15
-      m_Hash: 904829199
+    - m_Name: iron_helmet
+      m_Hash: 720135763
       m_Sprite: {fileID: 21300000, guid: b10e4e40022d0664b9af2ba0092f951d, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: b10e4e40022d0664b9af2ba0092f951d, type: 3}
@@ -590,5 +590,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 21
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639095456763206415
+  m_ModificationHash: 639097117238865070
   m_Version: 1
