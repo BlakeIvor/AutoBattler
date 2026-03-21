@@ -22,6 +22,7 @@ MonoBehaviour:
   customAnimationTrigger: 
   animationDuration: 1
   interruptOtherAnimations: 1
+  previewTrigger: Attack_Ram1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60,7 +61,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.WeaponDamageModule
   moduleName: ram_attack Damage
   description: Single target damage
-  activationTime: 0.6
+  activationTime: 1
   priority: 20
   condition: 0
   conditionValue: 0

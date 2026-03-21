@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.MovementModule
   moduleName: Ram Dash Forward
   description: A weapon effect module
-  activationTime: 0.6
+  activationTime: 0
   priority: 0
   condition: 0
   conditionValue: 0

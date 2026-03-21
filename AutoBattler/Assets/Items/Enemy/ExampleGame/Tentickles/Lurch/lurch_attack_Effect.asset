@@ -46,6 +46,7 @@ MonoBehaviour:
   customAnimationTrigger: 
   animationDuration: 1
   interruptOtherAnimations: 1
+  previewTrigger: Attack_Lurch1
 --- !u!114 &8624148441450205416
 MonoBehaviour:
   m_ObjectHideFlags: 0
