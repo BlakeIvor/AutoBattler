@@ -41,11 +41,11 @@ MonoBehaviour:
   priority: 15
   condition: 0
   conditionValue: 0
-  projectilePrefab: {fileID: 8283091122472321401, guid: 17c355f0067cb4a44a94ffc7a1e2b1ac, type: 3}
+  projectilePrefab: {fileID: 8283091122472321401, guid: 564bb87c4b1234c70bef9e29dd3f5b11, type: 3}
   projectileCount: 1
   spreadAngle: 0
   projectileDelay: 0.05
-  spawnOffset: {x: 0, y: 0, z: 0.3}
+  spawnOffset: {x: 0, y: 0, z: 0}
   speed: 15
   lifetime: 5
   hitDistance: 0.3

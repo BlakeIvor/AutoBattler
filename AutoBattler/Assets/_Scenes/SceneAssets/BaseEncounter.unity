@@ -266,6 +266,7 @@ GameObject:
   m_Component:
   - component: {fileID: 61529350}
   - component: {fileID: 61529349}
+  - component: {fileID: 61529352}
   m_Layer: 0
   m_Name: Post-Processing
   m_TagString: Untagged
@@ -305,6 +306,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 686177762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &61529352
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 61529348}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1f3cd189fd8ec4173b08e6d03697819b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &71393211
 GameObject:
   m_ObjectHideFlags: 0
@@ -7896,6 +7919,11 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &914315240 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7321932516938442203, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+  m_PrefabInstance: {fileID: 5679254930021816901}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &927628700
 GameObject:
   m_ObjectHideFlags: 0
@@ -20719,6 +20747,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6550767699024545073, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -1.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6550767699024545073, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.43
+      objectReference: {fileID: 0}
     - target: {fileID: 7937150987925428304, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.58
@@ -20742,7 +20778,7 @@ PrefabInstance:
     - target: {fileID: 8160018187039969194, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: characterAnimator
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 914315240}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

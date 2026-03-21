@@ -245,14 +245,14 @@ RectTransform:
   m_GameObject: {fileID: 2899528596169403833}
   m_LocalRotation: {x: -0, y: -0, z: -0.20608011, w: 0.9785351}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8934446884013547434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -23.785}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 4.44, y: 0.32}
+  m_AnchoredPosition: {x: 5.14, y: 1.57}
   m_SizeDelta: {x: 15.238, y: 5.564}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1693653310288222618
@@ -292,7 +292,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3

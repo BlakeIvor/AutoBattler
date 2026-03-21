@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d0c050a54caa44faf66406a269372f, type: 3}
+  m_Name: Tentacle Effect
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.ModularWeaponEffect
+  effectName: wooden_staff_effect
+  description: A wooden staff
+  handlesDamage: 0
+  modules:
+  - {fileID: 3338574225096274090}
+  - {fileID: 11400000, guid: 729a0d290b4fb4497919ce2df0f85123, type: 2}
+  totalDuration: 1
+  useModuleTiming: 1
+  debugMode: 0
+  previewTiming: 0
+  validateSetup: 0
+--- !u!114 &3338574225096274090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94ceeeabc2eb9464dae3637a49f5dc79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.ProjectileModule
+  moduleName: Fireball_Projectile
+  description: 'Fireball_Projectile
+
+'
+  activationTime: 0.3
+  priority: 15
+  condition: 0
+  conditionValue: 0
+  projectilePrefab: {fileID: 8283091122472321401, guid: 564bb87c4b1234c70bef9e29dd3f5b11, type: 3}
+  projectileCount: 1
+  spreadAngle: 0
+  projectileDelay: 0.05
+  spawnOffset: {x: 0, y: 0, z: 0}
+  speed: 15
+  lifetime: 5
+  hitDistance: 0.3
+  fireSound: {fileID: 0}
+  soundVolume: 0.8
+  impactEffect: {fileID: 0}
+--- !u!114 &6936759829821754851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a673ba2760e6842b41192dd42b6bba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.CharacterAnimationModule
+  moduleName: wooden staff animation
+  description: wooden staff animation
+  activationTime: 0
+  priority: 0
+  condition: 0
+  conditionValue: 0
+  animationVariation: Shoot
+  customAnimationTrigger: 
+  animationDuration: 1
+  interruptOtherAnimations: 0
+  previewTrigger: Attack_Shoot
+--- !u!114 &7734259588976041460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 222b8fada3456584cb5f2112f1836c8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.SpriteAnimationModule
+  moduleName: basic_bow Sprite Animation
+  description: Weapon sprite animation frames
+  activationTime: 0
+  priority: 10
+  condition: 0
+  conditionValue: 0
+  animationSprites:
+  - {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 4570680886302921222, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 8459105133772985472, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: -5635124536117456093, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 1145308381766971358, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 1561867911920779509, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 7683200889084193699, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 1561867911920779509, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 1145308381766971358, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 8459105133772985472, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 4570680886302921222, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  - {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
+  frameRate: 0.1
+  loop: 0
+  restoreOriginal: 1
+  randomStart: 0
