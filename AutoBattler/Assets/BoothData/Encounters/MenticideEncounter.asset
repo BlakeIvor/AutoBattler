@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Encounter
   wavesList:
   - enemies:
+    - {fileID: 6141642892547769415, guid: 57c16cfae66234f21ba0e9e83fde38ee, type: 3}
     - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
+    - {fileID: 6141642892547769415, guid: 1a373d66d7656475b9ca67232d0f8634, type: 3}
   - enemies:
     - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
     - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
