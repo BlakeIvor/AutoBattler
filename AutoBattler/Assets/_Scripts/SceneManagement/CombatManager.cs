@@ -55,7 +55,6 @@ public class CombatManager : MonoBehaviour
     private bool isDefeat = false;
     private bool isWaveTransitioning = false;
     
-    
     private void Start()
     {
         // Create turn manager
@@ -188,7 +187,8 @@ public class CombatManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Spawn a random wave of enemies from the wave pool
+    /// Spawn the next wave of enemies from the wave pool.
+    /// Note: currently this uses the first remaining wave, not a random one.
     /// </summary>
     private void SpawnNextWave()
     {
@@ -199,24 +199,36 @@ public class CombatManager : MonoBehaviour
         
         int waveIndex = 0;
         EnemyWave wave = remainingWaves[waveIndex];
-        
-        foreach (GameObject enemyPrefab in wave.enemies)
+
+        if (wave == null || wave.enemies == null)
         {
-            if (enemyPrefab == null) continue;
-            
-            // Create random spawn offset around spawn point
-            Vector2 offset2D = Random.insideUnitCircle * 1.5f;
-            Vector3 offset = new Vector3(offset2D.x, 0f, Mathf.Clamp(offset2D.y, -1f, 1f));
+            remainingWaves.RemoveAt(waveIndex);
+            return;
+        }
+        
+        foreach (EnemySpawnData spawnData in wave.enemies)
+        {
+            if (spawnData == null || spawnData.enemyPrefab == null) continue;
             
             Vector3 basePos = spawnPoint != null ? spawnPoint.position : Vector3.zero;
-            Vector3 pos = basePos + offset;
+
+            // XZ plane, lock Y
+            Vector3 spawnPos = new Vector3(
+                basePos.x + spawnData.offset.x,
+                basePos.y,
+                basePos.z + spawnData.offset.y
+            );
             
-            GameObject obj = Instantiate(enemyPrefab, pos, Quaternion.identity);
+            GameObject obj = Instantiate(spawnData.enemyPrefab, spawnPos, Quaternion.identity);
             
             CombatActor actor = obj.GetComponent<CombatActor>();
             if (actor != null)
             {
                 enemies.Add(actor);
+            }
+            else
+            {
+                Debug.LogWarning($"[CombatManager] Spawned object '{spawnData.enemyPrefab.name}' has no CombatActor component.");
             }
         }
         
@@ -299,7 +311,6 @@ public class CombatManager : MonoBehaviour
         UpdateCombatStatusUI();
     }
     
-    
     private void StartCombat()
     {
         AutoSelectFirstEnemy();
@@ -350,7 +361,6 @@ public class CombatManager : MonoBehaviour
             OnDefeat();
         }
     }
-    
     
     private void OnPrimaryAttackClicked()
     {
@@ -442,7 +452,6 @@ public class CombatManager : MonoBehaviour
         return player == null || !player.IsAlive;
     }
     
-    
     private void OnVictory()
     {
         if (isWaveTransitioning) return;
@@ -523,7 +532,6 @@ public class CombatManager : MonoBehaviour
         
         UpdateCombatStatusUI();
     }
-    
     
     private void UpdateCombatStatusUI()
     {
@@ -737,5 +745,43 @@ public class CombatManager : MonoBehaviour
     {
         yield return new WaitForSeconds(3f);
         SceneManager.LoadScene("Menus");
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (spawnPoint == null) return;
+
+        // Draw spawn center
+        Gizmos.color = Color.white;
+        Gizmos.DrawSphere(spawnPoint.position, 0.2f);
+
+        // Only preview fallback encounter in editor gizmos
+        if (fallbackEncounter == null || fallbackEncounter.wavesList == null || fallbackEncounter.wavesList.Count == 0)
+            return;
+
+        // Preview first wave
+        EnemyWave previewWave = fallbackEncounter.wavesList[0];
+        if (previewWave == null || previewWave.enemies == null)
+            return;
+
+        for (int i = 0; i < previewWave.enemies.Count; i++)
+        {
+            EnemySpawnData spawnData = previewWave.enemies[i];
+            if (spawnData == null || spawnData.enemyPrefab == null) continue;
+
+            Vector3 spawnPos = new Vector3(
+                spawnPoint.position.x + spawnData.offset.x,
+                spawnPoint.position.y,
+                spawnPoint.position.z + spawnData.offset.y
+            );
+
+            // Spawn point marker
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawSphere(spawnPos, 0.3f);
+
+            // Line from center to spawn point
+            Gizmos.color = Color.gray;
+            Gizmos.DrawLine(spawnPoint.position, spawnPos);
+        }
     }
 }

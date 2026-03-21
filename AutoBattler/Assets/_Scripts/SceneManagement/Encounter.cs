@@ -4,9 +4,18 @@ using UnityEngine;
 using AutoBattlerCombat; // For LootTable, ExpRewardTable, ItemData, etc.
 
 [System.Serializable]
+public class EnemySpawnData
+{
+    public GameObject enemyPrefab;
+
+    [Tooltip("Offset from the CombatManager spawnPoint on the XZ plane. X = left/right, Y = forward/back")]
+    public Vector2 offset;
+}
+
+[System.Serializable]
 public class EnemyWave
 {
-    public List<GameObject> enemies;
+    public List<EnemySpawnData> enemies;
 }
 
 [CreateAssetMenu(fileName = "New Encounter", menuName = "ScriptableObjects/Encounter")]
