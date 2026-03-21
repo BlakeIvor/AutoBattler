@@ -93,16 +93,26 @@ public class MobileCameraUI : MonoBehaviour
         // try parse as integer
         if (int.TryParse(data, out int level))
         {
-            if (level >= 1 && level <= 10)
+            if (level >= 1)
             {
-                string key = $"QRUnlocked_{level}";
-                PlayerPrefs.SetInt(key, 1);
-                PlayerPrefs.Save();
-                Debug.Log($"Unlocked level {level} via QR.");
+                // Map 1-based scanned value to zero-based booth index
+                int boothIndex = level - 1;
+                if (PlayerAccount.Instance != null)
+                {
+                    bool unlocked = PlayerAccount.Instance.UnlockBoothByIndex(boothIndex);
+                    if (unlocked)
+                        Debug.Log($"Unlocked booth at index {boothIndex} via QR (scanned {level}).");
+                    else
+                        Debug.LogWarning($"QR scan indicated booth index {boothIndex} but unlock did not apply (maybe already unlocked or invalid).");
+                }
+                else
+                {
+                    Debug.LogWarning("PlayerAccount.Instance is null - cannot unlock booth via QR.");
+                }
             }
             else
             {
-                Debug.LogWarning($"Scanned QR integer {level} out of expected range (1-10). Value ignored.");
+                Debug.LogWarning($"Scanned QR integer {level} out of expected range (>=1). Value ignored.");
             }
         }
         else
@@ -110,7 +120,9 @@ public class MobileCameraUI : MonoBehaviour
             Debug.LogWarning("Scanned QR did not contain a parseable integer. Value: " + data);
         }
 
-        if (autoStopOnScan) StopQRScanning();
+        // Always stop scanning and close camera after any scan (valid or invalid)
+        StopQRScanning();
+        CloseCamera();
     }
 
 #if UNITY_WEBGL && !UNITY_EDITOR

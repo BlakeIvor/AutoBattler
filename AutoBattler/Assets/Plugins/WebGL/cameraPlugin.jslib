@@ -106,6 +106,18 @@ mergeInto(LibraryManager.library, {
       return false;
     }
 
+    // helper: close overlay and cleanup
+    function _closeOverlay() {
+      var el = document.getElementById('unityCameraPanel');
+      if (el) el.parentNode.removeChild(el);
+      if (window._unityCameraStream) {
+        try { window._unityCameraStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+        window._unityCameraStream = null;
+      }
+      if (window._unityQRInterval) { clearInterval(window._unityQRInterval); window._unityQRInterval = null; }
+      window._unityQRCallback = null;
+    }
+
     // Ensure video element is present or create minimal one (not visible)
     var video = document.getElementById('unityCameraVideo');
     if (!video) {
@@ -147,6 +159,8 @@ mergeInto(LibraryManager.library, {
                   if (value) {
                     // send to Unity via wrapper
                     try { _sendMessage(window._unityQRCallback.gameObjectName, window._unityQRCallback.methodName, value); } catch (e) { console.warn('SendMessage wrapper failed', e); }
+                    // close overlay and cleanup after any detection
+                    _closeOverlay();
                   }
                 }
               }).catch(function(err){});
@@ -168,6 +182,8 @@ mergeInto(LibraryManager.library, {
                 var code = window.jsQR(imageData.data, imageData.width, imageData.height);
                 if (code && code.data) {
                   try { _sendMessage(window._unityQRCallback.gameObjectName, window._unityQRCallback.methodName, code.data); } catch (e) { console.warn('SendMessage wrapper failed', e); }
+                  // close overlay and cleanup after any detection
+                  _closeOverlay();
                 }
               }
             }, 300);
