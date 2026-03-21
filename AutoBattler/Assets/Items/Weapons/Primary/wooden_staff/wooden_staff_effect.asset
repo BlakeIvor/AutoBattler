@@ -45,7 +45,7 @@ MonoBehaviour:
   projectileCount: 1
   spreadAngle: 0
   projectileDelay: 0.05
-  spawnOffset: {x: 0, y: 0, z: 0}
+  spawnOffset: {x: 0, y: 0, z: 0.3}
   speed: 15
   lifetime: 5
   hitDistance: 0.3

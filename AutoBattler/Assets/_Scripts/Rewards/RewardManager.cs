@@ -204,7 +204,7 @@ public class RewardManager : MonoBehaviour
             
             if (continueButtonText != null)
             {
-                continueButtonText.text = "Continue";
+                continueButtonText.text = "Tap Anywhere to Continue";
             }
         }
     }

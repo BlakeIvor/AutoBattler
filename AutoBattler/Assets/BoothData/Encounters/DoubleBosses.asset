@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Encounter
   wavesList:
   - enemies:
-    - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
+    - {fileID: 6141642892547769415, guid: 9b840bbaa78082b40b16dab94c12d9f7, type: 3}
   - enemies:
     - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
   itemRewardChanceOverride: 0.5

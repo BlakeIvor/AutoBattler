@@ -173,15 +173,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalScale.x
-      value: 13.22
+      value: 16.6
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalScale.y
-      value: 13.22
+      value: 16.599998
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.3219993
+      value: 1.6599991
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalPosition.x
@@ -213,7 +213,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 540.4
+      value: 562.1
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -672,15 +672,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalScale.x
-      value: 13.22
+      value: 16.6
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalScale.y
-      value: 13.22
+      value: 16.599998
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.3219993
+      value: 1.6599991
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalPosition.x
@@ -712,7 +712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 25
+      value: 21.6
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -800,8 +800,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 23.149414, y: -182}
+  m_SizeDelta: {x: 73.69893, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1131385204
 MonoBehaviour:
@@ -823,7 +823,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Continue
+  m_text: Tap Anywhere to Continue
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 07ec3df69a75c4d878172906b6cf7b9f, type: 2}
   m_sharedMaterial: {fileID: 2324481378636173335, guid: 07ec3df69a75c4d878172906b6cf7b9f, type: 2}
@@ -856,12 +856,12 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
-  m_characterHorizontalScale: 1
+  m_characterHorizontalScale: 1.57
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1242,8 +1242,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 28.3, y: -345.5}
-  m_SizeDelta: {x: 500, y: 65}
+  m_AnchoredPosition: {x: 8.5459, y: 11.3767}
+  m_SizeDelta: {x: 2353.7114, y: 502.5229}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1687479691
 MonoBehaviour:
@@ -1302,14 +1302,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2710143633939164111, guid: 79add55fc87d04afab0d2903e898d353, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1377,15 +1377,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalScale.x
-      value: 13.22
+      value: 16.6
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalScale.y
-      value: 13.22
+      value: 16.599998
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.3219993
+      value: 1.6599991
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1417,7 +1417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -523.9
+      value: -553.4
       objectReference: {fileID: 0}
     - target: {fileID: 8668069920497213398, guid: fa30fb8bcb51c6646b99911b44e1da03, type: 3}
       propertyPath: m_AnchoredPosition.y

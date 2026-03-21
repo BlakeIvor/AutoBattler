@@ -626,7 +626,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 16.8
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -1897,7 +1897,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: -41.87
+  m_lineSpacing: 45
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -2343,9 +2343,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClassPickerUI
   classes:
   - {fileID: 11400000, guid: 555c9dad48fb3c04bba6bc68f857834d, type: 2}
-  - {fileID: 11400000, guid: 969306651d5b20844a7562278b8406ba, type: 2}
-  - {fileID: 11400000, guid: de7eff73b282c49189e1944e30afb78b, type: 2}
   - {fileID: 11400000, guid: 16723f8cbb9f7453e83065622110b5e8, type: 2}
+  - {fileID: 11400000, guid: de7eff73b282c49189e1944e30afb78b, type: 2}
+  - {fileID: 11400000, guid: 969306651d5b20844a7562278b8406ba, type: 2}
   classIcon: {fileID: 1143082765}
   classNameText: {fileID: 196531667}
   classDescriptionText: {fileID: 270756952}
