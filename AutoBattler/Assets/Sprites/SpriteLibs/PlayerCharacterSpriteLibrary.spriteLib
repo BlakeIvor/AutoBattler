@@ -207,8 +207,13 @@ MonoBehaviour:
       m_Sprite: {fileID: 965480760818029395, guid: 68d0f2a3d1280704584346232961748c, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 965480760818029395, guid: 68d0f2a3d1280704584346232961748c, type: 3}
+    - m_Name: wooden_staff
+      m_Hash: 861824117
+      m_Sprite: {fileID: -7469883657793320062, guid: 3ad30568edc9dba4193e291f635d5253, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -7469883657793320062, guid: 3ad30568edc9dba4193e291f635d5253, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 7
   - m_Name: SecondaryWeapon
     m_Hash: 819504564
     m_CategoryList: []
@@ -590,5 +595,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 21
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639095456763206415
+  m_ModificationHash: 639097110887821421
   m_Version: 1
