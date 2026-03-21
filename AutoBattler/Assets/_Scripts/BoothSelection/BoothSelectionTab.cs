@@ -48,6 +48,12 @@ public class BoothSelectionTab : MonoBehaviour
     
     [Tooltip("Play button in detail panel")]
     public Button detailPlayButton;
+
+    [Tooltip("Scan QR button shown when booth locked")]
+    public Button detailScanButton;
+
+    [Tooltip("Override play button - allows playing any booth without permanently unlocking it")]
+    public Button detailOverridePlayButton;
     
     [Header("Booth Selection Reference")]
     [Tooltip("Reference to the BoothSelection manager")]
@@ -73,6 +79,9 @@ public class BoothSelectionTab : MonoBehaviour
 
     private void OnEnable()
     {
+        // Ensure first booth unlocked before refreshing list so UI reflects it
+        TryEnsureFirstBoothUnlocked();
+
         if (isInitialized)
         {
             RefreshBoothList();
@@ -381,11 +390,49 @@ public class BoothSelectionTab : MonoBehaviour
         // Setup gear icons
         SetupIconContainer(detailGearIconsContainer, booth.rareGearIcons);
         
+        // Determine unlocked state (query PlayerAccount live state)
+        bool isUnlocked = PlayerAccount.Instance != null && PlayerAccount.Instance.IsBoothUnlocked(booth.boothName);
+
         // Setup play button
         if (detailPlayButton != null)
         {
             detailPlayButton.onClick.RemoveAllListeners();
             detailPlayButton.onClick.AddListener(() => OnPlayBoothClicked(booth.boothName));
+            detailPlayButton.interactable = isUnlocked;
+        }
+
+        // Setup override play button (always available, does not persist unlock)
+        if (detailOverridePlayButton != null)
+        {
+            detailOverridePlayButton.onClick.RemoveAllListeners();
+            detailOverridePlayButton.onClick.AddListener(() => OnPlayBoothClicked(booth.boothName, true));
+            detailOverridePlayButton.gameObject.SetActive(true);
+        }
+
+        // Setup scan button visibility and handler when locked
+        if (detailScanButton != null)
+        {
+            detailScanButton.onClick.RemoveAllListeners();
+            if (!isUnlocked)
+            {
+                detailScanButton.gameObject.SetActive(true);
+                detailScanButton.onClick.AddListener(() => {
+                    var cam = FindFirstObjectByType<MobileCameraUI>();
+                    if (cam != null)
+                    {
+                        cam.OpenCamera();
+                        cam.StartQRScanning();
+                    }
+                    else
+                    {
+                        Debug.LogWarning("No MobileCameraUI found in scene to start QR scanning.");
+                    }
+                });
+            }
+            else
+            {
+                detailScanButton.gameObject.SetActive(false);
+            }
         }
     }
     
@@ -420,8 +467,19 @@ public class BoothSelectionTab : MonoBehaviour
 
     #region Button Callbacks
 
-    private void OnPlayBoothClicked(string boothName)
+    // force=true will bypass the unlock check but will NOT persist an unlock
+    private void OnPlayBoothClicked(string boothName, bool force = false)
     {
+        if (!force)
+        {
+            bool isUnlocked = PlayerAccount.Instance != null && PlayerAccount.Instance.IsBoothUnlocked(boothName);
+            if (!isUnlocked)
+            {
+                Debug.LogWarning($"[BoothSelectionTab] Booth '{boothName}' is locked. Use scan or override to play.");
+                return;
+            }
+        }
+
         if (boothSelection != null)
         {
             boothSelection.SelectBooth(boothName);
@@ -433,4 +491,26 @@ public class BoothSelectionTab : MonoBehaviour
     }
 
     #endregion
+
+    // --- Added helpers ---
+    private void TryEnsureFirstBoothUnlocked()
+    {
+        if (boothSelection == null)
+            boothSelection = FindFirstObjectByType<BoothSelection>();
+
+        if (boothSelection == null) return;
+
+        var db = boothSelection.GetBoothsDatabase();
+        if (db == null) return;
+
+        var all = db.GetAllBooths();
+        if (all == null || all.Length == 0) return;
+
+        string firstBooth = all[0].boothName;
+        if (PlayerAccount.Instance != null && !PlayerAccount.Instance.IsBoothUnlocked(firstBooth))
+        {
+            PlayerAccount.Instance.UnlockBoothByName(firstBooth);
+            Debug.Log($"Auto-unlocked first booth: {firstBooth}");
+        }
+    }
 }

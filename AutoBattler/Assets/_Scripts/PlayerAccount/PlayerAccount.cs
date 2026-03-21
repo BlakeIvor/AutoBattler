@@ -286,4 +286,79 @@ public class PlayerAccount : MonoBehaviour
     {
         SavePlayerData();
     }
+
+    // --- Added: booth unlock helpers ---
+    /// <summary>
+    /// Returns true if the player has the booth unlocked.
+    /// </summary>
+    public bool IsBoothUnlocked(string boothName)
+    {
+        if (playerData == null || playerData.unlockedBooths == null) return false;
+        foreach (var b in playerData.unlockedBooths)
+        {
+            if (b == boothName) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Unlock a booth by its name and persist the change.
+    /// Returns true if a new unlock was applied.
+    /// </summary>
+    public bool UnlockBoothByName(string boothName)
+    {
+        if (playerData == null)
+        {
+            Debug.LogWarning("[PlayerAccount] Cannot unlock booth - playerData is null.");
+            return false;
+        }
+
+        if (string.IsNullOrEmpty(boothName)) return false;
+
+        if (playerData.unlockedBooths == null)
+        {
+            playerData.unlockedBooths = new string[0];
+        }
+
+        if (IsBoothUnlocked(boothName))
+        {
+            return false; // already unlocked
+        }
+
+        var list = new System.Collections.Generic.List<string>(playerData.unlockedBooths);
+        list.Add(boothName);
+        playerData.unlockedBooths = list.ToArray();
+
+        Debug.Log($"[PlayerAccount] Unlocked booth: {boothName}");
+        SavePlayerData();
+        return true;
+    }
+
+    /// <summary>
+    /// Unlock by index using BoothSelection database mapping (index is zero-based).
+    /// </summary>
+    public bool UnlockBoothByIndex(int index)
+    {
+        if (BoothSelection.Instance == null)
+        {
+            Debug.LogWarning("[PlayerAccount] Cannot unlock booth by index - BoothSelection.Instance is null.");
+            return false;
+        }
+
+        var db = BoothSelection.Instance.GetBoothsDatabase();
+        if (db == null)
+        {
+            Debug.LogWarning("[PlayerAccount] Cannot unlock booth by index - booths database is null.");
+            return false;
+        }
+
+        var booths = db.GetAllBooths();
+        if (booths == null || index < 0 || index >= booths.Length)
+        {
+            Debug.LogWarning($"[PlayerAccount] UnlockBoothByIndex: index {index} out of range.");
+            return false;
+        }
+
+        return UnlockBoothByName(booths[index].boothName);
+    }
 }
