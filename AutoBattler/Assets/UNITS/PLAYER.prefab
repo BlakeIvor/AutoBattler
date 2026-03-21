@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4629815032243608830
 Transform:
   m_ObjectHideFlags: 0
@@ -309,9 +309,9 @@ MonoBehaviour:
   rearHandResolver: {fileID: 0}
   rearForearmResolver: {fileID: 0}
   rearFootResolver: {fileID: 0}
-  helmetResolver: {fileID: 0}
+  helmetResolver: {fileID: 4651991682683842760}
   primaryWeaponResolver: {fileID: 8033349400440063348}
-  secondaryWeaponResolver: {fileID: 4131208623914225684}
+  secondaryWeaponResolver: {fileID: 0}
   updateEveryFrame: 0
 --- !u!114 &8160018187039969194
 MonoBehaviour:
