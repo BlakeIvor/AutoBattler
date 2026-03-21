@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.MovementModule
   moduleName: Weapon Module
   description: A weapon effect module
-  activationTime: 1
+  activationTime: 0.9
   priority: 10
   condition: 0
   conditionValue: 0
