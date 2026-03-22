@@ -536,11 +536,6 @@ MonoBehaviour:
       m_Sprite: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
-    - m_Name: leather_vest
-      m_Hash: 293561612
-      m_Sprite: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
     - m_Name: robber_tunic
       m_Hash: 995427309
       m_Sprite: {fileID: -636966565100983912, guid: e50569c32757eb24a9ef8e542cc8a751, type: 3}
@@ -562,7 +557,7 @@ MonoBehaviour:
       m_FromMain: 0
       m_SpriteOverride: {fileID: 7223744651301046594, guid: 64870c31d386edc4597a89791d93210b, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 29
+    m_EntryOverrideCount: 28
   - m_Name: Waist
     m_Hash: 469179167
     m_CategoryList: []
@@ -700,5 +695,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 26
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639097364865443410
+  m_ModificationHash: 639097375545625930
   m_Version: 1
