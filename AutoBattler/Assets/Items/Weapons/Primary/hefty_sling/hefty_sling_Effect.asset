@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3156218905154189497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1bfd57f5be54da4e817dfe2a9bbbe76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.WeaponDamageModule
+  moduleName: hefty_sling Damage
+  description: Single target damage
+  activationTime: 0.8
+  priority: 20
+  condition: 0
+  conditionValue: 0
+  damageMultiplier: 1
+  bonusDamage: 0
+  isAOE: 0
+  aoeDamagePercent: 0.8
+  includeMainTargetInAOE: 0
+  hitEffect: {fileID: 0}
+  aoeEffect: {fileID: 0}
+  hitSound: {fileID: 0}
+  soundVolume: 0.8
+--- !u!114 &-2426491963776165445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a673ba2760e6842b41192dd42b6bba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.CharacterAnimationModule
+  moduleName: hefty_sling Character Animation
+  description: Triggers character animation
+  activationTime: 0
+  priority: 0
+  condition: 0
+  conditionValue: 0
+  animationVariation: Bow_Draw
+  customAnimationTrigger: Attack_Swing1
+  animationDuration: 1
+  interruptOtherAnimations: 1
+  previewTrigger: Attack_Swing1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d0c050a54caa44faf66406a269372f, type: 3}
+  m_Name: hefty_sling_Effect
+  m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.ModularWeaponEffect
+  effectName: hefty_sling
+  description: A simple weapon that can prove destructive with proper force.
+  handlesDamage: 0
+  modules:
+  - {fileID: -2426491963776165445}
+  - {fileID: -3156218905154189497}
+  totalDuration: 1
+  useModuleTiming: 1
+  debugMode: 0
+  previewTiming: 0
+  validateSetup: 0

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9a60f06d81fb46418a157570a5c91e1, type: 3}
+  m_Name: broadsword_Item
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemID: broadsword
+  displayName: broadsword
+  itemType: 4
+  icon: {fileID: -789191055674271723, guid: c09d3c27d0b326b4c8282a14364ba1a9, type: 3}
+  description: A hefty blade
+  effectValue: 5
+  strengthMultiplier: 5
+  intelligenceMultiplier: 1
+  focusMultiplier: 1
+  dexterityMultiplier: 1
+  healthBonus: 0
+  speedBonus: 0
+  strengthBonus: 10
+  intelligenceBonus: 0
+  focusBonus: 0
+  dexterityBonus: 0
+  bulkBonus: 0
+  mitigationPercent: 0
+  cooldown: 1
+  weaponEffects:
+  - {fileID: 11400000, guid: 84009dba37f6c404fa3254187a4fa0d2, type: 2}

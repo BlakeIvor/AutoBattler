@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9a60f06d81fb46418a157570a5c91e1, type: 3}
+  m_Name: centurion_armor
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemID: centurion_armor
+  displayName: centurion_armor
+  itemType: 2
+  icon: {fileID: 5864600607521554510, guid: a41771c915de7134187830b7a27e86fc, type: 3}
+  description: This light armor provides little protection, but enables great strength
+  effectValue: 0
+  strengthMultiplier: 0
+  intelligenceMultiplier: 0
+  focusMultiplier: 0
+  dexterityMultiplier: 0
+  healthBonus: 0
+  speedBonus: 0
+  strengthBonus: 8
+  intelligenceBonus: 0
+  focusBonus: 0
+  dexterityBonus: 0
+  bulkBonus: 15
+  mitigationPercent: 0
+  cooldown: 0
+  weaponEffects: []

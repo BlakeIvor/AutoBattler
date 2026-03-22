@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9a60f06d81fb46418a157570a5c91e1, type: 3}
+  m_Name: hefty_sling_Item
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemID: hefty_sling
+  displayName: hefty_sling
+  itemType: 4
+  icon: {fileID: 175690175845089975, guid: 2540c00b2e4985444ad9e6d424a628f6, type: 3}
+  description: A simple weapon that can prove destructive with proper force.
+  effectValue: 15
+  strengthMultiplier: 2
+  intelligenceMultiplier: 1
+  focusMultiplier: 5
+  dexterityMultiplier: 1
+  healthBonus: 0
+  speedBonus: 0
+  strengthBonus: 0
+  intelligenceBonus: 0
+  focusBonus: 5
+  dexterityBonus: 0
+  bulkBonus: 0
+  mitigationPercent: 0
+  cooldown: 1
+  weaponEffects:
+  - {fileID: 11400000, guid: c4f6d9c3f276d9e4a93a99098d15eb19, type: 2}
