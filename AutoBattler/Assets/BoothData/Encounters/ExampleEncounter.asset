@@ -15,7 +15,6 @@ MonoBehaviour:
   wavesList:
   - enemies:
     - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
-    - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
   - enemies:
     - {fileID: 6141642892547769415, guid: 336d1d08431723f41bf6600a0c9f82fe, type: 3}
     - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
