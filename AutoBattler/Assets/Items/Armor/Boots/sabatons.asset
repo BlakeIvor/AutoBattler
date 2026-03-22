@@ -15,7 +15,7 @@ MonoBehaviour:
   itemID: sabatons
   displayName: sabatons
   itemType: 3
-  icon: {fileID: -4128120942083143297, guid: d1f0cefd410618f4caa71406dff66886, type: 3}
+  icon: {fileID: 2670386839658908173, guid: 0a86aa5bc7d5d0f419025324a542ede1, type: 3}
   description: A Leather helmet providing 10 defense.
   effectValue: 0
   strengthMultiplier: 0

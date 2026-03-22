@@ -15,7 +15,7 @@ MonoBehaviour:
   itemID: mage_booties
   displayName: mage_booties
   itemType: 3
-  icon: {fileID: 8347649305407234437, guid: fa6a50b63744ba84a891af421dcf303c, type: 3}
+  icon: {fileID: -1269520818268046817, guid: fcf1b9b0cd2451e44a9f94a35afc1f52, type: 3}
   description: 
   effectValue: 0
   strengthMultiplier: 0

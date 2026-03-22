@@ -15,7 +15,7 @@ MonoBehaviour:
   itemID: archer_boots
   displayName: archer_boots
   itemType: 3
-  icon: {fileID: 2864000274190138151, guid: 4cac6c614be488a48b2c8466f5dcdfdd, type: 3}
+  icon: {fileID: -6269470990441036623, guid: 3b91aac7b7954c34da2c6205f5f4db21, type: 3}
   description: 
   effectValue: 0
   strengthMultiplier: 0

@@ -206,7 +206,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7878374255192956200, guid: 0d4f6a43fde046d4ea7a25b67f9ed53f, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -214,7 +214,7 @@ SpriteRenderer:
   m_Size: {x: 1.6, y: 1.6}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!114 &4531837385818671804
 MonoBehaviour:
@@ -231,7 +231,7 @@ MonoBehaviour:
   m_CategoryHash: 1.1003433e-15
   m_labelHash: 1.7374993e-34
   m_SpriteKey: 0
-  m_SpriteHash: 449392547
+  m_SpriteHash: 561592252
 --- !u!114 &6519550642866192633
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   itemID: burglars_shoes
   displayName: burglars_shoes
   itemType: 3
-  icon: {fileID: -4073127170553425442, guid: ded8462ccb7907944a03725a509b044a, type: 3}
+  icon: {fileID: 4079750029381116641, guid: e7a66b9dc4c35b2498f199dd6ae71078, type: 3}
   description: 
   effectValue: 0
   strengthMultiplier: 0

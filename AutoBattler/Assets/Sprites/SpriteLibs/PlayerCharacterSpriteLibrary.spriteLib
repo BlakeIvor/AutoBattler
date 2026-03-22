@@ -72,11 +72,6 @@ MonoBehaviour:
       m_Sprite: {fileID: 21300000, guid: 5dea46578aa99b64dbc61b0a9dcbd3bb, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: 5dea46578aa99b64dbc61b0a9dcbd3bb, type: 3}
-    - m_Name: HelmetOriginal 11
-      m_Hash: 847469846
-      m_Sprite: {fileID: 21300000, guid: 60a445a5b3a7b394985bf1754ed5f81b, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: 21300000, guid: 60a445a5b3a7b394985bf1754ed5f81b, type: 3}
     - m_Name: HelmetOriginal 12
       m_Hash: 730467500
       m_Sprite: {fileID: 21300000, guid: 7b1454337a377344488c4727a2cedaa5, type: 3}
@@ -107,6 +102,11 @@ MonoBehaviour:
       m_Sprite: {fileID: 21300000, guid: 0f6843d1bdee63044879ac36cf244db8, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: 0f6843d1bdee63044879ac36cf244db8, type: 3}
+    - m_Name: HelmetOriginal 11
+      m_Hash: 847469846
+      m_Sprite: {fileID: 21300000, guid: 60a445a5b3a7b394985bf1754ed5f81b, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 60a445a5b3a7b394985bf1754ed5f81b, type: 3}
     - m_Name: HelmetOriginal 18
       m_Hash: 190834098
       m_Sprite: {fileID: 21300000, guid: e057e4fbe98754840b60acf318c2a85c, type: 3}
@@ -127,8 +127,53 @@ MonoBehaviour:
       m_Sprite: {fileID: 21300000, guid: 9f843f116a3577d499942c8dbdbc0172, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: 9f843f116a3577d499942c8dbdbc0172, type: 3}
+    - m_Name: bear_hood
+      m_Hash: 140255498
+      m_Sprite: {fileID: -1702517177549628522, guid: adfd69315648a2c4aab508a445710a10, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1702517177549628522, guid: adfd69315648a2c4aab508a445710a10, type: 3}
+    - m_Name: cloth_hood
+      m_Hash: 967227247
+      m_Sprite: {fileID: -6451125627692295974, guid: 57b72441027e41641ae2e28050228320, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -6451125627692295974, guid: 57b72441027e41641ae2e28050228320, type: 3}
+    - m_Name: feathered_cap
+      m_Hash: 985364049
+      m_Sprite: {fileID: -8781753772157092644, guid: 5ec48ea0a2311f9438655c7721afa093, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -8781753772157092644, guid: 5ec48ea0a2311f9438655c7721afa093, type: 3}
+    - m_Name: leather_helmet_0
+      m_Hash: 949649322
+      m_Sprite: {fileID: 7594254218987574972, guid: 40100ab37b19e134fac380d5c11b7835, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 7594254218987574972, guid: 40100ab37b19e134fac380d5c11b7835, type: 3}
+    - m_Name: samurai_helmet
+      m_Hash: 95277660
+      m_Sprite: {fileID: -3543878449047472080, guid: 438a08c6e7da5dd47aa1a3c02fa42670, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -3543878449047472080, guid: 438a08c6e7da5dd47aa1a3c02fa42670, type: 3}
+    - m_Name: spider_mask
+      m_Hash: 627249798
+      m_Sprite: {fileID: -7573660786608454342, guid: 6c73eba28cd262448a35c501be9c13cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -7573660786608454342, guid: 6c73eba28cd262448a35c501be9c13cc, type: 3}
+    - m_Name: unicorn_helm
+      m_Hash: 1036432674
+      m_Sprite: {fileID: 8150961028384155371, guid: f041dd4b3d1685b489eb566085b23a5c, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8150961028384155371, guid: f041dd4b3d1685b489eb566085b23a5c, type: 3}
+    - m_Name: vizier_hat
+      m_Hash: 783051217
+      m_Sprite: {fileID: 6464043350746101018, guid: 8239067e9488e9742b56486e5bf78373, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 6464043350746101018, guid: 8239067e9488e9742b56486e5bf78373, type: 3}
+    - m_Name: wizard_hat
+      m_Hash: 66198665
+      m_Sprite: {fileID: 1007255957155969087, guid: 597aaf099e49cdd4dac403b7733e2875, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1007255957155969087, guid: 597aaf099e49cdd4dac403b7733e2875, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 22
+    m_EntryOverrideCount: 31
   - m_Name: Head
     m_Hash: 130111906
     m_CategoryList: []
@@ -476,8 +521,48 @@ MonoBehaviour:
       m_Sprite: {fileID: -6283153048167551309, guid: db40239bf9af0ad4baf10fe5d0cc8f34, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -6283153048167551309, guid: db40239bf9af0ad4baf10fe5d0cc8f34, type: 3}
+    - m_Name: centurion_armor
+      m_Hash: 69274587
+      m_Sprite: {fileID: 5864600607521554510, guid: a41771c915de7134187830b7a27e86fc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 5864600607521554510, guid: a41771c915de7134187830b7a27e86fc, type: 3}
+    - m_Name: chitin_armor
+      m_Hash: 507743586
+      m_Sprite: {fileID: 9153768047144159243, guid: e3f7517b077704b4e9dac9eb968866ff, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 9153768047144159243, guid: e3f7517b077704b4e9dac9eb968866ff, type: 3}
+    - m_Name: crossbowman_armor
+      m_Hash: 188295106
+      m_Sprite: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
+    - m_Name: leather_vest
+      m_Hash: 293561612
+      m_Sprite: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
+    - m_Name: robber_tunic
+      m_Hash: 995427309
+      m_Sprite: {fileID: -636966565100983912, guid: e50569c32757eb24a9ef8e542cc8a751, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -636966565100983912, guid: e50569c32757eb24a9ef8e542cc8a751, type: 3}
+    - m_Name: silk_vest
+      m_Hash: 668448935
+      m_Sprite: {fileID: 5515089880757137274, guid: 7db4e6cf01a690b489e37b62181bde3e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 5515089880757137274, guid: 7db4e6cf01a690b489e37b62181bde3e, type: 3}
+    - m_Name: sturdy_mail
+      m_Hash: 1045540666
+      m_Sprite: {fileID: -7395784375001335709, guid: bf789c69a4b33cf45b0d50d10b40f46e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -7395784375001335709, guid: bf789c69a4b33cf45b0d50d10b40f46e, type: 3}
+    - m_Name: wizard_robes
+      m_Hash: 1010513654
+      m_Sprite: {fileID: 7223744651301046594, guid: 64870c31d386edc4597a89791d93210b, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 7223744651301046594, guid: 64870c31d386edc4597a89791d93210b, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 21
+    m_EntryOverrideCount: 29
   - m_Name: Waist
     m_Hash: 469179167
     m_CategoryList: []
@@ -587,8 +672,33 @@ MonoBehaviour:
       m_Sprite: {fileID: -5218937011982205497, guid: da550a01c2062be4e85c0c23d0d0ceaa, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -5218937011982205497, guid: da550a01c2062be4e85c0c23d0d0ceaa, type: 3}
+    - m_Name: archer_boots
+      m_Hash: 742430491
+      m_Sprite: {fileID: -6269470990441036623, guid: 3b91aac7b7954c34da2c6205f5f4db21, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -6269470990441036623, guid: 3b91aac7b7954c34da2c6205f5f4db21, type: 3}
+    - m_Name: burglars_shoes
+      m_Hash: 911114478
+      m_Sprite: {fileID: 4079750029381116641, guid: e7a66b9dc4c35b2498f199dd6ae71078, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 4079750029381116641, guid: e7a66b9dc4c35b2498f199dd6ae71078, type: 3}
+    - m_Name: leather_boots
+      m_Hash: 1036547959
+      m_Sprite: {fileID: 4186893549912090868, guid: 11104e2a8259f4f49bdce6afbb64b07f, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 4186893549912090868, guid: 11104e2a8259f4f49bdce6afbb64b07f, type: 3}
+    - m_Name: mage_booties
+      m_Hash: 965713958
+      m_Sprite: {fileID: -1269520818268046817, guid: fcf1b9b0cd2451e44a9f94a35afc1f52, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1269520818268046817, guid: fcf1b9b0cd2451e44a9f94a35afc1f52, type: 3}
+    - m_Name: sabatons
+      m_Hash: 519447454
+      m_Sprite: {fileID: 2670386839658908173, guid: 0a86aa5bc7d5d0f419025324a542ede1, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 2670386839658908173, guid: 0a86aa5bc7d5d0f419025324a542ede1, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 21
+    m_EntryOverrideCount: 26
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639097117238865070
+  m_ModificationHash: 639097364865443410
   m_Version: 1
