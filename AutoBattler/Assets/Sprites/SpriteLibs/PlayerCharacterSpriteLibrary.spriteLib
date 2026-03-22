@@ -82,8 +82,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 21300000, guid: 5d4884a34134be44380c2544b03c6e24, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: 5d4884a34134be44380c2544b03c6e24, type: 3}
-    - m_Name: leather_helmet
-      m_Hash: 1023921985
+    - m_Name: leather_helmet_bad
+      m_Hash: 210409426
       m_Sprite: {fileID: 21300000, guid: 6efe4d533e7ae3e44b2f01b4ec8f0ddd, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 21300000, guid: 6efe4d533e7ae3e44b2f01b4ec8f0ddd, type: 3}
@@ -147,8 +147,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 7594254218987574972, guid: 40100ab37b19e134fac380d5c11b7835, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 7594254218987574972, guid: 40100ab37b19e134fac380d5c11b7835, type: 3}
-    - m_Name: samurai_helmet
-      m_Hash: 95277660
+    - m_Name: leather_helmet_1
+      m_Hash: 261967676
       m_Sprite: {fileID: -3543878449047472080, guid: 438a08c6e7da5dd47aa1a3c02fa42670, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -3543878449047472080, guid: 438a08c6e7da5dd47aa1a3c02fa42670, type: 3}
@@ -531,8 +531,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 9153768047144159243, guid: e3f7517b077704b4e9dac9eb968866ff, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 9153768047144159243, guid: e3f7517b077704b4e9dac9eb968866ff, type: 3}
-    - m_Name: crossbowman_armor
-      m_Hash: 188295106
+    - m_Name: crossbowman_vest
+      m_Hash: 494735876
       m_Sprite: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 412995922917565858, guid: 9df3b54401c4b6247a592f683106d830, type: 3}
@@ -695,5 +695,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 26
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639097375545625930
+  m_ModificationHash: 639097392913872630
   m_Version: 1

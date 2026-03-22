@@ -229,7 +229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
   m_CategoryHash: 1.1003433e-15
-  m_labelHash: 1.7374993e-34
+  m_labelHash: 2.275433e-19
   m_SpriteKey: 0
   m_SpriteHash: 561592252
 --- !u!114 &6519550642866192633
@@ -523,7 +523,7 @@ Transform:
   m_GameObject: {fileID: 901820619359589602}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0669, y: 3.7, z: 0}
+  m_LocalPosition: {x: -0.0669, y: 4.71, z: 0}
   m_LocalScale: {x: 2, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

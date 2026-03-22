@@ -19,9 +19,9 @@ MonoBehaviour:
   startingItemIDs:
   - wooden_staff
   - healing_potion
-  - leather_helmet
-  - leather_armor
-  - leather_boots
+  - wizard_hat
+  - wizard_robes
+  - mage_booties
   maxHealth: 100
   speed: 10
   strength: 5

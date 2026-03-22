@@ -18,9 +18,9 @@ MonoBehaviour:
   description: Pew Pew
   startingItemIDs:
   - basic_bow
-  - leather_armor
+  - crossbowman_vest
   - leather_boots
-  - red_helmet
+  - feathered_cap
   - healing_potion
   maxHealth: 100
   speed: 10

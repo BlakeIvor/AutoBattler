@@ -18,8 +18,8 @@ MonoBehaviour:
   description: Me big strong
   startingItemIDs:
   - basic_sword
-  - leather_boots
-  - leather_armor
+  - sabatons
+  - sturdy_mail
   - iron_helmet
   - healing_potion
   maxHealth: 100
