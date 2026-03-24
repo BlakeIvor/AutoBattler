@@ -21,7 +21,7 @@ MonoBehaviour:
   damageMultiplier: 1
   bonusDamage: 0
   isAOE: 1
-  aoeDamagePercent: 0.8
+  aoeDamagePercent: 0.1
   includeMainTargetInAOE: 0
   hitEffect: {fileID: 0}
   aoeEffect: {fileID: 0}

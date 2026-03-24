@@ -17,17 +17,17 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: -6203341496701646844, guid: 8a93d02ef1998d74d8823a94f3610c31, type: 3}
   description: Perfect for turned backs
-  effectValue: 10
+  effectValue: 0
   strengthMultiplier: 1
   intelligenceMultiplier: 1
   focusMultiplier: 1
-  dexterityMultiplier: 5
+  dexterityMultiplier: 6
   healthBonus: 0
   speedBonus: 0
   strengthBonus: 0
   intelligenceBonus: 0
   focusBonus: 0
-  dexterityBonus: 10
+  dexterityBonus: 2
   bulkBonus: 0
   mitigationPercent: 0
   cooldown: 1

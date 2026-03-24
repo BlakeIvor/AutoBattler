@@ -21,7 +21,7 @@ MonoBehaviour:
   strengthMultiplier: 2
   intelligenceMultiplier: 1
   focusMultiplier: 1
-  dexterityMultiplier: 2
+  dexterityMultiplier: 1
   healthBonus: 0
   speedBonus: 0
   strengthBonus: 0
