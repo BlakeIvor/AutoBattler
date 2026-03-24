@@ -28,7 +28,7 @@ MonoBehaviour:
   intelligenceBonus: 0
   focusBonus: 0
   dexterityBonus: 3
-  bulkBonus: 25
+  bulkBonus: 20
   mitigationPercent: 0
   cooldown: 0
   weaponEffects: []

@@ -23,12 +23,12 @@ MonoBehaviour:
   focusMultiplier: 0
   dexterityMultiplier: 0
   healthBonus: 0
-  speedBonus: 0
-  strengthBonus: 0
+  speedBonus: 5
+  strengthBonus: 7
   intelligenceBonus: 0
   focusBonus: 0
   dexterityBonus: 0
-  bulkBonus: 15
+  bulkBonus: 10
   mitigationPercent: 0
   cooldown: 0
   weaponEffects: []

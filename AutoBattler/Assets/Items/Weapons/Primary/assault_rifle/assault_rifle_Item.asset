@@ -17,7 +17,7 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: 8333481726314500824, guid: da13c43624a1a894ca337704163db775, type: 3}
   description: A Crossbow with modular effects
-  effectValue: 80
+  effectValue: 0
   strengthMultiplier: 1
   intelligenceMultiplier: 1
   focusMultiplier: 4

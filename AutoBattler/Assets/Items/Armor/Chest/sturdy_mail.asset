@@ -24,11 +24,11 @@ MonoBehaviour:
   dexterityMultiplier: 0
   healthBonus: 0
   speedBonus: 0
-  strengthBonus: 5
+  strengthBonus: 3
   intelligenceBonus: 0
   focusBonus: 0
   dexterityBonus: 0
-  bulkBonus: 30
+  bulkBonus: 25
   mitigationPercent: 0
   cooldown: 0
   weaponEffects: []

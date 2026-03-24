@@ -17,15 +17,15 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: 8195387207496859836, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
   description: A basic bow
-  effectValue: 100
+  effectValue: 0
   strengthMultiplier: 1
   intelligenceMultiplier: 1
   focusMultiplier: 2
-  dexterityMultiplier: 2
+  dexterityMultiplier: 1
   healthBonus: 0
   speedBonus: 0
-  strengthBonus: 1
-  intelligenceBonus: 3
+  strengthBonus: 0
+  intelligenceBonus: 0
   focusBonus: 0
   dexterityBonus: 0
   bulkBonus: 0
