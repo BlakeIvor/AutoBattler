@@ -674,7 +674,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 9f843f116a3577d499942c8dbdbc0172, type: 3}
+  m_Sprite: {fileID: -3543878449047472080, guid: 438a08c6e7da5dd47aa1a3c02fa42670, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -699,7 +699,7 @@ MonoBehaviour:
   m_CategoryHash: 0.032939494
   m_labelHash: 1.758158e-17
   m_SpriteKey: 0
-  m_SpriteHash: 421947793
+  m_SpriteHash: 862100536
 --- !u!114 &818405356069156717
 MonoBehaviour:
   m_ObjectHideFlags: 0

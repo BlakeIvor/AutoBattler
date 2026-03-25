@@ -147,8 +147,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 7594254218987574972, guid: 40100ab37b19e134fac380d5c11b7835, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 7594254218987574972, guid: 40100ab37b19e134fac380d5c11b7835, type: 3}
-    - m_Name: leather_helmet_1
-      m_Hash: 261967676
+    - m_Name: samurai_mask
+      m_Hash: 793845457
       m_Sprite: {fileID: -3543878449047472080, guid: 438a08c6e7da5dd47aa1a3c02fa42670, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -3543878449047472080, guid: 438a08c6e7da5dd47aa1a3c02fa42670, type: 3}
@@ -791,5 +791,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 10
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639099838032181532
+  m_ModificationHash: 639099869936727491
   m_Version: 1
