@@ -25,7 +25,7 @@ MonoBehaviour:
   healthBonus: 0
   speedBonus: 0
   strengthBonus: 0
-  intelligenceBonus: 5
+  intelligenceBonus: 8
   focusBonus: 0
   dexterityBonus: 0
   bulkBonus: 15

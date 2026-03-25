@@ -17,14 +17,14 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: -789191055674271723, guid: c09d3c27d0b326b4c8282a14364ba1a9, type: 3}
   description: A hefty blade
-  effectValue: 5
-  strengthMultiplier: 5
+  effectValue: 0
+  strengthMultiplier: 3
   intelligenceMultiplier: 1
   focusMultiplier: 1
   dexterityMultiplier: 1
   healthBonus: 0
   speedBonus: 0
-  strengthBonus: 10
+  strengthBonus: 3
   intelligenceBonus: 0
   focusBonus: 0
   dexterityBonus: 0

@@ -252,8 +252,48 @@ MonoBehaviour:
       m_Sprite: {fileID: 965480760818029395, guid: 68d0f2a3d1280704584346232961748c, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 965480760818029395, guid: 68d0f2a3d1280704584346232961748c, type: 3}
+    - m_Name: basic_sabre
+      m_Hash: 175948309
+      m_Sprite: {fileID: 994097724485975595, guid: 1e9969b0f86546e42afe08e197d26fbd, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 994097724485975595, guid: 1e9969b0f86546e42afe08e197d26fbd, type: 3}
+    - m_Name: bent_wand
+      m_Hash: 867363196
+      m_Sprite: {fileID: 8171155866500524840, guid: 87756a7ed27aa4345827cefcb4e7158e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8171155866500524840, guid: 87756a7ed27aa4345827cefcb4e7158e, type: 3}
+    - m_Name: blowtorch_staff
+      m_Hash: 234422313
+      m_Sprite: {fileID: -7460316134398251775, guid: 924e1a2298367f34bad8c851c51da356, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -7460316134398251775, guid: 924e1a2298367f34bad8c851c51da356, type: 3}
+    - m_Name: broadsword
+      m_Hash: 57007984
+      m_Sprite: {fileID: -789191055674271723, guid: c09d3c27d0b326b4c8282a14364ba1a9, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -789191055674271723, guid: c09d3c27d0b326b4c8282a14364ba1a9, type: 3}
+    - m_Name: crossbow_item
+      m_Hash: 508250279
+      m_Sprite: {fileID: 7622330172974893713, guid: 8223acff263e5f4499bae9e6148fbd86, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 7622330172974893713, guid: 8223acff263e5f4499bae9e6148fbd86, type: 3}
+    - m_Name: hefty_sling
+      m_Hash: 356110818
+      m_Sprite: {fileID: 175690175845089975, guid: 2540c00b2e4985444ad9e6d424a628f6, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 175690175845089975, guid: 2540c00b2e4985444ad9e6d424a628f6, type: 3}
+    - m_Name: Simple_Club
+      m_Hash: 832666146
+      m_Sprite: {fileID: -2681248987312602884, guid: e0d51ec5722293743b1f38a721d67aef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -2681248987312602884, guid: e0d51ec5722293743b1f38a721d67aef, type: 3}
+    - m_Name: stabber_Item
+      m_Hash: 63837982
+      m_Sprite: {fileID: -6203341496701646844, guid: 8a93d02ef1998d74d8823a94f3610c31, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -6203341496701646844, guid: 8a93d02ef1998d74d8823a94f3610c31, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 14
   - m_Name: SecondaryWeapon
     m_Hash: 819504564
     m_CategoryList: []
@@ -695,5 +735,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 26
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639097392913872630
+  m_ModificationHash: 639099680184283800
   m_Version: 1

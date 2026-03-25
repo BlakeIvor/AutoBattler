@@ -22,7 +22,7 @@ MonoBehaviour:
   customAnimationTrigger: Attack_Swing1
   animationDuration: 1
   interruptOtherAnimations: 1
-  previewTrigger: 
+  previewTrigger: Attack_Swing1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,8 +66,8 @@ MonoBehaviour:
   conditionValue: 0
   damageMultiplier: 1
   bonusDamage: 0
-  isAOE: 0
-  aoeDamagePercent: 0.8
+  isAOE: 1
+  aoeDamagePercent: 1
   includeMainTargetInAOE: 0
   hitEffect: {fileID: 0}
   aoeEffect: {fileID: 0}

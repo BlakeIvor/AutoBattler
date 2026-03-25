@@ -21,6 +21,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8906181679601589262, guid: bcfe6070e4577704a9e619bc27270aae, type: 3}
   projectileCount: 1
   spreadAngle: 0
+  projectileDelay: 0.05
   spawnOffset: {x: 0, y: 0, z: 0.3}
   speed: 15
   lifetime: 5
@@ -74,3 +75,4 @@ MonoBehaviour:
   customAnimationTrigger: 
   animationDuration: 1
   interruptOtherAnimations: 1
+  previewTrigger: Attack_RPG1
