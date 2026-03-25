@@ -310,8 +310,8 @@ MonoBehaviour:
   rearForearmResolver: {fileID: 0}
   rearFootResolver: {fileID: 0}
   helmetResolver: {fileID: 4651991682683842760}
-  waistResolver: {fileID: 0}
-  bootsResolver: {fileID: 0}
+  waistResolver: {fileID: 3937057350938290614}
+  bootsResolver: {fileID: 1078853749503776366}
   primaryWeaponResolver: {fileID: 8033349400440063348}
   secondaryWeaponResolver: {fileID: 0}
   updateEveryFrame: 0
