@@ -68,8 +68,8 @@ MonoBehaviour:
   priority: 0
   condition: 0
   conditionValue: 0
-  animationVariation: Swing1
-  customAnimationTrigger: Attack_Swing1
+  animationVariation: Slash
+  customAnimationTrigger: 
   animationDuration: 1
   interruptOtherAnimations: 1
-  previewTrigger: Attack_Swing1
+  previewTrigger: Attack_Slash

@@ -46,10 +46,10 @@ MonoBehaviour:
   condition: 0
   conditionValue: 0
   animationVariation: Bow_Draw
-  customAnimationTrigger: Attack_Swing1
+  customAnimationTrigger: 
   animationDuration: 1
   interruptOtherAnimations: 1
-  previewTrigger: Attack_Swing1
+  previewTrigger: Attack_Bow_Draw
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
