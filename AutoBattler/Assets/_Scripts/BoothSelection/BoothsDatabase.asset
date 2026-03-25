@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: BoothsDatabase
   m_EditorClassIdentifier: Assembly-CSharp::BoothsDatabase
   booths:
-  - boothName: ExampleBooth
-    description: This is a game about confronting your fears of waiting in lines
-    boothImage: {fileID: 713582625708101248, guid: fa97e26f0ce377d48b9d1e3e5450ea6f, type: 3}
-    gameplayImage: {fileID: 713582625708101248, guid: fa97e26f0ce377d48b9d1e3e5450ea6f, type: 3}
+  - boothName: Booth Heroes
+    description: Changing your convention experience
+    boothImage: {fileID: 6824823395353093947, guid: d60834f5c9f034489b58221caaa7239d, type: 3}
+    gameplayImage: {fileID: 6824823395353093947, guid: d60834f5c9f034489b58221caaa7239d, type: 3}
     previewVideo: {fileID: 0}
     encounters:
     - {fileID: 11400000, guid: 9263e0881962ea241b992bf2d2162895, type: 2}
