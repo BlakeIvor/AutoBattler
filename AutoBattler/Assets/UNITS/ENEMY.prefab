@@ -592,14 +592,14 @@ MonoBehaviour:
   isEnemy: 1
   icon: {fileID: 3067605843849061347, guid: 13d98acad9d025d4fb90193a4bbcb793, type: 3}
   equipment:
-    useDirectReferences: 0
+    useDirectReferences: 1
     helmetID: 
     primaryWeaponID: 
     secondaryWeaponID: 
     armorID: 
     bootsID: 
     helmetData: {fileID: 0}
-    primaryWeaponData: {fileID: 0}
+    primaryWeaponData: {fileID: 11400000, guid: b2041f3b6606a4a13a82f6a4c47b4608, type: 2}
     secondaryWeaponData: {fileID: 0}
     armorData: {fileID: 0}
     bootsData: {fileID: 0}
@@ -612,7 +612,7 @@ MonoBehaviour:
   speed: 10
   baseSpeed: 10
   strength: 5
-  baseStrength: 5
+  baseStrength: 10
   intelligence: 5
   baseIntelligence: 5
   focus: 5

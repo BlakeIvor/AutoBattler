@@ -17,8 +17,8 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: -7469883657793320062, guid: 3ad30568edc9dba4193e291f635d5253, type: 3}
   description: Enemy orb attack
-  effectValue: 10
-  strengthMultiplier: 0
+  effectValue: 0
+  strengthMultiplier: 1
   intelligenceMultiplier: 0
   focusMultiplier: 0
   dexterityMultiplier: 0

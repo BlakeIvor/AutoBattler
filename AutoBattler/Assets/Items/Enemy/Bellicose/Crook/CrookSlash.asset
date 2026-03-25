@@ -17,8 +17,8 @@ MonoBehaviour:
   itemType: 4
   icon: {fileID: -422665221596881645, guid: b6725f928f797c345badc28369990acd, type: 3}
   description: 
-  effectValue: 40
-  strengthMultiplier: 4
+  effectValue: 0
+  strengthMultiplier: 3
   intelligenceMultiplier: 1
   focusMultiplier: 1
   dexterityMultiplier: 1

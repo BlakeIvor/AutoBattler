@@ -1,0 +1,1664 @@
+fileFormatVersion: 2
+guid: 1ed3f80ae7bf54e46b6db046079e02fd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4297426255536930160
+    second: clear instructions_0
+  - first:
+      213: -5971154916524240629
+    second: clear instructions_1
+  - first:
+      213: 1754304398163716109
+    second: clear instructions_2
+  - first:
+      213: 4407080837764963807
+    second: clear instructions_3
+  - first:
+      213: 4172452975520530
+    second: clear instructions_4
+  - first:
+      213: 784986711724768634
+    second: clear instructions_5
+  - first:
+      213: -3554838730985267417
+    second: clear instructions_6
+  - first:
+      213: -3318233777879415004
+    second: clear instructions_7
+  - first:
+      213: 466432650869413352
+    second: clear instructions_8
+  - first:
+      213: 646017246442397409
+    second: clear instructions_9
+  - first:
+      213: 5702772801166128657
+    second: clear instructions_10
+  - first:
+      213: -3190965691967268870
+    second: clear instructions_11
+  - first:
+      213: -3900987516133013404
+    second: clear instructions_12
+  - first:
+      213: -2939056161216632974
+    second: clear instructions_13
+  - first:
+      213: -4768053312349194645
+    second: clear instructions_14
+  - first:
+      213: 4320342759039586257
+    second: clear instructions_15
+  - first:
+      213: 3826751822114443834
+    second: clear instructions_16
+  - first:
+      213: 71824599215169173
+    second: clear instructions_17
+  - first:
+      213: 4311899065551546173
+    second: clear instructions_18
+  - first:
+      213: 4068768540594849544
+    second: clear instructions_19
+  - first:
+      213: -4202580090202525518
+    second: clear instructions_20
+  - first:
+      213: 8398313357837973167
+    second: clear instructions_21
+  - first:
+      213: 6391403063451426566
+    second: clear instructions_22
+  - first:
+      213: 931672931633133627
+    second: clear instructions_23
+  - first:
+      213: 5305675913224265450
+    second: clear instructions_24
+  - first:
+      213: -3969310643840913141
+    second: clear instructions_25
+  - first:
+      213: 8931494303508479121
+    second: clear instructions_26
+  - first:
+      213: 8857927139099592312
+    second: clear instructions_27
+  - first:
+      213: 3346630891673131647
+    second: clear instructions_28
+  - first:
+      213: 7143248152633890639
+    second: clear instructions_29
+  - first:
+      213: 3253138492138814708
+    second: clear instructions_30
+  - first:
+      213: -3891713449285100719
+    second: clear instructions_31
+  - first:
+      213: -203689422453566184
+    second: clear instructions_32
+  - first:
+      213: -8326573032220104634
+    second: clear instructions_33
+  - first:
+      213: 9158620161584433723
+    second: clear instructions_34
+  - first:
+      213: 5526890193562037355
+    second: clear instructions_35
+  - first:
+      213: 1533237596436317563
+    second: clear instructions_36
+  - first:
+      213: 3522168082958424268
+    second: clear instructions_37
+  - first:
+      213: -2218880993311729900
+    second: clear instructions_38
+  - first:
+      213: 119700393332761343
+    second: clear instructions_39
+  - first:
+      213: 8718252219812323687
+    second: clear instructions_40
+  - first:
+      213: 8946451333289950237
+    second: clear instructions_41
+  - first:
+      213: -2344414425652856296
+    second: clear instructions_42
+  - first:
+      213: -2067534378364976573
+    second: clear instructions_43
+  - first:
+      213: 3828434043265909834
+    second: clear instructions_44
+  - first:
+      213: -5009902227388466182
+    second: clear instructions_45
+  - first:
+      213: -2367833397299237508
+    second: clear instructions_46
+  - first:
+      213: -513029673846745515
+    second: clear instructions_47
+  - first:
+      213: 8157623730457831328
+    second: clear instructions_48
+  - first:
+      213: -3884259705829945682
+    second: clear instructions_49
+  - first:
+      213: -7684514615992427072
+    second: clear instructions_50
+  - first:
+      213: -4392325132648695962
+    second: clear instructions_51
+  - first:
+      213: -4023676247711428553
+    second: clear instructions_52
+  - first:
+      213: -742425989497546583
+    second: clear instructions_53
+  - first:
+      213: 5460987022477254811
+    second: clear instructions_54
+  - first:
+      213: 5223001365233155669
+    second: clear instructions_55
+  - first:
+      213: 8769099169131250085
+    second: clear instructions_56
+  - first:
+      213: 4502600469899286685
+    second: clear instructions_57
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: clear instructions_0
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 492
+        width: 105
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092c84ed6997c54c0800000000000000
+      internalID: -4297426255536930160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_1
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 499
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01debd6d32322da0800000000000000
+      internalID: -5971154916524240629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_2
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 498
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0824703e8a885810800000000000000
+      internalID: 1754304398163716109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_3
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 499
+        width: 8
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd59671ca8192d30800000000000000
+      internalID: 4407080837764963807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_4
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 498
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ba279e2d2de0000800000000000000
+      internalID: 4172452975520530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_5
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 485
+        width: 332
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7db1c95145d4ea00800000000000000
+      internalID: 784986711724768634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_6
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 416
+        width: 114
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f92dd220daaaec0800000000000000
+      internalID: -3554838730985267417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_7
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 393
+        width: 15
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4278bc3b5f343f1d0800000000000000
+      internalID: -3318233777879415004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_8
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 420
+        width: 39
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e517b2560a197600800000000000000
+      internalID: 466432650869413352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_9
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 420
+        width: 34
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee99fc434d17f800800000000000000
+      internalID: 646017246442397409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_10
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 442
+        width: 28
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1163448e5a1542f40800000000000000
+      internalID: 5702772801166128657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_11
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 419
+        width: 95
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af715df0c9967b3d0800000000000000
+      internalID: -3190965691967268870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_12
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 393
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46888abb588ecd9c0800000000000000
+      internalID: -3900987516133013404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_13
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 392
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27762cf3eff5637d0800000000000000
+      internalID: -2939056161216632974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_14
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 393
+        width: 31
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b663d4f46c874ddb0800000000000000
+      internalID: -4768053312349194645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_15
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 386
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df4c7469d0f4fb30800000000000000
+      internalID: 4320342759039586257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_16
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 392
+        width: 41
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32d5b8d18a5b1530800000000000000
+      internalID: 3826751822114443834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_17
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 393
+        width: 8
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59eda5aa71c2ff000800000000000000
+      internalID: 71824599215169173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_18
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 392
+        width: 49
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37e98dca51f6db30800000000000000
+      internalID: 4311899065551546173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_19
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 392
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807c07f2e6b277830800000000000000
+      internalID: 4068768540594849544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_20
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 393
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b079579caf6da5c0800000000000000
+      internalID: -4202580090202525518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_21
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 348
+        width: 72
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6b956b08dcc8470800000000000000
+      internalID: 8398313357837973167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_22
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 154
+        width: 124
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f9d5d1933d2b850800000000000000
+      internalID: 6391403063451426566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_23
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 356
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b38f6d85897fdec00800000000000000
+      internalID: 931672931633133627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_24
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 356
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee1415e12c81a940800000000000000
+      internalID: 5305675913224265450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_25
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 355
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b017faeeffc2ae8c0800000000000000
+      internalID: -3969310643840913141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_26
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 356
+        width: 9
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c3c0a7fba03fb70800000000000000
+      internalID: 8931494303508479121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_27
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 355
+        width: 50
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 876c25c3dcdadea70800000000000000
+      internalID: 8857927139099592312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_28
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 355
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a9684901f917e20800000000000000
+      internalID: 3346630891673131647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_29
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 356
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f475538295ae12360800000000000000
+      internalID: 7143248152633890639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_30
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 356
+        width: 103
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fc75150938752d20800000000000000
+      internalID: 3253138492138814708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_31
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 294
+        width: 258
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15b50cfac3bddf9c0800000000000000
+      internalID: -3891713449285100719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_32
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 302
+        width: 173
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815962aac895c2df0800000000000000
+      internalID: -203689422453566184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_33
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 300
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6486c2a71f1127c80800000000000000
+      internalID: -8326573032220104634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_34
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 306
+        width: 62
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3a88f33384f91f70800000000000000
+      internalID: 9158620161584433723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_35
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 307
+        width: 8
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ceadb295573bc40800000000000000
+      internalID: 5526890193562037355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_36
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 306
+        width: 36
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b754cd37877274510800000000000000
+      internalID: 1533237596436317563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_37
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 257
+        width: 22
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc894ffc53141e030800000000000000
+      internalID: 3522168082958424268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_38
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 257
+        width: 24
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417d9c22e73f431e0800000000000000
+      internalID: -2218880993311729900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_39
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 257
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff2e210afd249a100800000000000000
+      internalID: 119700393332761343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_40
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 256
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761ac20e3347df870800000000000000
+      internalID: 8718252219812323687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_41
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 249
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c3119561e282c70800000000000000
+      internalID: 8946451333289950237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_42
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 164
+        width: 343
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81af8a84087f67fd0800000000000000
+      internalID: -2344414425652856296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_43
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 215
+        width: 37
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 342c5a8ef64ae43e0800000000000000
+      internalID: -2067534378364976573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_44
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 214
+        width: 43
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4480ea7a74512530800000000000000
+      internalID: 3828434043265909834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_45
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 207
+        width: 21
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb7211c770497ab0800000000000000
+      internalID: -5009902227388466182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_46
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 214
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d2caa0214c32fd0800000000000000
+      internalID: -2367833397299237508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_47
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 215
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5565123da3a51e8f0800000000000000
+      internalID: -513029673846745515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_48
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 37
+        width: 114
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a76c39df83b53170800000000000000
+      internalID: 8157623730457831328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_49
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 35
+        width: 187
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae84a29066581ac0800000000000000
+      internalID: -3884259705829945682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_50
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 91
+        width: 78
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd597acbae1b5590800000000000000
+      internalID: -7684514615992427072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_51
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 92
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667347a30935b03c0800000000000000
+      internalID: -4392325132648695962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_52
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 91
+        width: 20
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 730dbf365c70928c0800000000000000
+      internalID: -4023676247711428553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_53
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 91
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a81bfffe7f52b5f0800000000000000
+      internalID: -742425989497546583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_54
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 85
+        width: 33
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9066cd63c259cb40800000000000000
+      internalID: 5460987022477254811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_55
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 52
+        width: 69
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e3a1ca114db7840800000000000000
+      internalID: 5223001365233155669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_56
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 46
+        width: 39
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1cd30db3912b970800000000000000
+      internalID: 8769099169131250085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear instructions_57
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 53
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d989ad585437c7e30800000000000000
+      internalID: 4502600469899286685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      clear instructions_0: -4297426255536930160
+      clear instructions_1: -5971154916524240629
+      clear instructions_10: 5702772801166128657
+      clear instructions_11: -3190965691967268870
+      clear instructions_12: -3900987516133013404
+      clear instructions_13: -2939056161216632974
+      clear instructions_14: -4768053312349194645
+      clear instructions_15: 4320342759039586257
+      clear instructions_16: 3826751822114443834
+      clear instructions_17: 71824599215169173
+      clear instructions_18: 4311899065551546173
+      clear instructions_19: 4068768540594849544
+      clear instructions_2: 1754304398163716109
+      clear instructions_20: -4202580090202525518
+      clear instructions_21: 8398313357837973167
+      clear instructions_22: 6391403063451426566
+      clear instructions_23: 931672931633133627
+      clear instructions_24: 5305675913224265450
+      clear instructions_25: -3969310643840913141
+      clear instructions_26: 8931494303508479121
+      clear instructions_27: 8857927139099592312
+      clear instructions_28: 3346630891673131647
+      clear instructions_29: 7143248152633890639
+      clear instructions_3: 4407080837764963807
+      clear instructions_30: 3253138492138814708
+      clear instructions_31: -3891713449285100719
+      clear instructions_32: -203689422453566184
+      clear instructions_33: -8326573032220104634
+      clear instructions_34: 9158620161584433723
+      clear instructions_35: 5526890193562037355
+      clear instructions_36: 1533237596436317563
+      clear instructions_37: 3522168082958424268
+      clear instructions_38: -2218880993311729900
+      clear instructions_39: 119700393332761343
+      clear instructions_4: 4172452975520530
+      clear instructions_40: 8718252219812323687
+      clear instructions_41: 8946451333289950237
+      clear instructions_42: -2344414425652856296
+      clear instructions_43: -2067534378364976573
+      clear instructions_44: 3828434043265909834
+      clear instructions_45: -5009902227388466182
+      clear instructions_46: -2367833397299237508
+      clear instructions_47: -513029673846745515
+      clear instructions_48: 8157623730457831328
+      clear instructions_49: -3884259705829945682
+      clear instructions_5: 784986711724768634
+      clear instructions_50: -7684514615992427072
+      clear instructions_51: -4392325132648695962
+      clear instructions_52: -4023676247711428553
+      clear instructions_53: -742425989497546583
+      clear instructions_54: 5460987022477254811
+      clear instructions_55: 5223001365233155669
+      clear instructions_56: 8769099169131250085
+      clear instructions_57: 4502600469899286685
+      clear instructions_6: -3554838730985267417
+      clear instructions_7: -3318233777879415004
+      clear instructions_8: 466432650869413352
+      clear instructions_9: 646017246442397409
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
