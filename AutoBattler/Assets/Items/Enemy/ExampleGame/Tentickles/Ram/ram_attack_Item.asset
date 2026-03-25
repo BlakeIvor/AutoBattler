@@ -18,10 +18,10 @@ MonoBehaviour:
   icon: {fileID: -7443756053782179069, guid: bc3961b3336e64cc8b74c72e5d2d7776, type: 3}
   description: "Ram attack for Tentickles\n "
   effectValue: 0
-  strengthMultiplier: 3
-  intelligenceMultiplier: 0
-  focusMultiplier: 0
-  dexterityMultiplier: 0
+  strengthMultiplier: 1
+  intelligenceMultiplier: 1
+  focusMultiplier: 1
+  dexterityMultiplier: 1
   healthBonus: 0
   speedBonus: 0
   strengthBonus: 0

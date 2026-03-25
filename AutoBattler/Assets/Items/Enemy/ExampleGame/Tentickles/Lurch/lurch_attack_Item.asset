@@ -18,7 +18,7 @@ MonoBehaviour:
   icon: {fileID: -7443756053782179069, guid: bc3961b3336e64cc8b74c72e5d2d7776, type: 3}
   description: "Lurch attack for Tentickles\n "
   effectValue: 0
-  strengthMultiplier: 5
+  strengthMultiplier: 1
   intelligenceMultiplier: 1
   focusMultiplier: 1
   dexterityMultiplier: 1

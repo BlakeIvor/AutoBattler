@@ -610,9 +610,9 @@ MonoBehaviour:
   baseMaxHealth: 100
   speed: 10
   baseSpeed: 10
-  strength: 5
-  baseStrength: 5
-  intelligence: 5
+  strength: 40
+  baseStrength: 40
+  intelligence: 40
   baseIntelligence: 5
   focus: 5
   baseFocus: 5

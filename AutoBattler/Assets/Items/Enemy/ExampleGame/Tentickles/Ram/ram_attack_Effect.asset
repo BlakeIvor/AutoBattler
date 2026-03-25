@@ -65,7 +65,7 @@ MonoBehaviour:
   priority: 20
   condition: 0
   conditionValue: 0
-  damageMultiplier: 1
+  damageMultiplier: 2
   bonusDamage: 0
   isAOE: 0
   aoeDamagePercent: 0.8
