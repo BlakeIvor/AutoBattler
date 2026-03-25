@@ -331,7 +331,7 @@ MonoBehaviour:
   actorName: Actor
   isPlayer: 1
   isEnemy: 0
-  icon: {fileID: 6814509295287805776, guid: d7668b8b08957744dac64969966f4bda, type: 3}
+  icon: {fileID: -4045754349387262653, guid: ca070d2347f83724b82069b8996beed9, type: 3}
   equipment:
     useDirectReferences: 0
     helmetID: 
@@ -482,7 +482,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
   m_CategoryHash: 4.088025e-22
-  m_labelHash: 2.7368721e-12
+  m_labelHash: 1.538235e-34
   m_SpriteKey: 0
   m_SpriteHash: 171223862
 --- !u!114 &556471086681821352
