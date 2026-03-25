@@ -520,4 +520,56 @@ public class BoothSelectionTab : MonoBehaviour
             }
         }
     }
+
+    /// <summary>
+    /// Refresh the booth list UI and select the booth with the given name if present.
+    /// Safe to call after unlocking to ensure the UI reflects the new state.
+    /// </summary>
+    public void RefreshAndSelectBooth(string boothName)
+    {
+        if (string.IsNullOrEmpty(boothName)) return;
+
+        RefreshBoothList();
+
+        // Find spawned entry by name
+        string entryName = $"BoothListEntry_{boothName}";
+        foreach (var entry in spawnedListEntries)
+        {
+            if (entry == null) continue;
+            if (entry.name == entryName)
+            {
+                // Find BoothData from database
+                var db = boothSelection != null ? boothSelection.GetBoothsDatabase() : null;
+                BoothData booth = null;
+                if (db != null)
+                {
+                    var all = db.GetAllBooths();
+                    if (all != null)
+                    {
+                        foreach (var b in all)
+                        {
+                            if (b != null && b.boothName == boothName)
+                            {
+                                booth = b;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (booth != null)
+                {
+                    SelectBoothEntry(booth, entry);
+                }
+                else
+                {
+                    Debug.LogWarning($"RefreshAndSelectBooth: Booth data not found for {boothName}");
+                }
+
+                return;
+            }
+        }
+
+        Debug.LogWarning($"RefreshAndSelectBooth: UI entry not found for {boothName}");
+    }
 }

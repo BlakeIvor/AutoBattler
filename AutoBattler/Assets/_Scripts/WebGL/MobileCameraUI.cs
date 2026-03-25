@@ -101,7 +101,35 @@ public class MobileCameraUI : MonoBehaviour
                 {
                     bool unlocked = PlayerAccount.Instance.UnlockBoothByIndex(boothIndex);
                     if (unlocked)
+                    {
                         Debug.Log($"Unlocked booth at index {boothIndex} via QR (scanned {level}).");
+
+                        // Refresh BoothSelection UI if present
+                        var boothUI = FindObjectOfType<BoothSelectionTab>();
+                        if (boothUI != null)
+                        {
+                            // Attempt to get booth name from BoothSelection database
+                            var bs = FindFirstObjectByType<BoothSelection>();
+                            if (bs != null && bs.GetBoothsDatabase() != null)
+                            {
+                                var db = bs.GetBoothsDatabase();
+                                var booths = db.GetAllBooths();
+                                if (booths != null && boothIndex >= 0 && boothIndex < booths.Length)
+                                {
+                                    boothUI.RefreshAndSelectBooth(booths[boothIndex].boothName);
+                                }
+                                else
+                                {
+                                    // fallback: just refresh list
+                                    boothUI.RefreshBoothList();
+                                }
+                            }
+                            else
+                            {
+                                boothUI.RefreshBoothList();
+                            }
+                        }
+                    }
                     else
                         Debug.LogWarning($"QR scan indicated booth index {boothIndex} but unlock did not apply (maybe already unlocked or invalid).");
                 }
