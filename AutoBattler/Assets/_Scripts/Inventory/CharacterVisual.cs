@@ -32,6 +32,11 @@ public class CharacterVisual : MonoBehaviour
     public SpriteResolver rearForearmResolver;
     public SpriteResolver rearFootResolver;
     public SpriteResolver helmetResolver;
+    // New simplified leg resolvers
+    [Tooltip("Resolver used for waist/hip sprite when boots are equipped")]
+    public SpriteResolver waistResolver;
+    [Tooltip("Resolver used for boots sprite")]
+    public SpriteResolver bootsResolver;
     
     [Header("Weapon Sprite Resolvers")]
     [Tooltip("Assign SpriteResolver components for equipped weapons")]
@@ -241,26 +246,52 @@ public class CharacterVisual : MonoBehaviour
         int appliedCount = 0;
         int attemptedCount = 0;
         
-        // Apply sprite to each relevant body part using Sprite Library
-        foreach (var kvp in bodyPartResolvers)
+        // Special-case boots: set simplified leg resolvers (waist + boots) to the boots label
+        if (itemType == ItemTypes.Boots)
         {
-            BodyPartType bodyPart = kvp.Key;
-            SpriteResolver resolver = kvp.Value;
-            
-            if (resolver != null && ShouldApplyToBodyPart(itemType, bodyPart))
+            attemptedCount = 0;
+            appliedCount = 0;
+            if (waistResolver != null)
             {
                 attemptedCount++;
-                string category = bodyPart.ToString();
-                
-                if (SetSpriteResolverLabel(resolver, category, itemLabel))
-                {
+                if (SetSpriteResolverLabel(waistResolver, BodyPartType.FrontThigh.ToString(), itemLabel)) // use a category name for library lookup
                     appliedCount++;
-                }
                 else
+                    SetSpriteResolverToBase(waistResolver, BodyPartType.FrontThigh.ToString());
+            }
+
+            if (bootsResolver != null)
+            {
+                attemptedCount++;
+                if (SetSpriteResolverLabel(bootsResolver, BodyPartType.FrontFoot.ToString(), itemLabel))
+                    appliedCount++;
+                else
+                    SetSpriteResolverToBase(bootsResolver, BodyPartType.FrontFoot.ToString());
+            }
+        }
+        else
+        {
+            // Apply sprite to each relevant body part using Sprite Library
+            foreach (var kvp in bodyPartResolvers)
+            {
+                BodyPartType bodyPart = kvp.Key;
+                SpriteResolver resolver = kvp.Value;
+                
+                if (resolver != null && ShouldApplyToBodyPart(itemType, bodyPart))
                 {
-                    Debug.LogWarning($"[CharacterVisual] ? Failed to apply {category}:{itemLabel} - sprite not found in Sprite Library, falling back to base");
-                    // Fall back to base if equipment sprite doesn't exist
-                    SetSpriteResolverToBase(resolver, category);
+                    attemptedCount++;
+                    string category = bodyPart.ToString();
+                    
+                    if (SetSpriteResolverLabel(resolver, category, itemLabel))
+                    {
+                        appliedCount++;
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"[CharacterVisual] ? Failed to apply {category}:{itemLabel} - sprite not found in Sprite Library, falling back to base");
+                        // Fall back to base if equipment sprite doesn't exist
+                        SetSpriteResolverToBase(resolver, category);
+                    }
                 }
             }
         }
