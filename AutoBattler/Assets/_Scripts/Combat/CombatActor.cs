@@ -92,7 +92,8 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     
     [Header("Click Detection")]
     [Tooltip("Enable hover visual feedback when mouse is over this actor")]
-    public bool enableHoverFeedback = true;
+    // Hover feedback has been removed; keep the field for compatibility but default to false
+    public bool enableHoverFeedback = false;
     [Tooltip("Color tint when hovering over this actor")]
     public Color hoverTint = new Color(1f, 1f, 1f, 1.2f);
 
@@ -604,16 +605,8 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// </summary>
     private void OnMouseEnter()
     {
-        if (!isEnemy || !IsAlive || !enableHoverFeedback)
-            return;
-        
-        isHovered = true;
-        
-        // Apply hover tint to character sprite
-        if (characterSprite != null)
-        {
-            characterSprite.color = originalCharacterColor * hoverTint;
-        }
+        // Hover feedback removed - intentionally left blank.
+        return;
     }
 
     /// <summary>
@@ -621,16 +614,8 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     /// </summary>
     private void OnMouseExit()
     {
-        if (!isEnemy || !IsAlive || !enableHoverFeedback)
-            return;
-        
-        isHovered = false;
-        
-        // Restore original character color
-        if (characterSprite != null)
-        {
-            characterSprite.color = originalCharacterColor;
-        }
+        // Hover feedback removed - intentionally left blank.
+        return;
     }
     
     /// <summary>
