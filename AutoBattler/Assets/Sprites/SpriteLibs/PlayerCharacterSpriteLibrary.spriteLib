@@ -738,18 +738,18 @@ MonoBehaviour:
     m_Hash: 109054728
     m_CategoryList: []
     m_OverrideEntries:
-    - m_Name: FeetOutline 29_0
-      m_Hash: 1025440720
+    - m_Name: sabatons
+      m_Hash: 519447454
       m_Sprite: {fileID: -4128120942083143297, guid: d1f0cefd410618f4caa71406dff66886, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -4128120942083143297, guid: d1f0cefd410618f4caa71406dff66886, type: 3}
-    - m_Name: FeetOutline 30_0
-      m_Hash: 175351610
+    - m_Name: burglars_shoes
+      m_Hash: 911114478
       m_Sprite: {fileID: 4811021690839469581, guid: ba1e56f450aff9243a61eb0d56e819d1, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 4811021690839469581, guid: ba1e56f450aff9243a61eb0d56e819d1, type: 3}
-    - m_Name: FeetOutline 31_0
-      m_Hash: 196201741
+    - m_Name: archer_boots
+      m_Hash: 742430491
       m_Sprite: {fileID: 2864000274190138151, guid: 4cac6c614be488a48b2c8466f5dcdfdd, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 2864000274190138151, guid: 4cac6c614be488a48b2c8466f5dcdfdd, type: 3}
@@ -768,8 +768,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 4836971451579882038, guid: 837379f588c35e0429071c8baac24301, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 4836971451579882038, guid: 837379f588c35e0429071c8baac24301, type: 3}
-    - m_Name: FeetOutline 35_0
-      m_Hash: 213411281
+    - m_Name: mage_booties
+      m_Hash: 965713958
       m_Sprite: {fileID: 9078668739244725288, guid: ea6e4dee7d1ee83428c7c1728f4f8214, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 9078668739244725288, guid: ea6e4dee7d1ee83428c7c1728f4f8214, type: 3}
@@ -783,13 +783,13 @@ MonoBehaviour:
       m_Sprite: {fileID: 7143558349922654548, guid: 53e55d5f1f123fe4e90e12cfbd8437e9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 7143558349922654548, guid: 53e55d5f1f123fe4e90e12cfbd8437e9, type: 3}
-    - m_Name: FeetOutline 38_0
-      m_Hash: 73463426
+    - m_Name: leather_boots_Armor
+      m_Hash: 669915816
       m_Sprite: {fileID: -4379259027064055443, guid: 013bf77272db8244b987234184d25ebb, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -4379259027064055443, guid: 013bf77272db8244b987234184d25ebb, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 10
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639099838032181532
+  m_ModificationHash: 639099875891677320
   m_Version: 1

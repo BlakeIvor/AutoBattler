@@ -45,6 +45,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 596dd6bc37b548c4cbd869506661e388, type: 2}
   - {fileID: 11400000, guid: e58d3cac398353547824500cc0d2803d, type: 2}
   - {fileID: 11400000, guid: 3c693be932dfc7a4e88a301c45c2364a, type: 2}
+  - {fileID: 11400000, guid: ab3d88d088ddcd64c95672f2e1c6eabb, type: 2}
+  - {fileID: 11400000, guid: 04ad0b5cdd967a1469ad23bb60506e29, type: 2}
+  - {fileID: 11400000, guid: 88d3512e366cb7a47b30e72c76b5782d, type: 2}
+  - {fileID: 11400000, guid: f9ad513797203be45b21cf9b5ae9c7c3, type: 2}
+  - {fileID: 11400000, guid: a1ccaf7e9f5880e4c90307170ee8debc, type: 2}
   rarity3Rare:
   - {fileID: 11400000, guid: 2c872d55771805047840db27f9a693a6, type: 2}
   - {fileID: 11400000, guid: 04ad0b5cdd967a1469ad23bb60506e29, type: 2}
