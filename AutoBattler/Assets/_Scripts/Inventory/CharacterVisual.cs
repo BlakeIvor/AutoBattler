@@ -251,22 +251,23 @@ public class CharacterVisual : MonoBehaviour
         {
             attemptedCount = 0;
             appliedCount = 0;
+            // Always set boots visual and waist visual to the boots' label.
             if (waistResolver != null)
             {
                 attemptedCount++;
-                if (SetSpriteResolverLabel(waistResolver, BodyPartType.FrontThigh.ToString(), itemLabel)) // use a category name for library lookup
+                if (SetSpriteResolverLabelKeepCategory(waistResolver, itemLabel))
                     appliedCount++;
                 else
-                    SetSpriteResolverToBase(waistResolver, BodyPartType.FrontThigh.ToString());
+                    SetSpriteResolverToBaseKeepCategory(waistResolver);
             }
 
             if (bootsResolver != null)
             {
                 attemptedCount++;
-                if (SetSpriteResolverLabel(bootsResolver, BodyPartType.FrontFoot.ToString(), itemLabel))
+                if (SetSpriteResolverLabelKeepCategory(bootsResolver, itemLabel))
                     appliedCount++;
                 else
-                    SetSpriteResolverToBase(bootsResolver, BodyPartType.FrontFoot.ToString());
+                    SetSpriteResolverToBaseKeepCategory(bootsResolver);
             }
         }
         else
@@ -407,6 +408,47 @@ public class CharacterVisual : MonoBehaviour
         {
             if (enableDebugLogging)
                 Debug.LogWarning($"[CharacterVisual] Sprite resolver error: {ex.Message}");
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Set the resolver's label while keeping its currently configured category.
+    /// Useful for resolvers that are pre-configured in the inspector.
+    /// </summary>
+    private bool SetSpriteResolverLabelKeepCategory(SpriteResolver resolver, string label)
+    {
+        if (resolver == null) return false;
+        try
+        {
+            // Keep currently assigned category and only set the label
+            var currentCategory = resolver.GetCategory();
+            resolver.SetCategoryAndLabel(currentCategory, label);
+            resolver.ResolveSpriteToSpriteRenderer();
+            var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
+            return spriteRenderer != null && spriteRenderer.sprite != null;
+        }
+        catch (System.Exception ex)
+        {
+            if (enableDebugLogging) Debug.LogWarning($"[CharacterVisual] Sprite resolver (keep category) error: {ex.Message}");
+            return false;
+        }
+    }
+
+    private bool SetSpriteResolverToBaseKeepCategory(SpriteResolver resolver)
+    {
+        if (resolver == null) return false;
+        try
+        {
+            var currentCategory = resolver.GetCategory();
+            resolver.SetCategoryAndLabel(currentCategory, "Base");
+            resolver.ResolveSpriteToSpriteRenderer();
+            var spriteRenderer = resolver.GetComponent<SpriteRenderer>();
+            return spriteRenderer != null && spriteRenderer.sprite != null;
+        }
+        catch (System.Exception ex)
+        {
+            if (enableDebugLogging) Debug.LogWarning($"[CharacterVisual] Sprite resolver (to base) error: {ex.Message}");
             return false;
         }
     }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using System.Collections.Generic;
 using UnityEngine.Video;
 
@@ -37,6 +38,10 @@ public class BoothData
     public Encounter[] encounters;
     public string sceneToLoad;
     public int recommendedLevel;
+    [Header("Auto Unlock")]
+    [UnityEngine.Serialization.FormerlySerializedAs("autoUnlockIfPlayerHasBoots")]
+    [Tooltip("If true, this booth is always unlocked for all players (set in the inspector)")]
+    public bool isAlwaysUnlocked = false;
     
     [Header("Display Icons")]
     public Sprite[] enemyIcons = new Sprite[3];

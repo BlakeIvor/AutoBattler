@@ -390,23 +390,24 @@ public class BoothSelectionTab : MonoBehaviour
         // Setup gear icons
         SetupIconContainer(detailGearIconsContainer, booth.rareGearIcons);
         
-        // Determine unlocked state (query PlayerAccount live state)
-        bool isUnlocked = PlayerAccount.Instance != null && PlayerAccount.Instance.IsBoothUnlocked(booth.boothName);
+        // Determine unlocked state: consider booth always-unlocked flag as unlocked
+        bool isUnlocked = (booth != null && booth.isAlwaysUnlocked) || (PlayerAccount.Instance != null && PlayerAccount.Instance.IsBoothUnlocked(booth.boothName));
 
-        // Setup play button
+        // Setup play button (show only when unlocked)
         if (detailPlayButton != null)
         {
             detailPlayButton.onClick.RemoveAllListeners();
             detailPlayButton.onClick.AddListener(() => OnPlayBoothClicked(booth.boothName));
+            detailPlayButton.gameObject.SetActive(isUnlocked);
             detailPlayButton.interactable = isUnlocked;
         }
 
-        // Setup override play button (always available, does not persist unlock)
+        // Setup override play button: only show when locked (allows one-off play without unlocking)
         if (detailOverridePlayButton != null)
         {
             detailOverridePlayButton.onClick.RemoveAllListeners();
             detailOverridePlayButton.onClick.AddListener(() => OnPlayBoothClicked(booth.boothName, true));
-            detailOverridePlayButton.gameObject.SetActive(true);
+            detailOverridePlayButton.gameObject.SetActive(!isUnlocked);
         }
 
         // Setup scan button visibility and handler when locked
@@ -506,11 +507,17 @@ public class BoothSelectionTab : MonoBehaviour
         var all = db.GetAllBooths();
         if (all == null || all.Length == 0) return;
 
-        string firstBooth = all[0].boothName;
-        if (PlayerAccount.Instance != null && !PlayerAccount.Instance.IsBoothUnlocked(firstBooth))
+        // Auto-unlock any booth that is marked as always unlocked for all players
+        foreach (var booth in all)
         {
-            PlayerAccount.Instance.UnlockBoothByName(firstBooth);
-            Debug.Log($"Auto-unlocked first booth: {firstBooth}");
+            if (booth != null && booth.isAlwaysUnlocked)
+            {
+                if (PlayerAccount.Instance != null && !PlayerAccount.Instance.IsBoothUnlocked(booth.boothName))
+                {
+                    PlayerAccount.Instance.UnlockBoothByName(booth.boothName);
+                    Debug.Log($"Auto-unlocked (always) booth for all players: {booth.boothName}");
+                }
+            }
         }
     }
 }

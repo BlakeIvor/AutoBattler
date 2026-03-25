@@ -22,6 +22,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 9263e0881962ea241b992bf2d2162895, type: 2}
     sceneToLoad: BaseEncounter
     recommendedLevel: 3
+    autoUnlockIfPlayerHasBoots: 1
     enemyIcons:
     - {fileID: 3067605843849061347, guid: 13d98acad9d025d4fb90193a4bbcb793, type: 3}
     - {fileID: -88347386277330300, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
@@ -39,6 +40,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 013da1554425a4e49ab1794430d08bf7, type: 2}
     sceneToLoad: BaseEncounter
     recommendedLevel: 500
+    autoUnlockIfPlayerHasBoots: 0
     enemyIcons:
     - {fileID: 3325057398698826545, guid: b6725f928f797c345badc28369990acd, type: 3}
     - {fileID: 6423512113054575896, guid: eec4d19309ca9334399f30ee5105bb23, type: 3}
@@ -55,6 +57,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 7bbcc92c872664fefa7cd34765e0cf03, type: 2}
     sceneToLoad: BaseEncounter
     recommendedLevel: 500
+    autoUnlockIfPlayerHasBoots: 0
     enemyIcons:
     - {fileID: -963487690827363621, guid: 1f9321527173748708362088dbaff811, type: 3}
     - {fileID: 3822560283474617340, guid: 4da6f9373379c468496075ac0c5fc4fb, type: 3}
@@ -72,6 +75,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 42df8e193dc28334ba1c1504a925774f, type: 2}
     sceneToLoad: BaseEncounter
     recommendedLevel: 50
+    autoUnlockIfPlayerHasBoots: 0
     enemyIcons:
     - {fileID: -5742113632988569310, guid: a82468c6cf641e246ae01f8928d338cf, type: 3}
     - {fileID: -7019597079866316575, guid: fd9ac10c50007184c814978885dfaded, type: 3}
