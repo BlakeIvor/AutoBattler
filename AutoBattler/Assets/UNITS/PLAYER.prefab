@@ -459,7 +459,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6269470990441036623, guid: 3b91aac7b7954c34da2c6205f5f4db21, type: 3}
+  m_Sprite: {fileID: 2670386839658908173, guid: 0a86aa5bc7d5d0f419025324a542ede1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -484,7 +484,7 @@ MonoBehaviour:
   m_CategoryHash: 4.088025e-22
   m_labelHash: 2.7368721e-12
   m_SpriteKey: 0
-  m_SpriteHash: 535808510
+  m_SpriteHash: 171223862
 --- !u!114 &556471086681821352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1148,7 +1148,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4379259027064055443, guid: 013bf77272db8244b987234184d25ebb, type: 3}
+  m_Sprite: {fileID: -4128120942083143297, guid: d1f0cefd410618f4caa71406dff66886, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1173,7 +1173,7 @@ MonoBehaviour:
   m_CategoryHash: 4.816446e-35
   m_labelHash: 2.6444264e-36
   m_SpriteKey: 0
-  m_SpriteHash: 647408617
+  m_SpriteHash: 535340731
 --- !u!114 &8600204690010109457
 MonoBehaviour:
   m_ObjectHideFlags: 0
