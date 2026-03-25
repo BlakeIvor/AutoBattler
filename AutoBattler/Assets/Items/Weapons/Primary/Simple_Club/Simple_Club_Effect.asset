@@ -41,11 +41,11 @@ MonoBehaviour:
   priority: 0
   condition: 0
   conditionValue: 0
-  animationVariation: Simple_Club_Swing
-  customAnimationTrigger: Attack_Simple_Club_Swing
+  animationVariation: Slash
+  customAnimationTrigger: 
   animationDuration: 1
   interruptOtherAnimations: 1
-  previewTrigger: 
+  previewTrigger: Attack_Slash
 --- !u!114 &9113491223227987217
 MonoBehaviour:
   m_ObjectHideFlags: 0
