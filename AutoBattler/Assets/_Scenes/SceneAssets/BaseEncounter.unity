@@ -7374,7 +7374,6 @@ GameObject:
   - component: {fileID: 744535309}
   - component: {fileID: 744535308}
   - component: {fileID: 744535307}
-  - component: {fileID: 744535306}
   m_Layer: 5
   m_Name: Continue
   m_TagString: Untagged
@@ -7402,24 +7401,6 @@ RectTransform:
   m_AnchoredPosition: {x: -226.8994, y: 82}
   m_SizeDelta: {x: 252.0769, y: 236.3221}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &744535306
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 744535304}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15c1898b573150841a2823d19603581f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Pause
-  pausePanel: {fileID: 688027308}
-  masterVolumeSlider: {fileID: 1266611461}
-  volumeValueText: {fileID: 980301673}
-  continueButton: {fileID: 0}
-  fleeButton: {fileID: 0}
-  menusSceneName: Menus
 --- !u!114 &744535307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14921,7 +14902,6 @@ GameObject:
   - component: {fileID: 1934423478}
   - component: {fileID: 1934423477}
   - component: {fileID: 1934423476}
-  - component: {fileID: 1934423475}
   m_Layer: 5
   m_Name: Flee
   m_TagString: Untagged
@@ -14949,24 +14929,6 @@ RectTransform:
   m_AnchoredPosition: {x: 208, y: 81.99994}
   m_SizeDelta: {x: 252.0769, y: 236.3221}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1934423475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1934423473}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15c1898b573150841a2823d19603581f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Pause
-  pausePanel: {fileID: 688027308}
-  masterVolumeSlider: {fileID: 1266611461}
-  volumeValueText: {fileID: 980301673}
-  continueButton: {fileID: 0}
-  fleeButton: {fileID: 0}
-  menusSceneName: Menus
 --- !u!114 &1934423476
 MonoBehaviour:
   m_ObjectHideFlags: 0
