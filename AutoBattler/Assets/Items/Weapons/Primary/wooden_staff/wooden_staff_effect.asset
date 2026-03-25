@@ -18,6 +18,7 @@ MonoBehaviour:
   modules:
   - {fileID: 3338574225096274090}
   - {fileID: 11400000, guid: 90472bce8ddeccb4fb9f07ed0399e59c, type: 2}
+  - {fileID: 6936759829821754851}
   totalDuration: 1
   useModuleTiming: 1
   debugMode: 0
@@ -37,14 +38,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.ProjectileModule
   moduleName: wooden_staff_projectile
   description: wooden_staff_projectile
-  activationTime: 0.3
+  activationTime: 0.9
   priority: 15
   condition: 0
   conditionValue: 0
   projectilePrefab: {fileID: 8283091122472321401, guid: 564bb87c4b1234c70bef9e29dd3f5b11, type: 3}
   projectileCount: 1
   spreadAngle: 0
-  projectileDelay: 0.05
+  projectileDelay: 3
   spawnOffset: {x: 0, y: 0, z: 0.3}
   speed: 15
   lifetime: 5
@@ -70,11 +71,11 @@ MonoBehaviour:
   priority: 0
   condition: 0
   conditionValue: 0
-  animationVariation: Shoot
+  animationVariation: Slash
   customAnimationTrigger: 
   animationDuration: 1
   interruptOtherAnimations: 0
-  previewTrigger: Attack_Shoot
+  previewTrigger: Attack_Slash
 --- !u!114 &7734259588976041460
 MonoBehaviour:
   m_ObjectHideFlags: 0
