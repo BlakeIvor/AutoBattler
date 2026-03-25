@@ -19,7 +19,7 @@ MonoBehaviour:
   description: A wooden staff
   effectValue: 0
   strengthMultiplier: 1
-  intelligenceMultiplier: 5
+  intelligenceMultiplier: 2
   focusMultiplier: 1
   dexterityMultiplier: 1
   healthBonus: 0

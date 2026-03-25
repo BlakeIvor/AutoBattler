@@ -19,7 +19,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 20fa18490b434e34cbde6c7b84c512db, type: 2}
   - {fileID: 11400000, guid: 588d66b19b77ba54f9d1670a918c04cf, type: 2}
   - {fileID: 11400000, guid: d1c3239d57f733442adbac39236bcb46, type: 2}
-  - {fileID: 11400000, guid: 306108a9b54f82748b7ba40945989294, type: 2}
   - {fileID: 11400000, guid: 49d9606405137d2449358014e043251b, type: 2}
   - {fileID: 11400000, guid: 000d2d1567215e14884dd6b1211606f1, type: 2}
   - {fileID: 11400000, guid: 7b0a09f4d634b3c4a95cae35c7109282, type: 2}
@@ -31,7 +30,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 20fa18490b434e34cbde6c7b84c512db, type: 2}
   - {fileID: 11400000, guid: 588d66b19b77ba54f9d1670a918c04cf, type: 2}
   - {fileID: 11400000, guid: d1c3239d57f733442adbac39236bcb46, type: 2}
-  - {fileID: 11400000, guid: 306108a9b54f82748b7ba40945989294, type: 2}
   - {fileID: 11400000, guid: 49d9606405137d2449358014e043251b, type: 2}
   - {fileID: 11400000, guid: 000d2d1567215e14884dd6b1211606f1, type: 2}
   - {fileID: 11400000, guid: 7b0a09f4d634b3c4a95cae35c7109282, type: 2}
@@ -45,6 +43,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 000d2d1567215e14884dd6b1211606f1, type: 2}
   - {fileID: 11400000, guid: 7b0a09f4d634b3c4a95cae35c7109282, type: 2}
   - {fileID: 11400000, guid: 596dd6bc37b548c4cbd869506661e388, type: 2}
+  - {fileID: 11400000, guid: e58d3cac398353547824500cc0d2803d, type: 2}
+  - {fileID: 11400000, guid: 3c693be932dfc7a4e88a301c45c2364a, type: 2}
   rarity3Rare:
   - {fileID: 11400000, guid: 2c872d55771805047840db27f9a693a6, type: 2}
   - {fileID: 11400000, guid: 04ad0b5cdd967a1469ad23bb60506e29, type: 2}
@@ -57,6 +57,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d1c3239d57f733442adbac39236bcb46, type: 2}
   - {fileID: 11400000, guid: 000d2d1567215e14884dd6b1211606f1, type: 2}
   - {fileID: 11400000, guid: 7b0a09f4d634b3c4a95cae35c7109282, type: 2}
+  - {fileID: 11400000, guid: bb79bee911a51ed40a14d13c265dd13b, type: 2}
+  - {fileID: 11400000, guid: 31fa2fbb9044ea24ca87b78147d737bf, type: 2}
+  - {fileID: 11400000, guid: cdc237b9bcaffe9468fd3d8178e77a8e, type: 2}
+  - {fileID: 11400000, guid: 0614d61c504dbce4d860c4b626d5afc0, type: 2}
+  - {fileID: 11400000, guid: 98474e0e046ab7d42b126396e73f7827, type: 2}
   rarity4Epic:
   - {fileID: 11400000, guid: 98413305b9b4785468ce1e1096f9dd68, type: 2}
   - {fileID: 11400000, guid: 08755cebfe0d9b149bf0449bf884c989, type: 2}
@@ -64,12 +69,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 03f2b614adc0d604cb19ede04c84c38b, type: 2}
   - {fileID: 11400000, guid: 777f6dba822c95d45b6cdb7ba722764c, type: 2}
   - {fileID: 11400000, guid: e2afd47a348b5b7478b252e77f6b8f61, type: 2}
-  - {fileID: 11400000, guid: 0466f8555a92c694a805098366e68c6b, type: 2}
   - {fileID: 11400000, guid: f436f7456604fbf4e910b4b505df8072, type: 2}
   - {fileID: 11400000, guid: ecb2ae399840add40a7793864e51cb6e, type: 2}
   - {fileID: 11400000, guid: da599bc2b84ed8e49b08abd9fcd0a385, type: 2}
   - {fileID: 11400000, guid: 6867755c7ae4ab345b6dc554938c0a05, type: 2}
   - {fileID: 11400000, guid: ea6418bfa909fed44ba6badedb74f448, type: 2}
+  - {fileID: 11400000, guid: 7eb7b738e0fad2347b42c91f64539b94, type: 2}
+  - {fileID: 11400000, guid: 81a9e83ec6ee242429b862c921b6c6fa, type: 2}
   rarity5Legendary:
   - {fileID: 11400000, guid: b6e3e2317539fc2439e0984704ede9ee, type: 2}
   rarityWeights:
