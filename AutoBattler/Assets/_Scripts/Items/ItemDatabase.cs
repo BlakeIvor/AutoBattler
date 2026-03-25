@@ -22,13 +22,13 @@ public class ItemDatabase : ScriptableObject
             
             if (string.IsNullOrEmpty(item.itemID))
             {
-                Debug.LogError($"Item '{item.name}' has no itemID set!");
+                Debug.LogWarning($"Item '{item.name}' has no itemID set!");
                 continue;
             }
             
             if (itemLookup.ContainsKey(item.itemID))
             {
-                Debug.LogError($"Duplicate itemID found: {item.itemID}");
+                Debug.LogWarning($"Duplicate itemID found: {item.itemID}");
                 continue;
             }
             
@@ -43,7 +43,7 @@ public class ItemDatabase : ScriptableObject
     {
         if (itemLookup == null)
         {
-            Debug.LogError("[ItemDatabase] Not initialized! Call Initialize() first.");
+            Debug.LogWarning("[ItemDatabase] Not initialized! Call Initialize() first.");
             return null;
         }
         
