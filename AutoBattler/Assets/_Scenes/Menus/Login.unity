@@ -3832,8 +3832,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b739651439b3cd04cb75d66da61f90bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Login
-  isOnlineMode: 0
-  serverUrlOverride: 
+  isOnlineMode: 1
+  serverUrlOverride: http://localhost:4000
   showLoginButton: {fileID: 1873001766}
   showCreateAccountButton: {fileID: 1794513224}
   playAsGuestButton: {fileID: 180221120}

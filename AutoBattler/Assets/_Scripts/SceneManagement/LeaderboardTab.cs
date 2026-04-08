@@ -233,6 +233,21 @@ public class LeaderboardTab : MonoBehaviour
         if (boothsText != null)
             boothsText.text = $"{data.boothsVisited} Booths";
 
+        // Show boss fight damage if available (optional UI element named "BossDamageText" in the prefab)
+        var bossDamageText = entryObj.transform.Find("BossDamageText")?.GetComponent<UnityEngine.UI.Text>();
+        if (bossDamageText != null)
+        {
+            int bossDamage = 0;
+            if (RewardManager.LastBossDamageRanking != null)
+            {
+                var match = RewardManager.LastBossDamageRanking.Find(x => x.username == data.username || x.playerId == data.username);
+                if (match != null)
+                    bossDamage = match.damage;
+            }
+
+            bossDamageText.text = bossDamage > 0 ? bossDamage.ToString() : "-";
+        }
+
         // Highlight current player
         if (highlightCurrentPlayer && Login.IsLoggedIn && data.username == Login.CurrentUsername)
         {
