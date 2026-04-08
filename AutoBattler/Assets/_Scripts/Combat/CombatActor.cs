@@ -178,7 +178,7 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         if (isPlayer && PlayerEquipmentManager.Instance != null)
         {
             var helmet = GetEquippedItem(ItemTypes.Helmet);
-            var primary = GetEquippedItem(ItemTypes.Primary);
+            var primary = GetEquippedItem(ItemTypes.Primary); 
         }
 
         
@@ -432,6 +432,20 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
         // Refresh cooldown manager with new weapon references
         cooldownManager?.RefreshWeaponReferences();
     }
+
+    /// <summary>
+    /// Apply an EquipmentConfiguration at runtime and rebuild equipment instances.
+    /// This updates the actor's equipment without forcing a full Initialize lifecycle.
+    /// </summary>
+    public void ApplyEquipmentConfiguration(EquipmentConfiguration config)
+    {
+        if (config == null) return;
+
+        equipment = config;
+        // Rebuild instances and refresh derived stats
+        InitializeEquipmentInstances();
+        RefreshDerivedStats();
+    }
     
     public WeaponInstance GetWeaponInstance(bool primary)
     {
@@ -644,6 +658,10 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     private void ShowDamagePopup(string message, Color color, float fontSize = -1f)
     {
         if (damagePopupText == null) return;
+
+        // If actor or popup text is not available or actor is not active in hierarchy, skip popups
+        if (damagePopupText == null || !this.gameObject.activeInHierarchy)
+            return;
 
         // Cancel any existing popup coroutine
         if (damagePopupCoroutine != null)

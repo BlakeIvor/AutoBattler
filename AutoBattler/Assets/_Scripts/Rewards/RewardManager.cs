@@ -51,6 +51,22 @@ public class RewardManager : MonoBehaviour
     /// Encounter that was just completed. Set by CombatManager before loading the Rewards scene.
     /// </summary>
     public static Encounter LastCompletedEncounter;
+
+    /// <summary>
+    /// Leaderboard for last boss fight damage. Populated by BossFightManager at the end of a boss fight.
+    /// </summary>
+    public static List<BossDamageEntry> LastBossDamageRanking;
+
+    /// <summary>
+    /// Simple DTO representing per-player boss damage for the rewards scene and leaderboard.
+    /// </summary>
+    [System.Serializable]
+    public class BossDamageEntry
+    {
+        public string playerId;
+        public string username;
+        public int damage;
+    }
     
     private List<ItemData> currentRewardOptions;
     private HashSet<int> flippedCardIndices = new HashSet<int>();
