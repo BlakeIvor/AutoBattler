@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 /// <summary>
 /// BossFightManager
@@ -70,6 +71,23 @@ public class BossFightManager : MonoBehaviour
     [Tooltip("How long a player remains absent after dying (seconds)")]
     public float playerRespawnDelay = 60f;
 
+    [Header("UI References")]
+    [Tooltip("Text showing the boss name (TextMeshPro)")]
+    public TextMeshProUGUI bossNameText;
+
+    [Tooltip("Text showing boss current/max health (TextMeshPro)")]
+    public TextMeshProUGUI bossHealthText;
+
+    [Tooltip("RectTransform representing the health fill bar (width will be adjusted)")]
+    public RectTransform bossHealthFill;
+
+    [Tooltip("Text showing players currently fighting (names or count)")]
+    public TextMeshProUGUI playersFightingText;
+
+    [Header("UI Settings")]
+    [Tooltip("Interval in seconds between periodic boss UI refreshes")]
+    public float bossUIUpdateInterval = 3f;
+
     // runtime state
     private Dictionary<string, GameObject> activePlayerObjects = new Dictionary<string, GameObject>(); // playerId -> instance
     private Dictionary<string, Coroutine> playerAttackCoroutines = new Dictionary<string, Coroutine>();
@@ -77,8 +95,11 @@ public class BossFightManager : MonoBehaviour
 
     private CombatActor bossInstance;
     private Coroutine bossAttackCoroutine;
+    private Coroutine bossUIUpdateCoroutine;
     private bool fightActive = false;
     private float fightStartTime = 0f;
+    // Last known total players count reported by server
+    private int lastKnownTotalPlayers = 0;
 
     // simple DTOs for JSON parsing
     [System.Serializable]
@@ -194,8 +215,13 @@ public class BossFightManager : MonoBehaviour
         // Initialize boss if needed
         bossInstance.Initialize();
 
+        // Update UI to reflect boss info
+        RefreshBossUI();
+
         // Subscribe to death events to detect when boss or players die
         GameEvents.OnActorDied += OnActorDied;
+        // Subscribe to health change events for immediate boss UI updates
+        GameEvents.OnHealthChanged += OnHealthChanged;
 
         // Start polling loop and the boss fight
         fightActive = true;
@@ -208,6 +234,17 @@ public class BossFightManager : MonoBehaviour
         StartCoroutine(PollingLoop());
         // Start boss attack
         bossAttackCoroutine = StartCoroutine(BossAutoAttackLoop());
+        // Start periodic boss UI refresh
+        bossUIUpdateCoroutine = StartCoroutine(BossUIUpdateLoop());
+    }
+
+    private IEnumerator BossUIUpdateLoop()
+    {
+        while (fightActive)
+        {
+            RefreshBossUI();
+            yield return new WaitForSeconds(Mathf.Max(0.1f, bossUIUpdateInterval));
+        }
     }
 
     private IEnumerator PollingLoop()
@@ -218,6 +255,9 @@ public class BossFightManager : MonoBehaviour
 
             // At each poll, update equipment for active players and spawn any new players
             yield return StartCoroutine(SyncPlayersAndStartCoroutines());
+
+            // Update UI for players list
+            RefreshPlayersFightingUI();
 
             // Check max fight duration
             if (maxFightDurationSeconds > 0f && Time.time - fightStartTime >= maxFightDurationSeconds)
@@ -241,6 +281,9 @@ public class BossFightManager : MonoBehaviour
             Debug.LogWarning("[BossFightManager] Failed to fetch player list from server");
             yield break;
         }
+
+        // Update last known total players from server
+        lastKnownTotalPlayers = remotePlayers.Count;
 
         // Update equipment for players already in fight
         foreach (var kv in activePlayerObjects.ToArray())
@@ -582,6 +625,19 @@ public class BossFightManager : MonoBehaviour
 
             StartCoroutine(RespawnPlayerAfterDelay(pid, playerRespawnDelay));
         }
+
+        // Update UI whenever actors die
+        RefreshPlayersFightingUI();
+        RefreshBossUI();
+    }
+
+    private void OnHealthChanged(ICombatActor actor)
+    {
+        // If the boss health changed, refresh UI immediately
+        if (bossInstance != null && actor != null && (object)actor == bossInstance)
+        {
+            RefreshBossUI();
+        }
     }
 
     private IEnumerator RespawnPlayerAfterDelay(string playerId, float delay)
@@ -674,8 +730,55 @@ public class BossFightManager : MonoBehaviour
         SceneManager.LoadScene(bossRewardsScene);
     }
 
+    #region UI Helpers
+
+    private void RefreshBossUI()
+    {
+        if (bossInstance == null) return;
+
+        if (bossNameText != null)
+        {
+            bossNameText.text = bossInstance.actorName ?? "Boss";
+        }
+
+        if (bossHealthText != null)
+        {
+            bossHealthText.text = $"{bossInstance.currentHealth}/{bossInstance.maxHealth}";
+        }
+
+        if (bossHealthFill != null)
+        {
+            float pct = 0f;
+            if (bossInstance.maxHealth > 0)
+                pct = Mathf.Clamp01((float)bossInstance.currentHealth / (float)bossInstance.maxHealth);
+
+            // Adjust width by setting localScale.x or sizeDelta.x.
+            // We'll use sizeDelta to set width relative to original width.
+            var parent = bossHealthFill.parent as RectTransform;
+            if (parent != null)
+            {
+                float fullWidth = parent.rect.width;
+                bossHealthFill.sizeDelta = new Vector2(fullWidth * pct, bossHealthFill.sizeDelta.y);
+            }
+        }
+    }
+
+    private void RefreshPlayersFightingUI()
+    {
+        if (playersFightingText == null) return;
+        // Show number of active (alive) players / total players reported by server
+        int activeCount = activePlayerObjects.Values
+            .Count(o => o != null && o.GetComponent<CombatActor>() != null && o.GetComponent<CombatActor>().IsAlive);
+
+        int total = Mathf.Max(0, lastKnownTotalPlayers);
+        playersFightingText.text = $"Players: {activeCount}/{total}";
+    }
+
+    #endregion
+
     private void OnDestroy()
     {
         GameEvents.OnActorDied -= OnActorDied;
+        GameEvents.OnHealthChanged -= OnHealthChanged;
     }
 }

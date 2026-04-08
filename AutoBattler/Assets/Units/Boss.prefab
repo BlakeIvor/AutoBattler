@@ -587,7 +587,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatActor
   actorConfig: {fileID: 0}
-  actorName: Boss
+  actorName: Tentickles
   isPlayer: 0
   isEnemy: 1
   icon: {fileID: 2696625686744463672, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
@@ -619,8 +619,8 @@ MonoBehaviour:
   baseFocus: 5
   dexterity: 5
   baseDexterity: 5
-  bulk: 100
-  baseBulk: 100
+  bulk: 5
+  baseBulk: 5
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
   selectionIndicator: {fileID: 4632164870068711465}
