@@ -3,7 +3,6 @@ using UnityEngine.UI;
 using TMPro;
 using System;
 using System.Security.Cryptography;
-using System.Text;
 
 /// <summary>
 /// Handles user authentication, account creation, and login management.
@@ -72,6 +71,9 @@ public class Login : MonoBehaviour
     
     [Tooltip("Text to display database connection errors gracefully without crashing")]
     public TextMeshProUGUI connectionErrorsText;
+
+    [Tooltip("Popup UI used for login/create account errors")]
+    public PopUI popUI;
     
     [Header("Navigation")]
     [Tooltip("Scene to load after successful login (existing account)")]
@@ -86,7 +88,6 @@ public class Login : MonoBehaviour
     public static bool IsLoggedIn { get; private set; }
     // Tracks whether the current authenticated session is using the online backend.
     public static bool IsOnlineSession { get; private set; }
-
 
     private void Start()
     {
@@ -116,38 +117,45 @@ public class Login : MonoBehaviour
         // Setup initial choice buttons
         if (showLoginButton != null)
         {
+            showLoginButton.onClick.RemoveAllListeners();
             showLoginButton.onClick.AddListener(OnShowLoginPanel);
         }
         
         if (showCreateAccountButton != null)
         {
+            showCreateAccountButton.onClick.RemoveAllListeners();
             showCreateAccountButton.onClick.AddListener(OnShowCreateAccountPanel);
         }
 
         if (playAsGuestButton != null)
         {
+            playAsGuestButton.onClick.RemoveAllListeners();
             playAsGuestButton.onClick.AddListener(OnPlayAsGuest);
         }
         
         // Setup submit buttons
         if (submitLoginButton != null)
         {
+            submitLoginButton.onClick.RemoveAllListeners();
             submitLoginButton.onClick.AddListener(OnSubmitLogin);
         }
         
         if (submitCreateAccountButton != null)
         {
+            submitCreateAccountButton.onClick.RemoveAllListeners();
             submitCreateAccountButton.onClick.AddListener(OnSubmitCreateAccount);
         }
         
         // Setup back buttons
         if (backButtonLogin != null)
         {
+            backButtonLogin.onClick.RemoveAllListeners();
             backButtonLogin.onClick.AddListener(OnBackToInitialChoice);
         }
         
         if (backButtonCreate != null)
         {
+            backButtonCreate.onClick.RemoveAllListeners();
             backButtonCreate.onClick.AddListener(OnBackToInitialChoice);
         }
         
@@ -169,6 +177,9 @@ public class Login : MonoBehaviour
         
         // Initialize panels - hide both initially
         HideAllPanels();
+
+        // Hide popup initially
+        HidePopup();
         
         // Clear status text
         UpdateStatusText("Please login or create an account", false);
@@ -183,6 +194,7 @@ public class Login : MonoBehaviour
     private void OnShowLoginPanel()
     {
         HideInitialButtons();
+        HidePopup();
         ShowPanel(loginPanel);
         UpdateStatusText("", false);
         
@@ -205,6 +217,7 @@ public class Login : MonoBehaviour
     private void OnShowCreateAccountPanel()
     {
         HideInitialButtons();
+        HidePopup();
         ShowPanel(createAccountPanel);
         UpdateStatusText("", false);
         
@@ -232,6 +245,8 @@ public class Login : MonoBehaviour
     /// </summary>
     private void OnPlayAsGuest()
     {
+        HidePopup();
+
         // Generate random credentials
         string guestName = $"Guest_{GenerateRandomDigits(8)}";
         string guestPassword = GenerateRandomString(16);
@@ -252,6 +267,8 @@ public class Login : MonoBehaviour
     /// </summary>
     private void OnSubmitLogin()
     {
+        HidePopup();
+
         if (!ValidateLoginInputs())
             return;
             
@@ -273,6 +290,8 @@ public class Login : MonoBehaviour
     /// </summary>
     private void OnSubmitCreateAccount()
     {
+        HidePopup();
+
         if (!ValidateCreateAccountInputs())
             return;
             
@@ -299,8 +318,23 @@ public class Login : MonoBehaviour
             UpdateStatusText("UI components not properly assigned", true);
             return false;
         }
+
+        string username = usernameInputLogin.text?.Trim() ?? "";
+        string password = passwordInputLogin.text ?? "";
+
+        if (string.IsNullOrEmpty(username))
+        {
+            UpdateStatusText("Username cannot be empty", true);
+            return false;
+        }
+
+        if (string.IsNullOrEmpty(password))
+        {
+            UpdateStatusText("Password cannot be empty", true);
+            return false;
+        }
         
-        return ValidateCredentials(usernameInputLogin.text, passwordInputLogin.text);
+        return true;
     }
     
     /// <summary>
@@ -314,10 +348,11 @@ public class Login : MonoBehaviour
             return false;
         }
         
-        string password = passwordInputCreate.text;
-        string passwordConfirm = passwordConfirmInputCreate.text;
+        string username = usernameInputCreate.text?.Trim() ?? "";
+        string password = passwordInputCreate.text ?? "";
+        string passwordConfirm = passwordConfirmInputCreate.text ?? "";
         
-        if (!ValidateCredentials(usernameInputCreate.text, password))
+        if (!ValidateCreateAccountCredentials(username, password))
         {
             return false;
         }
@@ -332,9 +367,10 @@ public class Login : MonoBehaviour
     }
     
     /// <summary>
-    /// Validate username and password meet requirements
+    /// Validate username and password for account creation
+    /// Requirement: show popup when inputs are fewer than 4 characters
     /// </summary>
-    private bool ValidateCredentials(string username, string password)
+    private bool ValidateCreateAccountCredentials(string username, string password)
     {
         username = username?.Trim() ?? "";
         
@@ -344,9 +380,11 @@ public class Login : MonoBehaviour
             return false;
         }
         
-        if (username.Length < 3)
+        if (username.Length < 4)
         {
-            UpdateStatusText("Username must be at least 3 characters long", true);
+            string message = "Username must be at least 4 characters long";
+            UpdateStatusText(message, true);
+            ShowPopup(message);
             return false;
         }
         
@@ -358,7 +396,9 @@ public class Login : MonoBehaviour
         
         if (password.Length < 4)
         {
-            UpdateStatusText("Password must be at least 4 characters long", true);
+            string message = "Password must be at least 4 characters long";
+            UpdateStatusText(message, true);
+            ShowPopup(message);
             return false;
         }
         
@@ -389,6 +429,7 @@ public class Login : MonoBehaviour
                 
                 if (userId > 0)
                 {
+                    HidePopup();
                     UpdateStatusText($"Account created successfully for '{username}'", false);
                     
                     // Automatically log in the new user
@@ -426,13 +467,16 @@ public class Login : MonoBehaviour
                 
                 if (userId > 0)
                 {
+                    HidePopup();
                     SetLoginState(userId, username);
                     UpdateStatusText($"Login successful! Welcome {username}", false);
                     OnLoginSuccess(false); // Pass false to indicate this is an existing account
                 }
                 else
                 {
-                    UpdateStatusText("Invalid username or password", true);
+                    string message = "Invalid username or password";
+                    UpdateStatusText(message, true);
+                    ShowPopup(message);
                 }
             }
         }
@@ -463,6 +507,7 @@ public class Login : MonoBehaviour
 
                 if (userId > 0)
                 {
+                    HidePopup();
                     UpdateStatusText($"Account created successfully for '{username}'", false);
 
                     // Immediately validate/login to obtain JWT and confirm credentials
@@ -509,13 +554,16 @@ public class Login : MonoBehaviour
 
                 if (userId > 0)
                 {
+                    HidePopup();
                     SetLoginState(userId, username);
                     UpdateStatusText($"Login successful! Welcome {username}", false);
                     OnLoginSuccess(false); // Existing account
                 }
                 else
                 {
-                    UpdateStatusText("Invalid username or password", true);
+                    string message = "Invalid username or password";
+                    UpdateStatusText(message, true);
+                    ShowPopup(message);
                 }
             }
         }
@@ -690,8 +738,22 @@ public class Login : MonoBehaviour
             statusText.text = message;
             statusText.color = isError ? Color.red : Color.green;
         }
-        
-        //Debug.Log($"[Login] Status: {message}");
+    }
+
+    private void ShowPopup(string message)
+    {
+        if (popUI != null)
+        {
+            popUI.Show(message);
+        }
+    }
+
+    private void HidePopup()
+    {
+        if (popUI != null)
+        {
+            popUI.Hide();
+        }
     }
     
     /// <summary>
@@ -835,6 +897,7 @@ public class Login : MonoBehaviour
     /// </summary>
     private void OnBackToInitialChoice()
     {
+        HidePopup();
         HideAllPanels();
         ShowInitialButtons();
         UpdateStatusText("Please login or create an account", false);
@@ -921,6 +984,7 @@ public class Login : MonoBehaviour
         // Login panel - username to password
         if (usernameInputLogin != null)
         {
+            usernameInputLogin.onSubmit.RemoveAllListeners();
             usernameInputLogin.onSubmit.AddListener((text) =>
             {
                 if (passwordInputLogin != null)
@@ -934,6 +998,7 @@ public class Login : MonoBehaviour
         // Login panel - password submits login
         if (passwordInputLogin != null)
         {
+            passwordInputLogin.onSubmit.RemoveAllListeners();
             passwordInputLogin.onSubmit.AddListener((text) =>
             {
                 OnSubmitLogin();
@@ -943,6 +1008,7 @@ public class Login : MonoBehaviour
         // Create account panel - username to password
         if (usernameInputCreate != null)
         {
+            usernameInputCreate.onSubmit.RemoveAllListeners();
             usernameInputCreate.onSubmit.AddListener((text) =>
             {
                 if (passwordInputCreate != null)
@@ -956,6 +1022,7 @@ public class Login : MonoBehaviour
         // Create account panel - password to confirm
         if (passwordInputCreate != null)
         {
+            passwordInputCreate.onSubmit.RemoveAllListeners();
             passwordInputCreate.onSubmit.AddListener((text) =>
             {
                 if (passwordConfirmInputCreate != null)
@@ -969,6 +1036,7 @@ public class Login : MonoBehaviour
         // Create account panel - confirm submits account creation
         if (passwordConfirmInputCreate != null)
         {
+            passwordConfirmInputCreate.onSubmit.RemoveAllListeners();
             passwordConfirmInputCreate.onSubmit.AddListener((text) =>
             {
                 OnSubmitCreateAccount();
