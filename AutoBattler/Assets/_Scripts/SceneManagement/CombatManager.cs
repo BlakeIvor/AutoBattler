@@ -40,6 +40,7 @@ public class CombatManager : MonoBehaviour
 
     [Header("Wave System")]
     public Transform spawnPoint;
+    public SpawnPointManager spawnPointManager;
     public float delayBetweenWaves = 3f;
 
     [Tooltip("Fallback encounter to use if no encounter is provided by BoothSelection")]
@@ -215,10 +216,24 @@ public class CombatManager : MonoBehaviour
             if (enemyPrefab == null) continue;
             
             // Create random spawn offset around spawn point
+            Vector3 basePos = Vector3.zero;
+            Transform spawnTransform = null;
+            if (spawnPointManager != null)
+            {
+                spawnTransform = spawnPointManager.GetNextEnemySpawn();
+            }
+            else
+            {
+                spawnTransform = spawnPoint != null ? spawnPoint : null;
+            }
+
+            if (spawnTransform != null)
+            {
+                basePos = spawnTransform.position;
+            }
+
             Vector2 offset2D = Random.insideUnitCircle * 1.5f;
             Vector3 offset = new Vector3(offset2D.x, 0f, Mathf.Clamp(offset2D.y, -1f, 1f));
-            
-            Vector3 basePos = spawnPoint != null ? spawnPoint.position : Vector3.zero;
             Vector3 pos = basePos + offset;
             
             GameObject obj = Instantiate(enemyPrefab, pos, Quaternion.identity);
@@ -226,6 +241,14 @@ public class CombatManager : MonoBehaviour
             CombatActor actor = obj.GetComponent<CombatActor>();
             if (actor != null)
             {
+                // Align pivot if present
+                if (actor.pivotTransform != null)
+                {
+                    Vector3 pivotWorldPos = actor.pivotTransform.position;
+                    Vector3 delta = pos - pivotWorldPos;
+                    obj.transform.position += delta;
+                }
+
                 enemies.Add(actor);
             }
         }

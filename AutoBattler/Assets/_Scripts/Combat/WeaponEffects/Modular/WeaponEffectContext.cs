@@ -175,10 +175,19 @@ namespace AutoBattlerCombat
         /// </summary>
         public Vector3 GetProjectileSpawnPosition()
         {
+            // Prefer weapon transform (attached to character visual)
             if (weaponTransform != null)
             {
-                return weaponTransform.position + weaponTransform.right * 0.5f;
+                return weaponTransform.position;
             }
+
+            // Fallback to attacker's pivot if available
+            if (attacker != null && attacker.pivotTransform != null)
+            {
+                return attacker.pivotTransform.position;
+            }
+
+            // Final fallback
             return attacker.transform.position + Vector3.up + attacker.transform.forward * 0.5f;
         }
         
@@ -188,7 +197,8 @@ namespace AutoBattlerCombat
         public Vector3 GetProjectileDirection()
         {
             Vector3 spawnPos = GetProjectileSpawnPosition();
-            Vector3 targetPos = target.transform.position + Vector3.up * 0.5f;
+            // Prefer the target's hit transform if available
+            Vector3 targetPos = (target != null && target.hitTransform != null) ? target.hitTransform.position : target.transform.position + Vector3.up * 0.5f;
             return (targetPos - spawnPos).normalized;
         }
     }

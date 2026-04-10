@@ -105,7 +105,7 @@ public class MobileCameraUI : MonoBehaviour
                         Debug.Log($"Unlocked booth at index {boothIndex} via QR (scanned {level}).");
 
                         // Refresh BoothSelection UI if present
-                        var boothUI = FindObjectOfType<BoothSelectionTab>();
+                        var boothUI = FindFirstObjectByType<BoothSelectionTab>();
                         if (boothUI != null)
                         {
                             // Attempt to get booth name from BoothSelection database

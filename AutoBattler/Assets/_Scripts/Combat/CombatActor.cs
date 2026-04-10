@@ -89,6 +89,13 @@ public class CombatActor : MonoBehaviour, IEquipmentProvider, ICombatActor
     public SpriteRenderer healthBarFill;
     public SpriteRenderer healthBarBackground;
     public GameObject selectionIndicator;
+
+    [Header("Spawn Points")]
+    [Tooltip("Local child transform representing the actor's pivot (where the actor should be positioned when spawned)")]
+    public Transform pivotTransform;
+
+    [Tooltip("Local child transform representing the hit point (where projectiles should target or hit effects should play)")]
+    public Transform hitTransform;
     
     [Header("Click Detection")]
     [Tooltip("Enable hover visual feedback when mouse is over this actor")]

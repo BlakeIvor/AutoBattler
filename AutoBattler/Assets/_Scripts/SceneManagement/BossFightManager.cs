@@ -48,8 +48,8 @@ public class BossFightManager : MonoBehaviour
     [Tooltip("Prefab to instantiate for boss if `bossActor` is not assigned")]
     public GameObject bossPrefab;
 
-    [Tooltip("Spawn points for players. If fewer than players, will reuse positions")]
-    public Transform[] playerSpawnPoints;
+    [Tooltip("Optional SpawnPointManager to drive player/enemy spawn locations")]
+    public SpawnPointManager spawnPointManager;
 
     [Tooltip("Spawn point for the boss")]
     public Transform bossSpawnPoint;
@@ -293,25 +293,22 @@ public class BossFightManager : MonoBehaviour
             StartCoroutine(UpdatePlayerEquipment(pid));
         }
 
-        // Spawn new players not already in fight
-        int spawnIndex = 0;
-        if (playerSpawnPoints != null && playerSpawnPoints.Length > 0)
-        {
-            spawnIndex = activePlayerObjects.Count % playerSpawnPoints.Length;
-        }
-
         foreach (var rp in remotePlayers)
         {
             if (string.IsNullOrEmpty(rp.id)) continue;
             if (activePlayerObjects.ContainsKey(rp.id)) continue; // already present
 
-            // Spawn
+            // Spawn using SpawnPointManager if available; otherwise spawn at origin
             Vector3 spawnPos = Vector3.zero;
-            if (playerSpawnPoints != null && playerSpawnPoints.Length > 0)
+            Transform spawnTransform = null;
+            if (spawnPointManager != null)
             {
-                var t = playerSpawnPoints[spawnIndex % playerSpawnPoints.Length];
-                spawnPos = t != null ? t.position : Vector3.zero;
-                spawnIndex++;
+                spawnTransform = spawnPointManager.GetNextPlayerSpawn();
+            }
+
+            if (spawnTransform != null)
+            {
+                spawnPos = spawnTransform.position;
             }
 
             if (playerPrefab == null)
@@ -330,6 +327,15 @@ public class BossFightManager : MonoBehaviour
                 Destroy(obj);
                 continue;
             }
+            // Align actor pivot to spawn position if pivotTransform exists
+            if (actor.pivotTransform != null)
+            {
+                // Move root so that pivot matches spawnPos
+                Vector3 pivotWorldPos = actor.pivotTransform.position;
+                Vector3 delta = spawnPos - pivotWorldPos;
+                obj.transform.position += delta;
+            }
+
 
             // Configure actor as non-local player to use its own EquipmentConfiguration
             actor.isPlayer = false;
@@ -665,9 +671,9 @@ public class BossFightManager : MonoBehaviour
 
         // Spawn as in SyncPlayersAndStartCoroutines (reuse method by doing a mini-spawn)
         Vector3 spawnPos = Vector3.zero;
-        if (playerSpawnPoints != null && playerSpawnPoints.Length > 0)
+        if (spawnPointManager != null && spawnPointManager.enemySpawnPoints != null && spawnPointManager.enemySpawnPoints.Length > 0)
         {
-            var t = playerSpawnPoints[Random.Range(0, playerSpawnPoints.Length)];
+            var t = spawnPointManager.GetNextEnemySpawn();
             spawnPos = t != null ? t.position : Vector3.zero;
         }
 
