@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoothsDatabase
   booths:
   - boothName: Booth Heroes
-    description: Changing your convention experience
+    description: Changing your convention experience - Introduction
     boothImage: {fileID: 6824823395353093947, guid: d60834f5c9f034489b58221caaa7239d, type: 3}
     gameplayImage: {fileID: 6824823395353093947, guid: d60834f5c9f034489b58221caaa7239d, type: 3}
     previewVideo: {fileID: 0}
     encounters:
     - {fileID: 11400000, guid: 9263e0881962ea241b992bf2d2162895, type: 2}
     sceneToLoad: BaseEncounter
-    recommendedLevel: 3
-    autoUnlockIfPlayerHasBoots: 1
+    recommendedLevel: 1
+    isAlwaysUnlocked: 1
     enemyIcons:
     - {fileID: 3067605843849061347, guid: 13d98acad9d025d4fb90193a4bbcb793, type: 3}
     - {fileID: -88347386277330300, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
@@ -32,15 +32,15 @@ MonoBehaviour:
     - {fileID: -3543878449047472080, guid: 438a08c6e7da5dd47aa1a3c02fa42670, type: 3}
     - {fileID: 652145745071743491, guid: 2c24fa4d3ad330143a091640b80ce6b1, type: 3}
   - boothName: Bellicose
-    description: Bellicose Ultimate Fighting!
+    description: Bellicose Ultimate Fighting! - Intro
     boothImage: {fileID: 3075022854822114701, guid: 111f507e00af31a4b8aed16e96e5c627, type: 3}
     gameplayImage: {fileID: 3075022854822114701, guid: 111f507e00af31a4b8aed16e96e5c627, type: 3}
     previewVideo: {fileID: 0}
     encounters:
-    - {fileID: 11400000, guid: 013da1554425a4e49ab1794430d08bf7, type: 2}
+    - {fileID: 11400000, guid: e6bc985219994024e86720cfeb243e8a, type: 2}
     sceneToLoad: BaseEncounter
-    recommendedLevel: 500
-    autoUnlockIfPlayerHasBoots: 0
+    recommendedLevel: 1
+    isAlwaysUnlocked: 0
     enemyIcons:
     - {fileID: 3325057398698826545, guid: b6725f928f797c345badc28369990acd, type: 3}
     - {fileID: 6423512113054575896, guid: eec4d19309ca9334399f30ee5105bb23, type: 3}
@@ -49,15 +49,15 @@ MonoBehaviour:
     - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
     - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}
   - boothName: Menticide
-    description: Protect This Man From Himself
+    description: Protect This Man From Himself - Lvl 5
     boothImage: {fileID: 7614527394791692445, guid: af5e63b95532947d0aa56da95b587e9c, type: 3}
     gameplayImage: {fileID: 7614527394791692445, guid: af5e63b95532947d0aa56da95b587e9c, type: 3}
     previewVideo: {fileID: 32900000, guid: c87d673b2c6f24b0683e2016e2eee94a, type: 3}
     encounters:
     - {fileID: 11400000, guid: 7bbcc92c872664fefa7cd34765e0cf03, type: 2}
     sceneToLoad: BaseEncounter
-    recommendedLevel: 500
-    autoUnlockIfPlayerHasBoots: 0
+    recommendedLevel: 5
+    isAlwaysUnlocked: 0
     enemyIcons:
     - {fileID: -963487690827363621, guid: 1f9321527173748708362088dbaff811, type: 3}
     - {fileID: 3822560283474617340, guid: 4da6f9373379c468496075ac0c5fc4fb, type: 3}
@@ -66,20 +66,55 @@ MonoBehaviour:
     - {fileID: -6203341496701646844, guid: 8a93d02ef1998d74d8823a94f3610c31, type: 3}
     - {fileID: -2681248987312602884, guid: e0d51ec5722293743b1f38a721d67aef, type: 3}
     - {fileID: 5515089880757137274, guid: 7db4e6cf01a690b489e37b62181bde3e, type: 3}
+  - boothName: Bellicose - 2 on 1
+    description: After their defeat, Crook and Haimon team up - Lvl 3
+    boothImage: {fileID: 3075022854822114701, guid: 111f507e00af31a4b8aed16e96e5c627, type: 3}
+    gameplayImage: {fileID: 3075022854822114701, guid: 111f507e00af31a4b8aed16e96e5c627, type: 3}
+    previewVideo: {fileID: 0}
+    encounters:
+    - {fileID: 11400000, guid: 013da1554425a4e49ab1794430d08bf7, type: 2}
+    sceneToLoad: BaseEncounter
+    recommendedLevel: 3
+    isAlwaysUnlocked: 0
+    enemyIcons:
+    - {fileID: 3325057398698826545, guid: b6725f928f797c345badc28369990acd, type: 3}
+    - {fileID: 6423512113054575896, guid: eec4d19309ca9334399f30ee5105bb23, type: 3}
+    rareGearIcons:
+    - {fileID: -6203341496701646844, guid: 8a93d02ef1998d74d8823a94f3610c31, type: 3}
+    - {fileID: 7622330172974893713, guid: 8223acff263e5f4499bae9e6148fbd86, type: 3}
+    - {fileID: -7395784375001335709, guid: bf789c69a4b33cf45b0d50d10b40f46e, type: 3}
   - boothName: Mechageddon
-    description: Mechs go boom
+    description: Mechs go boom - lvl 3
     boothImage: {fileID: 6449426781562217384, guid: 0b5c780b9be9e4b44ad8c7a1d5ca785b, type: 3}
     gameplayImage: {fileID: 6449426781562217384, guid: 0b5c780b9be9e4b44ad8c7a1d5ca785b, type: 3}
     previewVideo: {fileID: 32900000, guid: c87d673b2c6f24b0683e2016e2eee94a, type: 3}
     encounters:
     - {fileID: 11400000, guid: 42df8e193dc28334ba1c1504a925774f, type: 2}
     sceneToLoad: BaseEncounter
-    recommendedLevel: 50
-    autoUnlockIfPlayerHasBoots: 0
+    recommendedLevel: 3
+    isAlwaysUnlocked: 0
     enemyIcons:
     - {fileID: -5742113632988569310, guid: a82468c6cf641e246ae01f8928d338cf, type: 3}
     - {fileID: -7019597079866316575, guid: fd9ac10c50007184c814978885dfaded, type: 3}
     rareGearIcons:
-    - {fileID: 6394635183878673534, guid: 50061866dc8a4224698a48b72f6a27f1, type: 3}
-    - {fileID: 6274779936466276906, guid: a2b5c3dd2c2b9ff4fb192e9f7a7c9a7a, type: 3}
-    - {fileID: -1359921120714339318, guid: 36b0d38ce38e79f4fa363c0cf113885d, type: 3}
+    - {fileID: 8171155866500524840, guid: 87756a7ed27aa4345827cefcb4e7158e, type: 3}
+    - {fileID: 5200784376902640975, guid: e8f0ee13cc8eccd4c83277f35aba16a5, type: 3}
+    - {fileID: 8150961028384155371, guid: f041dd4b3d1685b489eb566085b23a5c, type: 3}
+  - boothName: Dogtown
+    description: When worlds collide, a werewolf forms her pack - Lvl 5
+    boothImage: {fileID: 7614527394791692445, guid: af5e63b95532947d0aa56da95b587e9c, type: 3}
+    gameplayImage: {fileID: 7614527394791692445, guid: af5e63b95532947d0aa56da95b587e9c, type: 3}
+    previewVideo: {fileID: 32900000, guid: c87d673b2c6f24b0683e2016e2eee94a, type: 3}
+    encounters:
+    - {fileID: 11400000, guid: 9ebc5331611e5324897a76a67ae7fc5d, type: 2}
+    sceneToLoad: BaseEncounter
+    recommendedLevel: 5
+    isAlwaysUnlocked: 0
+    enemyIcons:
+    - {fileID: 8859273575814025313, guid: cd8c834d2f73ffa408b70edf3db16288, type: 3}
+    - {fileID: 3822560283474617340, guid: 4da6f9373379c468496075ac0c5fc4fb, type: 3}
+    - {fileID: -4019088320933149833, guid: 0eb822261b0004590b45534210482b0c, type: 3}
+    rareGearIcons:
+    - {fileID: 8333481726314500824, guid: da13c43624a1a894ca337704163db775, type: 3}
+    - {fileID: -4854829337826818713, guid: 77822e80011c2d2419066cecd5e08d65, type: 3}
+    - {fileID: 5190117787203456751, guid: f33dfd6d3fb17004dae9029c5f06a8ea, type: 3}

@@ -411,6 +411,7 @@ GameObject:
   - component: {fileID: 4727616532825827188}
   - component: {fileID: 5156638973896639898}
   - component: {fileID: 4423538080704749875}
+  - component: {fileID: -581942502201857266}
   m_Layer: 0
   m_Name: Werewolf
   m_TagString: Untagged
@@ -468,13 +469,13 @@ MonoBehaviour:
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 1366889187926042597}
   characterAnimator: {fileID: 4388355188762921908}
-  currentHealth: 200
-  maxHealth: 200
-  baseMaxHealth: 200
+  currentHealth: 175
+  maxHealth: 175
+  baseMaxHealth: 175
   speed: 10
   baseSpeed: 10
-  strength: 7
-  baseStrength: 7
+  strength: 6
+  baseStrength: 6
   intelligence: 5
   baseIntelligence: 5
   focus: 5
@@ -494,7 +495,7 @@ MonoBehaviour:
   maxEdgeWidth: 0.2
   fadeSpeed: 0.5
   fadeProgress: 0
-  isFading: 1
+  isFading: 0
   damagePopupText: {fileID: 7361831373370140562}
   damagePopupDuration: 1.2
 --- !u!61 &4423538080704749875
@@ -543,6 +544,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.0054069, y: 1.2894611}
   m_EdgeRadius: 0
+--- !u!95 &-581942502201857266
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6141642892547769415}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 5c4d67baa537bf7409a075d7b0d854ba, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8222264711871775255
 GameObject:
   m_ObjectHideFlags: 0

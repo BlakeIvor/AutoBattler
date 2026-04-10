@@ -20,8 +20,8 @@ MonoBehaviour:
   effectValue: 0
   strengthMultiplier: 0
   intelligenceMultiplier: 4
-  focusMultiplier: 0
-  dexterityMultiplier: 0
+  focusMultiplier: 2
+  dexterityMultiplier: 2
   healthBonus: 0
   speedBonus: 0
   strengthBonus: 0
