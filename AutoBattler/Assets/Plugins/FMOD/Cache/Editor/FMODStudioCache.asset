@@ -15,7 +15,7 @@ MonoBehaviour:
   Path: Audio/boothBuddies/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639112362426973108
+  lastModified: 639112031121026168
   FileSizes:
   - Name: Desktop
     Value: 712
@@ -41,7 +41,7 @@ MonoBehaviour:
   - {fileID: 2747039864628289490}
   StringsBanks:
   - {fileID: -524792181405887120}
-  cacheTime: 639112362426973108
+  cacheTime: 639112031121026168
   cacheVersion: 131635
 --- !u!114 &2747039864628289490
 MonoBehaviour:
@@ -58,7 +58,7 @@ MonoBehaviour:
   Path: Audio/boothBuddies/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639112362426973108
+  lastModified: 639112031121026168
   FileSizes:
   - Name: Desktop
     Value: 1036
