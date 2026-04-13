@@ -17,13 +17,6 @@ public class TurnQueueUI : MonoBehaviour
     [Tooltip("Maximum number of upcoming turns to display")]
     public int maxIconsToShow = 4;
     
-    [Header("Icon Settings")]
-    [Tooltip("Size of turn icons")]
-    public float iconSize = 50f;
-    
-    [Tooltip("Spacing between icons")]
-    public float iconSpacing = 10f;
-    
     [Tooltip("Highlight color for current actor")]
     public Color currentActorColor = Color.yellow;
     
@@ -36,12 +29,11 @@ public class TurnQueueUI : MonoBehaviour
     [Tooltip("Enemy icon color")]
     public Color enemyColor = Color.red;
     
-    private List<TurnIcon> turnIcons = new List<TurnIcon>();
+    public List<TurnIcon> turnIcons = new List<TurnIcon>();
     private TurnQueue currentQueue;
 
     private void Awake()
     {
-        CacheTurnIcons();
     }
     
     /// <summary>
@@ -80,11 +72,6 @@ public class TurnQueueUI : MonoBehaviour
             return;
         }
         
-        if (turnIcons.Count == 0)
-        {
-            CacheTurnIcons();
-        }
-        
         // Get projected turns (wraps around to show future rounds)
         var projectedTurns = currentQueue.GetProjectedTurns(maxIconsToShow);
         
@@ -112,31 +99,6 @@ public class TurnQueueUI : MonoBehaviour
             {
                 icon.gameObject.SetActive(false);
             }
-        }
-    }
-    
-    private void CacheTurnIcons()
-    {
-        turnIcons.Clear();
-
-        if (iconContainer == null)
-        {
-            Debug.LogError("[TurnQueueUI] Missing icon container!");
-            return;
-        }
-
-        for (int i = 0; i < iconContainer.childCount; i++)
-        {
-            var icon = iconContainer.GetChild(i).GetComponent<TurnIcon>();
-            if (icon != null)
-            {
-                turnIcons.Add(icon);
-            }
-        }
-
-        if (turnIcons.Count < maxIconsToShow)
-        {
-            Debug.LogWarning($"[TurnQueueUI] Expected at least {maxIconsToShow} turn icons under iconContainer, found {turnIcons.Count}.");
         }
     }
     
