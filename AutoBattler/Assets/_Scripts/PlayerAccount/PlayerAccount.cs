@@ -83,7 +83,11 @@ public class PlayerAccount : MonoBehaviour
                 
                 if (playerData != null)
                 {
-                    Debug.Log($"[PlayerAccount] Loaded data from database for logged-in user: {Login.CurrentUsername}");
+                    if (isOnline) { 
+                        Debug.Log($"[PlayerAccount] Successfully loaded player data for {Login.CurrentUsername} from database: {playerData}");
+                    } else {
+                        Debug.Log($"[PlayerAccount] Loaded player data for {Login.CurrentUsername} from local database: {playerData}");
+                    }
                 }
                 else
                 {

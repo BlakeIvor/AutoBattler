@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 12
+  spritePixelsToUnits: 8
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -147,7 +147,7 @@ TextureImporter:
         width: 16
         height: 13
       alignment: 9
-      pivot: {x: 0.43364382, y: -0.04040553}
+      pivot: {x: 0.44070297, y: 0.09860552}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

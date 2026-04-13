@@ -24,6 +24,7 @@ public class TurnIcon : MonoBehaviour
     {
         this.actor = actor;
         this.isCurrent = isCurrent;
+       // nameText.enabled = false;
         
         // Get or create icon image component if not assigned
         if (iconImage == null)
