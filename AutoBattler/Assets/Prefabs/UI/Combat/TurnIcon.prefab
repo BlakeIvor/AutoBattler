@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8176688227503223534}
   - component: {fileID: 5833160756092424302}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Mask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3625043607559282579, guid: 997f59136df9d46a3bc9f2084101d66f, type: 3}
+  m_Sprite: {fileID: -3602821320803368682, guid: 2105ddd1e579e4218bbf1305b7c29e99, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -121,9 +121,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6990472264054483379}
   - {fileID: 1329359803870089905}
   - {fileID: 287215954477272976}
+  - {fileID: 6990472264054483379}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -409,7 +409,7 @@ GameObject:
   - component: {fileID: 3687557404308839403}
   - component: {fileID: 4120162664772489710}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -462,7 +462,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3602821320803368682, guid: 2105ddd1e579e4218bbf1305b7c29e99, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
