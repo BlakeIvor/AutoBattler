@@ -119,6 +119,60 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &16059561
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 16059563}
+  - component: {fileID: 16059562}
+  m_Layer: 0
+  m_Name: SpawnPointManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &16059562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16059561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c544315f432524c8dab23c963c3b34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPointManager
+  playerSpawnPoints:
+  - {fileID: 1291429417}
+  - {fileID: 300402938}
+  - {fileID: 1355731796}
+  - {fileID: 1000762303}
+  - {fileID: 347680595}
+  - {fileID: 1419946315}
+  - {fileID: 2141361190}
+  - {fileID: 801119758}
+  enemySpawnPoints: []
+--- !u!4 &16059563
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16059561}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.42191, y: 12.5529, z: -3.43}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &51217744
 GameObject:
   m_ObjectHideFlags: 0
@@ -10229,15 +10283,7 @@ MonoBehaviour:
   playerPrefab: {fileID: 673152969332416879, guid: b2ff028f689369645be50333847ed7e9, type: 3}
   bossActor: {fileID: 5156638973896639898, guid: 6e486f00bcbedae45bad79506e701a81, type: 3}
   bossPrefab: {fileID: 6141642892547769415, guid: 6e486f00bcbedae45bad79506e701a81, type: 3}
-  playerSpawnPoints:
-  - {fileID: 1291429417}
-  - {fileID: 300402938}
-  - {fileID: 1355731796}
-  - {fileID: 1000762303}
-  - {fileID: 347680595}
-  - {fileID: 1419946315}
-  - {fileID: 2141361190}
-  - {fileID: 801119758}
+  spawnPointManager: {fileID: 16059562}
   bossSpawnPoint: {fileID: 718306263}
   playerScale: {x: 0.2, y: 0.2, z: 1}
   bossScale: {x: 1, y: 1, z: 1}
@@ -21767,3 +21813,4 @@ SceneRoots:
   - {fileID: 182999864}
   - {fileID: 2045332337}
   - {fileID: 686177762}
+  - {fileID: 16059563}

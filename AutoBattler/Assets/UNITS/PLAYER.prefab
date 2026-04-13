@@ -150,6 +150,8 @@ MonoBehaviour:
   healthBarFill: {fileID: 8843787965462074365}
   healthBarBackground: {fileID: 6901776315321805932}
   selectionIndicator: {fileID: 0}
+  pivotTransform: {fileID: 0}
+  hitTransform: {fileID: 0}
   enableHoverFeedback: 0
   hoverTint: {r: 1, g: 1, b: 1, a: 1.2}
   deathShaderMaterial: {fileID: 2100000, guid: 7e32c62c1fcfc437fbba0faf44aa2339, type: 2}
@@ -960,6 +962,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6089939322831895217}
     m_Modifications:
+    - target: {fileID: -9112713358631721074, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8828733272463554320, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -8653719598885068355, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
       propertyPath: m_Name
       value: guy v3_big
