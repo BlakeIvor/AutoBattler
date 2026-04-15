@@ -81,8 +81,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea6418bfa909fed44ba6badedb74f448, type: 2}
   - {fileID: 11400000, guid: 7eb7b738e0fad2347b42c91f64539b94, type: 2}
   - {fileID: 11400000, guid: 81a9e83ec6ee242429b862c921b6c6fa, type: 2}
+  - {fileID: 11400000, guid: 82052340d37b7d34cb83ad471cc76129, type: 2}
   rarity5Legendary:
   - {fileID: 11400000, guid: b6e3e2317539fc2439e0984704ede9ee, type: 2}
+  - {fileID: 11400000, guid: c74cf112b04b0eb42a395c2710bfa472, type: 2}
+  - {fileID: 11400000, guid: 70646cd28933feb429793224318d7955, type: 2}
+  - {fileID: 11400000, guid: 1940e55a1c1895844a055a0fe65dec32, type: 2}
   rarityWeights:
     r1: 45
     r2: 25

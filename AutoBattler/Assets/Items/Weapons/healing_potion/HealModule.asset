@@ -20,7 +20,7 @@ MonoBehaviour:
   conditionValue: 0
   scaleWithWeaponPower: 0
   healMultiplier: 1
-  flatHealAmount: 50
+  flatHealAmount: 35
   healTarget: 0
   healEffect: {fileID: 0}
   healSound: {fileID: 0}
