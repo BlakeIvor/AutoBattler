@@ -174,7 +174,7 @@ Animator:
   m_GameObject: {fileID: 673152969332416879}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: dc4af97f18eae4de6b8bcfdb5bb95b43, type: 2}
+  m_Controller: {fileID: 9100000, guid: 797179e63678e3c41b2f4475afd20b76, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -902,12 +902,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7558953237413994083}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1900003, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0.7115694, w: -0.70261586}
+  m_LocalPosition: {x: 0.7203649, y: -0.101571724, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5831861892570691616}
+  m_Father: {fileID: 2852276552973406607}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7640341798723535815
 SpriteRenderer:
@@ -1357,12 +1357,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7552582706839291426, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 891649828191454466}
-    - targetCorrespondingSourceObject: {fileID: 5919867140938575286, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8723019881892597382}
     - targetCorrespondingSourceObject: {fileID: 2692073798786696217, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 130126552357914625}
+    - targetCorrespondingSourceObject: {fileID: 2692073798786696217, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8723019881892597382}
     - targetCorrespondingSourceObject: {fileID: 7415077874761113041, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4301828027268320020}
@@ -1463,7 +1463,7 @@ Animator:
   m_GameObject: {fileID: 373437498609120299}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: dc4af97f18eae4de6b8bcfdb5bb95b43, type: 2}
+  m_Controller: {fileID: 9100000, guid: 797179e63678e3c41b2f4475afd20b76, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1560,11 +1560,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibrary
   m_Library: []
   m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: 8628824babf6e564dac9a9ca95f5e5cd, type: 3}
---- !u!4 &5831861892570691616 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5919867140938575286, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
-  m_PrefabInstance: {fileID: 200824368068466070}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6996425491184046127 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2030785501711710791, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}

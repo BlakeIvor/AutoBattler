@@ -20863,7 +20863,7 @@ PrefabInstance:
     - target: {fileID: 146511528815555866, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: dc4af97f18eae4de6b8bcfdb5bb95b43, type: 2}
+      objectReference: {fileID: 9100000, guid: 797179e63678e3c41b2f4475afd20b76, type: 2}
     - target: {fileID: 673152969332416879, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_Name
       value: Player
@@ -21042,7 +21042,7 @@ Animator:
   m_GameObject: {fileID: 253286454}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 797179e63678e3c41b2f4475afd20b76, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
