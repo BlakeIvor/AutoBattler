@@ -24,6 +24,7 @@ using TMPro;
 /// </summary>
 public class BossFightManager : MonoBehaviour
 {
+    public static BossFightManager Instance;
     [Header("Server")]
     [Tooltip("Endpoint that returns JSON list of players. Expected shape: { \"players\": [ ... ] }")]
     public string playersListEndpoint = "";
@@ -108,10 +109,25 @@ public class BossFightManager : MonoBehaviour
     [System.Serializable]
     private class RemotePlayer { public string id; public string username; public int level; }
 
+    // Track basic player info (username, level) for quick lookup without DB calls
+    private class PlayerInfo { public string username; public int level; }
+    private Dictionary<string, PlayerInfo> playerInfos = new Dictionary<string, PlayerInfo>();
+
     private void Start()
     {
         // Start boss fight immediately; scene is assumed to be dedicated to boss fights
         StartCoroutine(StartupRoutine());
+    }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(this.gameObject);
     }
 
     private IEnumerator StartupRoutine()

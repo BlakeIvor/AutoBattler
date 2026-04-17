@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 50
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2696625686744463672, guid: 53e2171734d7e5a4cab617fc5b472dcc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -624,6 +624,8 @@ MonoBehaviour:
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
   selectionIndicator: {fileID: 4632164870068711465}
+  pivotTransform: {fileID: 0}
+  hitTransform: {fileID: 0}
   enableHoverFeedback: 1
   hoverTint: {r: 0.8537736, g: 0.8419311, b: 0.6967115, a: 0.30588236}
   deathShaderMaterial: {fileID: 2100000, guid: 7317c0552a14d48dd8a60dbb935d66fe, type: 2}
