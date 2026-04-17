@@ -656,12 +656,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5020357048406853308}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.020201325, y: 0.16212726, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0.031598087, w: -0.99950063}
+  m_LocalPosition: {x: 0.28331846, y: 0.22826216, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3701906348415429629}
+  m_Father: {fileID: 2179724407830036627}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1753381409703208970
 SpriteRenderer:
@@ -1357,9 +1357,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7552582706839291426, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 891649828191454466}
-    - targetCorrespondingSourceObject: {fileID: 3573228653110509163, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6243749695903313300}
     - targetCorrespondingSourceObject: {fileID: 5919867140938575286, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8723019881892597382}
@@ -1372,6 +1369,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2087022045761361157, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4912919912388402643}
+    - targetCorrespondingSourceObject: {fileID: 2087022045761361157, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6243749695903313300}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
       insertIndex: -1
@@ -1523,11 +1523,6 @@ Transform:
 --- !u!4 &2852276552973406607 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2692073798786696217, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
-  m_PrefabInstance: {fileID: 200824368068466070}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &3701906348415429629 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3573228653110509163, guid: 6ba148a6712cb674ebca014be297fc7d, type: 3}
   m_PrefabInstance: {fileID: 200824368068466070}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &5408465347259134268 stripped
