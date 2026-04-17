@@ -1161,6 +1161,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &253286454 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 673152969332416879, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+  m_PrefabInstance: {fileID: 5679254930021816901}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &253635792 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7772526438205021887, guid: c09514ce5c949a84b91898d6db639d99, type: 3}
@@ -20855,6 +20860,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 927628701}
     m_Modifications:
+    - target: {fileID: 146511528815555866, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: dc4af97f18eae4de6b8bcfdb5bb95b43, type: 2}
     - target: {fileID: 673152969332416879, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_Name
       value: Player
@@ -20871,6 +20880,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7e32c62c1fcfc437fbba0faf44aa2339, type: 2}
+    - target: {fileID: 4145808919562567726, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4145808919562567726, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4145808919562567726, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 4464747686767724517, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.56577736
@@ -20990,7 +21011,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 673152969332416879, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5679254930021816905}
   m_SourcePrefab: {fileID: 100100000, guid: b2ff028f689369645be50333847ed7e9, type: 3}
 --- !u!4 &5679254930021816902 stripped
 Transform:
@@ -21002,12 +21026,34 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8160018187039969194, guid: b2ff028f689369645be50333847ed7e9, type: 3}
   m_PrefabInstance: {fileID: 5679254930021816901}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 253286454}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a371820f21b83f24d974299beaaa61ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatActor
+--- !u!95 &5679254930021816905
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253286454}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &8860197473402534677
 PrefabInstance:
   m_ObjectHideFlags: 0
