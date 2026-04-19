@@ -72,7 +72,7 @@ MonoBehaviour:
   condition: 0
   conditionValue: 0
   animationVariation: Slash
-  customAnimationTrigger: 
+  customAnimationTrigger: Attack_Slash
   animationDuration: 1
   interruptOtherAnimations: 0
   previewTrigger: Attack_Slash

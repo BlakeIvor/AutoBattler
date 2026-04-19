@@ -45,11 +45,11 @@ MonoBehaviour:
   priority: 0
   condition: 0
   conditionValue: 0
-  animationVariation: Bow_Draw
-  customAnimationTrigger: 
+  animationVariation: Slash
+  customAnimationTrigger: Attack_Slash
   animationDuration: 1
   interruptOtherAnimations: 1
-  previewTrigger: Attack_Bow_Draw
+  previewTrigger: Attack_Slash
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
