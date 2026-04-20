@@ -39,9 +39,9 @@ public class CombatManager : MonoBehaviour
     public float delayBeforeDefeatPanel = 2f;
 
     [Header("Wave System")]
-    public Transform spawnPoint;
     public SpawnPointManager spawnPointManager;
     public float delayBetweenWaves = 3f;
+
 
     [Tooltip("Fallback encounter to use if no encounter is provided by BoothSelection")]
     public Encounter fallbackEncounter;
@@ -67,6 +67,22 @@ public class CombatManager : MonoBehaviour
     private bool isWaveTransitioning = false;
     
     
+    private void Awake()
+    {
+        // Ensure a SpawnPointManager is assigned. Try to auto-find one in the scene.
+        if (spawnPointManager == null)
+        {
+            spawnPointManager = FindObjectOfType<SpawnPointManager>();
+            if (spawnPointManager == null)
+            {
+                Debug.LogError("[CombatManager] SpawnPointManager is required but not assigned or found in the scene.");
+                // Disable this component to avoid further errors during initialization
+                enabled = false;
+                return;
+            }
+        }
+    }
+
     private void Start()
     {
         // Create turn manager
@@ -211,33 +227,28 @@ public class CombatManager : MonoBehaviour
         int waveIndex = 0;
         EnemyWave wave = remainingWaves[waveIndex];
         
-        foreach (GameObject enemyPrefab in wave.enemies)
+        for (int enemyIndex = 0; enemyIndex < wave.enemies.Count; enemyIndex++)
         {
+            GameObject enemyPrefab = wave.enemies[enemyIndex];
             if (enemyPrefab == null) continue;
             
-            // Create random spawn offset around spawn point
+            // Create random spawn offset around spawn point manager (required)
             Vector3 basePos = Vector3.zero;
-            Transform spawnTransform = null;
-            if (spawnPointManager != null)
+            Transform spawnTransform = spawnPointManager != null ? spawnPointManager.GetEnemySpawnAtIndex(enemyIndex) : null;
+
+            if (spawnTransform == null)
             {
-                spawnTransform = spawnPointManager.GetNextEnemySpawn();
-            }
-            else
-            {
-                spawnTransform = spawnPoint != null ? spawnPoint : null;
+                Debug.LogError("[CombatManager] SpawnPointManager has no valid enemy spawn transforms. Skipping this enemy.");
+                continue;
             }
 
-            if (spawnTransform != null)
-            {
-                basePos = spawnTransform.position;
-            }
+            basePos = spawnTransform.position;
 
-            Vector2 offset2D = Random.insideUnitCircle * 1.5f;
-            Vector3 offset = new Vector3(offset2D.x, 0f, Mathf.Clamp(offset2D.y, -1f, 1f));
-            Vector3 pos = basePos + offset;
+            // Spawn exactly at the spawn transform position (no randomness)
+            Vector3 pos = basePos;
             
             GameObject obj = Instantiate(enemyPrefab, pos, Quaternion.identity);
-            
+
             CombatActor actor = obj.GetComponent<CombatActor>();
             if (actor != null)
             {
@@ -248,6 +259,11 @@ public class CombatManager : MonoBehaviour
                     Vector3 delta = pos - pivotWorldPos;
                     obj.transform.position += delta;
                 }
+
+                // Preserve final world position then parent to the spawn transform
+                Vector3 finalWorldPos = obj.transform.position;
+                obj.transform.SetParent(spawnTransform);
+                obj.transform.position = finalWorldPos;
 
                 enemies.Add(actor);
             }

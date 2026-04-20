@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1581414584493608876}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.27, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.7, y: 0.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -116,6 +116,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1883334035146832405
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6884387904675799287}
+  m_Layer: 0
+  m_Name: Pivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6884387904675799287
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883334035146832405}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.052, y: 0.322, z: 0}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4727616532825827188}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2837579043568352798
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,12 +597,13 @@ Transform:
   m_GameObject: {fileID: 6141642892547769415}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.478, y: -2.25, z: 0}
+  m_LocalPosition: {x: 0.478, y: 0, z: 0}
   m_LocalScale: {x: 2.5, y: 2.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 858760356645594079}
   - {fileID: 8934446884013547434}
+  - {fileID: 6884387904675799287}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5156638973896639898
@@ -624,6 +656,8 @@ MonoBehaviour:
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
   selectionIndicator: {fileID: 4632164870068711465}
+  pivotTransform: {fileID: 6884387904675799287}
+  hitTransform: {fileID: 0}
   enableHoverFeedback: 1
   hoverTint: {r: 0.8537736, g: 0.8419311, b: 0.6967115, a: 0.30588236}
   deathShaderMaterial: {fileID: 2100000, guid: 7317c0552a14d48dd8a60dbb935d66fe, type: 2}

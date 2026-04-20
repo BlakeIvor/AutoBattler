@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1581414584493608876}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.71, z: -2}
+  m_LocalPosition: {x: 0, y: 0.71, z: 0}
   m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -623,6 +623,8 @@ MonoBehaviour:
   healthBarFill: {fileID: 4142190334301756690}
   healthBarBackground: {fileID: 1369233456506490527}
   selectionIndicator: {fileID: 4437130487468490975}
+  pivotTransform: {fileID: 0}
+  hitTransform: {fileID: 0}
   enableHoverFeedback: 1
   hoverTint: {r: 0.8537736, g: 0.8419311, b: 0.6967115, a: 0.30588236}
   deathShaderMaterial: {fileID: 2100000, guid: dc18e9624591e4dbf9899e72ba9c9fe5, type: 2}

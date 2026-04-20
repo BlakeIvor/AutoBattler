@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5ef44a3de7ee4b42bf35c826d97fcfb, type: 3}
+  m_Name: DogsTestEncounter
+  m_EditorClassIdentifier: Assembly-CSharp::Encounter
+  wavesList:
+  - enemies:
+    - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
+    - {fileID: 6141642892547769415, guid: 1a373d66d7656475b9ca67232d0f8634, type: 3}
+    - {fileID: 6141642892547769415, guid: 9b840bbaa78082b40b16dab94c12d9f7, type: 3}
+  - enemies:
+    - {fileID: 6141642892547769415, guid: 57c16cfae66234f21ba0e9e83fde38ee, type: 3}
+    - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
+    - {fileID: 6141642892547769415, guid: 1a373d66d7656475b9ca67232d0f8634, type: 3}
+  - enemies:
+    - {fileID: 6141642892547769415, guid: 57c16cfae66234f21ba0e9e83fde38ee, type: 3}
+    - {fileID: 6141642892547769415, guid: 9b840bbaa78082b40b16dab94c12d9f7, type: 3}
+    - {fileID: 6141642892547769415, guid: 1a373d66d7656475b9ca67232d0f8634, type: 3}
+    - {fileID: 6141642892547769415, guid: 3344b4374923248e581bad2e7e5c8ac9, type: 3}
+  itemRewardChanceOverride: 0.5
+  lootTable: {fileID: 11400000, guid: 9e4bf19174d46ca408916cc3ff247a4f, type: 2}
+  expRewardTable: {fileID: 11400000, guid: bc4ac3bea8f8e5340818d2a40d64478f, type: 2}
