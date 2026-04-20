@@ -559,19 +559,52 @@ public class BossFightManager : MonoBehaviour
             yield return new WaitForSeconds(interval);
 
             if (!fightActive || bossInstance == null || !bossInstance.IsAlive) break;
+            // Use the weapon instance flow so modular effects and animation events fire
+            var weaponInstance = actor.GetWeaponInstance(true);
 
-            // Calculate weapon/base damage using actor's logic
-            var primaryItem = actor.GetEquippedItem(ItemTypes.Primary);
-            int baseDamage = actor.CalculateWeaponPower(primaryItem);
-
-            // Attack the boss
-            int actual = bossInstance.ReceiveAttack(actor, baseDamage);
-
-            // Track damage per-player
-            if (!string.IsNullOrEmpty(playerId))
+            if (weaponInstance == null || !weaponInstance.IsReady)
             {
-                if (!damageByPlayer.ContainsKey(playerId)) damageByPlayer[playerId] = 0;
-                damageByPlayer[playerId] += actual;
+                // Fallback: do a simple hit using raw calculation if no weapon instance
+                var primaryItem = actor.GetEquippedItem(ItemTypes.Primary);
+                int baseDamage = actor.CalculateWeaponPower(primaryItem);
+                int actual = bossInstance.ReceiveAttack(actor, baseDamage);
+
+                if (!string.IsNullOrEmpty(playerId))
+                {
+                    if (!damageByPlayer.ContainsKey(playerId)) damageByPlayer[playerId] = 0;
+                    damageByPlayer[playerId] += actual;
+                }
+            }
+            else
+            {
+                // Follow the CombatAction execution steps to ensure events fire
+                // Cast
+                try { weaponInstance.OnCast(bossInstance); } catch { }
+
+                // Hit / damage calculation
+                int baseDamage = weaponInstance.AttackPower;
+                int weaponDamage = weaponInstance.OnHit(bossInstance, baseDamage);
+
+                int actualDamage = 0;
+                if (weaponInstance.HandlesDamage())
+                {
+                    actualDamage = weaponDamage;
+                }
+                else
+                {
+                    if (weaponDamage > 0)
+                        actualDamage = bossInstance.ReceiveAttack(actor, weaponDamage);
+                }
+
+                // Completion (start cooldowns, trigger completion events)
+                try { weaponInstance.OnComplete(bossInstance, actualDamage); } catch { }
+
+                // Track damage
+                if (!string.IsNullOrEmpty(playerId))
+                {
+                    if (!damageByPlayer.ContainsKey(playerId)) damageByPlayer[playerId] = 0;
+                    damageByPlayer[playerId] += actualDamage;
+                }
             }
         }
     }
@@ -802,5 +835,32 @@ public class BossFightManager : MonoBehaviour
     {
         GameEvents.OnActorDied -= OnActorDied;
         GameEvents.OnHealthChanged -= OnHealthChanged;
+    }
+
+    /// <summary>
+    /// Provide a live snapshot of the current damage ranking for UI/leaderboards.
+    /// Returns null if no instance exists or no data available.
+    /// </summary>
+    public static System.Collections.Generic.List<global::RewardManager.BossDamageEntry> GetLiveDamageRanking()
+    {
+        if (Instance == null) return null;
+        if (Instance.damageByPlayer == null || Instance.damageByPlayer.Count == 0) return null;
+
+        var list = new System.Collections.Generic.List<global::RewardManager.BossDamageEntry>();
+        foreach (var kv in Instance.damageByPlayer)
+        {
+            string pid = kv.Key;
+            int dmg = kv.Value;
+            string uname = pid;
+            if (Instance.activePlayerObjects != null && Instance.activePlayerObjects.TryGetValue(pid, out var obj) && obj != null)
+            {
+                var actor = obj.GetComponent<CombatActor>();
+                if (actor != null && !string.IsNullOrEmpty(actor.actorName)) uname = actor.actorName;
+            }
+
+            list.Add(new global::RewardManager.BossDamageEntry { playerId = pid, username = uname, damage = dmg });
+        }
+
+        return list.OrderByDescending(x => x.damage).ToList();
     }
 }

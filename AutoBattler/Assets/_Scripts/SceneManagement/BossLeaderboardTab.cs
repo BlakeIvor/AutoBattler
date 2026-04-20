@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 
 /// <summary>
 /// Boss-specific leaderboard showing top damage dealers for the last boss fight.
@@ -17,7 +18,7 @@ public class BossLeaderboardTab : MonoBehaviour
     public GameObject leaderboardEntryPrefab;
 
     [Tooltip("Text to show when no boss leaderboard data is available")]
-    public UnityEngine.UI.Text emptyLeaderboardText;
+    public TextMeshProUGUI emptyLeaderboardText;
 
     [Header("Display Settings")]
     [Tooltip("Maximum number of entries to display")]
@@ -45,7 +46,12 @@ public class BossLeaderboardTab : MonoBehaviour
     {
         ClearLeaderboard();
 
-        var ranking = global::RewardManager.LastBossDamageRanking;
+        // Prefer live ranking from BossFightManager if available, otherwise fall back to saved LastBossDamageRanking
+        var ranking = global::BossFightManager.GetLiveDamageRanking();
+        if (ranking == null || ranking.Count == 0)
+        {
+            ranking = global::RewardManager.LastBossDamageRanking;
+        }
         if (ranking == null || ranking.Count == 0)
         {
             ShowEmptyLeaderboard();
