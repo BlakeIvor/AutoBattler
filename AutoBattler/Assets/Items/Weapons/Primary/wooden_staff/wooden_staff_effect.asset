@@ -38,7 +38,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoBattlerCombat.ProjectileModule
   moduleName: wooden_staff_projectile
   description: wooden_staff_projectile
-  activationTime: 0.9
+  activationTime: 0.999
   priority: 15
   condition: 0
   conditionValue: 0
@@ -72,10 +72,10 @@ MonoBehaviour:
   condition: 0
   conditionValue: 0
   animationVariation: Slash
-  customAnimationTrigger: Attack_Slash
+  customAnimationTrigger: Staff_Cast
   animationDuration: 1
   interruptOtherAnimations: 0
-  previewTrigger: Attack_Slash
+  previewTrigger: Staff_Cast
 --- !u!114 &7734259588976041460
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -20984,6 +20984,10 @@ PrefabInstance:
       propertyPath: m_CategoryHash
       value: 4.088025e-22
       objectReference: {fileID: 0}
+    - target: {fileID: 7750850065356355526, guid: b2ff028f689369645be50333847ed7e9, type: 3}
+      propertyPath: m_labelHash
+      value: 0.000000083312415
+      objectReference: {fileID: 0}
     - target: {fileID: 7937150987925428304, guid: b2ff028f689369645be50333847ed7e9, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.58
