@@ -606,9 +606,9 @@ MonoBehaviour:
   characterVisual: {fileID: 0}
   characterSprite: {fileID: 1366889187926042597}
   characterAnimator: {fileID: 8211971274588612455}
-  currentHealth: 100000
-  maxHealth: 100000
-  baseMaxHealth: 100000
+  currentHealth: 999999
+  maxHealth: 999999
+  baseMaxHealth: 999999
   speed: 10
   baseSpeed: 10
   strength: 10
