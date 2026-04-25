@@ -297,8 +297,28 @@ MonoBehaviour:
       m_Sprite: {fileID: -7469883657793320062, guid: 3ad30568edc9dba4193e291f635d5253, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -7469883657793320062, guid: 3ad30568edc9dba4193e291f635d5253, type: 3}
+    - m_Name: bronze_claw
+      m_Hash: 662940170
+      m_Sprite: {fileID: -6612636116938305278, guid: fb745344b375a5f4fbda7d09980c044c, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -6612636116938305278, guid: fb745344b375a5f4fbda7d09980c044c, type: 3}
+    - m_Name: crackling_hammer
+      m_Hash: 718955470
+      m_Sprite: {fileID: 6932493125156380548, guid: 74798ef7bfe595a40adf0c4d1cce692c, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 6932493125156380548, guid: 74798ef7bfe595a40adf0c4d1cce692c, type: 3}
+    - m_Name: daemon_bow
+      m_Hash: 695025039
+      m_Sprite: {fileID: -6105212805261224953, guid: 9a8d22c02117e1344867cf9c43bddd81, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -6105212805261224953, guid: 9a8d22c02117e1344867cf9c43bddd81, type: 3}
+    - m_Name: honed_lightning
+      m_Hash: 194770667
+      m_Sprite: {fileID: 4139889659714129712, guid: 393784a1326bf634a8787ed388108757, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 4139889659714129712, guid: 393784a1326bf634a8787ed388108757, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 15
+    m_EntryOverrideCount: 19
   - m_Name: SecondaryWeapon
     m_Hash: 819504564
     m_CategoryList: []
@@ -796,5 +816,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 10
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639116433457034350
+  m_ModificationHash: 639127145745474250
   m_Version: 1

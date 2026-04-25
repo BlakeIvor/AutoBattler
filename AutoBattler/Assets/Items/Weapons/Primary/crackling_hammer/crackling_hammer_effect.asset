@@ -19,10 +19,10 @@ MonoBehaviour:
   condition: 0
   conditionValue: 0
   animationVariation: staff_cast
-  customAnimationTrigger: Staff_Cast
+  customAnimationTrigger: Attack_Slash
   animationDuration: 1
   interruptOtherAnimations: 1
-  previewTrigger: Staff_Cast
+  previewTrigger: Attack_Slash
 --- !u!114 &-5886994213207589289
 MonoBehaviour:
   m_ObjectHideFlags: 0
