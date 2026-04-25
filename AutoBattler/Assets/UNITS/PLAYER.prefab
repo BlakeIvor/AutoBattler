@@ -799,9 +799,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
   m_CategoryHash: 3.0542414e-37
-  m_labelHash: 3.654416e-15
+  m_labelHash: 6.007535e-32
   m_SpriteKey: 0
-  m_SpriteHash: 926859384
+  m_SpriteHash: 820168787
 --- !u!114 &1468254751049092040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -865,7 +865,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4139889659714129712, guid: 393784a1326bf634a8787ed388108757, type: 3}
+  m_Sprite: {fileID: -7469883657793320062, guid: 3ad30568edc9dba4193e291f635d5253, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
