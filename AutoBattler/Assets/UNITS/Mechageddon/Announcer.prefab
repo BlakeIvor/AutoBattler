@@ -507,7 +507,7 @@ MonoBehaviour:
   baseSpeed: 10
   strength: 5
   baseStrength: 5
-  intelligence: 5
+  intelligence: 2
   baseIntelligence: 5
   focus: 5
   baseFocus: 5
