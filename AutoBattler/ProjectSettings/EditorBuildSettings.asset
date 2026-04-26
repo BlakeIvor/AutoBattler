@@ -23,9 +23,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SceneAssets/BaseUIScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 0
+  - enabled: 1
     path: Assets/_Scenes/SceneAssets/CharacterEquipment.unity
     guid: 8ce5f9919cb1cee4096714d7b8a30772
+  - enabled: 0
+    path: Assets/_Scenes/SceneAssets/BossBattle.unity
+    guid: a54a89e1ede993d4cbd509d9a07af41a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
